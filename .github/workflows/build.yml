@@ -27,6 +27,25 @@ jobs:
           mkdir -p android/app/src/main/res/raw
           curl -sL 'https://archive.org/download/adhan-from-egypt-abdulnasser-harak/Adhan%20from%20Egypt%20Abdulnasser%20Harak.mp3' -o android/app/src/main/res/raw/adhan.mp3
           ls -l android/app/src/main/res/raw/adhan.mp3
+      - name: Slideshow photos (Wikimedia Commons, CC0 / CC BY / public domain)
+        run: |
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          UA='adhan-app/1.0 (https://github.com/mohamedgipril1792022-code/adhan-tv)'
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Masjid_al-Haram%2C_Tawaf_20092012_1130PM_%288008466944%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide1.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Wide_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide2.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Medium_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide3.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Sultan_Hassan_Mosque%2C_Cairo%2C_Egypt_05.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide4.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Rifa%27i_Mosque%2C_Cairo_37.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide5.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Ibn_Tulun_Mosque%2C_Cairo26.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide6.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Hussein_Mosque_Cairo_%289797478445%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide7.jpg
+          sleep 2
+          ls -l android/app/src/main/res/drawable-nodpi/
       - name: Signing key
         env:
           KS_B64: ${{ secrets.KS_B64 }}
