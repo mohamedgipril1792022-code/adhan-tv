@@ -71,6 +71,8 @@ jobs:
             adb shell wm density 240
             adb logcat -c
             adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION
             adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
             sleep 10
             adb exec-out screencap -p > shot-tv.png
