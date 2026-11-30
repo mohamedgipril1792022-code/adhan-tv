@@ -2,7 +2,7 @@ name: Build adhan APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, preview]
   workflow_dispatch:
 
 permissions:
@@ -45,10 +45,11 @@ jobs:
       - run: cp android/app/build/outputs/apk/phone/release/app-phone-release.apk adhan-phone.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: latest
+          tag_name: ${{ github.ref_name == 'main' && 'latest' || 'preview' }}
+          prerelease: ${{ github.ref_name != 'main' }}
           name: Adhan ${{ github.run_number }}
           body: "حمّل adhan-tv.apk وثبّته على الـTV box."
           files: |
             adhan-tv.apk
             adhan-phone.apk
-          make_latest: true
+          make_latest: ${{ github.ref_name == 'main' }}
