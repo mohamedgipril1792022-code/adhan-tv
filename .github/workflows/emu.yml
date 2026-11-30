@@ -20,8 +20,8 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Download APKs
         run: |
-          curl -sL https://github.com/${{ github.repository }}/releases/download/${{ github.event.workflow_run.head_branch == 'preview' && 'preview' || 'latest' }}/adhan-phone.apk -o phone.apk
-          curl -sL https://github.com/${{ github.repository }}/releases/download/${{ github.event.workflow_run.head_branch == 'preview' && 'preview' || 'latest' }}/adhan-tv.apk -o tv.apk
+          curl -sL https://github.com/${{ github.repository }}/releases/download/preview/adhan-phone.apk -o phone.apk
+          curl -sL https://github.com/${{ github.repository }}/releases/download/preview/adhan-tv.apk -o tv.apk
           ls -l *.apk
       - uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -74,23 +74,20 @@ jobs:
             adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
             sleep 10
             adb exec-out screencap -p > shot-tv.png
-            adb shell input keyevent 23
+            adb shell input keyevent 20
             sleep 2
-            adb shell input keyevent 20
-            adb shell input keyevent 20
-            sleep 1
+            adb shell input keyevent 23
+            sleep 4
             adb exec-out screencap -p > shot-tv2.png
             adb shell input keyevent 20
-            adb shell input keyevent 20
-            adb shell input keyevent 20
-            adb shell input keyevent 20
+            sleep 1
             adb shell input keyevent 20
             sleep 1
+            adb shell input keyevent 20
+            sleep 2
             adb exec-out screencap -p > shot-tv3.png
-            adb shell input keyevent 4
-            sleep 1
             adb shell am broadcast -n com.gipril.adhan/com.gipril.adhan.AlarmReceiver -a com.gipril.adhan.ALARM --es name الظهر
-            sleep 6
+            sleep 8
             adb exec-out screencap -p > shot-tv-adhan.png
             adb logcat -d > log-tv.txt
             ls -l
