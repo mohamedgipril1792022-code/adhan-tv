@@ -73,6 +73,8 @@ jobs:
         with:
           tag_name: shots
           name: emulator shots
+          make_latest: false
+          prerelease: true
           files: |
             shot-phone.png
             shot-phone2.png
