@@ -76,7 +76,7 @@ jobs:
             adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
             sleep 10
             adb exec-out screencap -p > shot-tv.png
-            adb shell input keyevent 23
+            adb shell input tap 1757 177
             sleep 3
             adb exec-out screencap -p > shot-tv2.png
             adb shell input keyevent 20
