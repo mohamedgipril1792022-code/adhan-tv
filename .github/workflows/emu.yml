@@ -64,6 +64,9 @@ jobs:
             adb exec-out screencap -p > shot-notif.png
             adb shell dumpsys notification --noredact > notif.txt
             adb logcat -d > log-phone.txt
+            adb shell cmd statusbar collapse
+            adb shell input keyevent 3
+            sleep 2
             adb shell wm size 1920x1080
             adb shell wm density 240
             adb logcat -c
