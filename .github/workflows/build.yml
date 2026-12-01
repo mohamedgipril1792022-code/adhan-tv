@@ -61,13 +61,15 @@ jobs:
           KS_PASS: ${{ secrets.KS_PASS }}
         run: gradle :app:assembleRelease --no-daemon
       - run: cp android/app/build/outputs/apk/tv/release/app-tv-release.apk adhan-tv.apk
+      - run: cp android/app/build/outputs/apk/tv/release/app-tv-release.apk adhan-tv.apk
       - run: cp android/app/build/outputs/apk/phone/release/app-phone-release.apk adhan-phone.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name == 'main' && 'latest' || 'preview' }}
           prerelease: ${{ github.ref_name != 'main' }}
           name: Adhan ${{ github.run_number }}
-          body: "adhan-phone.apk للموبايل (التلفزيون لسه على نسخة 16)."
+          body: "adhan-tv.apk للتلفزيون، و adhan-phone.apk للموبايل."
           files: |
+            adhan-tv.apk
             adhan-phone.apk
           make_latest: ${{ github.ref_name == 'main' }}
