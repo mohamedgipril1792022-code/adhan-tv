@@ -52,6 +52,11 @@ jobs:
             adb exec-out screencap -p > shot-phone3.png
             adb shell input keyevent 4
             sleep 1
+            adb shell am start -n com.gipril.adhan.phone/com.gipril.adhan.MainActivity --ez demo_offset true
+            sleep 3
+            adb exec-out screencap -p > shot-offset-phone.png
+            adb shell input keyevent 4
+            sleep 1
             adb root
             sleep 3
             adb shell am broadcast -n com.gipril.adhan.phone/com.gipril.adhan.AlarmReceiver -a com.gipril.adhan.ALARM --es name الظهر
@@ -91,6 +96,11 @@ jobs:
             adb shell am broadcast -n com.gipril.adhan/com.gipril.adhan.AlarmReceiver -a com.gipril.adhan.ALARM --es name الظهر
             sleep 8
             adb exec-out screencap -p > shot-tv-adhan.png
+            adb shell input keyevent 4
+            adb shell input keyevent 4
+            adb shell am start -n com.gipril.adhan/com.gipril.adhan.MainActivity --ez demo_offset true
+            sleep 3
+            adb exec-out screencap -p > shot-offset-tv.png
             adb logcat -d > log-tv.txt
             ls -l
       - uses: softprops/action-gh-release@v2
@@ -109,6 +119,8 @@ jobs:
             shot-tv2.png
             shot-tv3.png
             shot-tv-adhan.png
+            shot-offset-phone.png
+            shot-offset-tv.png
             log-phone.txt
             log-tv.txt
             notif.txt
