@@ -8,6 +8,8 @@ jobs:
         run: curl -sL -o adhan91-tv.apk "https://github.com/mohamedgipril1792022-code/adhan-tv/releases/download/latest/adhan-tv.apk" && ls -la adhan91-tv.apk && sha256sum adhan91-tv.apk
       - name: audit
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ANDROID_I_WANT_MY_TCG: yes
         with:
           api-level: 33
           target: google_apis
