@@ -163,6 +163,7 @@ jobs:
             adb shell monkey -p com.gipril.adhan.phone -c android.intent.category.LAUNCHER 1
             sleep 6
             adb exec-out screencap -p > shot-fallback.png
+            adb shell uiautomator dump /sdcard/ui-e.xml; adb pull /sdcard/ui-e.xml ui-early.xml || true
             for i in $(seq 1 24); do sleep 10; if adb logcat -d | grep -q "firing installer"; then break; fi; done
             adb logcat -d > log-selfheal.txt
             adb shell uiautomator dump /sdcard/ui.xml && adb pull /sdcard/ui.xml ui.xml
@@ -177,10 +178,11 @@ jobs:
             grep -q "adhan-upd" log-selfheal.txt && grep -q "check done" log-selfheal.txt && echo "PASS: update check ran before any UI"
             grep -q "downloading update" log-selfheal.txt && echo "PASS: silent download started with broken UI"
             grep -q "firing installer" log-selfheal.txt && echo "PASS: download finished, installer fired"
-            grep -q "بينزّل" ui.xml && echo "PASS: fallback screen visible instead of a dead app"
+            grep -q "بينزّل" ui-early.xml && echo "PASS: fallback screen visible instead of a dead app"
             grep -q "package-archive" log-selfheal.txt && echo "PASS: system installer intent launched"
+            grep -q "Do you want to update" ui.xml && echo "PASS: system installer visible on screen"
             for c in "check done" "downloading update" "firing installer"; do grep -q "$c" log-selfheal.txt || exit 1; done
-            grep -q "بينزّل" ui.xml || exit 1
+            grep -q "بينزّل" ui-early.xml || exit 1
             grep -q "package-archive" log-selfheal.txt || exit 1
             echo "ALL PASS"
       - uses: actions/upload-artifact@v4
@@ -190,6 +192,7 @@ jobs:
           path: |
             log-selfheal.txt
             ui.xml
+            ui-early.xml
             shot-fallback.png
             shot-after.png
   tvshot:
@@ -235,6 +238,7 @@ jobs:
             adb exec-out screencap -p > shot-mushaf-p1.png
             adb logcat -d > log-tv-p1.txt
             adb logcat -c
+            adb shell dumpsys window | grep -i "mCurrentFocus" || true
             adb shell input keyevent KEYCODE_DPAD_LEFT
             for i in $(seq 1 12); do sleep 5; if adb logcat -d | grep -q "mushaf page rendered"; then break; fi; done
             adb exec-out screencap -p > shot-mushaf-p2.png
@@ -249,6 +253,13 @@ jobs:
             grep "mushaf page rendered" log-tv-p2.txt || true
             echo "=== quran build times ==="
             grep "quran build" log-tv-home.txt log-tv-p1.txt log-tv-p2.txt || true
+            adb logcat -c
+            adb shell am start -n com.gipril.adhan/com.gipril.adhan.QuranActivity || true
+            for i in $(seq 1 24); do sleep 5; if adb logcat -d | grep -q "quran build ms="; then break; fi; done
+            adb exec-out screencap -p > shot-quran.png
+            adb logcat -d > log-tv-quran.txt
+            echo "=== quran build ms (emulator proxy) ==="
+            grep "quran build ms=" log-tv-quran.txt || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -261,3 +272,5 @@ jobs:
             log-tv-p1.txt
             shot-mushaf-p2.png
             log-tv-p2.txt
+            shot-quran.png
+            log-tv-quran.txt
