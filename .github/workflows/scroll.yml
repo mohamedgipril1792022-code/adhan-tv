@@ -1,0 +1,72 @@
+name: scroll audit
+on: [push]
+permissions:
+  contents: write
+jobs:
+  scroll:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Download preview APK
+        run: |
+          curl -sL https://github.com/${{ github.repository }}/releases/download/preview/adhan-phone.apk -o phone.apk
+          ls -l phone.apk
+      - name: scroll
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          emulator-boot-timeout: 1500
+          script: |
+            adb root || true
+            adb wait-for-device
+            sleep 3
+            adb install -r phone.apk
+            adb shell pm grant com.gipril.adhan.phone android.permission.POST_NOTIFICATIONS
+            adb shell pm grant com.gipril.adhan.phone android.permission.ACCESS_FINE_LOCATION
+            adb shell pm grant com.gipril.adhan.phone android.permission.ACCESS_COARSE_LOCATION
+            adb logcat -c
+            adb shell am start -n com.gipril.adhan.phone/com.gipril.adhan.MushafActivity
+            sleep 35
+            adb exec-out screencap -p > s0-start.png || true
+            adb shell "nohup screenrecord --time-limit 22 --size 540x960 /sdcard/scroll.mp4 >/dev/null 2>&1 &" || true
+            sleep 2
+            adb shell input swipe 540 1600 540 500 600
+            sleep 2
+            adb exec-out screencap -p > s1-drag.png || true
+            adb shell input swipe 540 1600 540 500 600
+            sleep 2
+            adb exec-out screencap -p > s2-drag2.png || true
+            sleep 1
+            adb shell input tap 1000 1200
+            sleep 3
+            adb exec-out screencap -p > s3-tapright.png || true
+            adb shell input tap 80 1200
+            sleep 3
+            adb exec-out screencap -p > s4-tapleft.png || true
+            sleep 12
+            adb pull /sdcard/scroll.mp4 scroll.mp4 || true
+            echo "PREFS=$(adb shell cat /data/data/com.gipril.adhan.phone/shared_prefs/adhan.xml | grep -o 'm[a-z_]*\" value=\"[0-9]*\"' | tr '\n' ' ')"
+            adb logcat -d > log-phone.txt || true
+            ls -l *.png *.mp4 2>/dev/null || true
+      - uses: softprops/action-gh-release@v2
+        if: always()
+        with:
+          tag_name: scroll
+          name: scroll shots
+          make_latest: false
+          prerelease: true
+          files: |
+            s0-start.png
+            s1-drag.png
+            s2-drag2.png
+            s3-tapright.png
+            s4-tapleft.png
+            scroll.mp4
+            log-phone.txt
