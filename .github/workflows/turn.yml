@@ -1,0 +1,119 @@
+name: turn audit
+on: [push]
+permissions:
+  contents: write
+jobs:
+  turn:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Download preview APKs
+        run: |
+          curl -sL https://github.com/${{ github.repository }}/releases/download/preview/adhan-phone.apk -o phone.apk
+          curl -sL https://github.com/${{ github.repository }}/releases/download/preview/adhan-tv.apk -o tv.apk
+          ls -l *.apk
+      - name: turns
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          emulator-boot-timeout: 1500
+          script: |
+            adb root || true
+            adb wait-for-device
+            sleep 3
+            adb install -r phone.apk
+            adb install -r tv.apk
+            adb shell pm grant com.gipril.adhan.phone android.permission.POST_NOTIFICATIONS
+            adb shell pm grant com.gipril.adhan.phone android.permission.ACCESS_FINE_LOCATION
+            adb shell pm grant com.gipril.adhan.phone android.permission.ACCESS_COARSE_LOCATION
+            adb logcat -c
+            adb shell am start -n com.gipril.adhan.phone/com.gipril.adhan.MushafActivity
+            sleep 35
+            echo "P0=$(adb shell cat /data/data/com.gipril.adhan.phone/shared_prefs/adhan.xml | grep -o 'mpage\" value=\"[0-9]*\"')"
+            adb exec-out screencap -p > t0-start.png || true
+            adb shell "nohup screenrecord --time-limit 14 --size 540x960 /sdcard/turn-phone.mp4 >/dev/null 2>&1 &" || true
+            sleep 2
+            adb shell input swipe 300 1000 900 1000 140
+            sleep 2
+            echo "P1=$(adb shell cat /data/data/com.gipril.adhan.phone/shared_prefs/adhan.xml | grep -o 'mpage\" value=\"[0-9]*\"')"
+            adb exec-out screencap -p > t1-swipe-right.png || true
+            adb shell input swipe 900 1000 300 1000 140
+            sleep 2
+            echo "P2=$(adb shell cat /data/data/com.gipril.adhan.phone/shared_prefs/adhan.xml | grep -o 'mpage\" value=\"[0-9]*\"')"
+            adb exec-out screencap -p > t2-swipe-left.png || true
+            adb shell input swipe 500 1000 580 1000 250
+            sleep 2
+            echo "P3-small=$(adb shell cat /data/data/com.gipril.adhan.phone/shared_prefs/adhan.xml | grep -o 'mpage\" value=\"[0-9]*\"')"
+            adb exec-out screencap -p > t3-small-swipe.png || true
+            adb shell input tap 540 900
+            sleep 2
+            adb shell input swipe 900 1000 300 1000 140
+            sleep 3
+            adb shell am force-stop com.gipril.adhan.phone
+            sleep 2
+            adb shell am start -n com.gipril.adhan.phone/com.gipril.adhan.MushafActivity
+            sleep 25
+            echo "PREFS=$(adb shell cat /data/data/com.gipril.adhan.phone/shared_prefs/adhan.xml | grep -o 'm[a-z_]*\" value=\"[0-9]*\"' | tr '\n' ' ')"
+            adb exec-out screencap -p > t4-reopen-mark.png || true
+            sleep 6
+            adb pull /sdcard/turn-phone.mp4 turn-phone.mp4 || true
+            adb logcat -d > log-phone.txt || true
+            adb shell wm size 1920x1080
+            adb shell wm density 240
+            adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION
+            adb logcat -c
+            adb shell am start -n com.gipril.adhan/com.gipril.adhan.MushafActivity
+            sleep 60
+            echo "TV0=$(adb shell cat /data/data/com.gipril.adhan/shared_prefs/adhan.xml | grep -o 'mpage\" value=\"[0-9]*\"')"
+            adb exec-out screencap -p > tv0-start.png || true
+            adb shell input -d 0 keyevent 21
+            sleep 4
+            echo "TV1-left=$(adb shell cat /data/data/com.gipril.adhan/shared_prefs/adhan.xml | grep -o 'mpage\" value=\"[0-9]*\"')"
+            adb exec-out screencap -p > tv1-left.png || true
+            adb shell input -d 0 keyevent 166
+            sleep 4
+            echo "TV2-chup=$(adb shell cat /data/data/com.gipril.adhan/shared_prefs/adhan.xml | grep -o 'mpage\" value=\"[0-9]*\"')"
+            adb exec-out screencap -p > tv2-channelup.png || true
+            adb shell input -d 0 keyevent 167
+            sleep 4
+            echo "TV3-chdown=$(adb shell cat /data/data/com.gipril.adhan/shared_prefs/adhan.xml | grep -o 'mpage\" value=\"[0-9]*\"')"
+            adb exec-out screencap -p > tv3-channeldown.png || true
+            adb logcat -d > log-tv.txt || true
+            ls -l *.png *.mp4 2>/dev/null || true
+      - uses: softprops/action-gh-release@v2
+        if: always()
+        with:
+          tag_name: turns
+          name: page turn shots
+          make_latest: false
+          prerelease: true
+          files: |
+            t0-start.png
+            t1-swipe-right.png
+            t2-swipe-left.png
+            t3-small-swipe.png
+            t4-reopen-mark.png
+            tv0-start.png
+            tv1-left.png
+            tv2-channelup.png
+            tv3-channeldown.png
+            turn-phone.mp4
+            log-phone.txt
+            log-tv.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: turn-shots
+          path: |
+            *.png
+            *.mp4
+            log-*.txt
