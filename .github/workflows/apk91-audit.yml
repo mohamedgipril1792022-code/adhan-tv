@@ -2,7 +2,7 @@ name: apk91-audit
 on: [push]
 jobs:
   audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - name: fetch published adhan 91 tv apk
         run: curl -sL -o adhan91-tv.apk "https://github.com/mohamedgipril1792022-code/adhan-tv/releases/download/latest/adhan-tv.apk" && ls -la adhan91-tv.apk && sha256sum adhan91-tv.apk
@@ -15,6 +15,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: tv_1080p
+          emulator-boot-timeout: 1500
           script: |
             adb install adhan91-tv.apk
             adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS
