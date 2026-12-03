@@ -239,7 +239,7 @@ jobs:
             adb logcat -d > log-tv-p1.txt
             adb logcat -c
             adb shell dumpsys window | grep -i "mCurrentFocus" || true
-            adb shell input keyevent KEYCODE_DPAD_LEFT
+            adb shell input keyevent KEYCODE_DPAD_LEFT; sleep 3; adb shell input -d 0 keyevent 21 || true
             for i in $(seq 1 12); do sleep 5; if adb logcat -d | grep -q "mushaf page rendered"; then break; fi; done
             adb exec-out screencap -p > shot-mushaf-p2.png
             adb logcat -d > log-tv-p2.txt
