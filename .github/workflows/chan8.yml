@@ -1,0 +1,128 @@
+name: mushaf index test
+
+on:
+  push:
+    branches: [turn2]
+    paths: [".github/workflows/chan8.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack sources (turn2 = new code, main = live 114 code)
+        run: |
+          base64 -d payload.b64 | tar xz
+          mkdir old && cd old
+          curl -sL https://raw.githubusercontent.com/${{ github.repository }}/main/payload.b64 | base64 -d | tar xz
+          grep -n "releases/tags" android/app/src/main/java/com/gipril/adhan/Updater.java
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Adhan audio (public domain, archive.org)
+        run: |
+          mkdir -p android/app/src/main/res/raw
+          curl -sL 'https://archive.org/download/adhan-from-egypt-abdulnasser-harak/Adhan%20from%20Egypt%20Abdulnasser%20Harak.mp3' -o android/app/src/main/res/raw/adhan.mp3
+          ls -l android/app/src/main/res/raw/adhan.mp3
+      - name: Slideshow photos (Wikimedia Commons, CC0 / CC BY / public domain)
+        run: |
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          UA='adhan-app/1.0 (https://github.com/mohamedgipril1792022-code/adhan-tv)'
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Masjid_al-Haram%2C_Tawaf_20092012_1130PM_%288008466944%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide1.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Wide_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide2.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Medium_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide3.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Sultan_Hassan_Mosque%2C_Cairo%2C_Egypt_05.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide4.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Rifa%27i_Mosque%2C_Cairo_37.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide5.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Ibn_Tulun_Mosque%2C_Cairo26.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide6.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Hussein_Mosque_Cairo_%289797478445%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide7.jpg
+          sleep 2
+          ls -l android/app/src/main/res/drawable-nodpi/
+      - name: Signing key
+        env:
+          KS_B64: ${{ secrets.KS_B64 }}
+        run: echo "$KS_B64" | base64 -d > android/app/release.p12
+      - name: Copy resources and signing key into the live tree
+        run: |
+          cp -r android/app/src/main/res/raw old/android/app/src/main/res/ || true
+          cp -r android/app/src/main/res/drawable-nodpi old/android/app/src/main/res/ || true
+          cp android/app/release.p12 old/android/app/release.p12
+      - name: Version number 100 and test-only patch (offer the update regardless of asset time)
+        run: |
+          for d in android; do
+            sed -i "s/versionCode [0-9]*/versionCode 100/" $d/app/build.gradle
+            sed -i "s/versionName '[0-9.]*'/versionName '100'/" $d/app/build.gradle
+            sed -i 's/asset > c.getPackageManager().getPackageInfo(c.getPackageName(), 0).lastUpdateTime + 60000L/true/' $d/app/src/main/java/com/gipril/adhan/Updater.java
+            grep -n "return true; } catch" $d/app/src/main/java/com/gipril/adhan/Updater.java || grep -n "lastUpdateTime" $d/app/src/main/java/com/gipril/adhan/Updater.java
+          done
+      - name: Build new-code APK
+        working-directory: android
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: gradle :app:assemblePhoneRelease --no-daemon
+      - run: cp android/app/build/outputs/apk/phone/release/app-phone-release.apk new.apk
+      - name: Test script
+        run: |
+          cat > test.sh <<'EOS'
+          set -x
+          P=com.gipril.adhan.phone
+          adb root || true
+          adb wait-for-device
+          sleep 3
+          adb install -r new.apk
+          adb shell pm grant $P android.permission.POST_NOTIFICATIONS || true
+          adb shell pm grant $P android.permission.ACCESS_FINE_LOCATION || true
+          adb logcat -c
+          adb shell am start -n $P/com.gipril.adhan.MushafActivity
+          sleep 12
+          timeout 30 adb exec-out screencap -p > m1.png || true
+          adb shell input tap 360 150
+          sleep 3
+          timeout 30 adb exec-out screencap -p > m2.png || true
+          adb shell input keyevent 4
+          sleep 2
+          adb shell input tap 360 1500
+          sleep 3
+          timeout 30 adb exec-out screencap -p > m3.png || true
+          adb shell uiautomator dump /sdcard/ui.xml || true
+          adb pull /sdcard/ui.xml ui-m3.xml || true
+          adb logcat -d | grep -E "AndroidRuntime|FATAL|Mushaf|adhan" > logm.txt || true
+          adb shell dumpsys activity activities | grep topResumedActivity > topm.txt || true
+          EOS
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install flow on emulator
+        timeout-minutes: 28
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          emulator-boot-timeout: 1500
+          script: bash test.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mushafindex
+          path: |
+            m*.png
+            logm.txt
+            topm.txt
+            ui-m3.xml
