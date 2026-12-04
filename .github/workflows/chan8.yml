@@ -91,17 +91,17 @@ jobs:
           adb shell am start -n $P/com.gipril.adhan.MushafActivity
           sleep 12
           timeout 30 adb exec-out screencap -p > m1.png || true
-          adb shell input tap 650 125
+          adb shell input tap 960 182
           sleep 3
           timeout 30 adb exec-out screencap -p > m2.png || true
           adb shell input keyevent 4
           sleep 2
-          adb shell input tap 100 125
+          adb shell input tap 150 182
           sleep 3
           timeout 30 adb exec-out screencap -p > m3.png || true
           adb shell input keyevent 4
           sleep 2
-          adb shell input tap 650 125
+          adb shell input tap 960 182
           sleep 3
           adb shell input swipe 360 1100 360 700 300
           sleep 1
@@ -140,3 +140,4 @@ jobs:
 # run 2
 # run 3
 # run 4
+# run 5
