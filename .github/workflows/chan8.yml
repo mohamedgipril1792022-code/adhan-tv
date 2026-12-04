@@ -62,6 +62,8 @@ jobs:
           cp android/app/release.p12 old/android/app/release.p12
       - name: Version number 100 and test-only patch (offer the update regardless of asset time)
         run: |
+          sed -i '/preBuild.dependsOn fetchAudio/d' android/app/build.gradle
+          for i in 0 1 2 3 4 5 6 7 8 9; do head -c 200000 /dev/zero > android/app/src/main/res/raw/v$i.mp3; done
           for d in android; do
             sed -i "s/versionCode [0-9]*/versionCode 100/" $d/app/build.gradle
             sed -i "s/versionName '[0-9.]*'/versionName '100'/" $d/app/build.gradle
