@@ -95,11 +95,13 @@ jobs:
               adb wait-for-device
               for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 5; done
               echo BOOTED-after-$i
+              sleep 100
             else
               timeout 40 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 || echo "MONKEY-TIMEOUT-OR-FAIL $?"
             fi
             sleep 60
             adb logcat -d > full-$NAME.txt
+            timeout 40 adb shell dumpsys jobscheduler > jobs-$NAME.txt || true
             grep -E "adhan-upd" full-$NAME.txt > upd-$NAME.txt || true
             grep -E "FATAL EXCEPTION|broken-ui-test" full-$NAME.txt | head -5 > crash-$NAME.txt || true
             grep -E "ActivityTaskManager.*(Displayed|START).*com.gipril.adhan" full-$NAME.txt | head -5 > act-$NAME.txt || true
@@ -134,3 +136,4 @@ jobs:
             act-*.txt
             shot-*.png
             full-*.txt
+            jobs-*.txt
