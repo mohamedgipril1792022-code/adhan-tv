@@ -3,7 +3,7 @@ name: boot and broken-ui test
 on:
   push:
     branches: [turn2]
-    paths: [".github/workflows/chan2.yml"]
+    paths: [".github/workflows/chan2.yml", "payload.b64"]
   workflow_dispatch:
 
 permissions:
