@@ -93,20 +93,18 @@ jobs:
           timeout 30 adb exec-out screencap -p > m1.png || true
           adb shell input tap 960 182
           sleep 3
+          adb shell input tap 445 522
+          sleep 5
           timeout 30 adb exec-out screencap -p > m2.png || true
-          adb shell input keyevent 4
-          sleep 2
           adb shell input tap 150 182
           sleep 3
+          adb shell input tap 445 656
+          sleep 5
           timeout 30 adb exec-out screencap -p > m3.png || true
-          adb shell input keyevent 4
-          sleep 2
           adb shell input tap 960 182
           sleep 3
-          adb shell input swipe 360 1100 360 700 300
-          sleep 1
-          adb shell input swipe 360 1100 360 700 300
-          sleep 1
+          adb shell input tap 712 2144
+          sleep 3
           timeout 30 adb exec-out screencap -p > m4.png || true
           adb shell uiautomator dump /sdcard/ui.xml || true
           adb pull /sdcard/ui.xml ui-m3.xml || true
@@ -141,3 +139,4 @@ jobs:
 # run 3
 # run 4
 # run 5
+# run 6
