@@ -1,6 +1,9 @@
 name: channel test
 
 on:
+  push:
+    branches: [turn2]
+    paths: [".github/workflows/chan.yml"]
   workflow_dispatch:
 
 permissions:
