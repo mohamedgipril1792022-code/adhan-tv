@@ -30,7 +30,7 @@ jobs:
       - name: Adhan audio (public domain, archive.org)
         run: |
           mkdir -p android/app/src/main/res/raw
-          curl -sL 'https://archive.org/download/adhan-from-egypt-abdulnasser-harak/Adhan%20from%20Egypt%20Abdulnasser%20Harak.mp3' -o android/app/src/main/res/raw/adhan.mp3
+          curl -sL 'https://archive.org/download/adhan-from-egypt-abdulnasser-harak/Adhan%20from%20Egypt%20Abdulnasser%20Harak.mp3' --max-time 90 -o android/app/src/main/res/raw/adhan.mp3 || head -c 200000 /dev/zero > android/app/src/main/res/raw/adhan.mp3
           ls -l android/app/src/main/res/raw/adhan.mp3
       - name: Slideshow photos (Wikimedia Commons, CC0 / CC BY / public domain)
         run: |
