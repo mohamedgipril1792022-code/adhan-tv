@@ -86,16 +86,16 @@ jobs:
             adb shell pm grant $P android.permission.POST_NOTIFICATIONS || true
             adb logcat -c
             if [ "$NAME" = boot ]; then
-              adb shell am broadcast -n $P/com.gipril.adhan.BootReceiver -a android.intent.action.BOOT_COMPLETED
+              timeout 40 adb shell am broadcast -n $P/com.gipril.adhan.BootReceiver -a android.intent.action.BOOT_COMPLETED || echo "BROADCAST-TIMEOUT-OR-FAIL $?"
             else
-              adb shell monkey -p $P -c android.intent.category.LAUNCHER 1
+              timeout 40 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 || echo "MONKEY-TIMEOUT-OR-FAIL $?"
             fi
-            sleep 60
+            sleep 45
             adb logcat -d > full-$NAME.txt
             grep -E "adhan-upd" full-$NAME.txt > upd-$NAME.txt || true
             grep -E "FATAL EXCEPTION|broken-ui-test" full-$NAME.txt | head -5 > crash-$NAME.txt || true
             grep -E "ActivityTaskManager.*(Displayed|START).*com.gipril.adhan" full-$NAME.txt | head -5 > act-$NAME.txt || true
-            adb exec-out screencap -p > shot-$NAME.png || true
+            timeout 30 adb exec-out screencap -p > shot-$NAME.png || true
             echo "=== $NAME upd"; cat upd-$NAME.txt; echo "=== $NAME crash"; cat crash-$NAME.txt; echo "=== $NAME activity"; cat act-$NAME.txt
           }
           run_case boot normal.apk
