@@ -97,33 +97,43 @@ jobs:
                   a,b,c,d=map(int,m.groups()[1:])
                   print((a+c)//2,(b+d)//2); break
           PY
-            echo "tap target $1: $(cat tap-$1.txt)"
-            if [ -s tap-$1.txt ]; then adb shell input tap $(cat tap-$1.txt); fi
+            if [ -s tap-$1.txt ]; then adb shell input tap $(cat tap-$1.txt); echo TAPPED-$1; fi
+          }
+          taploop() {
+            for i in 1 2 3 4 5 6 7 8 9 10; do
+              tapbtn $1-$i
+              if [ -s tap-$1-$i.txt ]; then cp ui-$1-$i.xml ui-$1.xml; return 0; fi
+              sleep 1
+            done
+            return 1
           }
           fresh() {
             adb shell pm uninstall $P || true
             adb install -r new.apk
             adb shell pm grant $P android.permission.POST_NOTIFICATIONS || true
+            adb shell pm grant $P android.permission.ACCESS_FINE_LOCATION || true
+            adb shell pm grant $P android.permission.ACCESS_COARSE_LOCATION || true
             adb shell appops set $P REQUEST_INSTALL_PACKAGES allow
             adb logcat -c
           }
-          # case 1: silent download running, user taps the update button at once -> must not download twice
+          # case 1: silent download starts at launch, the user taps تحديث in the same seconds -> must not download twice
           fresh
           timeout 40 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 || true
-          sleep 4
+          sleep 2
           adb shell ls -l $D > dl-ls-dbl-mid.txt || true
-          tapbtn dbl
-          sleep 6
+          taploop dbl || true
+          sleep 3
           timeout 30 adb exec-out screencap -p > s-dbl-a.png || true
-          sleep 40
+          adb shell ls -l $D > dl-ls-dbl-a.txt || true
+          sleep 45
           timeout 30 adb exec-out screencap -p > s-dbl-b.png || true
           adb shell dumpsys activity activities | grep -E "topResumedActivity" > dl-top-dbl.txt || true
           adb shell ls -l $D > dl-ls-dbl.txt || true
           adb logcat -d | grep -E "adhan-upd|FATAL|AndroidRuntime: Shutting" > dl-log-dbl.txt || true
-          # case 2: network cut mid-download, then the button must resume from the .part file
+          # case 2: network cut mid-download, part kept, relaunch must resume with Range (206)
           fresh
           timeout 40 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 || true
-          sleep 4
+          sleep 5
           adb shell svc wifi disable || true
           adb shell svc data disable || true
           sleep 45
@@ -132,14 +142,18 @@ jobs:
           adb shell svc wifi enable || true
           adb shell svc data enable || true
           sleep 10
-          tapbtn res
-          sleep 8
+          adb shell am force-stop $P || true
+          adb shell ls -l $D > dl-ls-cut2.txt || true
+          timeout 40 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 || true
+          sleep 20
           timeout 30 adb exec-out screencap -p > s-res-a.png || true
+          adb shell ls -l $D > dl-ls-res-a.txt || true
           sleep 40
           timeout 30 adb exec-out screencap -p > s-res-b.png || true
           adb shell dumpsys activity activities | grep -E "topResumedActivity" > dl-top-res.txt || true
           adb shell ls -l $D > dl-ls-res.txt || true
           adb logcat -d | grep -E "adhan-upd|FATAL" > dl-log-res.txt || true
+          { echo "== dbl download starts: $(grep -c 'download start' dl-log-dbl.txt || true)"; grep 'download start\|reusing finished\|download finished\|incomplete\|interrupted' dl-log-dbl.txt || true; echo "== res 206: $(grep -c 'code=206' dl-log-res.txt || true)"; grep 'download start\|reusing finished\|download finished\|incomplete\|interrupted' dl-log-res.txt || true; } > dl-summary.txt
           for f in dl-*.txt; do echo "=== $f"; cut -c1-200 $f | head -25; done
           EOS
       - name: Enable KVM
