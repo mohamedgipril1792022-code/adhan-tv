@@ -86,11 +86,19 @@ jobs:
             adb shell pm grant $P android.permission.POST_NOTIFICATIONS || true
             adb logcat -c
             if [ "$NAME" = boot ]; then
-              timeout 40 adb shell am broadcast -n $P/com.gipril.adhan.BootReceiver -a android.intent.action.BOOT_COMPLETED || echo "BROADCAST-TIMEOUT-OR-FAIL $?"
+              timeout 40 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 || true
+              sleep 25
+              adb logcat -c
+              echo REBOOTING
+              adb reboot
+              sleep 20
+              adb wait-for-device
+              for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 5; done
+              echo BOOTED-after-$i
             else
               timeout 40 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 || echo "MONKEY-TIMEOUT-OR-FAIL $?"
             fi
-            sleep 45
+            sleep 60
             adb logcat -d > full-$NAME.txt
             grep -E "adhan-upd" full-$NAME.txt > upd-$NAME.txt || true
             grep -E "FATAL EXCEPTION|broken-ui-test" full-$NAME.txt | head -5 > crash-$NAME.txt || true
