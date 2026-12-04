@@ -110,7 +110,7 @@ jobs:
           timeout 30 adb exec-out screencap -p > m4.png || true
           adb shell uiautomator dump /sdcard/ui.xml || true
           adb pull /sdcard/ui.xml ui-m3.xml || true
-          adb logcat -d | grep -E "AndroidRuntime|FATAL|Mushaf|adhan" > logm.txt || true
+          adb logcat -d | grep -E "AndroidRuntime|FATAL|Mushaf|adhan|chromium|Console" > logm.txt || true
           adb shell dumpsys activity activities | grep topResumedActivity > topm.txt || true
           EOS
       - name: Enable KVM
@@ -137,3 +137,4 @@ jobs:
             logm.txt
             topm.txt
             ui-m3.xml
+# run 2
