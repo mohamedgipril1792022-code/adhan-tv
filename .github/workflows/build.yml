@@ -59,7 +59,17 @@ jobs:
         working-directory: android
         env:
           KS_PASS: ${{ secrets.KS_PASS }}
+          UPD_CHANNEL: ${{ github.ref_name == 'main' && 'latest' || 'preview' }}
         run: gradle :app:assembleRelease --no-daemon
+      - name: Verify update channel inside both APKs
+        run: |
+          WANT=${{ github.ref_name == 'main' && 'latest' || 'preview' }}
+          AAPT=$(ls $ANDROID_HOME/build-tools/*/aapt2 | tail -1)
+          for f in android/app/build/outputs/apk/tv/release/app-tv-release.apk android/app/build/outputs/apk/phone/release/app-phone-release.apk; do
+            got=$($AAPT dump resources $f | grep -A1 "string/upd_channel" | grep -o '"[a-z]*"' | head -1 | tr -d '"')
+            echo "$f channel=$got want=$WANT"
+            [ "$got" = "$WANT" ] || { echo "WRONG CHANNEL"; exit 1; }
+          done
       - run: cp android/app/build/outputs/apk/tv/release/app-tv-release.apk adhan-tv.apk
       - run: cp android/app/build/outputs/apk/phone/release/app-phone-release.apk adhan-phone.apk
       - uses: softprops/action-gh-release@v2
