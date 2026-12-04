@@ -127,15 +127,20 @@ jobs:
           adb shell input keyevent 4
           sleep 2
           adb exec-out screencap -p > s9-home3.png
-          tapdesc "المصحف" qur
-          sleep 2
-          adb exec-out screencap -p > s10-quran.png
-          tapdesc "المصحف المقروء" mushaf
+          adb shell wm size 720x1280
+          adb shell wm density 320
           sleep 4
-          adb exec-out screencap -p > s11-mushaf.png
+          adb exec-out screencap -p > s10-home-small.png
+          adb shell wm size reset
+          adb shell wm density reset
+          sleep 4
+          adb exec-out screencap -p > s11-home-big.png
+          tapdesc "اقرا المصحف" mushaf
+          sleep 4
+          adb exec-out screencap -p > s12-mushaf.png
           adb shell input keyevent 4
           sleep 2
-          adb exec-out screencap -p > s12-home4.png
+          adb exec-out screencap -p > s13-home4.png
           adb shell dumpsys activity activities | grep -E "topResumedActivity" > top.txt || true
           adb logcat -d | grep -E "FATAL|AndroidRuntime|adhan-upd" > log-fatal.txt || true
           for f in s*.png; do echo "$f $(stat -c%s $f)"; done
