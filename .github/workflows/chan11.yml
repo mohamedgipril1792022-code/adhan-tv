@@ -105,20 +105,28 @@ jobs:
           adb exec-out screencap -p > s2-adhkar-cats.png
           tapdesc "أذكار الصباح" cat
           adb exec-out screencap -p > s3-adhkar-list.png
-          adb shell input tap 540 700
+          adb shell input tap 540 1650
           sleep 1
-          adb shell input tap 540 700
+          adb shell input tap 540 1650
           sleep 1
           adb exec-out screencap -p > s4-adhkar-count.png
+          adb shell input tap 540 1650
+          sleep 1
+          adb exec-out screencap -p > s4b-adhkar-done.png
           adb shell input keyevent 4
           sleep 2
           adb exec-out screencap -p > s5-back-cats.png
           tapdesc "الإعدادات" set
           adb exec-out screencap -p > s6-settings.png
-          tapdesc "الرئيسية" home
+          adb shell input keyevent 4
+          sleep 3
           adb exec-out screencap -p > s7-home2.png
           tapdesc "اتجاه القبلة" qib
+          sleep 2
           adb exec-out screencap -p > s8-qibla.png
+          adb shell input keyevent 4
+          sleep 2
+          adb exec-out screencap -p > s9-home3.png
           adb shell dumpsys activity activities | grep -E "topResumedActivity" > top.txt || true
           adb logcat -d | grep -E "FATAL|AndroidRuntime|adhan-upd" > log-fatal.txt || true
           for f in s*.png; do echo "$f $(stat -c%s $f)"; done
