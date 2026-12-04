@@ -1,0 +1,131 @@
+name: boot and broken-ui test
+
+on:
+  push:
+    branches: [turn2]
+    paths: [".github/workflows/chan2.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack sources
+        run: base64 -d payload.b64 | tar xz
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Adhan audio (public domain, archive.org)
+        run: |
+          mkdir -p android/app/src/main/res/raw
+          curl -sL 'https://archive.org/download/adhan-from-egypt-abdulnasser-harak/Adhan%20from%20Egypt%20Abdulnasser%20Harak.mp3' -o android/app/src/main/res/raw/adhan.mp3
+          ls -l android/app/src/main/res/raw/adhan.mp3
+      - name: Slideshow photos (Wikimedia Commons, CC0 / CC BY / public domain)
+        run: |
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          UA='adhan-app/1.0 (https://github.com/mohamedgipril1792022-code/adhan-tv)'
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Masjid_al-Haram%2C_Tawaf_20092012_1130PM_%288008466944%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide1.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Wide_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide2.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Medium_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide3.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Sultan_Hassan_Mosque%2C_Cairo%2C_Egypt_05.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide4.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Rifa%27i_Mosque%2C_Cairo_37.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide5.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Ibn_Tulun_Mosque%2C_Cairo26.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide6.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Hussein_Mosque_Cairo_%289797478445%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide7.jpg
+          sleep 2
+          ls -l android/app/src/main/res/drawable-nodpi/
+      - name: Signing key
+        env:
+          KS_B64: ${{ secrets.KS_B64 }}
+        run: echo "$KS_B64" | base64 -d > android/app/release.p12
+      - name: Version number (test builds are 100, below latest 114)
+        run: |
+          sed -i "s/versionCode [0-9]*/versionCode 100/" android/app/build.gradle
+          sed -i "s/versionName '[0-9.]*'/versionName '100'/" android/app/build.gradle
+      - name: Build normal APK
+        working-directory: android
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: gradle :app:assemblePhoneRelease --no-daemon
+      - run: cp android/app/build/outputs/apk/phone/release/app-phone-release.apk normal.apk
+      - name: Build broken-UI APK (MainActivity throws right after the updater call)
+        working-directory: android
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: |
+          f=app/src/main/java/com/gipril/adhan/MainActivity.java
+          sed -i 's|^\(.*Updater.auto(this);.*\)$|\1\n        if (true) throw new RuntimeException("broken-ui-test");|' $f
+          grep -n -A1 "Updater.auto(this)" $f
+          gradle :app:assemblePhoneRelease --no-daemon
+      - run: cp android/app/build/outputs/apk/phone/release/app-phone-release.apk broken.apk
+      - name: Test script
+        run: |
+          cat > test.sh <<'EOS'
+          set -x
+          P=com.gipril.adhan.phone
+          adb root || true
+          adb wait-for-device
+          sleep 3
+          run_case() {
+            NAME=$1; APK=$2
+            adb shell pm uninstall $P || true
+            adb shell settings put global auto_time 0 || true
+            adb shell "date -s @$(( $(date +%s) - 432000 ))" || true
+            adb install -r $APK
+            adb shell "date -s @$(date +%s)" || true
+            adb shell date
+            adb shell pm grant $P android.permission.POST_NOTIFICATIONS || true
+            adb logcat -c
+            if [ "$NAME" = boot ]; then
+              adb shell am broadcast -n $P/com.gipril.adhan.BootReceiver -a android.intent.action.BOOT_COMPLETED
+            else
+              adb shell monkey -p $P -c android.intent.category.LAUNCHER 1
+            fi
+            sleep 60
+            adb logcat -d > full-$NAME.txt
+            grep -E "adhan-upd" full-$NAME.txt > upd-$NAME.txt || true
+            grep -E "FATAL EXCEPTION|broken-ui-test" full-$NAME.txt | head -5 > crash-$NAME.txt || true
+            grep -E "ActivityTaskManager.*(Displayed|START).*com.gipril.adhan" full-$NAME.txt | head -5 > act-$NAME.txt || true
+            adb exec-out screencap -p > shot-$NAME.png || true
+            echo "=== $NAME upd"; cat upd-$NAME.txt; echo "=== $NAME crash"; cat crash-$NAME.txt; echo "=== $NAME activity"; cat act-$NAME.txt
+          }
+          run_case boot normal.apk
+          run_case broken broken.apk
+          EOS
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Boot and broken UI on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          emulator-boot-timeout: 1500
+          script: bash test.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bootbroken
+          path: |
+            upd-*.txt
+            crash-*.txt
+            act-*.txt
+            shot-*.png
+            full-*.txt
