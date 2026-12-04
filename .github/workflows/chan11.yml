@@ -46,7 +46,7 @@ jobs:
         env:
           KS_B64: ${{ secrets.KS_B64 }}
         run: echo "$KS_B64" | base64 -d > android/app/release.p12
-      - name: Test build: dummy audio, version 9999 (no update prompt)
+      - name: Test build with dummy audio, version 9999 (no update prompt)
         run: |
           sed -i '/preBuild.dependsOn fetchAudio/d' android/app/build.gradle
           for i in 0 1 2 3 4 5 6 7 8 9; do head -c 200000 /dev/zero > android/app/src/main/res/raw/v$i.mp3; done
