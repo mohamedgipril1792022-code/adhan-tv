@@ -88,14 +88,20 @@ jobs:
             if [ "$NAME" = boot ]; then
               timeout 40 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 || true
               sleep 25
-              adb logcat -c
-              echo REBOOTING
-              adb reboot
-              sleep 20
-              adb wait-for-device
-              for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 5; done
-              echo BOOTED-after-$i
-              sleep 100
+              for R in 1 2 3; do
+                adb logcat -c
+                echo "REBOOT $R at $(date +%T)"
+                adb reboot
+                sleep 20
+                adb wait-for-device
+                for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 5; done
+                sleep 60
+                adb logcat -d > full-boot-$R.txt
+                grep "sys.boot_completed=1" full-boot-$R.txt | head -1 > bootdone-$R.txt || true
+                grep "adhan-upd" full-boot-$R.txt > upd-boot-$R.txt || true
+                grep -E "ActivityTaskManager.*START.*com.gipril.adhan" full-boot-$R.txt > act-boot-$R.txt || true
+                timeout 40 adb shell dumpsys jobscheduler > jobs-boot-$R.txt || true
+              done
             else
               timeout 40 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 || echo "MONKEY-TIMEOUT-OR-FAIL $?"
             fi
@@ -117,7 +123,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Boot and broken UI on emulator
-        timeout-minutes: 14
+        timeout-minutes: 28
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 33
@@ -135,5 +141,6 @@ jobs:
             crash-*.txt
             act-*.txt
             shot-*.png
-            full-*.txt
+            full-broken.txt
             jobs-*.txt
+            bootdone-*.txt
