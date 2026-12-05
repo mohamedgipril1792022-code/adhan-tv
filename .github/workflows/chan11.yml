@@ -73,12 +73,19 @@ jobs:
           sleep 3
           adb shell pm uninstall $P || true
           adb install -r tv.apk
+          adb shell pm grant $P android.permission.POST_NOTIFICATIONS || true
+          adb shell pm grant $P android.permission.ACCESS_FINE_LOCATION || true
+          adb shell pm grant $P android.permission.ACCESS_COARSE_LOCATION || true
           adb shell wm size 1920x1080
           adb shell wm density 320
           adb shell appops set $P REQUEST_INSTALL_PACKAGES allow
           adb logcat -c
           timeout 40 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 || true
           sleep 12
+          tapdesc "While using the app" loc1
+          if [ ! -s tap-loc1.txt ]; then tapdesc "Allow" loc2; fi
+          if [ ! -s tap-loc2.txt ]; then tapdesc "OK" loc3; fi
+          sleep 3
           adb exec-out screencap -p > z0-tv-home.png
           dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml ui-$1.xml >/dev/null 2>&1; }
           tapdesc() {
@@ -100,7 +107,8 @@ jobs:
           PY
             if [ -s tap-$2.txt ]; then adb shell input tap $(cat tap-$2.txt); echo TAPPED-$2; sleep 5; else echo NOTFOUND-$2; fi
           }
-          tapdesc "المصحف" msh
+          tapdesc "اقرا المصحف" msh
+          if [ ! -s tap-msh.txt ]; then tapdesc "المصحف" msh2; fi
           sleep 8
           for i in $(seq 1 40); do if adb logcat -d | grep -q "mushaf page rendered"; then break; fi; sleep 5; done
           sleep 4
@@ -124,7 +132,8 @@ jobs:
           sleep 5
           timeout 40 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 || true
           sleep 10
-          tapdesc "المصحف" msh4k
+          tapdesc "اقرا المصحف" msh4k
+          if [ ! -s tap-msh4k.txt ]; then tapdesc "المصحف" msh4kb; fi
           sleep 8
           for i in $(seq 1 20); do if adb logcat -d | grep -q "mushaf page rendered"; then break; fi; sleep 5; done
           sleep 4
