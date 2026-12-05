@@ -121,7 +121,7 @@ jobs:
           adb shell input keyevent 4
           sleep 3
           adb exec-out screencap -p > s7-home2.png
-          tapdesc "اتجاه القبلة" qib
+          tapdesc "القبلة" qib
           sleep 2
           adb exec-out screencap -p > s8-qibla.png
           adb shell input keyevent 4
@@ -129,17 +129,26 @@ jobs:
           adb exec-out screencap -p > s9-home3.png
           adb shell wm size 720x1280
           adb shell wm density 320
-          sleep 4
+          sleep 3
+          adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+          sleep 6
           adb exec-out screencap -p > s10-home-small.png
+          adb shell uiautomator dump /sdcard/ui-small.xml >/dev/null 2>&1 || true
+          adb pull /sdcard/ui-small.xml ui-small.xml >/dev/null 2>&1 || true
+          adb shell input swipe 360 1100 360 700 400
+          sleep 2
+          adb exec-out screencap -p > s10b-small-scrolled.png
           adb shell wm size reset
           adb shell wm density reset
-          sleep 4
+          sleep 3
+          adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+          sleep 6
           adb exec-out screencap -p > s11-home-big.png
           tapdesc "اقرا المصحف" mushaf
           sleep 4
           adb exec-out screencap -p > s12-mushaf.png
           adb shell input keyevent 4
-          sleep 2
+          sleep 3
           adb exec-out screencap -p > s13-home4.png
           adb shell dumpsys activity activities | grep -E "topResumedActivity" > top.txt || true
           adb logcat -d | grep -E "FATAL|AndroidRuntime|adhan-upd" > log-fatal.txt || true
