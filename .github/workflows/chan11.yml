@@ -1,4 +1,4 @@
-name: adhkar + qibla ui test
+name: mushaf font zoom test
 
 on:
   push:
@@ -61,26 +61,25 @@ jobs:
         run: |
           gradle :app:assembleTvRelease --no-daemon
           gradle :app:assemblePhoneRelease --no-daemon
-      - run: cp android/app/build/outputs/apk/phone/release/app-phone-release.apk new.apk
-      - run: ls -l new.apk android/app/build/outputs/apk/tv/release/app-tv-release.apk
+      - run: cp android/app/build/outputs/apk/tv/release/app-tv-release.apk tv.apk
+      - run: ls -l tv.apk
       - name: Test script
         run: |
           cat > test.sh <<'EOS'
           set -x
-          P=com.gipril.adhan.phone
+          P=com.gipril.adhan
           adb root || true
           adb wait-for-device
           sleep 3
           adb shell pm uninstall $P || true
-          adb install -r new.apk
-          adb shell pm grant $P android.permission.POST_NOTIFICATIONS || true
-          adb shell pm grant $P android.permission.ACCESS_FINE_LOCATION || true
-          adb shell pm grant $P android.permission.ACCESS_COARSE_LOCATION || true
+          adb install -r tv.apk
+          adb shell wm size 1920x1080
+          adb shell wm density 320
           adb shell appops set $P REQUEST_INSTALL_PACKAGES allow
           adb logcat -c
           timeout 40 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 || true
-          sleep 8
-          adb exec-out screencap -p > s1-home.png
+          sleep 12
+          adb exec-out screencap -p > z0-tv-home.png
           dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml ui-$1.xml >/dev/null 2>&1; }
           tapdesc() {
             dump $2
@@ -99,60 +98,42 @@ jobs:
                   a,bb,c,dd=map(int,b.groups())
                   print((a+c)//2,(bb+dd)//2); break
           PY
-            if [ -s tap-$2.txt ]; then adb shell input tap $(cat tap-$2.txt); echo TAPPED-$2; sleep 4; else echo NOTFOUND-$2; fi
+            if [ -s tap-$2.txt ]; then adb shell input tap $(cat tap-$2.txt); echo TAPPED-$2; sleep 5; else echo NOTFOUND-$2; fi
           }
-          tapdesc "الأذكار" adh
-          adb exec-out screencap -p > s2-adhkar-cats.png
-          tapdesc "أذكار الصباح" cat
-          adb exec-out screencap -p > s3-adhkar-list.png
-          adb shell input tap 540 1650
-          sleep 1
-          adb shell input tap 540 1650
-          sleep 1
-          adb exec-out screencap -p > s4-adhkar-count.png
-          adb shell input tap 540 1650
-          sleep 1
-          adb exec-out screencap -p > s4b-adhkar-done.png
-          adb shell input keyevent 4
-          sleep 2
-          adb exec-out screencap -p > s5-back-cats.png
-          tapdesc "الإعدادات" set
-          adb exec-out screencap -p > s6-settings.png
-          adb shell input keyevent 4
-          sleep 3
-          adb exec-out screencap -p > s7-home2.png
-          tapdesc "القبلة" qib
-          sleep 2
-          adb exec-out screencap -p > s8-qibla.png
-          adb shell input keyevent 4
-          sleep 2
-          adb exec-out screencap -p > s9-home3.png
-          adb shell wm size 720x1280
-          adb shell wm density 320
-          sleep 3
-          adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
-          sleep 6
-          adb exec-out screencap -p > s10-home-small.png
-          adb shell uiautomator dump /sdcard/ui-small.xml >/dev/null 2>&1 || true
-          adb pull /sdcard/ui-small.xml ui-small.xml >/dev/null 2>&1 || true
-          adb shell input swipe 360 1100 360 700 400
-          sleep 2
-          adb exec-out screencap -p > s10b-small-scrolled.png
-          adb shell wm size reset
-          adb shell wm density reset
-          sleep 3
-          adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
-          sleep 6
-          adb exec-out screencap -p > s11-home-big.png
-          tapdesc "اقرا المصحف" mushaf
+          tapdesc "المصحف" msh
+          sleep 8
+          for i in $(seq 1 40); do if adb logcat -d | grep -q "mushaf page rendered"; then break; fi; sleep 5; done
           sleep 4
-          adb exec-out screencap -p > s12-mushaf.png
-          adb shell input keyevent 4
+          adb exec-out screencap -p > z1-default.png
+          adb shell input keyevent 20
+          sleep 2
+          adb exec-out screencap -p > z2-focus.png
+          for i in 1 2 3 4; do adb shell input keyevent 22; sleep 2; done
+          adb exec-out screencap -p > z3-bigger.png
+          for i in 1 2 3 4 5 6; do adb shell input keyevent 21; sleep 2; done
+          adb exec-out screencap -p > z4-smaller.png
+          adb shell input keyevent 19
+          sleep 2
+          adb shell input keyevent 22
           sleep 3
-          adb exec-out screencap -p > s13-home4.png
-          adb shell dumpsys activity activities | grep -E "topResumedActivity" > top.txt || true
-          adb logcat -d | grep -E "FATAL|AndroidRuntime|adhan-upd" > log-fatal.txt || true
-          for f in s*.png; do echo "$f $(stat -c%s $f)"; done
+          adb exec-out screencap -p > z5-page.png
+          adb shell cat /data/data/$P/shared_prefs/*.xml > prefs.xml 2>/dev/null || true
+          grep -o 'mz[TB][^/]*' prefs.xml || true
+          adb logcat -d | grep -E "adhan-tv|FATAL|AndroidRuntime" > log-mushaf.txt || true
+          adb shell wm size 3840x2160
+          sleep 5
+          timeout 40 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 || true
+          sleep 10
+          tapdesc "المصحف" msh4k
+          sleep 8
+          for i in $(seq 1 20); do if adb logcat -d | grep -q "mushaf page rendered"; then break; fi; sleep 5; done
+          sleep 4
+          adb exec-out screencap -p > z6-4k.png
+          adb shell input keyevent 20
+          sleep 2
+          for i in 1 2 3; do adb shell input keyevent 22; sleep 2; done
+          adb exec-out screencap -p > z7-4k-big.png
+          for f in z*.png; do echo "$f $(stat -c%s $f)"; done
           EOS
       - name: Enable KVM
         run: |
@@ -172,12 +153,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: adhkarui
+          name: mushafzoom
           path: |
-            s*.png
-            top.txt
-            log-fatal.txt
-            tap-*.txt
+            z*.png
+            prefs.xml
+            log-mushaf.txt
             ui-*.xml
-# trigger: adhan 122 ui check
-# trigger: adhan 122 small-screen card fix
+            tap-*.txt
