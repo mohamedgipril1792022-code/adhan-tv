@@ -1,4 +1,4 @@
-name: mushaf font zoom test 2
+name: mushaf font zoom test
 
 on:
   push:
@@ -16,6 +16,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack sources
         run: base64 -d payload.b64 | tar xz
+      - name: Source check
+        run: |
+          grep -c "zoom focus down ok" android/app/src/main/java/com/gipril/adhan/MushafActivity.java || true
+          grep -n "mushaf zoom " android/app/src/main/java/com/gipril/adhan/MushafActivity.java | head -3 || true
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -62,6 +66,11 @@ jobs:
           gradle :app:assembleTvRelease --no-daemon
           gradle :app:assemblePhoneRelease --no-daemon
       - run: cp android/app/build/outputs/apk/tv/release/app-tv-release.apk tv.apk
+      - name: Dex check
+        run: |
+          mkdir -p apkx && unzip -o -q tv.apk -d apkx
+          strings apkx/classes*.dex | grep -c "zoom focus down ok" || true
+          ls -l tv.apk
       - run: ls -l tv.apk
       - name: Test script
         run: |
@@ -73,6 +82,7 @@ jobs:
           sleep 3
           adb shell pm uninstall $P || true
           adb install -r tv.apk
+          adb shell dumpsys package $P | grep -E "versionName|lastUpdateTime" | head -3
           adb shell pm grant $P android.permission.POST_NOTIFICATIONS || true
           adb shell pm grant $P android.permission.ACCESS_FINE_LOCATION || true
           adb shell pm grant $P android.permission.ACCESS_COARSE_LOCATION || true
@@ -124,6 +134,13 @@ jobs:
           adb shell input keyevent 22
           sleep 3
           adb exec-out screencap -p > z5-page.png
+          tapdesc "صفحة" men1
+          sleep 3
+          tapdesc "تكبير الخط" men2
+          sleep 4
+          adb exec-out screencap -p > z8-menu-zoom.png
+          adb shell cat /data/data/$P/shared_prefs/*.xml > prefs2.xml 2>/dev/null || true
+          grep -o 'mz[TB][^/]*' prefs2.xml || true
           adb shell cat /data/data/$P/shared_prefs/*.xml > prefs.xml 2>/dev/null || true
           grep -o 'mz[TB][^/]*' prefs.xml || true
           adb logcat -d | grep -E "adhan-tv|FATAL|AndroidRuntime" > log-mushaf.txt || true
@@ -164,6 +181,7 @@ jobs:
           path: |
             z*.png
             prefs.xml
+            prefs2.xml
             log-mushaf.txt
             ui-*.xml
             tap-*.txt
