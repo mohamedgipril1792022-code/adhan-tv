@@ -179,3 +179,4 @@ jobs:
             log-fatal.txt
             tap-*.txt
             ui-*.xml
+# trigger: adhan 122 ui check
