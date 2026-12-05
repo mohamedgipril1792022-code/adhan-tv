@@ -107,9 +107,8 @@ jobs:
           PY
             if [ -s tap-$2.txt ]; then adb shell input tap $(cat tap-$2.txt); echo TAPPED-$2; sleep 5; else echo NOTFOUND-$2; fi
           }
-          tapdesc "اقرا المصحف" msh
-          if [ ! -s tap-msh.txt ]; then tapdesc "المصحف" msh2; fi
-          sleep 8
+          timeout 30 adb shell am start -n $P/.MushafActivity >/dev/null 2>&1 || true
+          sleep 10
           for i in $(seq 1 40); do if adb logcat -d | grep -q "mushaf page rendered"; then break; fi; sleep 5; done
           sleep 4
           adb exec-out screencap -p > z1-default.png
@@ -132,9 +131,8 @@ jobs:
           sleep 5
           timeout 40 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 || true
           sleep 10
-          tapdesc "اقرا المصحف" msh4k
-          if [ ! -s tap-msh4k.txt ]; then tapdesc "المصحف" msh4kb; fi
-          sleep 8
+          timeout 30 adb shell am start -n $P/.MushafActivity >/dev/null 2>&1 || true
+          sleep 10
           for i in $(seq 1 20); do if adb logcat -d | grep -q "mushaf page rendered"; then break; fi; sleep 5; done
           sleep 4
           adb exec-out screencap -p > z6-4k.png
