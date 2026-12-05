@@ -1,0 +1,173 @@
+name: adhan mushaf scroll test 5
+
+on:
+  push:
+    branches: [turn2]
+    paths: [".github/workflows/chan19.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack sources
+        run: base64 -d payload.b64 | tar xz
+      - name: Source check
+        run: |
+          grep -c "scrollStep" android/app/src/main/java/com/gipril/adhan/MushafActivity.java || true
+          grep -c "tvScale" android/app/src/main/java/com/gipril/adhan/Ui.java || true
+          grep -c "font row focus" android/app/src/main/java/com/gipril/adhan/MainActivity.java || true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Slideshow photos (Wikimedia Commons, CC0 / CC BY / public domain)
+        run: |
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          UA='adhan-app/1.0 (https://github.com/mohamedgipril1792022-code/adhan-tv)'
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Masjid_al-Haram%2C_Tawaf_20092012_1130PM_%288008466944%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide1.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Wide_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide2.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Medium_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide3.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Sultan_Hassan_Mosque%2C_Cairo%2C_Egypt_05.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide4.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Rifa%27i_Mosque%2C_Cairo_37.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide5.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Ibn_Tulun_Mosque%2C_Cairo26.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide6.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Hussein_Mosque_Cairo_%289797478445%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide7.jpg
+          sleep 2
+          ls -l android/app/src/main/res/drawable-nodpi/
+      - name: Signing key
+        env:
+          KS_B64: ${{ secrets.KS_B64 }}
+        run: echo "$KS_B64" | base64 -d > android/app/release.p12
+      - name: Test build with dummy audio, version 9999 (no update prompt)
+        run: |
+          sed -i '/preBuild.dependsOn fetchAudio/d' android/app/build.gradle
+          for i in 0 1 2 3 4 5 6 7 8 9; do head -c 200000 /dev/zero > android/app/src/main/res/raw/v$i.mp3; done
+          sed -i "s/versionCode [0-9]*/versionCode 9999/" android/app/build.gradle
+          sed -i "s/versionName '[0-9.]*'/versionName '9999'/" android/app/build.gradle
+          grep -n "versionCode\|versionName" android/app/build.gradle
+      - name: Build both flavors (compile check)
+        working-directory: android
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+          UPD_CHANNEL: latest
+        run: |
+          gradle :app:assembleTvRelease --no-daemon
+          gradle :app:assemblePhoneRelease --no-daemon
+      - run: cp android/app/build/outputs/apk/tv/release/app-tv-release.apk tv.apk
+      - name: Dex check
+        run: |
+          mkdir -p apkx && unzip -o -q tv.apk -d apkx
+          strings apkx/classes*.dex | grep -c "font row focus" || true
+          strings apkx/classes*.dex | grep -c "mushaf scroll" || true
+          ls -l tv.apk
+      - run: ls -l tv.apk
+      - name: Test script
+        run: |
+          cat > test.sh <<'EOS'
+          set -x
+          P=com.gipril.adhan
+          adb root || true
+          adb wait-for-device
+          sleep 3
+          adb shell pm uninstall $P || true
+          adb install -r tv.apk
+          adb shell dumpsys package $P | grep -E "versionName|lastUpdateTime" | head -3
+          adb shell pm grant $P android.permission.POST_NOTIFICATIONS || true
+          adb shell pm grant $P android.permission.ACCESS_FINE_LOCATION || true
+          adb shell pm grant $P android.permission.ACCESS_COARSE_LOCATION || true
+          adb shell wm size 1920x1080
+          adb shell wm density 320
+          adb shell appops set $P REQUEST_INSTALL_PACKAGES allow
+          adb logcat -c
+          timeout 40 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 || true
+          sleep 12
+          tapdesc "While using the app" loc1
+          if [ ! -s tap-loc1.txt ]; then tapdesc "Allow" loc2; fi
+          if [ ! -s tap-loc2.txt ]; then tapdesc "OK" loc3; fi
+          sleep 3
+          adb exec-out screencap -p > z0-tv-home.png
+          dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml ui-$1.xml >/dev/null 2>&1; }
+          tapdesc() {
+            dump $2
+            python3 - "$2" "$1" <<'PY' > tap-$2.txt
+          import re,sys
+          tag=sys.argv[1]; want=sys.argv[2]
+          x=open('ui-%s.xml'%tag,encoding='utf8').read()
+          for m in re.finditer(r'<node[^>]*>',x):
+              s=m.group(0)
+              d=re.search(r'content-desc="([^"]*)"',s)
+              t=re.search(r'text="([^"]*)"',s)
+              b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',s)
+              if not b: continue
+              val=(d.group(1) if d else '')+'|'+(t.group(1) if t else '')
+              if want in val:
+                  a,bb,c,dd=map(int,b.groups())
+                  print((a+c)//2,(bb+dd)//2); break
+          PY
+            if [ -s tap-$2.txt ]; then adb shell input tap $(cat tap-$2.txt); echo TAPPED-$2; sleep 5; else echo NOTFOUND-$2; fi
+          }
+          sleep 6
+          adb shell am force-stop $P || true
+          sleep 2
+          adb shell "sed -i '/name=\"mzT\"/d' /data/data/$P/shared_prefs/adhan.xml" || true
+          adb shell "sed -i 's|</map>|<int name=\"mzT\" value=\"180\" /></map>|' /data/data/$P/shared_prefs/adhan.xml" || true
+          adb shell "grep -o 'mzT[^/]*' /data/data/$P/shared_prefs/adhan.xml" > mzt.txt 2>/dev/null || true
+          timeout 30 adb shell am start -n $P/.MushafActivity >/dev/null 2>&1 || true
+          sleep 12
+          for i in $(seq 1 20); do if adb logcat -d | grep -q "mushaf page rendered"; then break; fi; sleep 5; done
+          sleep 8
+          adb exec-out screencap -p > m1-top180.png
+          adb shell input keyevent 20; sleep 2
+          adb shell input keyevent 20; sleep 2
+          adb exec-out screencap -p > m2-scrolled.png
+          adb shell input keyevent 20; sleep 2
+          adb shell input keyevent 20; sleep 2
+          adb exec-out screencap -p > m3-bottom.png
+          adb shell input keyevent 19; sleep 2
+          adb shell input keyevent 19; sleep 2
+          adb exec-out screencap -p > m4-back.png
+          adb logcat -d | grep -E "adhan-tv" > log-adhan.txt || true
+          adb shell cat /data/data/$P/shared_prefs/adhan.xml > prefs.xml 2>/dev/null || true
+          EOS
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: UI test on emulator
+        timeout-minutes: 30
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          emulator-boot-timeout: 1500
+          script: bash test.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mushafzoom
+          path: |
+            *.png
+            prefs.xml
+            prefs_s.xml
+            fs.txt
+            mzt.txt
+            flog.txt
+            log-adhan.txt
+            ui-*.xml
+            tap-*.txt
