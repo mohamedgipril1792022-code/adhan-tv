@@ -180,3 +180,4 @@ jobs:
             tap-*.txt
             ui-*.xml
 # trigger: adhan 122 ui check
+# trigger: adhan 122 small-screen card fix
