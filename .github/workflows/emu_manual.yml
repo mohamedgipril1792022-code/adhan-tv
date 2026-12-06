@@ -22,7 +22,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Wait for the build that carries the new update code, then download it
+      - name: Wait for the build that carries the learn screen, then download it
         run: |
           rm -rf dx; mkdir -p dx
           for i in $(seq 1 60); do
@@ -30,19 +30,18 @@ jobs:
             SZ=$(stat -c %s tv.try 2>/dev/null || echo 0)
             if [ "$SZ" -gt 1000000 ]; then
               rm -rf dx; mkdir -p dx; ( cd dx && unzip -o -q ../tv.try 'classes*.dex' >/dev/null 2>&1 )
-              if grep -qa 'startDownload' dx/classes*.dex 2>/dev/null && grep -qa 'upd_skip' dx/classes*.dex 2>/dev/null && grep -qa 'updDlg' dx/classes*.dex 2>/dev/null && ! grep -qa 'autoNowBlocking' dx/classes*.dex 2>/dev/null; then
-                echo "new update code found on try $i (size $SZ)"; mv tv.try tv.apk; break
+              if grep -qa 'LearnSurahsActivity' dx/classes*.dex 2>/dev/null; then
+                echo "learn screen found on try $i (size $SZ)"; mv tv.try tv.apk; break
               fi
-              echo "try $i: size=$SZ but the old auto-update code is still there"
+              echo "try $i: size=$SZ no learn screen yet"
             else
               echo "try $i: no apk yet (size=$SZ)"
             fi
             sleep 20
           done
-          if [ ! -s tv.apk ]; then echo "no build with the new code after 20 minutes"; exit 1; fi
+          if [ ! -s tv.apk ]; then echo "no build with the learn screen after 20 minutes"; exit 1; fi
           curl -sL -o phone.apk "https://github.com/${{ github.repository }}/releases/download/preview/adhan-phone.apk?x=$(date +%s)"
           ls -l *.apk
-          echo "SZ=$(stat -c %s tv.apk)" >> $GITHUB_ENV
       - name: Tap helpers
         run: |
           cat > tap.py <<'PY'
@@ -101,8 +100,6 @@ jobs:
           adb root
           sleep 6
           adb wait-for-device
-          adb shell setprop debug.adhan.fakeLatest 999
-          adb shell getprop debug.adhan.fakeLatest
           adb install -r tv.apk
           adb shell settings put secure location_mode 3
           adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS
@@ -110,213 +107,74 @@ jobs:
           adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION
           adb shell wm size 1920x1080
           adb shell wm density 240
-          echo "===== A: newer published number, expect the in-app banner and no download"
           adb logcat -c
+          echo "===== L1: home screen with the three tiles"
           adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
           sleep 14
-          adb exec-out screencap -p > shot-1-banner.png
+          adb exec-out screencap -p > shot-L1-home.png
           python3 txt.py
-          echo "files dir:"; adb shell ls -l /sdcard/Android/data/com.gipril.adhan/files/ 2>&1
-          adb logcat -d > log-a.txt
-          echo "downloading-lines: $(grep -c 'downloading update' log-a.txt)"
-          echo "===== B: tap the button with the install permission still off"
-          python3 tap.py "حمّل"
-          sleep 5
-          adb exec-out screencap -p > shot-2-permission.png
-          python3 txt.py
-          adb shell input keyevent 4
-          sleep 2
-          echo "===== C: fresh state, permission granted, tap, slow network so the progress is visible"
-          adb shell pm clear com.gipril.adhan
-          adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS
-          adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION
-          adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION
-          adb shell appops set com.gipril.adhan REQUEST_INSTALL_PACKAGES allow
-          adb shell am force-stop com.gipril.adhan
-          adb logcat -c
-          adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
-          sleep 14
-          adb exec-out screencap -p > shot-3-banner2.png
-          python3 txt.py
-          adb emu network speed gsm
-          python3 tap.py "حمّل"
-          sleep 4
-          adb exec-out screencap -p > shot-4-progress.png
-          python3 txt.py
+          echo "===== L2: the surah list"
+          python3 tap.py "المصحف المعلّم"
           sleep 6
-          adb exec-out screencap -p > shot-4b-progress.png
+          adb exec-out screencap -p > shot-L2-surahs.png
           python3 txt.py
-          adb emu network speed full
-          for i in $(seq 1 40); do
-            F=$(adb shell dumpsys window 2>/dev/null | grep -i 'mCurrentFocus' | head -1)
-            echo "focus=$F"
-            case "$F" in *ackageinstaller*|*Update*) break;; esac
-            sleep 5
-          done
-          sleep 4
-          adb exec-out screencap -p > shot-5-installer.png
+          echo "===== L3: the learn screen on Al-Fatiha"
+          python3 tap.py "الفاتحة"
+          sleep 12
+          adb exec-out screencap -p > shot-L3-learn.png
           python3 txt.py
-          adb logcat -d > log-b.txt
+          adb logcat -d | grep -i 'adhan-learn\|MediaPlayer.*error' | tail -10
+          echo "===== L4: next ayah"
+          python3 tap.py "اللي بعدها"
+          sleep 10
+          adb exec-out screencap -p > shot-L4-next.png
+          python3 txt.py
+          echo "===== L5: back on the list, the continue button shows the last position"
           adb shell input keyevent 4
-          sleep 2
-          echo "===== D: no network, tap again, expect the failure shown on screen"
-          adb shell pm clear com.gipril.adhan
-          adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS
-          adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION
-          adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION
-          adb shell appops set com.gipril.adhan REQUEST_INSTALL_PACKAGES allow
-          adb shell am force-stop com.gipril.adhan
-          adb logcat -c
-          adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
-          sleep 14
-          adb exec-out screencap -p > shot-6-banner3.png
-          python3 txt.py
-          adb shell svc wifi disable
-          adb shell svc data disable
-          adb shell cmd connectivity airplane-mode enable
           sleep 4
-          python3 tap.py "حمّل"
-          sleep 35
-          adb exec-out screencap -p > shot-7-fail.png
+          adb exec-out screencap -p > shot-L5-continue.png
           python3 txt.py
-          adb logcat -d > log-c.txt
-          adb shell cmd connectivity airplane-mode disable
-          adb shell svc wifi enable
-          adb shell svc data enable
-          sleep 5
-          echo "===== E: the phone build shows the same banner"
-          adb install -r phone.apk
-          adb shell pm grant com.gipril.adhan.phone android.permission.POST_NOTIFICATIONS
-          adb shell pm grant com.gipril.adhan.phone android.permission.ACCESS_COARSE_LOCATION
-          adb shell pm grant com.gipril.adhan.phone android.permission.ACCESS_FINE_LOCATION
-          adb shell appops set com.gipril.adhan.phone REQUEST_INSTALL_PACKAGES allow
-          adb shell am force-stop com.gipril.adhan.phone
-          adb logcat -c
-          adb shell monkey -p com.gipril.adhan.phone -c android.intent.category.LAUNCHER 1
-          sleep 14
-          adb exec-out screencap -p > shot-8-phone-banner.png
-          python3 txt.py
-          adb logcat -d > log-d.txt
-          echo "===== F1: TV remote - focus بعدين and press OK, banner must stay closed"
+          echo "===== L6: settings has the privacy row"
           adb shell am force-stop com.gipril.adhan
-          adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
-          sleep 10
-          adb exec-out screencap -p > shot-8b-tv-banner.png
-          adb shell input keyevent 22
-          sleep 1
-          adb shell input keyevent 66
-          sleep 3
-          adb exec-out screencap -p > shot-8c-tv-after-later.png
-          python3 txt.py
-          sleep 5
-          adb exec-out screencap -p > shot-8d-tv-after-later.png
-          python3 txt.py
-          echo "===== F2: TV settings, scrolled to the bottom where the version line is"
           adb shell svc wifi disable
-          adb shell svc data disable
           adb shell cmd connectivity airplane-mode enable
           sleep 3
-          adb shell am force-stop com.gipril.adhan
           adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
           sleep 12
           python3 tapd.py "settings"
           sleep 4
-          adb exec-out screencap -p > shot-9-settings.png
-          python3 txt.py
-          adb shell input swipe 960 950 960 300 400
-          sleep 2
           adb shell input swipe 960 950 960 300 400
           sleep 2
           adb shell input swipe 960 950 960 300 400
           sleep 3
-          adb exec-out screencap -p > shot-9b-settings.png
+          adb exec-out screencap -p > shot-L6-settings.png
           python3 txt.py
-          echo "===== G: the phone settings screen has no update-check row"
-          adb shell am force-stop com.gipril.adhan.phone
-          adb shell monkey -p com.gipril.adhan.phone -c android.intent.category.LAUNCHER 1
-          sleep 12
-          adb exec-out screencap -p > shot-10-phone-home.png
-          python3 txt.py
-          python3 tap.py "الإعدادات"
+          python3 tap.py "الخصوصية"
           sleep 4
-          adb exec-out screencap -p > shot-10-phone-settings.png
+          adb exec-out screencap -p > shot-L7-privacy.png
           python3 txt.py
-          adb shell input swipe 540 1000 540 300 400
-          sleep 2
-          adb shell input swipe 540 1000 540 300 400
-          sleep 3
-          adb exec-out screencap -p > shot-10b-phone-settings.png
-          python3 txt.py
+          adb shell input keyevent 4
           adb shell cmd connectivity airplane-mode disable
           adb shell svc wifi enable
-          adb shell svc data enable
           sleep 5
-          echo "===== E: the phone build shows the same banner"
+          echo "===== L8: the phone build"
           adb install -r phone.apk
           adb shell pm grant com.gipril.adhan.phone android.permission.POST_NOTIFICATIONS
           adb shell pm grant com.gipril.adhan.phone android.permission.ACCESS_COARSE_LOCATION
           adb shell pm grant com.gipril.adhan.phone android.permission.ACCESS_FINE_LOCATION
-          adb shell appops set com.gipril.adhan.phone REQUEST_INSTALL_PACKAGES allow
-          adb shell am force-stop com.gipril.adhan.phone
           adb logcat -c
           adb shell monkey -p com.gipril.adhan.phone -c android.intent.category.LAUNCHER 1
           sleep 14
-          adb exec-out screencap -p > shot-8-phone-banner.png
+          adb exec-out screencap -p > shot-L8-phone-home.png
           python3 txt.py
-          adb logcat -d > log-d.txt
-          echo "===== F1: TV remote - focus بعدين and press OK, banner must stay closed"
-          adb shell am force-stop com.gipril.adhan
-          adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
-          sleep 10
-          adb exec-out screencap -p > shot-8b-tv-banner.png
-          adb shell input keyevent 22
-          sleep 1
-          adb shell input keyevent 66
-          sleep 3
-          adb exec-out screencap -p > shot-8c-tv-after-later.png
-          python3 txt.py
-          sleep 5
-          adb exec-out screencap -p > shot-8d-tv-after-later.png
-          python3 txt.py
-          echo "===== F2: TV settings screen, network off so no banner is in the way"
-          adb shell svc wifi disable
-          adb shell svc data disable
-          adb shell cmd connectivity airplane-mode enable
-          sleep 3
-          adb shell am force-stop com.gipril.adhan
-          adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
+          python3 tap.py "المعلّم"
+          sleep 6
+          adb exec-out screencap -p > shot-L9-phone-surahs.png
+          python3 tap.py "الفاتحة"
           sleep 12
-          adb exec-out screencap -p > shot-9-settings0.png
-          python3 tapd.py "settings"
-          sleep 4
-          adb exec-out screencap -p > shot-9-settings.png
+          adb exec-out screencap -p > shot-L10-phone-learn.png
           python3 txt.py
-          adb shell input keyevent 20
-          sleep 1
-          adb shell input keyevent 20
-          sleep 1
-          adb shell input keyevent 20
-          sleep 1
-          adb shell input keyevent 20
-          sleep 1
-          adb exec-out screencap -p > shot-9b-settings.png
-          python3 txt.py
-          echo "===== G: the phone settings screen has no update-check row"
-          adb shell am force-stop com.gipril.adhan.phone
-          adb shell monkey -p com.gipril.adhan.phone -c android.intent.category.LAUNCHER 1
-          sleep 12
-          adb exec-out screencap -p > shot-10-phone-home.png
-          python3 tap.py "الإعدادات"
-          sleep 4
-          adb exec-out screencap -p > shot-10-phone-settings.png
-          python3 txt.py
-          adb shell input swipe 540 900 540 200
-          sleep 2
-          adb exec-out screencap -p > shot-10b-phone-settings.png
-          python3 txt.py
-          adb shell cmd connectivity airplane-mode disable
-          adb shell svc wifi enable
-          adb shell svc data enable
+          adb logcat -d > log-learn.txt
           ls -l *.png
           SH
           chmod +x emu.sh
@@ -339,25 +197,14 @@ jobs:
           prerelease: true
           files: |
             emu-run.log
-            shot-1-banner.png
-            shot-2-permission.png
-            shot-3-banner2.png
-            shot-4-progress.png
-            shot-4b-progress.png
-            shot-5-installer.png
-            shot-6-banner3.png
-            shot-7-fail.png
-            shot-8-phone-banner.png
-            shot-8b-tv-banner.png
-            shot-8c-tv-after-later.png
-            shot-8d-tv-after-later.png
-            shot-9-settings0.png
-            shot-9-settings.png
-            shot-9b-settings.png
-            shot-10-phone-home.png
-            shot-10-phone-settings.png
-            shot-10b-phone-settings.png
-            log-a.txt
-            log-b.txt
-            log-c.txt
-            log-d.txt
+            log-learn.txt
+            shot-L1-home.png
+            shot-L2-surahs.png
+            shot-L3-learn.png
+            shot-L4-next.png
+            shot-L5-continue.png
+            shot-L6-settings.png
+            shot-L7-privacy.png
+            shot-L8-phone-home.png
+            shot-L9-phone-surahs.png
+            shot-L10-phone-learn.png
