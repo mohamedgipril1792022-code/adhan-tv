@@ -143,6 +143,8 @@ jobs:
           sleep 12
           python3 tapd.py "settings"
           sleep 4
+          adb exec-out screencap -p > shot-L6a-settings-top.png
+          python3 txt.py
           adb shell input swipe 960 950 960 300 400
           sleep 2
           adb shell input swipe 960 950 960 300 400
@@ -203,6 +205,7 @@ jobs:
             shot-L3-learn.png
             shot-L4-next.png
             shot-L5-continue.png
+            shot-L6a-settings-top.png
             shot-L6-settings.png
             shot-L7-privacy.png
             shot-L8-phone-home.png
