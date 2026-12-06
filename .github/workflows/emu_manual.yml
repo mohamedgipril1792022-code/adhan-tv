@@ -90,6 +90,19 @@ jobs:
               print("taperror",e)
           sys.exit(0)
           PY
+          cat > bounds.py <<'PY'
+          import re,subprocess
+          ok = {"A+", "A\u2212", "+", "\u2212"}
+          try:
+              subprocess.run(["adb","shell","uiautomator","dump","/sdcard/u.xml"],capture_output=True)
+              subprocess.run(["adb","pull","/sdcard/u.xml","u.xml"],capture_output=True)
+              x=open("u.xml",encoding="utf-8").read()
+              for m in re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
+                  if m.group(1) in ok:
+                      print("BOUNDS " + repr(m.group(1)) + " x1=" + m.group(2) + " y1=" + m.group(3) + " x2=" + m.group(4) + " y2=" + m.group(5))
+          except Exception as e:
+              print("boundserror",e)
+          PY
           cat > txt.py <<'PY'
           import re,sys,subprocess
           try:
@@ -155,6 +168,7 @@ jobs:
           sleep 4
           adb exec-out screencap -p > shot-L6a-settings-top.png
           python3 txt.py
+          python3 bounds.py
           adb shell input swipe 960 950 960 300 400
           sleep 2
           adb shell input swipe 960 950 960 300 400
@@ -197,6 +211,7 @@ jobs:
           sleep 5
           adb exec-out screencap -p > shot-L11-phone-settings.png
           python3 txt.py
+          python3 bounds.py
           adb logcat -d > log-learn.txt
           ls -l *.png
           SH
