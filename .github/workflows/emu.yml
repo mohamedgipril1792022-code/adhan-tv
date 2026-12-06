@@ -86,6 +86,13 @@ jobs:
             adb shell cmd statusbar expand-notifications
             sleep 2
             adb exec-out screencap -p > shot-notif.png
+            adb shell cmd statusbar collapse
+            sleep 1
+            adb shell am broadcast -n com.gipril.adhan.phone/com.gipril.adhan.AlarmReceiver -a com.gipril.adhan.ADHKAR --ei which 0
+            sleep 3
+            adb shell cmd statusbar expand-notifications
+            sleep 2
+            adb exec-out screencap -p > shot-adhkar.png
             adb shell dumpsys notification --noredact > notif.txt
             adb logcat -d > log-phone.txt
             adb shell cmd statusbar collapse
@@ -100,6 +107,16 @@ jobs:
             adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
             sleep 10
             adb exec-out screencap -p > shot-tv.png
+            adb shell am start -n com.gipril.adhan/.MushafActivity
+            sleep 9
+            adb exec-out screencap -p > shot-tv-mushaf.png
+            adb shell input keyevent 4
+            sleep 3
+            adb shell am start -n com.gipril.adhan/.QuranActivity
+            sleep 9
+            adb exec-out screencap -p > shot-tv-quran.png
+            adb shell input keyevent 4
+            sleep 3
             adb shell input tap 1757 177
             sleep 3
             adb exec-out screencap -p > shot-tv2.png
@@ -152,6 +169,9 @@ jobs:
             shot-phone2.png
             shot-phone3.png
             shot-notif.png
+            shot-adhkar.png
+            shot-tv-mushaf.png
+            shot-tv-quran.png
             shot-adhan.png
             shot-tv.png
             shot-tv2.png
