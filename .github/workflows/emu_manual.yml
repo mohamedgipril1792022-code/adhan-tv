@@ -211,6 +211,73 @@ jobs:
           sleep 5
           adb exec-out screencap -p > shot-8d-tv-after-later.png
           python3 txt.py
+          echo "===== F2: TV settings, scrolled to the bottom where the version line is"
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb shell cmd connectivity airplane-mode enable
+          sleep 3
+          adb shell am force-stop com.gipril.adhan
+          adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
+          sleep 12
+          python3 tapd.py "settings"
+          sleep 4
+          adb exec-out screencap -p > shot-9-settings.png
+          python3 txt.py
+          adb shell input swipe 960 950 960 300 400
+          sleep 2
+          adb shell input swipe 960 950 960 300 400
+          sleep 2
+          adb shell input swipe 960 950 960 300 400
+          sleep 3
+          adb exec-out screencap -p > shot-9b-settings.png
+          python3 txt.py
+          echo "===== G: the phone settings screen has no update-check row"
+          adb shell am force-stop com.gipril.adhan.phone
+          adb shell monkey -p com.gipril.adhan.phone -c android.intent.category.LAUNCHER 1
+          sleep 12
+          adb exec-out screencap -p > shot-10-phone-home.png
+          python3 txt.py
+          python3 tap.py "الإعدادات"
+          sleep 4
+          adb exec-out screencap -p > shot-10-phone-settings.png
+          python3 txt.py
+          adb shell input swipe 540 1000 540 300 400
+          sleep 2
+          adb shell input swipe 540 1000 540 300 400
+          sleep 3
+          adb exec-out screencap -p > shot-10b-phone-settings.png
+          python3 txt.py
+          adb shell cmd connectivity airplane-mode disable
+          adb shell svc wifi enable
+          adb shell svc data enable
+          sleep 5
+          echo "===== E: the phone build shows the same banner"
+          adb install -r phone.apk
+          adb shell pm grant com.gipril.adhan.phone android.permission.POST_NOTIFICATIONS
+          adb shell pm grant com.gipril.adhan.phone android.permission.ACCESS_COARSE_LOCATION
+          adb shell pm grant com.gipril.adhan.phone android.permission.ACCESS_FINE_LOCATION
+          adb shell appops set com.gipril.adhan.phone REQUEST_INSTALL_PACKAGES allow
+          adb shell am force-stop com.gipril.adhan.phone
+          adb logcat -c
+          adb shell monkey -p com.gipril.adhan.phone -c android.intent.category.LAUNCHER 1
+          sleep 14
+          adb exec-out screencap -p > shot-8-phone-banner.png
+          python3 txt.py
+          adb logcat -d > log-d.txt
+          echo "===== F1: TV remote - focus بعدين and press OK, banner must stay closed"
+          adb shell am force-stop com.gipril.adhan
+          adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
+          sleep 10
+          adb exec-out screencap -p > shot-8b-tv-banner.png
+          adb shell input keyevent 22
+          sleep 1
+          adb shell input keyevent 66
+          sleep 3
+          adb exec-out screencap -p > shot-8c-tv-after-later.png
+          python3 txt.py
+          sleep 5
+          adb exec-out screencap -p > shot-8d-tv-after-later.png
+          python3 txt.py
           echo "===== F2: TV settings screen, network off so no banner is in the way"
           adb shell svc wifi disable
           adb shell svc data disable
