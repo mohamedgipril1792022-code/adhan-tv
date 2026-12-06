@@ -30,7 +30,7 @@ jobs:
             SZ=$(stat -c %s tv.try 2>/dev/null || echo 0)
             if [ "$SZ" -gt 1000000 ]; then
               rm -rf dx; mkdir -p dx; ( cd dx && unzip -o -q ../tv.try 'classes*.dex' >/dev/null 2>&1 )
-              if grep -qa 'startDownload' dx/classes*.dex 2>/dev/null && ! grep -qa 'autoNowBlocking' dx/classes*.dex 2>/dev/null; then
+              if grep -qa 'startDownload' dx/classes*.dex 2>/dev/null && grep -qa 'upd_skip' dx/classes*.dex 2>/dev/null && ! grep -qa 'autoNowBlocking' dx/classes*.dex 2>/dev/null; then
                 echo "new update code found on try $i (size $SZ)"; mv tv.try tv.apk; break
               fi
               echo "try $i: size=$SZ but the old auto-update code is still there"
@@ -197,14 +197,18 @@ jobs:
           adb exec-out screencap -p > shot-8-phone-banner.png
           python3 txt.py
           adb logcat -d > log-d.txt
-          echo "===== F: the TV settings screen has no update-check row"
+          echo "===== F: TV - بعدين closes the banner for this version, then the settings screen"
           adb shell am force-stop com.gipril.adhan
           adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
           sleep 10
+          adb exec-out screencap -p > shot-8b-tv-banner.png
           python3 tap.py "بعدين"
-          sleep 3
-          python3 tapd.py "settings"
-          sleep 3
+          sleep 2
+          adb exec-out screencap -p > shot-8c-tv-after-later.png
+          python3 txt.py
+          sleep 4
+          adb exec-out screencap -p > shot-8d-tv-after-later.png
+          python3 txt.py
           python3 tapd.py "settings"
           sleep 4
           adb exec-out screencap -p > shot-9-settings.png
@@ -225,7 +229,7 @@ jobs:
           sleep 10
           python3 tap.py "بعدين"
           sleep 3
-          python3 tapd.py "settings"
+          python3 tap.py "الإعدادات"
           sleep 4
           adb exec-out screencap -p > shot-10-phone-settings.png
           python3 txt.py
@@ -264,6 +268,9 @@ jobs:
             shot-6-banner3.png
             shot-7-fail.png
             shot-8-phone-banner.png
+            shot-8b-tv-banner.png
+            shot-8c-tv-after-later.png
+            shot-8d-tv-after-later.png
             shot-9-settings.png
             shot-9b-settings.png
             shot-10-phone-settings.png
