@@ -1,0 +1,212 @@
+name: Update button test
+
+on:
+  push:
+    branches: [preview]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: emu-upd
+  cancel-in-progress: true
+
+jobs:
+  upd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Download the current preview apk
+        run: |
+          curl -sL -o tv.apk "https://github.com/${{ github.repository }}/releases/download/preview/adhan-tv.apk?x=$(date +%s)"
+          ls -l tv.apk
+          rm -rf dx; mkdir -p dx; ( cd dx && unzip -o -q ../tv.apk 'classes*.dex' >/dev/null 2>&1 )
+          grep -ac "export ok" dx/classes*.dex || echo "WARNING: apk without the backup log"
+      - name: Helpers
+        run: |
+          cat > tap.py <<'PY'
+          import sys,re,subprocess
+          try:
+              subprocess.run(["adb","shell","uiautomator","dump","/sdcard/u.xml"],capture_output=True)
+              subprocess.run(["adb","pull","/sdcard/u.xml","u.xml"],capture_output=True)
+              x=open("u.xml",encoding="utf-8").read()
+              hit=None
+              for m in re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
+                  if sys.argv[1] in m.group(1):
+                      hit=m; break
+              if not hit: print("notfound"); sys.exit(0)
+              a=list(map(int,hit.groups()[1:]))
+              subprocess.run(["adb","shell","input","tap",str((a[0]+a[2])//2),str((a[1]+a[3])//2)])
+              print("tapped",hit.group(1))
+          except Exception as e:
+              print("taperror",e)
+          sys.exit(0)
+          PY
+          cat > tapd.py <<'PY'
+          import sys,re,subprocess
+          try:
+              subprocess.run(["adb","shell","uiautomator","dump","/sdcard/u.xml"],capture_output=True)
+              subprocess.run(["adb","pull","/sdcard/u.xml","u.xml"],capture_output=True)
+              x=open("u.xml",encoding="utf-8").read()
+              hit=None
+              for m in re.finditer(r'<node[^>]*?content-desc="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
+                  if sys.argv[1] in m.group(1):
+                      hit=m; break
+              if not hit: print("notfound"); sys.exit(0)
+              a=list(map(int,hit.groups()[1:]))
+              subprocess.run(["adb","shell","input","tap",str((a[0]+a[2])//2),str((a[1]+a[3])//2)])
+              print("tapped",hit.group(1))
+          except Exception as e:
+              print("taperror",e)
+          sys.exit(0)
+          PY
+          cat > txt.py <<'PY'
+          import re,sys,subprocess
+          try:
+              subprocess.run(["adb","shell","uiautomator","dump","/sdcard/u.xml"],capture_output=True)
+              subprocess.run(["adb","pull","/sdcard/u.xml","u.xml"],capture_output=True)
+              x=open("u.xml",encoding="utf-8").read()
+              print("TEXTS: " + " | ".join(re.findall(r'<node[^>]*?text="([^"]+)"',x)))
+          except Exception as e:
+              print("txterror",e)
+          sys.exit(0)
+          PY
+          cat > bounds.py <<'PY'
+          import re,subprocess
+          ok = {"A+", "A\u2212", "+", "\u2212"}
+          try:
+              subprocess.run(["adb","shell","uiautomator","dump","/sdcard/u.xml"],capture_output=True)
+              subprocess.run(["adb","pull","/sdcard/u.xml","u.xml"],capture_output=True)
+              x=open("u.xml",encoding="utf-8").read()
+              for m in re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
+                  if m.group(1) in ok:
+                      print("BOUNDS " + repr(m.group(1)) + " x1=" + m.group(2) + " y1=" + m.group(3) + " x2=" + m.group(4) + " y2=" + m.group(5))
+          except Exception as e:
+              print("boundserror",e)
+          PY
+      - name: Write the test script
+        run: |
+          cat > run.sh <<'SH'
+          set +e
+          set -x
+          adb wait-for-device
+          adb root
+          sleep 6
+          adb wait-for-device
+          adb install -r tv.apk
+          adb shell wm size 1920x1080
+          adb shell wm density 240
+          adb logcat -c
+          adb shell am force-stop com.gipril.adhan
+          VER=$(adb shell dumpsys package com.gipril.adhan | grep -m1 -o 'versionCode=[0-9]*' | tr -dc '0-9')
+          echo "installed versionCode=$VER"
+          adb shell setprop debug.adhan.fakeLatest $VER
+          adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
+          sleep 20
+          opened=""
+          for k in 1 2 3 4; do
+            python3 tapd.py "settings" >/dev/null
+            sleep 6
+            if python3 txt.py | grep -q "حجم الخط"; then opened="desc"; break; fi
+            python3 tap.py "الإعدادات" >/dev/null
+            sleep 6
+            if python3 txt.py | grep -q "حجم الخط"; then opened="tab"; break; fi
+          done
+          echo "settings opened=$opened"
+          adb exec-out screencap -p > shot-U1-settings.png
+          python3 txt.py
+          python3 bounds.py
+          adb shell input swipe 960 950 960 300 400
+          sleep 2
+          adb shell input swipe 960 950 960 300 400
+          sleep 3
+          adb exec-out screencap -p > shot-U2-row.png
+          python3 txt.py
+          python3 bounds.py
+          python3 tapd.py "فحص التحديث"
+          sleep 10
+          adb exec-out screencap -p > shot-U3-same.png
+          python3 txt.py
+          adb logcat -d | grep -i "manual check" | tail -6
+          python3 tap.py "تمام"
+          sleep 4
+          adb shell setprop debug.adhan.fakeLatest 0
+          python3 tapd.py "فحص التحديث"
+          sleep 10
+          adb exec-out screencap -p > shot-U4-newer.png
+          python3 txt.py
+          adb logcat -d | grep -i "manual check" | tail -6
+          python3 tap.py "بعدين"
+          sleep 4
+          adb shell input swipe 960 950 960 300 400
+          sleep 2
+          python3 tap.py "نسخة احتياطية"
+          sleep 5
+          adb exec-out screencap -p > shot-U5-backup-menu.png
+          python3 txt.py
+          python3 tap.py "حفظ نسخة احتياطية"
+          sleep 10
+          adb exec-out screencap -p > shot-U6-save-picker.png
+          python3 txt.py
+          python3 tap.py "SAVE"
+          sleep 10
+          adb exec-out screencap -p > shot-U7-saved.png
+          python3 txt.py
+          adb logcat -d | grep -i "adhan-backup" | tail -6
+          adb shell input swipe 960 950 960 300 400
+          sleep 2
+          adb shell input swipe 960 950 960 300 400
+          sleep 2
+          python3 tap.py "نسخة احتياطية"
+          sleep 5
+          python3 tap.py "استرجاع نسخة"
+          sleep 10
+          adb exec-out screencap -p > shot-U8-open-picker.png
+          python3 txt.py
+          python3 tap.py "adhan-backup"
+          sleep 4
+          adb exec-out screencap -p > shot-U9-open2.png
+          python3 txt.py
+          python3 tap.py "OPEN"
+          sleep 10
+          adb exec-out screencap -p > shot-U10-restored.png
+          python3 txt.py
+          adb logcat -d | grep -i "adhan-backup" | tail -8
+          ls -l *.png
+          SH
+          chmod +x run.sh
+          ls -l run.sh
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          script: |
+            bash run.sh 2>&1 | tee run.log
+            true
+      - uses: softprops/action-gh-release@v2
+        if: always()
+        with:
+          tag_name: shots2
+          fail_on_unmatched_files: false
+          name: update button shots
+          make_latest: false
+          prerelease: true
+          files: |
+            run.log
+            shot-U1-settings.png
+            shot-U2-row.png
+            shot-U3-same.png
+            shot-U4-newer.png
+            shot-U5-backup-menu.png
+            shot-U6-save-picker.png
+            shot-U7-saved.png
+            shot-U8-open-picker.png
+            shot-U9-open2.png
+            shot-U10-restored.png
