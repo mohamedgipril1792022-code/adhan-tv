@@ -221,6 +221,10 @@ jobs:
           sleep 14
           python3 tapd.py "settings"
           sleep 5
+          adb shell input swipe 960 950 960 300 400
+          sleep 2
+          adb shell input swipe 960 950 960 300 400
+          sleep 3
           adb exec-out screencap -p > shot-L12-settings-row.png
           python3 txt.py
           python3 tapd.py "فحص التحديث"
@@ -259,6 +263,10 @@ jobs:
           adb exec-out screencap -p > shot-L14d-saved.png
           python3 txt.py
           adb logcat -d | grep -i "adhan-backup" | tail -6
+          adb shell input swipe 960 950 960 300 400
+          sleep 2
+          adb shell input swipe 960 950 960 300 400
+          sleep 3
           python3 tap.py "نسخة احتياطية"
           sleep 4
           python3 tap.py "استرجاع نسخة"
