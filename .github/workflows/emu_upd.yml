@@ -100,6 +100,10 @@ jobs:
           sleep 6
           adb wait-for-device
           adb install -r tv.apk
+          adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS
+          adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION
+          adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION
+          adb shell settings put secure location_mode 3
           adb shell wm size 1920x1080
           adb shell wm density 240
           adb logcat -c
