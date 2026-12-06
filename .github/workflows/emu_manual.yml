@@ -64,7 +64,7 @@ jobs:
           sys.exit(0)
           PY
           cat > txt.py <<'PY'
-          import re,subprocess
+          import re,sys,subprocess
           try:
               subprocess.run(["adb","shell","uiautomator","dump","/sdcard/u.xml"],capture_output=True)
               subprocess.run(["adb","pull","/sdcard/u.xml","u.xml"],capture_output=True)
@@ -86,13 +86,16 @@ jobs:
           adb shell setprop debug.adhan.fakeLatest 999
           adb shell getprop debug.adhan.fakeLatest
           adb install -r tv.apk
+          adb shell settings put secure location_mode 3
           adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS
+          adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION
+          adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION
           adb shell wm size 1920x1080
           adb shell wm density 240
           echo "===== A: newer published number, expect the in-app banner and no download"
           adb logcat -c
           adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
-          sleep 15
+          sleep 14
           adb exec-out screencap -p > shot-1-banner.png
           python3 txt.py
           echo "files dir:"; adb shell ls -l /sdcard/Android/data/com.gipril.adhan/files/ 2>&1
@@ -105,38 +108,51 @@ jobs:
           python3 txt.py
           adb shell input keyevent 4
           sleep 2
+          echo "===== C: fresh state, permission granted, tap, slow network so the progress is visible"
+          adb shell pm clear com.gipril.adhan
+          adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS
+          adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION
+          adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION
           adb shell appops set com.gipril.adhan REQUEST_INSTALL_PACKAGES allow
-          echo "===== C: permission granted, tap again, expect progress then the installer"
           adb shell am force-stop com.gipril.adhan
           adb logcat -c
           adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
-          sleep 13
+          sleep 14
           adb exec-out screencap -p > shot-3-banner2.png
+          python3 txt.py
+          adb emu network speed gsm
           python3 tap.py "حمّل"
-          sleep 8
+          sleep 4
           adb exec-out screencap -p > shot-4-progress.png
           python3 txt.py
+          sleep 6
+          adb exec-out screencap -p > shot-4b-progress.png
+          python3 txt.py
+          adb emu network speed full
           for i in $(seq 1 40); do
-            S=$(adb shell stat -c %s /sdcard/Android/data/com.gipril.adhan/files/adhan-update.apk 2>/dev/null | tr -d '\r')
-            echo "size=$S want=$SZ"
-            if [ "$S" = "$SZ" ]; then break; fi
+            F=$(adb shell dumpsys window 2>/dev/null | grep -i 'mCurrentFocus' | head -1)
+            echo "focus=$F"
+            case "$F" in *ackageinstaller*|*Update*) break;; esac
             sleep 5
           done
-          sleep 8
+          sleep 4
           adb exec-out screencap -p > shot-5-installer.png
           python3 txt.py
-          adb shell dumpsys window 2>/dev/null | grep -i 'mCurrentFocus' | head -3
           adb logcat -d > log-b.txt
           adb shell input keyevent 4
           sleep 2
           echo "===== D: no network, tap again, expect the failure shown on screen"
           adb shell pm clear com.gipril.adhan
           adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS
+          adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION
+          adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION
+          adb shell appops set com.gipril.adhan REQUEST_INSTALL_PACKAGES allow
           adb shell am force-stop com.gipril.adhan
           adb logcat -c
           adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
-          sleep 15
+          sleep 14
           adb exec-out screencap -p > shot-6-banner3.png
+          python3 txt.py
           adb shell svc wifi disable
           adb shell svc data disable
           adb shell cmd connectivity airplane-mode enable
@@ -153,11 +169,13 @@ jobs:
           echo "===== E: the phone build shows the same banner"
           adb install -r phone.apk
           adb shell pm grant com.gipril.adhan.phone android.permission.POST_NOTIFICATIONS
+          adb shell pm grant com.gipril.adhan.phone android.permission.ACCESS_COARSE_LOCATION
+          adb shell pm grant com.gipril.adhan.phone android.permission.ACCESS_FINE_LOCATION
           adb shell appops set com.gipril.adhan.phone REQUEST_INSTALL_PACKAGES allow
           adb shell am force-stop com.gipril.adhan.phone
           adb logcat -c
           adb shell monkey -p com.gipril.adhan.phone -c android.intent.category.LAUNCHER 1
-          sleep 15
+          sleep 14
           adb exec-out screencap -p > shot-8-phone-banner.png
           python3 txt.py
           adb logcat -d > log-d.txt
@@ -187,6 +205,7 @@ jobs:
             shot-2-permission.png
             shot-3-banner2.png
             shot-4-progress.png
+            shot-4b-progress.png
             shot-5-installer.png
             shot-6-banner3.png
             shot-7-fail.png
