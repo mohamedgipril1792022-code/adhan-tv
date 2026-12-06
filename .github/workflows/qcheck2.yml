@@ -44,10 +44,13 @@ jobs:
             adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION || true
             adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION || true
             adb shell settings put secure location_mode 3 || true
-            adb shell settings put global policy_control immersive.full=*
             adb logcat -c
             adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
             sleep 15
+            adb shell input keyevent 4
+            sleep 2
+            adb shell input keyevent 4
+            sleep 3
             adb exec-out screencap -p > h-home.png
             adb shell uiautomator dump /sdcard/u0.xml; adb pull /sdcard/u0.xml u0.xml || true
             for i in 1 2 3 4 5 6 7 8; do adb shell input keyevent 20; sleep 1; done
