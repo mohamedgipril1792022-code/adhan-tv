@@ -197,18 +197,29 @@ jobs:
           adb exec-out screencap -p > shot-8-phone-banner.png
           python3 txt.py
           adb logcat -d > log-d.txt
-          echo "===== F: TV - بعدين closes the banner for this version, then the settings screen"
+          echo "===== F1: TV remote - focus بعدين and press OK, banner must stay closed"
           adb shell am force-stop com.gipril.adhan
           adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
           sleep 10
           adb exec-out screencap -p > shot-8b-tv-banner.png
-          python3 tap.py "بعدين"
-          sleep 2
+          adb shell input keyevent 22
+          sleep 1
+          adb shell input keyevent 66
+          sleep 3
           adb exec-out screencap -p > shot-8c-tv-after-later.png
           python3 txt.py
-          sleep 4
+          sleep 5
           adb exec-out screencap -p > shot-8d-tv-after-later.png
           python3 txt.py
+          echo "===== F2: TV settings screen, network off so no banner is in the way"
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb shell cmd connectivity airplane-mode enable
+          sleep 3
+          adb shell am force-stop com.gipril.adhan
+          adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
+          sleep 12
+          adb exec-out screencap -p > shot-9-settings0.png
           python3 tapd.py "settings"
           sleep 4
           adb exec-out screencap -p > shot-9-settings.png
@@ -226,9 +237,8 @@ jobs:
           echo "===== G: the phone settings screen has no update-check row"
           adb shell am force-stop com.gipril.adhan.phone
           adb shell monkey -p com.gipril.adhan.phone -c android.intent.category.LAUNCHER 1
-          sleep 10
-          python3 tap.py "بعدين"
-          sleep 3
+          sleep 12
+          adb exec-out screencap -p > shot-10-phone-home.png
           python3 tap.py "الإعدادات"
           sleep 4
           adb exec-out screencap -p > shot-10-phone-settings.png
@@ -237,6 +247,9 @@ jobs:
           sleep 2
           adb exec-out screencap -p > shot-10b-phone-settings.png
           python3 txt.py
+          adb shell cmd connectivity airplane-mode disable
+          adb shell svc wifi enable
+          adb shell svc data enable
           ls -l *.png
           SH
           chmod +x emu.sh
@@ -271,8 +284,10 @@ jobs:
             shot-8b-tv-banner.png
             shot-8c-tv-after-later.png
             shot-8d-tv-after-later.png
+            shot-9-settings0.png
             shot-9-settings.png
             shot-9b-settings.png
+            shot-10-phone-home.png
             shot-10-phone-settings.png
             shot-10b-phone-settings.png
             log-a.txt
