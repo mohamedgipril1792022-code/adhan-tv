@@ -30,7 +30,7 @@ jobs:
             SZ=$(stat -c %s tv.try 2>/dev/null || echo 0)
             if [ "$SZ" -gt 1000000 ]; then
               rm -rf dx; mkdir -p dx; ( cd dx && unzip -o -q ../tv.try 'classes*.dex' >/dev/null 2>&1 )
-              if grep -qa 'startDownload' dx/classes*.dex 2>/dev/null && grep -qa 'upd_skip' dx/classes*.dex 2>/dev/null && ! grep -qa 'autoNowBlocking' dx/classes*.dex 2>/dev/null; then
+              if grep -qa 'startDownload' dx/classes*.dex 2>/dev/null && grep -qa 'upd_skip' dx/classes*.dex 2>/dev/null && grep -qa 'updDlg' dx/classes*.dex 2>/dev/null && ! grep -qa 'autoNowBlocking' dx/classes*.dex 2>/dev/null; then
                 echo "new update code found on try $i (size $SZ)"; mv tv.try tv.apk; break
               fi
               echo "try $i: size=$SZ but the old auto-update code is still there"
