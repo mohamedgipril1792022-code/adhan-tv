@@ -213,8 +213,10 @@ jobs:
       - name: Keep this build for the next update test
         run: cp -f tv.apk updtest.apk && ls -l updtest.apk
       - uses: softprops/action-gh-release@v2
+        if: always()
         with:
           tag_name: shots
+          fail_on_unmatched_files: false
           name: emulator shots
           make_latest: false
           prerelease: true
