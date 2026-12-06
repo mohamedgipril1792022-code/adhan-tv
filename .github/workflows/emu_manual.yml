@@ -239,6 +239,41 @@ jobs:
           adb logcat -d | grep -i "manual check" | tail -6
           python3 tap.py "بعدين"
           sleep 2
+          echo "===== L14: the backup row still saves and restores"
+          adb shell input swipe 960 950 960 300 400
+          sleep 2
+          adb shell input swipe 960 950 960 300 400
+          sleep 3
+          adb exec-out screencap -p > shot-L14-backup-row.png
+          python3 txt.py
+          python3 tap.py "نسخة احتياطية"
+          sleep 4
+          adb exec-out screencap -p > shot-L14b-backup-menu.png
+          python3 txt.py
+          python3 tap.py "حفظ نسخة احتياطية"
+          sleep 9
+          adb exec-out screencap -p > shot-L14c-save-picker.png
+          python3 txt.py
+          python3 tap.py "SAVE"
+          sleep 9
+          adb exec-out screencap -p > shot-L14d-saved.png
+          python3 txt.py
+          adb logcat -d | grep -i "adhan-backup" | tail -6
+          python3 tap.py "نسخة احتياطية"
+          sleep 4
+          python3 tap.py "استرجاع نسخة"
+          sleep 9
+          adb exec-out screencap -p > shot-L14e-open-picker.png
+          python3 txt.py
+          python3 tap.py "adhan-backup"
+          sleep 3
+          adb exec-out screencap -p > shot-L14f-open2.png
+          python3 txt.py
+          python3 tap.py "OPEN"
+          sleep 8
+          adb exec-out screencap -p > shot-L14g-restored.png
+          python3 txt.py
+          adb logcat -d | grep -i "adhan-backup" | tail -6
           adb logcat -d > log-learn.txt
           ls -l *.png
           SH
@@ -278,3 +313,10 @@ jobs:
             shot-L12-settings-row.png
             shot-L12b-same-version.png
             shot-L13-newer.png
+            shot-L14-backup-row.png
+            shot-L14b-backup-menu.png
+            shot-L14c-save-picker.png
+            shot-L14d-saved.png
+            shot-L14e-open-picker.png
+            shot-L14f-open2.png
+            shot-L14g-restored.png
