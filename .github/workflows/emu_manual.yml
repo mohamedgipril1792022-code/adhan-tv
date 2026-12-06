@@ -22,26 +22,36 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Wait for the build that carries the learn screen, then download it
+      - name: Wait for the new build, then download it
         run: |
+          OLD=a13afed6874ba2768be823feeffc0d2a17f41e5ba92808963c997c4e83d37025
           rm -rf dx; mkdir -p dx
           for i in $(seq 1 60); do
             curl -sL -o tv.try "https://github.com/${{ github.repository }}/releases/download/preview/adhan-tv.apk?x=$(date +%s)"
             SZ=$(stat -c %s tv.try 2>/dev/null || echo 0)
-            if [ "$SZ" -gt 1000000 ]; then
+            H=$(sha256sum tv.try 2>/dev/null | cut -d" " -f1)
+            if [ "$SZ" -gt 1000000 ] && [ "$H" != "$OLD" ]; then
               rm -rf dx; mkdir -p dx; ( cd dx && unzip -o -q ../tv.try 'classes*.dex' >/dev/null 2>&1 )
               if grep -qa 'LearnSurahsActivity' dx/classes*.dex 2>/dev/null; then
-                echo "learn screen found on try $i (size $SZ)"; mv tv.try tv.apk; break
+                echo "new build on try $i size=$SZ sha=$H"; mv tv.try tv.apk; break
               fi
-              echo "try $i: size=$SZ no learn screen yet"
+              echo "try $i: size=$SZ new hash but no learn screen"
             else
-              echo "try $i: no apk yet (size=$SZ)"
+              echo "try $i: still the old apk (size=$SZ sha=$H)"
             fi
             sleep 20
           done
-          if [ ! -s tv.apk ]; then echo "no build with the learn screen after 20 minutes"; exit 1; fi
-          curl -sL -o phone.apk "https://github.com/${{ github.repository }}/releases/download/preview/adhan-phone.apk?x=$(date +%s)"
+          if [ ! -s tv.apk ]; then echo "no new build after 20 minutes"; exit 1; fi
+          for i in $(seq 1 30); do
+            curl -sL -o phone.try "https://github.com/${{ github.repository }}/releases/download/preview/adhan-phone.apk?x=$(date +%s)"
+            SZ=$(stat -c %s phone.try 2>/dev/null || echo 0)
+            if [ "$SZ" -gt 1000000 ] && unzip -l phone.try >/dev/null 2>&1; then
+              mv phone.try phone.apk; echo "phone apk ok on try $i size=$SZ"; break
+            fi
+            echo "phone try $i: size=$SZ not a zip yet"; sleep 10
+          done
           ls -l *.apk
+          unzip -l phone.apk | tail -3 || echo "phone.apk is not a zip"
       - name: Tap helpers
         run: |
           cat > tap.py <<'PY'
@@ -160,7 +170,9 @@ jobs:
           adb shell svc wifi enable
           sleep 5
           echo "===== L8: the phone build"
-          adb install -r phone.apk
+          unzip -l phone.apk | tail -2
+          adb install -r --no-streaming phone.apk || adb install -r phone.apk || adb install -r -d phone.apk
+          adb shell pm list packages | grep adhan
           adb shell pm grant com.gipril.adhan.phone android.permission.POST_NOTIFICATIONS
           adb shell pm grant com.gipril.adhan.phone android.permission.ACCESS_COARSE_LOCATION
           adb shell pm grant com.gipril.adhan.phone android.permission.ACCESS_FINE_LOCATION
@@ -175,6 +187,15 @@ jobs:
           python3 tap.py "الفاتحة"
           sleep 12
           adb exec-out screencap -p > shot-L10-phone-learn.png
+          python3 txt.py
+          echo "===== L11: phone settings rows (A+/A- and +/- order)"
+          adb shell input keyevent 4
+          sleep 3
+          adb shell input keyevent 4
+          sleep 4
+          python3 tapd.py "settings"
+          sleep 5
+          adb exec-out screencap -p > shot-L11-phone-settings.png
           python3 txt.py
           adb logcat -d > log-learn.txt
           ls -l *.png
@@ -211,3 +232,4 @@ jobs:
             shot-L8-phone-home.png
             shot-L9-phone-surahs.png
             shot-L10-phone-learn.png
+            shot-L11-phone-settings.png
