@@ -179,6 +179,24 @@ jobs:
           adb exec-out screencap -p > shot-8-phone-banner.png
           python3 txt.py
           adb logcat -d > log-d.txt
+          echo "===== F: the TV settings screen has no update-check row"
+          adb shell am force-stop com.gipril.adhan
+          adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
+          sleep 10
+          adb shell input tap 1757 177
+          sleep 4
+          adb exec-out screencap -p > shot-9-settings.png
+          python3 txt.py
+          adb shell input keyevent 20
+          sleep 1
+          adb shell input keyevent 20
+          sleep 1
+          adb shell input keyevent 20
+          sleep 1
+          adb shell input keyevent 20
+          sleep 1
+          adb exec-out screencap -p > shot-9b-settings.png
+          python3 txt.py
           ls -l *.png
           SH
           chmod +x emu.sh
@@ -210,6 +228,8 @@ jobs:
             shot-6-banner3.png
             shot-7-fail.png
             shot-8-phone-banner.png
+            shot-9-settings.png
+            shot-9b-settings.png
             log-a.txt
             log-b.txt
             log-c.txt
