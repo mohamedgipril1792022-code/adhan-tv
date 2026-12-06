@@ -16,7 +16,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Download TV APK
         run: |
-          curl -sL https://github.com/mohamedgipril1792022-code/adhan-tv/releases/download/latest/adhan-tv.apk -o tv.apk
+          curl -sL https://github.com/mohamedgipril1792022-code/adhan-tv/releases/download/latest/adhan-tv.apk?x=$(date +%s) -o tv.apk
           ls -l tv.apk
       - name: Tap helper
         run: |
