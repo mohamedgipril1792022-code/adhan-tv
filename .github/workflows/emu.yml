@@ -22,7 +22,9 @@ jobs:
         run: |
           curl -sL https://github.com/${{ github.repository }}/releases/download/latest/adhan-phone.apk -o phone.apk
           curl -sL https://github.com/${{ github.repository }}/releases/download/latest/adhan-tv.apk -o tv.apk
-          ls -l *.apk
+          # نسخة البناء اللي فات: بندخلها الأول عشان نشوف التحديث الذاتي شغال بجد
+          curl -sfL https://github.com/${{ github.repository }}/releases/download/shots/updtest.apk -o old.apk || true
+          ls -l *.apk || true
       - name: Tap helper
         run: |
           cat > tap.py <<'PY'
@@ -176,8 +178,40 @@ jobs:
             sleep 1
             sleep 1
             adb exec-out screencap -p > shot-offset-tv.png
+            # ---- اختبار التحديث الذاتي: نثبّت نسخة أقدم ونشوف هل بيحدّث نفسه ----
+            if [ -s old.apk ]; then
+              adb shell am force-stop com.gipril.adhan || true
+              adb uninstall com.gipril.adhan || true
+              adb install -r old.apk || true
+              adb shell appops set com.gipril.adhan REQUEST_INSTALL_PACKAGES allow || true
+              adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
+              adb logcat -c
+              adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
+              sleep 30
+              adb shell cmd statusbar expand-notifications || true
+              sleep 3
+              adb exec-out screencap -p > shot-upd1.png
+              python3 tap.py "التحديث جاهز" || true
+              sleep 8
+              adb exec-out screencap -p > shot-upd2.png
+              adb logcat -d > log-upd.txt || true
+            fi
+            # ---- صف «فحص التحديث» وهو بيعرض سبب فشل حقيقي (شبكة مقطوعة) ----
+            adb shell cmd statusbar collapse || true
+            adb shell svc wifi disable || true
+            adb shell svc data disable || true
+            adb shell am force-stop com.gipril.adhan || true
+            adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
+            sleep 15
+            python3 tapd.py "settings" || true
+            sleep 4
+            adb exec-out screencap -p > shot-upd3.png
+            adb shell svc wifi enable || true
+            adb shell svc data enable || true
             adb logcat -d > log-tv.txt
             ls -l
+      - name: Keep this build for the next update test
+        run: cp -f tv.apk updtest.apk && ls -l updtest.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: shots
@@ -203,6 +237,11 @@ jobs:
             shot-offset-phone.png
             shot-offset-phone2.png
             shot-offset-tv.png
+            shot-upd1.png
+            shot-upd2.png
+            shot-upd3.png
+            log-upd.txt
+            updtest.apk
             log-phone.txt
             log-tv.txt
             notif.txt
