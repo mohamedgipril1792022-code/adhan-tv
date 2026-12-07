@@ -1,0 +1,51 @@
+name: publish main
+
+on:
+  push:
+    branches: [emu-verify-latest]
+    paths: [".github/workflows/publish_main.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Repack main payload with the TV fix
+        run: |
+          set -e
+          curl -sL "https://raw.githubusercontent.com/mohamedgipril1792022-code/adhan-tv/main/payload.b64?x=$RANDOM" -o /tmp/old.b64
+          ls -l /tmp/old.b64
+          curl -sL "https://raw.githubusercontent.com/mohamedgipril1792022-code/adhan-tv/emu-verify-latest/.github/workflows/tv_before.yml?x=$RANDOM" -o /tmp/tv.yml
+          python3 - <<'PY'
+          import re
+          s = open('/tmp/tv.yml').read()
+          m = re.search(r"echo '([A-Za-z0-9+/=]+)' \| base64 -d > tvfix.patch", s)
+          open('/tmp/tvfix.b64', 'w').write(m.group(1))
+          print('patch b64 chars', len(m.group(1)))
+          PY
+          base64 -d /tmp/tvfix.b64 > /tmp/tvfix.patch
+          wc -l /tmp/tvfix.patch
+          rm -rf work && mkdir work && cd work
+          base64 -d /tmp/old.b64 | tar xz
+          patch -p1 < /tmp/tvfix.patch
+          grep -c "Ui.tvDialog" android/app/src/main/java/com/gipril/adhan/MainActivity.java
+          grep -c "boxBg(this, Ui.px(this, 50))" android/app/src/main/java/com/gipril/adhan/MainActivity.java
+          grep -c "fitBottom" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+          tar cz android | base64 -w0 > /tmp/new.b64
+          ls -l /tmp/new.b64
+      - name: Commit payload.b64 to main
+        run: |
+          set -e
+          cp /tmp/new.b64 payload.b64
+          git config user.name "adhan bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add payload.b64
+          git commit -m "TV: one row of controls under the mushaf page, arrow navigation, surah and juz indexes, settings focus and update dialog buttons"
+          git push origin HEAD:main
+          echo pushed
