@@ -1,0 +1,55 @@
+LOCALE ar-EG / null
+READTILE (1192, 874, 1567, 929)
+TEXTS A+ | A− | سورة الفاتحة · آية ١ · محمد صديق المنشاوي | صفحة ١ من ٦٠٤ | ↺ | ⏭ | ⏮ | ▶
+BAR الآية السابقة (1540, 859, 1633, 937)
+BAR تشغيل      (1429, 859, 1522, 937)
+BAR الآية التالية (1318, 859, 1411, 937)
+BAR كرر الآية  (1207, 859, 1300, 937)
+BAR القارئ     (687, 875, 1159, 920)
+BAR صفحة       (476, 862, 648, 934)
+BAR A+         (389, 862, 461, 934)
+BAR A−         (308, 862, 380, 934)
+FOCUS start None
+SHOT before-start.png
+KEY down             -> ('', ('48', '68', '1872', '866'))
+SHOT before-k-down.png
+KEY left1            -> None
+SHOT before-k-left1.png
+KEY left2            -> ('', ('456', '140', '1464', '814'))
+SHOT before-k-left2.png
+KEY left3            -> ('', ('456', '140', '1464', '814'))
+SHOT before-k-left3.png
+KEY left4            -> ('', ('456', '140', '1464', '814'))
+SHOT before-k-left4.png
+KEY left5            -> ('', ('456', '140', '1464', '814'))
+SHOT before-k-left5.png
+KEY left6            -> ('', ('456', '140', '1464', '814'))
+SHOT before-k-left6.png
+KEY left7            -> ('', ('456', '140', '1464', '814'))
+SHOT before-k-left7.png
+KEY left8            -> ('', ('456', '140', '1464', '814'))
+SHOT before-k-left8.png
+KEY left9            -> ('', ('456', '140', '1464', '814'))
+SHOT before-k-left9.png
+KEY right1           -> ('', ('456', '140', '1464', '814'))
+SHOT before-k-right1.png
+KEY right2           -> ('', ('456', '140', '1464', '814'))
+SHOT before-k-right2.png
+KEY right3           -> ('', ('456', '140', '1464', '814'))
+SHOT before-k-right3.png
+KEY right4           -> ('', ('456', '140', '1464', '814'))
+SHOT before-k-right4.png
+KEY right5           -> ('', ('456', '140', '1464', '814'))
+SHOT before-k-right5.png
+KEY right6           -> ('', ('456', '140', '1464', '814'))
+SHOT before-k-right6.png
+KEY right7           -> ('', ('456', '140', '1464', '814'))
+SHOT before-k-right7.png
+KEY right8           -> ('', ('456', '140', '1464', '814'))
+SHOT before-k-right8.png
+KEY right9           -> ('', ('456', '140', '1464', '814'))
+SHOT before-k-right9.png
+KEY up-from-bar      -> ('', ('456', '140', '1464', '814'))
+SHOT before-k-up-from-bar.png
+AFTER-UP ('', ('456', '140', '1464', '814'))
+DONE
