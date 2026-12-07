@@ -139,7 +139,7 @@ jobs:
           if b: tap(b)
           time.sleep(3)
           x = dump(); print("TEXTS[paused]: " + texts(x)); shot("a4b-paused.png")
-          sh("input", "tap", "900", "826")
+          sh("input", "tap", "800", "880")
           time.sleep(3)
           x = dump(); print("TEXTS[tapverse]: " + texts(x)); shot("a5-tapverse.png")
           sh("input", "tap", "500", "975")
