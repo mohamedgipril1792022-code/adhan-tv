@@ -1,0 +1,34 @@
+LOCALE ar-EG
+READTILE (1192, 874, 1567, 929)
+SHOT before-a1-mushaf.png
+AYAH-AT-OPEN ?
+TAPPED-PLAY
+SHOT before-a2-playing.png
+ADV 00 الفاتحة:1
+ADV 01 الفاتحة:2
+ADV 02 الفاتحة:2
+ADV 03 الفاتحة:3
+SHOT before-a3-advanced.png
+ADV 04 الفاتحة:3
+ADV 05 الفاتحة:4
+ADV 06 الفاتحة:4
+ADV 07 الفاتحة:5
+ADV-SEQ ['الفاتحة:1', 'الفاتحة:2', 'الفاتحة:2', 'الفاتحة:3', 'الفاتحة:3', 'الفاتحة:4', 'الفاتحة:4', 'الفاتحة:5']
+TAPPED-REPEAT
+SHOT before-a4-repeat-on.png
+REPON 00 الفاتحة:5
+REPON 01 الفاتحة:5
+REPON 02 الفاتحة:5
+REPON 03 الفاتحة:5
+REPON 04 الفاتحة:5
+REPON-SEQ ['الفاتحة:5', 'الفاتحة:5', 'الفاتحة:5', 'الفاتحة:5', 'الفاتحة:5']
+TAPPED-REPEAT-OFF
+SHOT before-a5-repeat-off.png
+REPOFF 00 الفاتحة:5
+REPOFF 01 الفاتحة:6
+REPOFF 02 الفاتحة:6
+REPOFF 03 الفاتحة:7
+REPOFF 04 الفاتحة:7
+REPOFF-SEQ ['الفاتحة:5', 'الفاتحة:6', 'الفاتحة:6', 'الفاتحة:7', 'الفاتحة:7']
+SHOT before-a6-final.png
+DONE
