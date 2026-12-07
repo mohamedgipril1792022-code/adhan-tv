@@ -3,25 +3,22 @@ SHOT a1-hint.png
 TEXTS[page1]: البقرة | الجزء الأول | الفاتحة | سورة البقرة | سورة الفاتحة | سورة الفاتحة · آية ١ · محمد صديق المنشاوي | ١ | ٢ | ↺ | ⏭ | ⏮ | ▶
 SHOT a1b-page.png
 PLAYBTN (413, 1800, 533, 1905)
-TEXTS[play1]: البقرة | الجزء الأول | الفاتحة | سورة البقرة | سورة الفاتحة | سورة الفاتحة · آية ٢ · محمد صديق المنشاوي | ١ | ٢ | ↺ | ⏭ | ⏮ | ⏸
+TEXTS[play1]: Camera | Chrome | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان (موبايل)
 SHOT a2-play1.png
 --- AUDIO after-start
-12-07 16:54:59:856 player piid:111 state:started DeviceId:0
-12-07 16:55:13:923 player piid:119 state:started DeviceId:0
-12-07 16:55:19:084 player piid:127 state:started DeviceId:0
-12-07 16:55:24:865 player piid:135 state:started DeviceId:0
-TEXTS[play2]: البقرة | الجزء الأول | الفاتحة | سورة البقرة | سورة الفاتحة | سورة الفاتحة · آية ٥ · محمد صديق المنشاوي | ١ | ٢ | ↺ | ⏭ | ⏮ | ⏸
+
+TEXTS[play2]: Camera | Chrome | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان (موبايل)
 SHOT a3-play2.png
-TEXTS[play3]: البقرة | الجزء الأول | الفاتحة | سورة البقرة | سورة الفاتحة | سورة الفاتحة · آية ٧ · محمد صديق المنشاوي | ١ | ٢ | ↺ | ⏭ | ⏮ | ⏸
+TEXTS[play3]: Camera | Chrome | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان (موبايل)
 SHOT a4-play3.png
-PAUSEBTN (413, 1800, 533, 1905)
-TEXTS[paused]: البقرة | الجزء الأول | الفاتحة | سورة البقرة | سورة الفاتحة | سورة الفاتحة · آية ٧ · محمد صديق المنشاوي | ١ | ٢ | ↺ | ⏭ | ⏮ | ▶
+PAUSEBTN None
+TEXTS[paused]: Camera | Chrome | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان (موبايل)
 SHOT a4b-paused.png
-TEXTS[tapverse]: البقرة | الجزء الأول | الفاتحة | سورة البقرة | سورة الفاتحة | سورة الفاتحة · آية ٧ · محمد صديق المنشاوي | ١ | ٢ | ↺ | ⏭ | ⏮ | ▶
+TEXTS[tapverse]: Camera | Chrome | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان (موبايل)
 SHOT a5-tapverse.png
-TEXTS[tapverse2]: البقرة | الجزء الأول | الفاتحة | سورة البقرة | سورة الفاتحة | سورة الفاتحة · آية ٤ · محمد صديق المنشاوي | ١ | ٢ | ↺ | ⏭ | ⏮ | ⏸
+TEXTS[tapverse2]: Camera | Chrome | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان (موبايل)
 SHOT a5b-tap2.png
-NOTIF: [0] "الآية السابقة" -> PendingIntent{45e9a26: PendingIntentRecord{e3a08c com.gipril.adhan.phone startService (allowlist: 2a3f37a:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}} || android.title=String (سورة الفاتحة)
+NOTIF: 
 TEXTS[textmode]: 1/604 | A+ | A− | سورة الفاتحة · آية ١ · محمد صديق المنشاوي | ↺ | ⏭ | ⏮ | ▶
 SHOT a6-text0.png
 PLAYBTN2 (413, 1800, 533, 1905)
@@ -30,13 +27,26 @@ SHOT a7-text1.png
 TEXTS[text2]:   | 1/604 | A+ | A− | إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ ٥ | بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ١ | سورة الفاتحة | سورة الفاتحة · آية ٥ · محمد صديق المنشاوي | صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ ٧ | مَٰلِكِ يَوۡمِ ٱلدِّينِ ٤ | ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ٣ | ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ ٢ | ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ ٦ | ↺ | ⏭ | ⏮ | ⏸
 SHOT a8-text2.png
 --- AUDIO textmode
-12-07 16:58:13:750 player piid:215 state:started DeviceId:0
-12-07 16:58:19:591 player piid:223 state:started DeviceId:0
-12-07 16:58:24:189 player piid:231 state:started DeviceId:0
-12-07 16:58:28:578 player piid:239 state:started DeviceId:0
+12-07 17:11:03:253 player piid:143 state:started DeviceId:0
+12-07 17:11:08:936 player piid:151 state:started DeviceId:0
+12-07 17:11:13:379 player piid:159 state:started DeviceId:0
+12-07 17:11:17:616 player piid:167 state:started DeviceId:0
 REPEATBTN2 (681, 1800, 801, 1905)
 TEXTS[repeat]:   | 1/604 | A+ | A− | إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ ٥ | بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ١ | سورة الفاتحة | سورة الفاتحة · آية ٥ · محمد صديق المنشاوي | صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ ٧ | مَٰلِكِ يَوۡمِ ٱلدِّينِ ٤ | ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ٣ | ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ ٢ | ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ ٦ | ↺ | ⏭ | ⏮ | ⏸
 SHOT a9-repeat.png
 TEXTS[repeat2]:   | 1/604 | A+ | A− | إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ ٥ | بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ١ | سورة الفاتحة | سورة الفاتحة · آية ٥ · محمد صديق المنشاوي | صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ ٧ | مَٰلِكِ يَوۡمِ ٱلدِّينِ ٤ | ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ٣ | ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ ٢ | ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ ٦ | ↺ | ⏭ | ⏮ | ⏸
 SHOT a9b-repeat.png
+TEXTS[q0]: &#127911; المصحف المسموع | &#127925; إضافة أصوات أخرى | ◂ أحمد العجمي | ◂ عبد الباسط عبد الصمد | ◂ محمد الطبلاوي | ◂ محمد صديق المنشاوي | ◂ محمود خليل الحصري | ◂ محمود علي البنا | ◂ مشاري العفاسي | ◂ مصطفى إسماعيل | ◂ ناصر القطامي | ◂ ياسر الدوسري
+SHOT b1-quran.png
+SHEIKHBTN (46, 252, 1034, 378)
+TEXTS[q1]: &#127911; المصحف المسموع | &#127925; إضافة أصوات أخرى | مجوّد&#10;4.5 جيجا | مرتل&#10;1.6 جيجا | ▾ محمد صديق المنشاوي | ◂ أحمد العجمي | ◂ عبد الباسط عبد الصمد | ◂ محمد الطبلاوي | ◂ محمود خليل الحصري | ◂ محمود علي البنا | ◂ مشاري العفاسي | ◂ مصطفى إسماعيل | ◂ ناصر القطامي | ◂ ياسر الدوسري
+SHOT b2-pack.png
+PACKBTN (545, 364, 1029, 572)
+TEXTS[q2]: &#10;1.6 جيجا | &#127911; المصحف المسموع | &#128421; | مجوّد&#10;4.5 جيجا | ▶ 1. سورة الفاتحة  ☁ أونلاين | ▶ 2. سورة البقرة  ☁ أونلاين | ▶ 3. سورة آل عمران  ☁ أونلاين | ▶ 4. سورة النساء  ☁ أونلاين | ▶ 5. سورة المائدة  ☁ أونلاين | ▶ 6. سورة الأنعام  ☁ أونلاين | ▶ 7. سورة الأعراف  ☁ أونلاين | ▾ محمد صديق المنشاوي | ▾ مرتل&#10;1.6 جيجا | ⬇ | ⬇ تحميل
+SHOT b3-rows.png
+VIEWBTN (98, 905, 151, 1031)
+TEXTS[view]: سورة الفاتحة · آية ١ · محمد صديق المنشاوي | ↺ | ⏭ | ⏮ | ▶
+SHOT b4-page.png
+TEXTS[deep]: سورة الفاتحة · آية ٥ · محمد صديق المنشاوي | ↺ | ⏭ | ⏮ | ▶
+SHOT b5-deeplink.png
 DONE
