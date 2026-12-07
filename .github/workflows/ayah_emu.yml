@@ -214,6 +214,8 @@ jobs:
             adb shell wm size 1080x1920
             adb shell wm density 420
             adb logcat -c
+            adb shell am kill-all || true
+            sleep 20
             python3 ui.py > probe.txt 2>&1 || true
             cat probe.txt
             adb logcat -d -s adhan-ayah > ayah.txt; cat ayah.txt
