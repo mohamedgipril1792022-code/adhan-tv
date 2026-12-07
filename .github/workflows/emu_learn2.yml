@@ -149,8 +149,8 @@ jobs:
             adb logcat -d > log-learn.txt
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: shots2
-          name: adhan learn picker shots
+          tag_name: shots3
+          name: adhan learn picker shots 3
           make_latest: false
           prerelease: true
           files: |
