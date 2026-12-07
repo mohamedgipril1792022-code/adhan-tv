@@ -122,6 +122,8 @@ jobs:
           learn(1, 1, "short-1-1")
           learn(2, 255, "mid-2-255")
           learn(3, 14, "mid-3-14")
+          learn(2, 282, "long-2-282-b")
+          learn(6, 1, "short-6-1")
           # voices
           sh("am", "force-stop", P)
           sh("am", "start", "-n", P + "/com.gipril.adhan.VoiceActivity")
