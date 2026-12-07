@@ -118,8 +118,10 @@ jobs:
           # ---- page mode (SVG): the highlight is a rectangle on the page itself
           sh("am", "force-stop", P)
           sh("am", "start", "-n", P + "/com.gipril.adhan.MushafActivity")
-          time.sleep(32)
-          x = dump(); print("TEXTS[page1]: " + texts(x)); shot("a1-page.png")
+          time.sleep(7)
+          x = dump(); print("TEXTS[hint]: " + texts(x)); shot("a1-hint.png")
+          time.sleep(26)
+          x = dump(); print("TEXTS[page1]: " + texts(x)); shot("a1b-page.png")
           b = find(x, "تشغيل")
           print("PLAYBTN", b)
           if b: tap(b)
@@ -131,9 +133,14 @@ jobs:
           time.sleep(12)
           x = dump(); print("TEXTS[play3]: " + texts(x)); shot("a4-play3.png")
           # tap a verse on the page: playback should jump there
-          sh("input", "tap", "400", "700")
+          sh("input", "tap", "600", "1095")
           time.sleep(9)
           x = dump(); print("TEXTS[tapverse]: " + texts(x)); shot("a5-tapverse.png")
+          b = find(x, "\u0643\u0631\u0631")
+          print("REPEATBTN", b)
+          if b: tap(b)
+          time.sleep(8)
+          x = dump(); print("TEXTS[repeat]: " + texts(x)); shot("a5b-repeat.png")
           print("NOTIF: " + " || ".join([l.strip() for l in sh("dumpsys", "notification", "--noredact").splitlines() if "android.title" in l or "android.text" in l][:4]))
 
           # ---- text mode: the verse line itself is coloured
@@ -173,12 +180,13 @@ jobs:
             cat crash.txt || true
       - name: Save results on the branch (no release)
         run: |
-          mkdir -p results-out2
-          cp -r shots results-out2/ || true
-          cp probe.txt ayah.txt log.txt crash.txt results-out2/ || true
           git config user.name "ci"; git config user.email "ci@example.invalid"
           git fetch origin emu-verify-latest
           git checkout -f -B res-tmp2 origin/emu-verify-latest
+          rm -rf results-out2/shots
+          mkdir -p results-out2
+          cp -r shots results-out2/ || true
+          cp probe.txt ayah.txt log.txt crash.txt results-out2/ || true
           git add -f results-out2
           git commit -m "ayah sync emulator results" || true
           git push origin HEAD:emu-verify-latest
