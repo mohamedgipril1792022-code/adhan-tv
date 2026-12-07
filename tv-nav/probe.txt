@@ -1,0 +1,85 @@
+TOP ?
+TEXTS[main]  ✎  | &#127891; | &#127897; عبد الناصر حرك (مصر) | &#127911; | &#128214; | &#128266; عالي | اسمع المصحف | اقرأ المصحف | الشروق | الظهر | العشاء | العصر | الفجر | المغرب | تعلم المصحف | ٠٢:٣٧ م | ٠٤:٥٥ م | ٠٥:٠٦ ص | ٠٦:١٨ م | ٠٦:٣٩ ص | ١١:٤٧ ص | ⚙ ●
+FOCUS[main-start] None
+SHOT n0-main.png
+KEY main-down1             -> ('&#127897; عبد الناصر حرك (مص', 'المؤذن', 'Button', ('331', '125', '643', '172')) | label=
+KEY main-down2             -> ('&#128266; عالي', '', 'TextView', ('368', '259', '517', '315')) | label=
+KEY main-down3             -> ('&#128266; عالي', '', 'TextView', ('368', '447', '517', '503')) | label=
+KEY main-down4             -> ('&#128266; عالي', '', 'TextView', ('368', '541', '517', '597')) | label=
+KEY main-down5             -> ('&#128266; عالي', '', 'TextView', ('368', '635', '517', '691')) | label=
+KEY main-down6             -> ('&#128266; عالي', '', 'TextView', ('368', '729', '517', '785')) | label=
+KEY main-down7             -> ('', '', 'LinearLayout', ('338', '801', '744', '936')) | label=
+KEY main-down8             -> ('', '', 'LinearLayout', ('338', '801', '744', '936')) | label=
+KEY main-down9             -> ('', '', 'LinearLayout', ('338', '801', '744', '936')) | label=
+SHOT n1-main-down.png
+KEY main-up1               -> ('&#128266; عالي', '', 'TextView', ('368', '729', '517', '785')) | label=
+KEY main-up2               -> ('&#128266; عالي', '', 'TextView', ('368', '635', '517', '691')) | label=
+KEY main-up3               -> ('&#128266; عالي', '', 'TextView', ('368', '541', '517', '597')) | label=
+KEY main-up4               -> ('&#128266; عالي', '', 'TextView', ('368', '447', '517', '503')) | label=
+KEY main-up5               -> ('&#128266; عالي', '', 'TextView', ('368', '259', '517', '315')) | label=
+KEY main-up6               -> ('&#127897; عبد الناصر حرك (مص', 'المؤذن', 'Button', ('331', '125', '643', '172')) | label=
+KEY main-up7               -> ('&#127897; عبد الناصر حرك (مص', 'المؤذن', 'Button', ('331', '125', '643', '172')) | label=
+SHOT n2-main-up.png
+KEY main-right1            -> ('⚙ ●', 'settings', 'Button', ('1522', '115', '1589', '182')) | label=
+KEY main-left1             -> ('&#127897; عبد الناصر حرك (مص', 'المؤذن', 'Button', ('331', '125', '643', '172')) | label=
+KEY main-right2            -> ('⚙ ●', 'settings', 'Button', ('1522', '115', '1589', '182')) | label=
+GEAR (1522, 115, 1589, 182)
+TOP ?
+TEXTS[settings] &#128214; المصحف في الرئيسية | + | A+ | A− | أذونات التطبيق | الإعدادات | الظهور فوق التطبيقات | القاهرة | المدينة | تحديد تلقائي | حجم الخط | حجم الخط  100% | عدم تقييد البطارية | قبل الأذان بـ10 دقايق | مقاس الشاشة | مقاس الشاشة  90% | › | − | ✓ | ✗
+FOCUS[settings-start] None
+SHOT n3-settings.png
+KEY set-down1              -> ('', '', 'LinearLayout', ('331', '151', '1589', '237')) | label=
+KEY set-down2              -> ('', '', 'LinearLayout', ('331', '245', '1589', '331')) | label=
+KEY set-down3              -> ('', '', 'LinearLayout', ('331', '339', '1589', '425')) | label=
+KEY set-down4              -> ('', 'حجم الخط', 'LinearLayout', ('331', '433', '1589', '525')) | label=
+KEY set-down5              -> ('', 'مقاس الشاشة', 'LinearLayout', ('331', '533', '1589', '625')) | label=
+KEY set-down6              -> ('', '', 'LinearLayout', ('331', '633', '1589', '719')) | label=
+KEY set-down7              -> ('', '', 'LinearLayout', ('331', '727', '1589', '813')) | label=
+KEY set-down8              -> ('', '', 'LinearLayout', ('331', '821', '1589', '907')) | label=
+KEY set-down9              -> ('', '', 'LinearLayout', ('331', '864', '1589', '950')) | label=
+SHOT n4-set-down.png
+KEY set-up1                -> ('', '', 'LinearLayout', ('331', '770', '1589', '856')) | label=
+KEY set-up2                -> ('', '', 'LinearLayout', ('331', '676', '1589', '762')) | label=
+KEY set-up3                -> ('', '', 'LinearLayout', ('331', '582', '1589', '668')) | label=
+KEY set-up4                -> ('', 'مقاس الشاشة', 'LinearLayout', ('331', '482', '1589', '574')) | label=
+KEY set-up5                -> ('', 'حجم الخط', 'LinearLayout', ('331', '382', '1589', '474')) | label=
+KEY set-up6                -> ('', '', 'LinearLayout', ('331', '288', '1589', '374')) | label=
+SHOT n5-set-up.png
+KEY set-right1             -> ('', '', 'LinearLayout', ('331', '288', '1589', '374')) | label=
+KEY set-right2             -> ('', '', 'LinearLayout', ('331', '288', '1589', '374')) | label=
+KEY set-right3             -> ('', '', 'LinearLayout', ('331', '288', '1589', '374')) | label=
+KEY set-left1              -> ('', '', 'LinearLayout', ('331', '288', '1589', '374')) | label=
+KEY set-left2              -> ('', '', 'LinearLayout', ('331', '288', '1589', '374')) | label=
+KEY set-left3              -> ('', '', 'LinearLayout', ('331', '288', '1589', '374')) | label=
+SHOT n6-set-horiz.png
+READTILE (1192, 874, 1567, 929)
+TOP ?
+TEXTS[mushaf] A+ | A− | سورة الفاتحة · آية ١ · محمد صديق المنشاوي | صفحة ١ من ٦٠٤ | ↺ | ⏭ | ⏮ | ▶
+FOCUS[mushaf-start] None
+SHOT n7-mushaf.png
+KEY mush-right1            -> ('', '', 'WebView', ('48', '68', '1872', '866')) | label=سورة الفاتحة
+KEY mush-right2            -> None | label=
+KEY mush-left1             -> ('', '', 'ListView', ('456', '140', '1464', '814')) | label=
+KEY mush-left2             -> ('', '', 'ListView', ('456', '140', '1464', '814')) | label=
+SHOT n8-mush-horiz.png
+KEY mush-up                -> ('', '', 'ListView', ('456', '140', '1464', '814')) | label=
+SURELIST False
+SHOT n9-mush-up.png
+KEY mush-side-left         -> None | label=
+JUZLIST True
+SHOT n10-mush-juz.png
+KEY mush-ok                -> ('', '', 'WebView', ('48', '68', '1872', '866')) | label=سورة الفاتحة
+AFTER-OK   | A+ | A− | إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ ٥ | الجزء الأول | الفاتحة | بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ١ | سورة الفاتحة | سورة الفاتحة · آية ١ · محمد صديق المنشاوي | صفحة ١ من ٦٠٤ | صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ ٧ | مَٰلِكِ يَوۡمِ ٱلدِّينِ ٤ | ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ ٣ | ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ ٢ | ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ ٦ | ↺ | ⏭ | ⏮ | ▶
+SHOT n11-mush-ok.png
+KEY mush-down              -> ('&#127897; عبد الناصر حرك (مص', 'المؤذن', 'Button', ('331', '125', '643', '172')) | label=
+KEY bar-right1             -> ('⚙ ●', 'settings', 'Button', ('1522', '115', '1589', '182')) | label=
+KEY bar-right2             -> ('⚙ ●', 'settings', 'Button', ('1522', '115', '1589', '182')) | label=
+KEY bar-right3             -> ('⚙ ●', 'settings', 'Button', ('1522', '115', '1589', '182')) | label=
+KEY bar-left1              -> ('&#127897; عبد الناصر حرك (مص', 'المؤذن', 'Button', ('331', '125', '643', '172')) | label=
+KEY bar-left2              -> ('&#127897; عبد الناصر حرك (مص', 'المؤذن', 'Button', ('331', '125', '643', '172')) | label=
+SHOT n12-bar.png
+KEY bar-ok                 -> None | label=
+AFTER-BAR-OK &#127897; اختار المؤذن | أذان فجر القاهرة | أذان مصر | الحرم المكي 1 | الشيخ البنا (القاهرة) | الشيخ الحصري (القاهرة) | الشيخ الشعيشعي (القاهرة) | الشيخ عبد الباسط (القاهرة) | حسين عفيفي (مصر) | ✓ عبد الناصر حرك (مصر)
+SHOT n13-bar-ok.png
+TOP ?
+DONE
