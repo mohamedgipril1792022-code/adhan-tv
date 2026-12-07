@@ -1,0 +1,325 @@
+name: adhan tv after
+
+on:
+  push:
+    branches: [emu-verify-latest]
+    paths: [".github/workflows/tv_after.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: adhan-tv-check
+  cancel-in-progress: true
+
+jobs:
+  tv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack sources
+        run: base64 -d q1.b64 | tar xz
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Adhan audio (public domain, archive.org)
+        run: |
+          mkdir -p android/app/src/main/res/raw
+          curl -sL 'https://archive.org/download/adhan-from-egypt-abdulnasser-harak/Adhan%20from%20Egypt%20Abdulnasser%20Harak.mp3' -o android/app/src/main/res/raw/adhan.mp3
+          ls -l android/app/src/main/res/raw/adhan.mp3
+      - name: Slideshow photos (Wikimedia Commons, CC0 / CC BY / public domain)
+        run: |
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          UA='adhan-app/1.0 (https://github.com/mohamedgipril1792022-code/adhan-tv)'
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Masjid_al-Haram%2C_Tawaf_20092012_1130PM_%288008466944%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide1.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Wide_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide2.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Medium_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide3.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Sultan_Hassan_Mosque%2C_Cairo%2C_Egypt_05.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide4.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Rifa%27i_Mosque%2C_Cairo_37.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide5.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Ibn_Tulun_Mosque%2C_Cairo26.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide6.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Hussein_Mosque_Cairo_%289797478445%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide7.jpg
+          sleep 2
+          ls -l android/app/src/main/res/drawable-nodpi/
+      - name: Signing key
+        env:
+          KS_B64: ${{ secrets.KS_B64 }}
+        run: echo "$KS_B64" | base64 -d > android/app/release.p12
+      - name: Version number
+        run: |
+          code=${{ github.run_number }}
+          sed -i "s/versionCode [0-9]*/versionCode $code/" android/app/build.gradle
+          sed -i "s/versionName '[0-9.]*'/versionName '$code'/" android/app/build.gradle
+
+      - name: Build phone APK
+        working-directory: android
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: gradle :app:assembleTvRelease --no-daemon
+      - name: Collect
+        run: |
+          cp android/app/build/outputs/apk/phone/release/app-phone-release.apk phone.apk
+          ls -l phone.apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Write the probe helper
+        run: |
+          mkdir -p shots
+          cat > ui.py <<'PY'
+          import subprocess, re, time
+          P = "com.gipril.adhan.phone"
+          def sh(*a):
+              return subprocess.run(["adb", "shell"] + list(a), capture_output=True, text=True).stdout
+          def dump():
+              sh("uiautomator", "dump", "/sdcard/u.xml")
+              return sh("cat", "/sdcard/u.xml")
+          def nodes(x):
+              out = []
+              for m in re.finditer(r'<node[^>]*>', x):
+                  tag = m.group(0)
+                  t = (re.search(r'text="([^"]*)"', tag) or [None, ""])[1]
+                  d = (re.search(r'content-desc="([^"]*)"', tag) or [None, ""])[1]
+                  b = re.search(r'bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"', tag)
+                  if not b: continue
+                  out.append((t, d, tuple(map(int, b.groups()))))
+              return out
+          def find(x, s):
+              for (t, d, b) in nodes(x):
+                  if s in (t or "") or s in (d or ""): return b
+              return None
+          def tap(b):
+              x1, y1, x2, y2 = b
+              sh("input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+          def shot(n):
+              with open("shots/" + n, "wb") as f:
+                  subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
+              print("SHOT " + n)
+          def texts(x):
+              return " | ".join(sorted({(t or d) for (t, d, b) in nodes(x) if (t or d)}))[:900]
+          def audio(tag):
+              print("--- AUDIO " + tag)
+              lines = [l for l in sh("dumpsys", "audio").splitlines() if "state:started" in l]
+              print("\n".join(lines[-4:]))
+
+          # ---- page mode (SVG): the highlight is a rectangle on the page itself
+          sh("am", "force-stop", P)
+          sh("am", "start", "-n", P + "/com.gipril.adhan.MushafActivity")
+          time.sleep(7)
+          x = dump(); print("TEXTS[hint]: " + texts(x)); shot("a1-hint.png")
+          time.sleep(26)
+          x = dump(); print("TEXTS[page1]: " + texts(x)); shot("a1b-page.png")
+          b = find(x, "تشغيل")
+          print("PLAYBTN", b)
+          if b: tap(b)
+          time.sleep(10)
+          x = dump(); print("TEXTS[play1]: " + texts(x)); shot("a2-play1.png")
+          audio("after-start")
+          time.sleep(12)
+          x = dump(); print("TEXTS[play2]: " + texts(x)); shot("a3-play2.png")
+          time.sleep(12)
+          x = dump(); print("TEXTS[play3]: " + texts(x)); shot("a4-play3.png")
+          # pause, then tap verses: playback must start from the tapped ayah
+          b = find(x, "\u0625\u064a\u0642\u0627\u0641")
+          if not b: b = find(x, "\u062a\u0634\u063a\u064a\u0644")
+          print("PAUSEBTN", b)
+          if b: tap(b)
+          time.sleep(3)
+          x = dump(); print("TEXTS[paused]: " + texts(x)); shot("a4b-paused.png")
+          sh("input", "tap", "800", "880")
+          time.sleep(3)
+          x = dump(); print("TEXTS[tapverse]: " + texts(x)); shot("a5-tapverse.png")
+          sh("input", "tap", "500", "975")
+          time.sleep(3)
+          x = dump(); print("TEXTS[tapverse2]: " + texts(x)); shot("a5b-tap2.png")
+          print("NOTIF: " + " || ".join([l.strip() for l in sh("dumpsys", "notification", "--noredact").splitlines() if "\u0633\u0648\u0631\u0629" in l or "\u0627\u0644\u0622\u064a\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629" in l][:6]))
+
+          # ---- text mode: the verse line itself is coloured
+          sh("am", "force-stop", P)
+          sh("am", "start", "-n", P + "/com.gipril.adhan.MushafActivity", "--ez", "text", "true")
+          time.sleep(115)
+          x = dump(); print("TEXTS[textmode]: " + texts(x)); shot("a6-text0.png")
+          b = find(x, "تشغيل")
+          print("PLAYBTN2", b)
+          if b: tap(b)
+          time.sleep(10)
+          x = dump(); print("TEXTS[text1]: " + texts(x)); shot("a7-text1.png")
+          time.sleep(11)
+          x = dump(); print("TEXTS[text2]: " + texts(x)); shot("a8-text2.png")
+          audio("textmode")
+          b = find(x, "\u0643\u0631\u0631")
+          print("REPEATBTN2", b)
+          if b: tap(b)
+          time.sleep(3)
+          x = dump(); print("TEXTS[repeat]: " + texts(x)); shot("a9-repeat.png")
+          time.sleep(10)
+          x = dump(); print("TEXTS[repeat2]: " + texts(x)); shot("a9b-repeat.png")
+
+          # ---- «عرض» button in the listen tab: opens the mushaf page on that surah/ayah
+          sh("am", "force-stop", P)
+          sh("am", "start", "-n", P + "/com.gipril.adhan.QuranActivity")
+          time.sleep(14)
+          x = dump(); print("TEXTS[q0]: " + texts(x)); shot("b1-quran.png")
+          b = find(x, "\u0627\u0644\u0645\u0646\u0634\u0627\u0648\u064a")
+          print("SHEIKHBTN", b)
+          if b: tap(b)
+          time.sleep(5)
+          x = dump(); print("TEXTS[q1]: " + texts(x)); shot("b2-pack.png")
+          b = find(x, "\u0645\u0631\u062a\u0644")
+          print("PACKBTN", b)
+          if b: tap(b)
+          time.sleep(6)
+          x = dump(); print("TEXTS[q2]: " + texts(x)); shot("b3-rows.png")
+          b = find(x, "\u0639\u0631\u0636 \u0635\u0641\u062d\u0629")
+          if not b:
+              sh("input", "swipe", "540", "1500", "540", "700", "300")
+              time.sleep(3)
+              x = dump(); print("TEXTS[q2b]: " + texts(x)); shot("b3b-rows.png")
+              b = find(x, "\u0639\u0631\u0636 \u0635\u0641\u062d\u0629")
+          print("VIEWBTN", b)
+          if b: tap(b)
+          time.sleep(14)
+          x = dump(); print("TEXTS[view]: " + texts(x)); shot("b4-page.png")
+          # deep link straight to one ayah
+          sh("am", "force-stop", P)
+          sh("am", "start", "-n", P + "/com.gipril.adhan.MushafActivity", "--ei", "surah", "1", "--ei", "ayah", "5")
+          time.sleep(26)
+          x = dump(); print("TEXTS[deep]: " + texts(x)); shot("b5-deeplink.png")
+          print("DONE")
+          PY
+          python3 -c "import ast;ast.parse(open('ui.py').read())" && echo py-ok
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          script: |
+            set +e
+            mkdir -p shots
+            adb install -r android/app/build/outputs/apk/tv/release/app-tv-release.apk || true
+            adb shell wm size 1920x1080 || true
+            adb shell wm density 240 || true
+            adb shell settings put system font_scale 1.0 || true
+            adb logcat -c || true
+            cat > tv.py <<'PY'
+            import re, subprocess, time, sys
+
+            P = "com.gipril.adhan"
+
+            def sh(*a):
+                return subprocess.run(["adb"] + list(a), capture_output=True, text=True).stdout
+
+            def dump():
+                for _ in range(3):
+                    sh("shell", "uiautomator", "dump", "/sdcard/u.xml")
+                    x = sh("shell", "cat", "/sdcard/u.xml")
+                    if "<hierarchy" in x:
+                        return x
+                    time.sleep(1)
+                return ""
+
+            def nodes(x):
+                out = []
+                for tag in re.findall(r"<node[^>]*>", x):
+                    t = (re.search(r'text="([^"]*)"', tag) or [None, ""])[1]
+                    d = (re.search(r'content-desc="([^"]*)"', tag) or [None, ""])[1]
+                    b = re.search(r'bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"', tag)
+                    if not b: continue
+                    out.append((t, d, tuple(map(int, b.groups()))))
+                return out
+
+            def find(x, s):
+                for (t, d, b) in nodes(x):
+                    if s in (t or "") or s in (d or ""): return b
+                return None
+
+            def tap(b):
+                x1, y1, x2, y2 = b
+                sh("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+
+            def shot(n):
+                with open("shots/" + n, "wb") as f:
+                    subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
+                print("SHOT " + n)
+
+            def texts(x):
+                return " | ".join(sorted({(t or d) for (t, d, b) in nodes(x) if (t or d)}))[:1200]
+
+            d = sh("shell", "dumpsys", "window", "displays")
+            print("DISPLAY " + " ".join([l.strip() for l in d.splitlines() if "init=" in l or "cur=" in l or "app=" in l][:4]))
+
+            # ---- the listen tab on a 1080p TV layout
+            sh("shell", "am", "force-stop", P)
+            sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.QuranActivity")
+            time.sleep(14)
+            x = dump(); print("TEXTS[q0]: " + texts(x)); shot("t1-quran.png")
+            b = find(x, "المنشاوي")
+            print("SHEIKH", b)
+            if b: tap(b)
+            time.sleep(5)
+            x = dump(); print("TEXTS[q1]: " + texts(x)); shot("t2-pack.png")
+            b = find(x, "مرتل")
+            print("PACK", b)
+            if b: tap(b)
+            time.sleep(6)
+            x = dump(); print("TEXTS[q2]: " + texts(x)); shot("t3-rows.png")
+
+            # ---- the mushaf screen with the player bar
+            sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.MushafActivity")
+            time.sleep(24)
+            x = dump(); print("TEXTS[m0]: " + texts(x)); shot("t4-mushaf.png")
+            for (t, d, bb) in nodes(x):
+                if "تشغيل" in (t or "") or "تشغيل" in (d or ""):
+                    print("PLAYBTN", bb)
+            b = find(x, "تشغيل")
+            if b: tap(b)
+            time.sleep(12)
+            x = dump(); print("TEXTS[m1]: " + texts(x)); shot("t5-playing.png")
+
+            # remote focus walk
+            for i in range(5):
+                sh("shell", "input", "keyevent", "20")
+                time.sleep(1)
+            x = dump(); print("TEXTS[m2]: " + texts(x)); shot("t6-focus.png")
+
+            # text mode
+            sh("shell", "am", "force-stop", P)
+            sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.MushafActivity", "--ez", "text", "true")
+            time.sleep(100)
+            x = dump(); print("TEXTS[t0]: " + texts(x)); shot("t7-text.png")
+            b = find(x, "تشغيل")
+            if b: tap(b)
+            time.sleep(12)
+            x = dump(); print("TEXTS[t1]: " + texts(x)); shot("t8-text-play.png")
+            print("DONE")
+            PY
+            python3 tv.py > probe.txt 2>&1 || true
+            cat probe.txt
+            adb logcat -d > log.txt || true
+            echo TV-STEP-END
+      - name: Save results on the branch (no release)
+        if: always()
+        run: |
+          git config user.name "ci"; git config user.email "ci@example.invalid"
+          git fetch origin emu-verify-latest
+          git checkout -f -B res-tv origin/emu-verify-latest
+          rm -rf tv-after/shots
+          mkdir -p tv-after
+          cp -r shots tv-after/ || true
+          cp probe.txt log.txt tv-after/ || true
+          git add -f tv-after
+          git commit -m "tv after fix results" || true
+          git push origin HEAD:emu-verify-latest
