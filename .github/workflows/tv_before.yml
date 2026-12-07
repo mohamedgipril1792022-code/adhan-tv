@@ -1,0 +1,145 @@
+name: adhan tv check
+
+on:
+  push:
+    branches: [emu-verify-latest]
+    paths: [".github/workflows/tv_before.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: adhan-tv-check
+  cancel-in-progress: true
+
+jobs:
+  tv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shipped TV APK (205)
+        run: |
+          curl -sL "https://github.com/${{ github.repository }}/releases/download/latest/adhan-tv.apk?x=$RANDOM" -o tv205.apk
+          ls -l tv205.apk
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          script: |
+            mkdir -p shots
+            adb install -r tv205.apk
+            adb shell wm size 1920x1080
+            adb shell wm density 240
+            adb shell settings put system font_scale 1.0
+            adb shell dumpsys window displays | grep -E "init=|cur=|app=" | head -5 > display.txt
+            adb logcat -c
+            cat > tv.py <<'PY'
+            import re, subprocess, time, sys
+
+            P = "com.gipril.adhan"
+
+            def sh(*a):
+                return subprocess.run(["adb"] + list(a), capture_output=True, text=True).stdout
+
+            def dump():
+                for _ in range(3):
+                    sh("shell", "uiautomator", "dump", "/sdcard/u.xml")
+                    x = sh("shell", "cat", "/sdcard/u.xml")
+                    if "<hierarchy" in x:
+                        return x
+                    time.sleep(1)
+                return ""
+
+            def nodes(x):
+                out = []
+                for tag in re.findall(r"<node[^>]*>", x):
+                    t = (re.search(r'text="([^"]*)"', tag) or [None, ""])[1]
+                    d = (re.search(r'content-desc="([^"]*)"', tag) or [None, ""])[1]
+                    b = re.search(r'bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"', tag)
+                    if not b: continue
+                    out.append((t, d, tuple(map(int, b.groups()))))
+                return out
+
+            def find(x, s):
+                for (t, d, b) in nodes(x):
+                    if s in (t or "") or s in (d or ""): return b
+                return None
+
+            def tap(b):
+                x1, y1, x2, y2 = b
+                sh("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+
+            def shot(n):
+                with open("shots/" + n, "wb") as f:
+                    subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
+                print("SHOT " + n)
+
+            def texts(x):
+                return " | ".join(sorted({(t or d) for (t, d, b) in nodes(x) if (t or d)}))[:1200]
+
+            print("DISPLAY " + " ".join(open("display.txt").read().split()))
+
+            # ---- the listen tab on a 1080p TV layout
+            sh("shell", "am", "force-stop", P)
+            sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.QuranActivity")
+            time.sleep(14)
+            x = dump(); print("TEXTS[q0]: " + texts(x)); shot("t1-quran.png")
+            b = find(x, "المنشاوي")
+            print("SHEIKH", b)
+            if b: tap(b)
+            time.sleep(5)
+            x = dump(); print("TEXTS[q1]: " + texts(x)); shot("t2-pack.png")
+            b = find(x, "مرتل")
+            print("PACK", b)
+            if b: tap(b)
+            time.sleep(6)
+            x = dump(); print("TEXTS[q2]: " + texts(x)); shot("t3-rows.png")
+
+            # ---- the mushaf screen with the player bar
+            sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.MushafActivity")
+            time.sleep(24)
+            x = dump(); print("TEXTS[m0]: " + texts(x)); shot("t4-mushaf.png")
+            for (t, d, bb) in nodes(x):
+                if "تشغيل" in (t or "") or "تشغيل" in (d or ""):
+                    print("PLAYBTN", bb)
+            b = find(x, "تشغيل")
+            if b: tap(b)
+            time.sleep(12)
+            x = dump(); print("TEXTS[m1]: " + texts(x)); shot("t5-playing.png")
+
+            # remote focus walk
+            for i in range(5):
+                sh("shell", "input", "keyevent", "20")
+                time.sleep(1)
+            x = dump(); print("TEXTS[m2]: " + texts(x)); shot("t6-focus.png")
+
+            # text mode
+            sh("shell", "am", "force-stop", P)
+            sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.MushafActivity", "--ez", "text", "true")
+            time.sleep(100)
+            x = dump(); print("TEXTS[t0]: " + texts(x)); shot("t7-text.png")
+            b = find(x, "تشغيل")
+            if b: tap(b)
+            time.sleep(12)
+            x = dump(); print("TEXTS[t1]: " + texts(x)); shot("t8-text-play.png")
+            print("DONE")
+            PY
+            python3 tv.py > probe.txt 2>&1 || true
+            cat probe.txt
+            adb logcat -d > log.txt
+            adb shell dumpsys window displays | grep -E "init=|cur=|app=" | head -5 > display2.txt || true
+      - name: Save results on the branch (no release)
+        run: |
+          git config user.name "ci"; git config user.email "ci@example.invalid"
+          git fetch origin emu-verify-latest
+          git checkout -f -B res-tv origin/emu-verify-latest
+          rm -rf tv-out/shots
+          mkdir -p tv-out
+          cp -r shots tv-out/ || true
+          cp probe.txt log.txt display.txt display2.txt tv-out/ || true
+          git add -f tv-out
+          git commit -m "tv layout check results" || true
+          git push origin HEAD:emu-verify-latest
