@@ -72,8 +72,10 @@ jobs:
           def open_learn(surah="2", ayah="1"):
               print(sh("am", "start", "-n", "com.gipril.adhan/com.gipril.adhan.LearnActivity", "--ei", "surah", surah, "--ei", "ayah", ayah))
           open_learn()
-          time.sleep(14)
+          time.sleep(20)
           x = dump(); show(x, "learn")
+          print(sh("dumpsys", "window", "windows")[:0])
+          print("FOCUS " + " | ".join(l for l in sh("dumpsys", "window", "windows").splitlines() if "mCurrentFocus" in l))
           shot("s1-learn-" + MODE + ".png")
           if tapmatch(x, "شبكة الآيات"):
               time.sleep(3)
@@ -140,6 +142,9 @@ jobs:
             sleep 2
             python3 ui.py phone > probe-phone.txt 2>&1 || true
             cat probe-phone.txt
+            adb logcat -b crash -d > crash-phone.txt || true
+            cat crash-phone.txt || true
+            adb shell dumpsys activity activities | grep -i adhan | head -6 >> probe-phone.txt || true
             adb logcat -d > log-learn.txt
       - uses: softprops/action-gh-release@v2
         with:
@@ -151,6 +156,7 @@ jobs:
             probe-tv.txt
             probe-phone.txt
             log-learn.txt
+            crash-phone.txt
             s1-learn-tv.png
             s2-panel-list-tv.png
             s3-panel-grid-tv.png
