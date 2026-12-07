@@ -1,0 +1,16 @@
+LOCALE ar-EG
+READTILE (1192, 874, 1567, 929)
+TEXTS A+ | A− | سورة الفاتحة · آية ١ · محمد صديق المنشاوي | صفحة ١ من ٦٠٤ | ↺ | ⏭ | ⏮ | ▶
+PASS1-focus-on-page None
+SHOT before-1-start.png
+KEY 2-ok-page          -> ('', ('48', '68', '1872', '866'))
+SHOT before-2-ok-page.png
+PASS2-ok-opens-surahlist False
+FOCUS-after-back None
+KEY 3-left-juz         -> ('&#127897; عبد الناصر حرك', ('331', '125', '643', '172'))
+SHOT before-3-left-juz.png
+Traceback (most recent call last):
+  File "/home/runner/work/adhan-tv/adhan-tv/tv_nav3.py", line 96, in <module>
+    print("PASS3-left-focuses-juz " + str(f is not None and f[1] is not None and f[1][2] < 700 and f[1][3] < 260))
+                                                                                 ^^^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'str' and 'int'

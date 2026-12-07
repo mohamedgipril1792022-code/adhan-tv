@@ -1,0 +1,63 @@
+READTILE (1192, 874, 1567, 929)
+CHIP-start سورة الفاتحة · آية ١ · محمد صديق المنشاوي
+PLAYBTN (1429, 859, 1522, 937)
+SHOT after-v1-before-play.png
+TAPPED
+START-DELAY 0.4s
+T00   4.9s playing=True chip=سورة الفاتحة · آية ١ · محمد صديق المنشاوي
+SHOT after-v2-t00.png
+T01   9.7s playing=True chip=سورة الفاتحة · آية ٢ · محمد صديق المنشاوي
+T02  14.2s playing=True chip=سورة الفاتحة · آية ٣ · محمد صديق المنشاوي
+T03  19.1s playing=True chip=سورة الفاتحة · آية ٤ · محمد صديق المنشاوي
+T04  23.6s playing=True chip=سورة الفاتحة · آية ٥ · محمد صديق المنشاوي
+SHOT after-v2-t04.png
+T05  28.3s playing=True chip=سورة الفاتحة · آية ٥ · محمد صديق المنشاوي
+T06  32.8s playing=True chip=سورة الفاتحة · آية ٦ · محمد صديق المنشاوي
+T07  37.4s playing=True chip=سورة الفاتحة · آية ٧ · محمد صديق المنشاوي
+T08  41.9s playing=True chip=سورة الفاتحة · آية ٧ · محمد صديق المنشاوي
+SHOT after-v2-t08.png
+T09  46.6s playing=True chip=سورة الفاتحة · آية ٧ · محمد صديق المنشاوي
+T10  51.1s playing=True chip=سورة البقرة · آية ١ · محمد صديق المنشاوي
+T11  56.9s playing=True chip=سورة البقرة · آية ٢ · محمد صديق المنشاوي
+T12  61.4s playing=True chip=سورة البقرة · آية ٢ · محمد صديق المنشاوي
+SHOT after-v2-t12.png
+T13  66.7s playing=True chip=سورة البقرة · آية ٣ · محمد صديق المنشاوي
+T14  71.2s playing=True chip=سورة البقرة · آية ٣ · محمد صديق المنشاوي
+T15  75.7s playing=True chip=سورة البقرة · آية ٣ · محمد صديق المنشاوي
+T16  80.2s playing=True chip=سورة البقرة · آية ٤ · محمد صديق المنشاوي
+SHOT after-v2-t16.png
+T17  84.9s playing=True chip=سورة البقرة · آية ٤ · محمد صديق المنشاوي
+T18  89.4s playing=True chip=سورة البقرة · آية ٤ · محمد صديق المنشاوي
+T19  93.9s playing=True chip=سورة البقرة · آية ٤ · محمد صديق المنشاوي
+T20  98.4s playing=True chip=سورة البقرة · آية ٥ · محمد صديق المنشاوي
+SHOT after-v2-t20.png
+T21 103.2s playing=True chip=سورة البقرة · آية ٥ · محمد صديق المنشاوي
+T22 107.7s playing=True chip=سورة البقرة · آية ٥ · محمد صديق المنشاوي
+T23 112.2s playing=True chip=سورة البقرة · آية ٦ · محمد صديق المنشاوي
+T24 116.7s playing=True chip=سورة البقرة · آية ٦ · محمد صديق المنشاوي
+SHOT after-v2-t24.png
+T25 121.5s playing=True chip=سورة البقرة · آية ٦ · محمد صديق المنشاوي
+T26 126.9s playing=True chip=سورة البقرة · آية ٧ · محمد صديق المنشاوي
+T27 131.4s playing=True chip=سورة البقرة · آية ٧ · محمد صديق المنشاوي
+T28 136.0s playing=True chip=سورة البقرة · آية ٧ · محمد صديق المنشاوي
+SHOT after-v2-t28.png
+T29 140.7s playing=True chip=سورة البقرة · آية ٧ · محمد صديق المنشاوي
+CHIP-SEQ ['سورة الفاتحة · آية ١ · محمد صديق المنشاوي', 'سورة الفاتحة · آية ٢ · محمد صديق المنشاوي', 'سورة الفاتحة · آية ٣ · محمد صديق المنشاوي', 'سورة الفاتحة · آية ٤ · محمد صديق المنشاوي', 'سورة الفاتحة · آية ٥ · محمد صديق المنشاوي', 'سورة الفاتحة · آية ٥ · محمد صديق المنشاوي', 'سورة الفاتحة · آية ٦ · محمد صديق المنشاوي', 'سورة الفاتحة · آية ٧ · محمد صديق المنشاوي', 'سورة الفاتحة · آية ٧ · محمد صديق المنشاوي', 'سورة الفاتحة · آية ٧ · محمد صديق المنشاوي', 'سورة البقرة · آية ١ · محمد صديق المنشاوي', 'سورة البقرة · آية ٢ · محمد صديق المنشاوي']
+DISTINCT 14
+---- logcat ----
+12-07 22:45:48.249 11315 11315 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-07 22:45:48.249 11315 11315 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-07 22:45:48.249 11315 11315 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-07 22:45:48.249 11315 11315 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-07 22:45:48.250  3137  4183 I MediaFocusControl: requestAudioFocus() from uid/pid 10175/11315 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@1a4eae9com.gipril.adhan.AyahAudio$2@c01336e callingPack=com.gipril.adhan req=1 flags=0x0 sdk=33
+12-07 22:45:48.251  3482  3482 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.gipril.adhan
+12-07 22:45:48.252  3482  3482 D MediaPlayerList: sendMediaUpdate
+12-07 22:45:48.252  3482  3482 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-07 22:45:48.252  3482  3482 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=15961, buffered position=0, speed=1.0, updated=577434, actions=567, custom actions=[], active item id=-1, error=null}
+12-07 22:45:48.253  3482  3482 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.gipril.adhan : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=577434, actions=567, custom actions=[], active item id=-1, error=null}
+12-07 22:45:48.253  3482  3482 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.gipril.adhan
+12-07 22:45:48.253  3482  3482 D MediaPlayerList: sendMediaUpdate
+12-07 22:45:48.253  3482  3482 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-07 22:45:48.253  3482  3482 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=2, buffered position=0, speed=1.0, updated=577436, actions=567, custom actions=[], active item id=-1, error=null}
+12-07 22:45:48.258  3074  3101 D MediaPlayerService: OMX service is not available
+DONE
