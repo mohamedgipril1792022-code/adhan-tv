@@ -86,19 +86,22 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Write the probe helper
         run: |
-          mkdir -p shots
-          cat > ui.py <<'PY'
-          import subprocess, re, time
-          P = "com.gipril.adhan.phone"
+          cat > tv.py <<'PY'
+          import re, subprocess, time, sys
+          P = "com.gipril.adhan"
           def sh(*a):
-              return subprocess.run(["adb", "shell"] + list(a), capture_output=True, text=True).stdout
+              return subprocess.run(["adb"] + list(a), capture_output=True, text=True).stdout
           def dump():
-              sh("uiautomator", "dump", "/sdcard/u.xml")
-              return sh("cat", "/sdcard/u.xml")
+              for _ in range(3):
+                  sh("shell", "uiautomator", "dump", "/sdcard/u.xml")
+                  x = sh("shell", "cat", "/sdcard/u.xml")
+                  if "<hierarchy" in x:
+                      return x
+                  time.sleep(1)
+              return ""
           def nodes(x):
               out = []
-              for m in re.finditer(r'<node[^>]*>', x):
-                  tag = m.group(0)
+              for tag in re.findall(r"<node[^>]*>", x):
                   t = (re.search(r'text="([^"]*)"', tag) or [None, ""])[1]
                   d = (re.search(r'content-desc="([^"]*)"', tag) or [None, ""])[1]
                   b = re.search(r'bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"', tag)
@@ -111,104 +114,116 @@ jobs:
               return None
           def tap(b):
               x1, y1, x2, y2 = b
-              sh("input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+              sh("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
           def shot(n):
               with open("shots/" + n, "wb") as f:
                   subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
               print("SHOT " + n)
           def texts(x):
-              return " | ".join(sorted({(t or d) for (t, d, b) in nodes(x) if (t or d)}))[:900]
-          def audio(tag):
-              print("--- AUDIO " + tag)
-              lines = [l for l in sh("dumpsys", "audio").splitlines() if "state:started" in l]
-              print("\n".join(lines[-4:]))
-
-          # ---- page mode (SVG): the highlight is a rectangle on the page itself
-          sh("am", "force-stop", P)
-          sh("am", "start", "-n", P + "/com.gipril.adhan.MushafActivity")
+              return " | ".join(sorted({(t or d) for (t, d, b) in nodes(x) if (t or d)}))[:1400]
+          def focus(x, tag=""):
+              for tag2 in re.findall(r"<node[^>]*>", x):
+                  if 'focused="true"' in tag2:
+                      t = (re.search(r'text="([^"]*)"', tag2) or [None, ""])[1]
+                      d = (re.search(r'content-desc="([^"]*)"', tag2) or [None, ""])[1]
+                      b = re.search(r'bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"', tag2)
+                      print("FOCUS " + tag + " " + repr(t) + " " + repr(d) + " " + (b.group(0) if b else ""))
+          d = sh("shell", "dumpsys", "window", "displays")
+          print("DISPLAY " + " ".join([l.strip() for l in d.splitlines() if "init=" in l or "cur=" in l or "app=" in l][:4]))
+          # ================= settings screen: one focused row, ring hugs it, dialog buttons hug their text
+          sh("shell", "am", "force-stop", P)
+          sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.MainActivity")
+          time.sleep(16)
+          x = dump(); print("TEXTS[main]: " + texts(x)); shot("s0-main.png")
+          b = find(x, "\u2699")
+          print("GEAR", b)
+          if b: tap(b)
           time.sleep(7)
-          x = dump(); print("TEXTS[hint]: " + texts(x)); shot("a1-hint.png")
-          time.sleep(26)
-          x = dump(); print("TEXTS[page1]: " + texts(x)); shot("a1b-page.png")
-          b = find(x, "تشغيل")
-          print("PLAYBTN", b)
-          if b: tap(b)
-          time.sleep(10)
-          x = dump(); print("TEXTS[play1]: " + texts(x)); shot("a2-play1.png")
-          audio("after-start")
-          time.sleep(12)
-          x = dump(); print("TEXTS[play2]: " + texts(x)); shot("a3-play2.png")
-          time.sleep(12)
-          x = dump(); print("TEXTS[play3]: " + texts(x)); shot("a4-play3.png")
-          # pause, then tap verses: playback must start from the tapped ayah
-          b = find(x, "\u0625\u064a\u0642\u0627\u0641")
-          if not b: b = find(x, "\u062a\u0634\u063a\u064a\u0644")
-          print("PAUSEBTN", b)
-          if b: tap(b)
-          time.sleep(3)
-          x = dump(); print("TEXTS[paused]: " + texts(x)); shot("a4b-paused.png")
-          sh("input", "tap", "800", "880")
-          time.sleep(3)
-          x = dump(); print("TEXTS[tapverse]: " + texts(x)); shot("a5-tapverse.png")
-          sh("input", "tap", "500", "975")
-          time.sleep(3)
-          x = dump(); print("TEXTS[tapverse2]: " + texts(x)); shot("a5b-tap2.png")
-          print("NOTIF: " + " || ".join([l.strip() for l in sh("dumpsys", "notification", "--noredact").splitlines() if "\u0633\u0648\u0631\u0629" in l or "\u0627\u0644\u0622\u064a\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629" in l][:6]))
-
-          # ---- text mode: the verse line itself is coloured
-          sh("am", "force-stop", P)
-          sh("am", "start", "-n", P + "/com.gipril.adhan.MushafActivity", "--ez", "text", "true")
-          time.sleep(115)
-          x = dump(); print("TEXTS[textmode]: " + texts(x)); shot("a6-text0.png")
-          b = find(x, "تشغيل")
-          print("PLAYBTN2", b)
-          if b: tap(b)
-          time.sleep(10)
-          x = dump(); print("TEXTS[text1]: " + texts(x)); shot("a7-text1.png")
-          time.sleep(11)
-          x = dump(); print("TEXTS[text2]: " + texts(x)); shot("a8-text2.png")
-          audio("textmode")
-          b = find(x, "\u0643\u0631\u0631")
-          print("REPEATBTN2", b)
-          if b: tap(b)
-          time.sleep(3)
-          x = dump(); print("TEXTS[repeat]: " + texts(x)); shot("a9-repeat.png")
-          time.sleep(10)
-          x = dump(); print("TEXTS[repeat2]: " + texts(x)); shot("a9b-repeat.png")
-
-          # ---- «عرض» button in the listen tab: opens the mushaf page on that surah/ayah
-          sh("am", "force-stop", P)
-          sh("am", "start", "-n", P + "/com.gipril.adhan.QuranActivity")
+          x = dump(); print("TEXTS[settings]: " + texts(x)); shot("s1-settings.png"); focus(x, "settings")
+          sh("shell", "input", "keyevent", "20")
+          time.sleep(2)
+          x = dump(); shot("s2-settings-down.png"); focus(x, "down1")
+          sh("shell", "input", "keyevent", "20")
+          time.sleep(2)
+          x = dump(); shot("s3-settings-down2.png"); focus(x, "down2")
+          sh("shell", "input", "keyevent", "19")
+          time.sleep(2)
+          x = dump(); shot("s4-settings-up.png"); focus(x, "up1")
+          b = find(x, "\u0641\u062d\u0635 \u0627\u0644\u062a\u062d\u062f\u064a\u062b")
+          print("CHECKBTN", b)
+          if b:
+              tap(b)
+              time.sleep(9)
+              x = dump(); print("TEXTS[dlg]: " + texts(x)); shot("s5-update-dialog.png"); focus(x, "dlg")
+              b2 = find(x, "\u062a\u0645\u0627\u0645")
+              print("OKBTN", b2)
+              if b2: tap(b2)
+              time.sleep(3)
+              x = dump(); shot("s6-after-dialog.png"); focus(x, "after")
+          # ================= listen tab on the TV
+          sh("shell", "am", "force-stop", P)
+          sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.QuranActivity")
           time.sleep(14)
-          x = dump(); print("TEXTS[q0]: " + texts(x)); shot("b1-quran.png")
+          x = dump(); print("TEXTS[q0]: " + texts(x)); shot("t1-quran.png")
           b = find(x, "\u0627\u0644\u0645\u0646\u0634\u0627\u0648\u064a")
-          print("SHEIKHBTN", b)
+          print("SHEIKH", b)
           if b: tap(b)
           time.sleep(5)
-          x = dump(); print("TEXTS[q1]: " + texts(x)); shot("b2-pack.png")
+          x = dump(); print("TEXTS[q1]: " + texts(x)); shot("t2-pack.png")
           b = find(x, "\u0645\u0631\u062a\u0644")
-          print("PACKBTN", b)
+          print("PACK", b)
           if b: tap(b)
           time.sleep(6)
-          x = dump(); print("TEXTS[q2]: " + texts(x)); shot("b3-rows.png")
-          b = find(x, "\u0639\u0631\u0636 \u0635\u0641\u062d\u0629")
-          if not b:
-              sh("input", "swipe", "540", "1500", "540", "700", "300")
-              time.sleep(3)
-              x = dump(); print("TEXTS[q2b]: " + texts(x)); shot("b3b-rows.png")
-              b = find(x, "\u0639\u0631\u0636 \u0635\u0641\u062d\u0629")
-          print("VIEWBTN", b)
+          x = dump(); print("TEXTS[q2]: " + texts(x)); shot("t3-rows.png")
+          # ================= mushaf: page on top, every control in one row underneath
+          sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.MushafActivity")
+          time.sleep(24)
+          x = dump(); print("TEXTS[m0]: " + texts(x)); shot("t4-mushaf.png"); focus(x, "mushaf")
+          b = find(x, "\u062a\u0634\u063a\u064a\u0644")
+          print("PLAYBTN", b)
           if b: tap(b)
-          time.sleep(14)
-          x = dump(); print("TEXTS[view]: " + texts(x)); shot("b4-page.png")
-          # deep link straight to one ayah
-          sh("am", "force-stop", P)
-          sh("am", "start", "-n", P + "/com.gipril.adhan.MushafActivity", "--ei", "surah", "1", "--ei", "ayah", "5")
-          time.sleep(26)
-          x = dump(); print("TEXTS[deep]: " + texts(x)); shot("b5-deeplink.png")
+          time.sleep(12)
+          x = dump(); print("TEXTS[m1]: " + texts(x)); shot("t5-playing.png")
+          # UP opens the surah list
+          sh("shell", "input", "keyevent", "19")
+          time.sleep(3)
+          x = dump()
+          if not find(x, "\u0641\u0647\u0631\u0633 \u0627\u0644\u0633\u0648\u0631"):
+              sh("shell", "input", "keyevent", "19")
+              time.sleep(3)
+              x = dump()
+          print("TEXTS[up]: " + texts(x)); shot("t6-up-surah.png")
+          print("SURELIST", bool(find(x, "\u0641\u0647\u0631\u0633 \u0627\u0644\u0633\u0648\u0631")))
+          focus(x, "surahlist")
+          sh("shell", "input", "keyevent", "4")
+          time.sleep(2)
+          # side arrow (not on a button) opens the juz list
+          sh("shell", "input", "keyevent", "21")
+          time.sleep(3)
+          x = dump(); print("TEXTS[left]: " + texts(x)); shot("t7-left-juz.png")
+          print("JUZLIST", bool(find(x, "\u0641\u0647\u0631\u0633 \u0627\u0644\u0623\u062c\u0632\u0627\u0621")))
+          focus(x, "juzlist")
+          sh("shell", "input", "keyevent", "4")
+          time.sleep(2)
+          # DOWN reaches the bar, arrows walk it with a visible focus
+          sh("shell", "input", "keyevent", "20")
+          time.sleep(2)
+          x = dump(); shot("t8-focus-play.png"); focus(x, "play")
+          sh("shell", "input", "keyevent", "22")
+          time.sleep(2)
+          x = dump(); shot("t9-focus-next.png"); focus(x, "next")
+          # ================= text mode
+          sh("shell", "am", "force-stop", P)
+          sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.MushafActivity", "--ez", "text", "true")
+          time.sleep(100)
+          x = dump(); print("TEXTS[t0]: " + texts(x)); shot("t10-text.png")
+          b = find(x, "\u062a\u0634\u063a\u064a\u0644")
+          if b: tap(b)
+          time.sleep(12)
+          x = dump(); print("TEXTS[t1]: " + texts(x)); shot("t11-text-play.png")
           print("DONE")
           PY
-          python3 -c "import ast;ast.parse(open('ui.py').read())" && echo py-ok
+          python3 -c "import ast;ast.parse(open('tv.py').read())" && echo py-ok
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 33
@@ -222,162 +237,8 @@ jobs:
             adb shell wm density 240 || true
             adb shell settings put system font_scale 1.0 || true
             adb logcat -c || true
-            cat > tv.py <<'PY'
-            import re, subprocess, time, sys
-
-            P = "com.gipril.adhan"
-
-            def sh(*a):
-                return subprocess.run(["adb"] + list(a), capture_output=True, text=True).stdout
-
-            def dump():
-                for _ in range(3):
-                    sh("shell", "uiautomator", "dump", "/sdcard/u.xml")
-                    x = sh("shell", "cat", "/sdcard/u.xml")
-                    if "<hierarchy" in x:
-                        return x
-                    time.sleep(1)
-                return ""
-
-            def nodes(x):
-                out = []
-                for tag in re.findall(r"<node[^>]*>", x):
-                    t = (re.search(r'text="([^"]*)"', tag) or [None, ""])[1]
-                    d = (re.search(r'content-desc="([^"]*)"', tag) or [None, ""])[1]
-                    b = re.search(r'bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"', tag)
-                    if not b: continue
-                    out.append((t, d, tuple(map(int, b.groups()))))
-                return out
-
-            def find(x, s):
-                for (t, d, b) in nodes(x):
-                    if s in (t or "") or s in (d or ""): return b
-                return None
-
-            def tap(b):
-                x1, y1, x2, y2 = b
-                sh("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
-
-            def shot(n):
-                with open("shots/" + n, "wb") as f:
-                    subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
-                print("SHOT " + n)
-
-            def texts(x):
-                return " | ".join(sorted({(t or d) for (t, d, b) in nodes(x) if (t or d)}))[:1400]
-
-            def focus(x, tag=""):
-                for tag2 in re.findall(r"<node[^>]*>", x):
-                    if 'focused="true"' in tag2:
-                        t = (re.search(r'text="([^"]*)"', tag2) or [None, ""])[1]
-                        d = (re.search(r'content-desc="([^"]*)"', tag2) or [None, ""])[1]
-                        b = re.search(r'bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"', tag2)
-                        print("FOCUS " + tag + " " + repr(t) + " " + repr(d) + " " + (b.group(0) if b else ""))
-
-            d = sh("shell", "dumpsys", "window", "displays")
-            print("DISPLAY " + " ".join([l.strip() for l in d.splitlines() if "init=" in l or "cur=" in l or "app=" in l][:4]))
-
-            # ================= settings screen: one focused row, ring hugs it, dialog buttons hug their text
-            sh("shell", "am", "force-stop", P)
-            sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.MainActivity")
-            time.sleep(16)
-            x = dump(); print("TEXTS[main]: " + texts(x)); shot("s0-main.png")
-            b = find(x, "\u2699")
-            print("GEAR", b)
-            if b: tap(b)
-            time.sleep(7)
-            x = dump(); print("TEXTS[settings]: " + texts(x)); shot("s1-settings.png"); focus(x, "settings")
-            sh("shell", "input", "keyevent", "20")
-            time.sleep(2)
-            x = dump(); shot("s2-settings-down.png"); focus(x, "down1")
-            sh("shell", "input", "keyevent", "20")
-            time.sleep(2)
-            x = dump(); shot("s3-settings-down2.png"); focus(x, "down2")
-            sh("shell", "input", "keyevent", "19")
-            time.sleep(2)
-            x = dump(); shot("s4-settings-up.png"); focus(x, "up1")
-            b = find(x, "\u0641\u062d\u0635 \u0627\u0644\u062a\u062d\u062f\u064a\u062b")
-            print("CHECKBTN", b)
-            if b:
-                tap(b)
-                time.sleep(9)
-                x = dump(); print("TEXTS[dlg]: " + texts(x)); shot("s5-update-dialog.png"); focus(x, "dlg")
-                b2 = find(x, "\u062a\u0645\u0627\u0645")
-                print("OKBTN", b2)
-                if b2: tap(b2)
-                time.sleep(3)
-                x = dump(); shot("s6-after-dialog.png"); focus(x, "after")
-
-            # ================= listen tab on the TV
-            sh("shell", "am", "force-stop", P)
-            sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.QuranActivity")
-            time.sleep(14)
-            x = dump(); print("TEXTS[q0]: " + texts(x)); shot("t1-quran.png")
-            b = find(x, "\u0627\u0644\u0645\u0646\u0634\u0627\u0648\u064a")
-            print("SHEIKH", b)
-            if b: tap(b)
-            time.sleep(5)
-            x = dump(); print("TEXTS[q1]: " + texts(x)); shot("t2-pack.png")
-            b = find(x, "\u0645\u0631\u062a\u0644")
-            print("PACK", b)
-            if b: tap(b)
-            time.sleep(6)
-            x = dump(); print("TEXTS[q2]: " + texts(x)); shot("t3-rows.png")
-
-            # ================= mushaf: page on top, every control in one row underneath
-            sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.MushafActivity")
-            time.sleep(24)
-            x = dump(); print("TEXTS[m0]: " + texts(x)); shot("t4-mushaf.png"); focus(x, "mushaf")
-            b = find(x, "\u062a\u0634\u063a\u064a\u0644")
-            print("PLAYBTN", b)
-            if b: tap(b)
-            time.sleep(12)
-            x = dump(); print("TEXTS[m1]: " + texts(x)); shot("t5-playing.png")
-
-            # UP opens the surah list
-            sh("shell", "input", "keyevent", "19")
-            time.sleep(3)
-            x = dump()
-            if not find(x, "\u0641\u0647\u0631\u0633 \u0627\u0644\u0633\u0648\u0631"):
-                sh("shell", "input", "keyevent", "19")
-                time.sleep(3)
-                x = dump()
-            print("TEXTS[up]: " + texts(x)); shot("t6-up-surah.png")
-            print("SURELIST", bool(find(x, "\u0641\u0647\u0631\u0633 \u0627\u0644\u0633\u0648\u0631")))
-            focus(x, "surahlist")
-            sh("shell", "input", "keyevent", "4")
-            time.sleep(2)
-
-            # side arrow (not on a button) opens the juz list
-            sh("shell", "input", "keyevent", "21")
-            time.sleep(3)
-            x = dump(); print("TEXTS[left]: " + texts(x)); shot("t7-left-juz.png")
-            print("JUZLIST", bool(find(x, "\u0641\u0647\u0631\u0633 \u0627\u0644\u0623\u062c\u0632\u0627\u0621")))
-            focus(x, "juzlist")
-            sh("shell", "input", "keyevent", "4")
-            time.sleep(2)
-
-            # DOWN reaches the bar, arrows walk it with a visible focus
-            sh("shell", "input", "keyevent", "20")
-            time.sleep(2)
-            x = dump(); shot("t8-focus-play.png"); focus(x, "play")
-            sh("shell", "input", "keyevent", "22")
-            time.sleep(2)
-            x = dump(); shot("t9-focus-next.png"); focus(x, "next")
-
-            # ================= text mode
-            sh("shell", "am", "force-stop", P)
-            sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.MushafActivity", "--ez", "text", "true")
-            time.sleep(100)
-            x = dump(); print("TEXTS[t0]: " + texts(x)); shot("t10-text.png")
-            b = find(x, "\u062a\u0634\u063a\u064a\u0644")
-            if b: tap(b)
-            time.sleep(12)
-            x = dump(); print("TEXTS[t1]: " + texts(x)); shot("t11-text-play.png")
-            print("DONE")
-            PY
             python3 tv.py > probe.txt 2>&1 || true
-            cat probe.txt
+            cat probe.txt || true
             adb logcat -d > log.txt || true
             echo TV-STEP-END
       - name: Save results on the branch (no release)
