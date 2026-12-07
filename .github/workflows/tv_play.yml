@@ -1,0 +1,162 @@
+name: adhan tv play
+
+on:
+  push:
+    branches: [emu-verify-latest]
+    paths: [".github/workflows/tv_play.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: TV apk 206 from release latest
+        run: |
+          curl -sL "https://github.com/mohamedgipril1792022-code/adhan-tv/releases/download/latest/adhan-tv.apk?x=$RANDOM" -o adhan-tv.apk
+          ls -l adhan-tv.apk
+          sha256sum adhan-tv.apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Write the probe helper
+        run: |
+          mkdir -p shots
+          cat > tv_play.py <<'PY'
+          import re, subprocess, time
+          P = "com.gipril.adhan"
+          def sh(*a):
+              return subprocess.run(["adb"] + list(a), capture_output=True, text=True).stdout
+          def dump():
+              x = ""
+              for _ in range(4):
+                  sh("shell", "rm", "-f", "/sdcard/u.xml")
+                  sh("shell", "uiautomator", "dump", "/sdcard/u.xml")
+                  x = sh("shell", "cat", "/sdcard/u.xml")
+                  if "<hierarchy" in x and 'package="' + P + '"' in x:
+                      return x
+                  time.sleep(2)
+              return x
+          def nodes(x):
+              out = []
+              for tag in re.findall(r"<node[^>]*>", x):
+                  t = (re.search(r'text="([^"]*)"', tag) or [None, ""])[1]
+                  d = (re.search(r'content-desc="([^"]*)"', tag) or [None, ""])[1]
+                  b = re.search(r'bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"', tag)
+                  if not b:
+                      continue
+                  out.append((t, d, tuple(map(int, b.groups()))))
+              return out
+          def find(x, s):
+              for (t, d, b) in nodes(x):
+                  if s in (t or "") or s in (d or ""):
+                      return b
+              return None
+          def tap(b):
+              x1, y1, x2, y2 = b
+              sh("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+          def shot(n):
+              with open("shots/" + n, "wb") as f:
+                  subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
+              print("SHOT " + n)
+          def chip(x):
+              for (t, d, b) in nodes(x):
+                  if "\u0622\u064a\u0629" in (t or ""):
+                      return t
+              return ""
+          def playing():
+              d = sh("shell", "dumpsys", "audio")
+              return "state:started" in d or "state:playing" in d
+          def clearperm():
+              for _ in range(4):
+                  x = dump()
+                  if 'package="' + P + '"' in x:
+                      return x
+                  hit = False
+                  for w in ("Allow", "\u0627\u0644\u0633\u0645\u0627\u062d", "While using the app"):
+                      b = find(x, w)
+                      if b:
+                          tap(b); hit = True; time.sleep(2); break
+                  if not hit:
+                      sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.MainActivity")
+                      time.sleep(6)
+              return dump()
+
+          sh("shell", "am", "force-stop", P)
+          sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.MainActivity")
+          time.sleep(15)
+          x = clearperm()
+          b = find(x, "\u0627\u0642\u0631\u0623 \u0627\u0644\u0645\u0635\u062d\u0641")
+          print("READTILE " + repr(b))
+          if b:
+              tap(b)
+          time.sleep(24)
+          x = clearperm()
+          print("CHIP-start " + chip(x))
+          pb = find(x, "\u062a\u0634\u063a\u064a\u0644")
+          print("PLAYBTN " + repr(pb))
+          shot("v1-before-play.png")
+          t0 = time.time()
+          if pb:
+              tap(pb)
+          print("TAPPED")
+          delay = -1
+          for i in range(50):
+              time.sleep(0.4)
+              if playing():
+                  delay = time.time() - t0
+                  break
+          print("START-DELAY %.1fs" % delay)
+          seen = []
+          for i in range(30):
+              time.sleep(2.5)
+              x = dump()
+              c = chip(x)
+              seen.append(c)
+              print("T%02d %5.1fs playing=%s chip=%s" % (i, time.time() - t0, playing(), c))
+              if i % 4 == 0:
+                  shot("v2-t%02d.png" % i)
+          print("CHIP-SEQ " + repr([s for s in seen if s][:12]))
+          print("DISTINCT " + str(len(set([s for s in seen if s]))))
+          print("---- logcat ----")
+          d = sh("logcat", "-d", "-t", "600")
+          keep = [l for l in d.splitlines() if ("adhan-ayah" in l or "MediaPlayer" in l or "AyahAudio" in l)]
+          print("\n".join(keep[-30:]))
+          print("DONE")
+          PY
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          script: |
+            set +e
+            adb install -r adhan-tv.apk || true
+            adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION || true
+            adb shell wm size 1920x1080 || true
+            adb shell wm density 240 || true
+            adb shell settings put global window_animation_scale 0 || true
+            adb logcat -c || true
+            python3 tv_play.py > probe.txt 2>&1 || true
+            adb logcat -d > log.txt || true
+            cat probe.txt
+            echo PLAY-STEP-END
+      - name: Save results on the branch
+        run: |
+          git config user.name "ci"; git config user.email "ci@example.invalid"
+          git fetch origin emu-verify-latest
+          git checkout -f -B res-play origin/emu-verify-latest
+          rm -rf tv-play
+          mkdir -p tv-play
+          cp -r shots tv-play/ || true
+          cp probe.txt log.txt tv-play/ || true
+          git add -f tv-play
+          git commit -m "tv play probe results" || true
+          git push origin HEAD:emu-verify-latest
