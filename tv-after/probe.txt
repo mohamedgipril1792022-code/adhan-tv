@@ -1,8 +1,7 @@
 DISPLAY init=320x640 160dpi mMinSizeOfResizeableTaskDp=220 base=1920x1080 240dpi cur=1920x1080 app=1920x1080 rng=1080x1056-1920x1896
-TEXTS[main]: بعدين | حمّل وثبّت | فيه نسخة جديدة | فيه نسخة جديدة رقم 205. التنزيل مش هيبدأ غير لما تدوس.
+TEXTS[main]:  ✎  | &#127891; | &#127897; عبد الناصر حرك (مصر) | &#127911; | &#128214; | &#128266; عالي | اسمع المصحف | اقرأ المصحف | الشروق | الظهر | العشاء | العصر | الفجر | المغرب | تعلم المصحف | ٠٢:٣٧ م | ٠٤:٥٥ م | ٠٥:٠٦ ص | ٠٥:٠٧ ص | ٠٦:١٨ م | ٠٦:٣٨ ص | ١١:٤٨ ص | ⚙ ●
 SHOT s0-main.png
-BANNER (981, 529, 1162, 641)
-SHOT s0b-after-banner.png
+BANNER None
 GEAR (1522, 115, 1589, 182)
 TEXTS[settings]: &#128214; المصحف في الرئيسية | + | A+ | A− | أذونات التطبيق | الإعدادات | الظهور فوق التطبيقات | القاهرة | المدينة | تحديد تلقائي | حجم الخط | حجم الخط  100% | عدم تقييد البطارية | قبل الأذان بـ10 دقايق | مقاس الشاشة | مقاس الشاشة  90% | › | − | ✓ | ✗
 SHOT s1-settings.png
@@ -13,60 +12,22 @@ FOCUS down2 '' '' bounds="[331,245][1589,331]"
 SHOT s4-settings-up.png
 FOCUS up1 '' '' bounds="[331,151][1589,237]"
 CHECKBTN None
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-TEXTS[q0]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
-SHOT t1-quran.png
-SHEIKH None
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-TEXTS[q1]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
-SHOT t2-pack.png
-PACK None
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-TEXTS[q2]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
-SHOT t3-rows.png
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-TEXTS[m0]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
+READTILE (1192, 874, 1567, 929)
+TEXTS[m0]: A+ | A− | سورة الفاتحة · آية ١ · محمد صديق المنشاوي | صفحة ١ من ٦٠٤ | ↺ | ⏭ | ⏮ | ▶
 SHOT t4-mushaf.png
-PLAYBTN None
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-TEXTS[m1]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
-SHOT t5-playing.png
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-TEXTS[up]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
+TEXTS[up]: إغلاق | الأجزاء | فهرس السور | ١. الفاتحة  (ص ١) | ٢. البقرة  (ص ٢) | ٣. آل عمران  (ص ٥٠) | ٤. النساء  (ص ٧٧) | ٥. المائدة  (ص ١٠٦) | ٦. الأنعام  (ص ١٢٨) | ٧. الأعراف  (ص ١٥١) | ٨. الأنفال  (ص ١٧٧) | ٩. التوبة  (ص ١٨٧)
 SHOT t6-up-surah.png
-SURELIST False
-FOCUS surahlist '' '' bounds="[156,41][919,189]"
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-TEXTS[left]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
+SURELIST True
+TEXTS[left]: إغلاق | الجزء الأول  (ص ١) | الجزء التاسع  (ص ١٦٢) | الجزء الثالث  (ص ٤٢) | الجزء الثامن  (ص ١٤٢) | الجزء الثاني  (ص ٢٢) | الجزء الخامس  (ص ٨٢) | الجزء الرابع  (ص ٦٢) | الجزء السابع  (ص ١٢٢) | الجزء السادس  (ص ١٠٢) | السور | فهرس الأجزاء
 SHOT t7-left-juz.png
-JUZLIST False
-FOCUS juzlist '' '' bounds="[156,41][919,189]"
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+JUZLIST True
 SHOT t8-focus-play.png
-FOCUS play 'Phone' 'Phone' bounds="[771,921][870,1026]"
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+FOCUS play '' '' bounds="[48,68][1872,866]"
+FOCUS play '▶' 'تشغيل' bounds="[398,859][491,937]"
 SHOT t9-focus-next.png
-FOCUS next 'Messages' 'Messages' bounds="[940,921][1039,1026]"
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-TEXTS[t0]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
-SHOT t10-text.png
-DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
-TEXTS[t1]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
-SHOT t11-text-play.png
+FOCUS next '' '' bounds="[48,68][1872,866]"
+FOCUS next '⏭' 'الآية التالية' bounds="[509,859][602,937]"
+SHOT t9b-focus-prev.png
+FOCUS prev '' '' bounds="[48,68][1872,866]"
+FOCUS prev '⏭' 'الآية التالية' bounds="[507,859][600,937]"
 DONE
