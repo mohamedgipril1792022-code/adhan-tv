@@ -152,6 +152,11 @@ jobs:
           sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.MainActivity")
           time.sleep(16)
           x = clearperm(); print("TEXTS[main]: " + texts(x)); shot("s0-main.png")
+          # the update banner sits on top of everything: dismiss it with "بعدين" so the screen is reachable
+          b = find(x, "\u0628\u0639\u062f\u064a\u0646")
+          print("BANNER", b)
+          if b:
+              tap(b); time.sleep(3); x = clearperm(); shot("s0b-after-banner.png")
           b = find(x, "\u2699")
           print("GEAR", b)
           if b: tap(b)
