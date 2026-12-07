@@ -1,4 +1,5 @@
 name: Learn picker shots
+# rerun for the bigger ayah font (payload_new4)
 
 on:
   push:
