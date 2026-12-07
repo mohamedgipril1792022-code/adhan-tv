@@ -1,0 +1,70 @@
+DISPLAY init=320x640 160dpi mMinSizeOfResizeableTaskDp=220 base=1920x1080 240dpi cur=1920x1080 app=1920x1080 rng=1080x1056-1920x1896
+TEXTS[main]: بعدين | حمّل وثبّت | فيه نسخة جديدة | فيه نسخة جديدة رقم 205. التنزيل مش هيبدأ غير لما تدوس.
+SHOT s0-main.png
+GEAR None
+TEXTS[settings]: بعدين | حمّل وثبّت | فيه نسخة جديدة | فيه نسخة جديدة رقم 205. التنزيل مش هيبدأ غير لما تدوس.
+SHOT s1-settings.png
+SHOT s2-settings-down.png
+FOCUS down1 'بعدين' '' bounds="[981,529][1162,641]"
+SHOT s3-settings-down2.png
+FOCUS down2 'بعدين' '' bounds="[981,529][1162,641]"
+SHOT s4-settings-up.png
+FOCUS up1 'بعدين' '' bounds="[981,529][1162,641]"
+CHECKBTN None
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+TEXTS[q0]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
+SHOT t1-quran.png
+SHEIKH None
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+TEXTS[q1]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
+SHOT t2-pack.png
+PACK None
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+TEXTS[q2]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
+SHOT t3-rows.png
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+TEXTS[m0]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
+SHOT t4-mushaf.png
+PLAYBTN None
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+TEXTS[m1]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
+SHOT t5-playing.png
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+TEXTS[up]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
+SHOT t6-up-surah.png
+SURELIST False
+FOCUS surahlist '' '' bounds="[156,41][919,189]"
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+TEXTS[left]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
+SHOT t7-left-juz.png
+JUZLIST False
+FOCUS juzlist '' '' bounds="[156,41][919,189]"
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+SHOT t8-focus-play.png
+FOCUS play 'Phone' 'Phone' bounds="[771,921][870,1026]"
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+SHOT t9-focus-next.png
+FOCUS next 'Messages' 'Messages' bounds="[940,921][1039,1026]"
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+TEXTS[t0]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
+SHOT t10-text.png
+DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
+TEXTS[t1]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
+SHOT t11-text-play.png
+DONE
