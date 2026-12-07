@@ -27,6 +27,9 @@ jobs:
           curl -sL -o tv.apk "https://github.com/${{ github.repository }}/releases/download/preview/adhan-tv.apk?x=$(date +%s)"
           ls -l tv.apk
           sha256sum tv.apk
+          curl -sL -o phone.apk "https://github.com/${{ github.repository }}/releases/download/preview/adhan-phone.apk?x=$(date +%s)"
+          ls -l phone.apk
+          sha256sum phone.apk
       - name: Write the probe helper
         run: |
           cat > ui.py <<'PY'
@@ -66,13 +69,9 @@ jobs:
               with open(name, "wb") as f:
                   subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
               print("SHOT " + name)
-          x = dump(); show(x, "home")
-          if not tapmatch(x, "تعلم المصحف"):
-              print("NO-LEARN-TILE")
-          time.sleep(6)
-          x = dump(); show(x, "surahs")
-          if not tapmatch(x, "البقرة"):
-              print("NO-SURAH")
+          def open_learn(surah="2", ayah="1"):
+              print(sh("am", "start", "-n", "com.gipril.adhan/com.gipril.adhan.LearnActivity", "--ei", "surah", surah, "--ei", "ayah", ayah))
+          open_learn()
           time.sleep(14)
           x = dump(); show(x, "learn")
           shot("s1-learn-" + MODE + ".png")
@@ -102,6 +101,12 @@ jobs:
                   print("JUMP-100")
                   break
           shot("s4-jump100-" + MODE + ".png")
+          sh("am", "force-stop", "com.gipril.adhan")
+          time.sleep(2)
+          open_learn()
+          time.sleep(12)
+          x = dump(); show(x, "resume")
+          shot("s5-resume-" + MODE + ".png")
           print("DONE-" + MODE)
           PY
           python3 -c "import ast;ast.parse(open('ui.py').read())" && echo py-ok
@@ -120,17 +125,19 @@ jobs:
             adb shell wm size 1920x1080
             adb shell wm density 240
             adb logcat -c
-            adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
-            sleep 14
             python3 ui.py tv > probe-tv.txt 2>&1 || true
             cat probe-tv.txt
             adb shell am force-stop com.gipril.adhan
+            adb uninstall com.gipril.adhan || true
             adb shell setprop debug.shashti.tv 0
             adb shell wm size 1080x1920
             adb shell wm density 420
+            adb install -r phone.apk
+            adb root
             sleep 2
-            adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
-            sleep 14
+            adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION || true
+            sleep 2
             python3 ui.py phone > probe-phone.txt 2>&1 || true
             cat probe-phone.txt
             adb logcat -d > log-learn.txt
@@ -148,7 +155,9 @@ jobs:
             s2-panel-list-tv.png
             s3-panel-grid-tv.png
             s4-jump100-tv.png
+            s5-resume-tv.png
             s1-learn-phone.png
             s2-panel-list-phone.png
             s3-panel-grid-phone.png
             s4-jump100-phone.png
+            s5-resume-phone.png
