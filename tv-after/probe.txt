@@ -1,0 +1,44 @@
+DISPLAY init=320x640 160dpi mMinSizeOfResizeableTaskDp=220 base=1920x1080 240dpi cur=1920x1080 app=1920x1020 rng=1080x996-1920x1836
+TEXTS[main]: Allow | Allow ‎‫الأذان‬‎ to send you notifications? | Don’t allow
+SHOT s0-main.png
+GEAR None
+TEXTS[settings]: Allow ‎‫الأذان‬‎ to access this device’s location? | Approximate | Don’t allow | Only this time | Precise | While using the app
+SHOT s1-settings.png
+SHOT s2-settings-down.png
+FOCUS down1 '' '' bounds="[432,98][1488,927]"
+SHOT s3-settings-down2.png
+FOCUS down2 '' '' bounds="[432,98][1488,927]"
+SHOT s4-settings-up.png
+FOCUS up1 '' '' bounds="[432,98][1488,927]"
+CHECKBTN None
+TEXTS[q0]: Allow ‎‫الأذان‬‎ to access this device’s location? | Approximate | Don’t allow | Only this time | Precise | While using the app
+SHOT t1-quran.png
+SHEIKH None
+TEXTS[q1]: Allow ‎‫الأذان‬‎ to access this device’s location? | Approximate | Don’t allow | Only this time | Precise | While using the app
+SHOT t2-pack.png
+PACK None
+TEXTS[q2]: Allow ‎‫الأذان‬‎ to access this device’s location? | Approximate | Don’t allow | Only this time | Precise | While using the app
+SHOT t3-rows.png
+TEXTS[m0]: Allow ‎‫الأذان‬‎ to access this device’s location? | Approximate | Don’t allow | Only this time | Precise | While using the app
+SHOT t4-mushaf.png
+FOCUS mushaf '' '' bounds="[432,98][1488,927]"
+PLAYBTN None
+TEXTS[m1]: Allow ‎‫الأذان‬‎ to access this device’s location? | Approximate | Don’t allow | Only this time | Precise | While using the app
+SHOT t5-playing.png
+TEXTS[up]: Allow ‎‫الأذان‬‎ to access this device’s location? | Approximate | Don’t allow | Only this time | Precise | While using the app
+SHOT t6-up-surah.png
+SURELIST False
+FOCUS surahlist '' '' bounds="[432,98][1488,927]"
+TEXTS[left]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
+SHOT t7-left-juz.png
+JUZLIST False
+FOCUS juzlist '' '' bounds="[156,41][919,189]"
+SHOT t8-focus-play.png
+FOCUS play 'Phone' 'Phone' bounds="[771,921][870,1026]"
+SHOT t9-focus-next.png
+FOCUS next 'Messages' 'Messages' bounds="[940,921][1039,1026]"
+TEXTS[t0]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
+SHOT t10-text.png
+TEXTS[t1]: Camera | Chrome | Gmail | Google Lens | Google app | Home | Messages | Mon, Dec 7 | Phone | Search | Voice search | الأذان
+SHOT t11-text-play.png
+DONE
