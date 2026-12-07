@@ -1,0 +1,72 @@
+LOCALE ar-EG
+READTILE (1192, 874, 1567, 929)
+OPEN-TRY0 None
+OPEN-TRY1 (1192, 874, 1567, 929)
+OPEN-TRY2 (1192, 874, 1567, 929)
+OPEN-TRY3 (1192, 874, 1567, 929)
+MUSHAF-OK False
+STEP1-TEXTS  ✎  | &#127891; | &#127897; عبد الناصر حرك (مصر) | &#127911; | &#128214; | &#128266; عالي | اسمع المصحف | اقرأ المصحف | الشروق | الظهر | العشاء | العصر | الفجر | المغرب | تعلم المصحف | ٠٢:٣٧ م | ٠٤:٥٥ م | ٠٥:٠٦ ص | ٠٦:١٨ م | ٠٦:٣٩ ص | ١١:٤٧ ص | ⚙ ●
+STEP1-FOCUS None
+SHOT after-1-start.png
+KEY 2-ok-page        focus=('&#127897; عبد الناصر حرك (مص', (331, 125, 643, 172)) win=com.gipril.adhan/com.gipril.adhan.MainActivity -> expect surah list
+   T  ✎  | &#127891; | &#127897; عبد الناصر حرك (مصر) | &#127911; | &#128214; | &#128266; عالي | اسمع المصحف | اقرأ المصحف | الشروق | الظهر | العشاء | العصر | الفجر | المغرب | تعلم المصحف | ٠٢:٣٧ م | ٠٤:٥٥ م | ٠٥:٠٦ ص | ٠٦:١٨ م | ٠٦:٣٩ ص | ١١:٤٧ ص | ⚙ ●
+SHOT after-2-ok-page.png
+PASS2-ok-opens-surahlist False
+BACK1-FOCUS None T Chrome | Gmail | الأذان | الاثنين، ٧ ديسمبر | الرسائل | الشاشة الرئيسية | الكاميرا | الهاتف | بحث | بحث صوتي | ‏تطبيق Google | ‏عدسة Google
+KEY 3-left-juz       focus=('', (156, 41, 919, 189)) win=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity -> expect juz label focus
+   T Chrome | Gmail | الأذان | الاثنين، ٧ ديسمبر | الرسائل | الشاشة الرئيسية | الكاميرا | الهاتف | بحث | بحث صوتي | ‏تطبيق Google | ‏عدسة Google
+SHOT after-3-left-juz.png
+PASS3-left-focuses-juz False bounds=(156, 41, 919, 189)
+KEY 4-ok-juz         focus=('', (156, 41, 919, 189)) win=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity -> expect juz list
+   T Chrome | Gmail | الأذان | الاثنين، ٧ ديسمبر | الرسائل | الشاشة الرئيسية | الكاميرا | الهاتف | بحث | بحث صوتي | ‏تطبيق Google | ‏عدسة Google
+SHOT after-4-ok-juz.png
+PASS3b-ok-opens-juzlist False
+BACK2-FOCUS ('', (156, 41, 919, 189))
+KEY 5-down-bar       focus=('', (156, 41, 919, 189)) win=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity -> expect bar button focus
+   T Chrome | Gmail | الأذان | الاثنين، ٧ ديسمبر | الرسائل | الشاشة الرئيسية | الكاميرا | الهاتف | بحث | بحث صوتي | ‏تطبيق Google | ‏عدسة Google
+SHOT after-5-down-bar.png
+PASS4-down-enters-bar False
+KEY 6-bar-left1      focus=('', (156, 41, 919, 189)) win=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity -> 
+   T Chrome | Gmail | الأذان | الاثنين، ٧ ديسمبر | الرسائل | الشاشة الرئيسية | الكاميرا | الهاتف | بحث | بحث صوتي | ‏تطبيق Google | ‏عدسة Google
+SHOT after-6-bar-left1.png
+KEY 6-bar-left2      focus=('', (156, 41, 919, 189)) win=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity -> 
+   T Chrome | Gmail | الأذان | الاثنين، ٧ ديسمبر | الرسائل | الشاشة الرئيسية | الكاميرا | الهاتف | بحث | بحث صوتي | ‏تطبيق Google | ‏عدسة Google
+SHOT after-6-bar-left2.png
+KEY 6-bar-left3      focus=('', (156, 41, 919, 189)) win=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity -> 
+   T Chrome | Gmail | الأذان | الاثنين، ٧ ديسمبر | الرسائل | الشاشة الرئيسية | الكاميرا | الهاتف | بحث | بحث صوتي | ‏تطبيق Google | ‏عدسة Google
+SHOT after-6-bar-left3.png
+KEY 6-bar-left4      focus=('', (156, 41, 919, 189)) win=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity -> 
+   T Chrome | Gmail | الأذان | الاثنين، ٧ ديسمبر | الرسائل | الشاشة الرئيسية | الكاميرا | الهاتف | بحث | بحث صوتي | ‏تطبيق Google | ‏عدسة Google
+SHOT after-6-bar-left4.png
+KEY 6-bar-left5      focus=('', (156, 41, 919, 189)) win=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity -> 
+   T Chrome | Gmail | الأذان | الاثنين، ٧ ديسمبر | الرسائل | الشاشة الرئيسية | الكاميرا | الهاتف | بحث | بحث صوتي | ‏تطبيق Google | ‏عدسة Google
+SHOT after-6-bar-left5.png
+KEY 6-bar-left6      focus=('', (156, 41, 919, 189)) win=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity -> 
+   T Chrome | Gmail | الأذان | الاثنين، ٧ ديسمبر | الرسائل | الشاشة الرئيسية | الكاميرا | الهاتف | بحث | بحث صوتي | ‏تطبيق Google | ‏عدسة Google
+SHOT after-6-bar-left6.png
+BAR-SEQ-LEFT [('', (156, 41, 919, 189)), ('', (156, 41, 919, 189)), ('', (156, 41, 919, 189)), ('', (156, 41, 919, 189)), ('', (156, 41, 919, 189)), ('', (156, 41, 919, 189))]
+KEY 7-bar-right1     focus=('', (156, 41, 919, 189)) win=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity -> 
+   T Chrome | Gmail | الأذان | الاثنين، ٧ ديسمبر | الرسائل | الشاشة الرئيسية | الكاميرا | الهاتف | بحث | بحث صوتي | ‏تطبيق Google | ‏عدسة Google
+SHOT after-7-bar-right1.png
+KEY 7-bar-right2     focus=('', (156, 41, 919, 189)) win=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity -> 
+   T Chrome | Gmail | الأذان | الاثنين، ٧ ديسمبر | الرسائل | الشاشة الرئيسية | الكاميرا | الهاتف | بحث | بحث صوتي | ‏تطبيق Google | ‏عدسة Google
+SHOT after-7-bar-right2.png
+BAR-SEQ-RIGHT [('', (156, 41, 919, 189)), ('', (156, 41, 919, 189)), ('', (156, 41, 919, 189)), ('', (156, 41, 919, 189)), ('', (156, 41, 919, 189)), ('', (156, 41, 919, 189)), ('', (156, 41, 919, 189)), ('', (156, 41, 919, 189))]
+KEY 8-ok-Aplus       focus=('', (156, 41, 919, 189)) win=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity -> expect zoom in
+   T Chrome | Gmail | الأذان | الاثنين، ٧ ديسمبر | الرسائل | الشاشة الرئيسية | الكاميرا | الهاتف | بحث | بحث صوتي | ‏تطبيق Google | ‏عدسة Google
+SHOT after-8-ok-Aplus.png
+ZOOM-IN-TEXTS Chrome | Gmail | الأذان | الاثنين، ٧ ديسمبر | الرسائل | الشاشة الرئيسية | الكاميرا | الهاتف | بحث | بحث صوتي | ‏تطبيق Google | ‏عدسة Google
+SHOT after-8b-after-zoom-in.png
+KEY 9-left-Aminus    focus=('', (156, 41, 919, 189)) win=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity -> 
+   T Chrome | Gmail | الأذان | الاثنين، ٧ ديسمبر | الرسائل | الشاشة الرئيسية | الكاميرا | الهاتف | بحث | بحث صوتي | ‏تطبيق Google | ‏عدسة Google
+SHOT after-9-left-Aminus.png
+PASS5-left-from-Aplus ('', (156, 41, 919, 189))
+KEY 10-ok-Aminus     focus=('', (156, 41, 919, 189)) win=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity -> expect zoom out
+   T Chrome | Gmail | الأذان | الاثنين، ٧ ديسمبر | الرسائل | الشاشة الرئيسية | الكاميرا | الهاتف | بحث | بحث صوتي | ‏تطبيق Google | ‏عدسة Google
+SHOT after-10-ok-Aminus.png
+SHOT after-10b-after-zoom-out.png
+KEY 11-up-from-bar   focus=('', (156, 41, 919, 189)) win=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity -> expect back on page
+   T Chrome | Gmail | الأذان | الاثنين، ٧ ديسمبر | الرسائل | الشاشة الرئيسية | الكاميرا | الهاتف | بحث | بحث صوتي | ‏تطبيق Google | ‏عدسة Google
+SHOT after-11-up-from-bar.png
+PASS4b-up-returns-to-page ('', (156, 41, 919, 189))
+DONE
