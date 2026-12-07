@@ -109,18 +109,13 @@ jobs:
                   subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
               print("SHOT " + n)
           def texts(x):
-              return " | ".join(sorted({(t or d) for (t, d, b) in nodes(x) if (t or d)}))[:1200]
+              return " | ".join(sorted({(t or d) for (t, d, b) in nodes(x) if (t or d)}))[:900]
           def audio(tag):
               print("--- AUDIO " + tag)
-              lines = [l for l in sh("dumpsys", "audio").splitlines() if "MediaPlayer" in l or "state:started" in l]
-              print("\n".join(lines[-6:]))
-              print("--- MEDIA SESSION " + tag)
-              ms = [l.strip() for l in sh("dumpsys", "media_session").splitlines() if "state=PlaybackState" in l or "metadata" in l.lower() or "description=" in l]
-              print("\n".join(ms[-6:]))
-              print("--- SERVICE " + tag)
-              sv = [l.strip() for l in sh("dumpsys", "activity", "services", P).splitlines() if "AyahAudio" in l or "isForeground" in l]
-              print("\n".join(sv[:6]))
+              lines = [l for l in sh("dumpsys", "audio").splitlines() if "state:started" in l]
+              print("\n".join(lines[-4:]))
 
+          # ---- page mode (SVG): the highlight is a rectangle on the page itself
           sh("am", "force-stop", P)
           sh("am", "start", "-n", P + "/com.gipril.adhan.MushafActivity")
           time.sleep(32)
@@ -128,26 +123,31 @@ jobs:
           b = find(x, "تشغيل")
           print("PLAYBTN", b)
           if b: tap(b)
-          time.sleep(9)
+          time.sleep(10)
           x = dump(); print("TEXTS[play1]: " + texts(x)); shot("a2-play1.png")
           audio("after-start")
+          time.sleep(12)
+          x = dump(); print("TEXTS[play2]: " + texts(x)); shot("a3-play2.png")
+          time.sleep(12)
+          x = dump(); print("TEXTS[play3]: " + texts(x)); shot("a4-play3.png")
+          # tap a verse on the page: playback should jump there
+          sh("input", "tap", "400", "700")
+          time.sleep(9)
+          x = dump(); print("TEXTS[tapverse]: " + texts(x)); shot("a5-tapverse.png")
+          print("NOTIF: " + " || ".join([l.strip() for l in sh("dumpsys", "notification", "--noredact").splitlines() if "android.title" in l or "android.text" in l][:4]))
+
+          # ---- text mode: the verse line itself is coloured
+          sh("am", "force-stop", P)
+          sh("am", "start", "-n", P + "/com.gipril.adhan.MushafActivity", "--ez", "text", "true")
+          time.sleep(115)
+          x = dump(); print("TEXTS[textmode]: " + texts(x)); shot("a6-text0.png")
+          b = find(x, "تشغيل")
+          print("PLAYBTN2", b)
+          if b: tap(b)
           time.sleep(10)
-          shot("a3-play2.png")
-          print("NOTIF: " + " || ".join([l.strip() for l in sh("dumpsys", "notification", "--noredact").splitlines() if "سورة" in l or "آية" in l][:4]))
-          x = dump()
-          r = find(x, "كرر الآية")
-          print("REPEATBTN", r)
-          if r: tap(r)
+          x = dump(); print("TEXTS[text1]: " + texts(x)); shot("a7-text1.png")
           time.sleep(11)
-          shot("a4-repeat.png")
-          x = dump()
-          m = find(x, "صفحة المصحف")
-          print("MODEBTN", m)
-          if m: tap(m)
-          time.sleep(20)
-          x = dump(); print("TEXTS[textmode]: " + texts(x)[:400]); shot("a5-text.png")
-          time.sleep(10)
-          shot("a6-text2.png")
+          x = dump(); print("TEXTS[text2]: " + texts(x)); shot("a8-text2.png")
           audio("textmode")
           print("DONE")
           PY
