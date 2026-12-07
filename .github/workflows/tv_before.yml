@@ -92,13 +92,16 @@ jobs:
           def sh(*a):
               return subprocess.run(["adb"] + list(a), capture_output=True, text=True).stdout
           def dump():
-              for _ in range(3):
+              x = ""
+              for _ in range(5):
+                  sh("shell", "rm", "-f", "/sdcard/u.xml")
                   sh("shell", "uiautomator", "dump", "/sdcard/u.xml")
                   x = sh("shell", "cat", "/sdcard/u.xml")
-                  if "<hierarchy" in x:
+                  if "<hierarchy" in x and 'package="com.gipril.adhan"' in x:
                       return x
-                  time.sleep(1)
-              return ""
+                  time.sleep(2)
+              print("DUMP-NOT-APP: " + x[:200].replace("\n", " "))
+              return x
           def nodes(x):
               out = []
               for tag in re.findall(r"<node[^>]*>", x):
@@ -215,7 +218,7 @@ jobs:
           # ================= text mode
           sh("shell", "am", "force-stop", P)
           sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.MushafActivity", "--ez", "text", "true")
-          time.sleep(100)
+          time.sleep(70)
           x = dump(); print("TEXTS[t0]: " + texts(x)); shot("t10-text.png")
           b = find(x, "\u062a\u0634\u063a\u064a\u0644")
           if b: tap(b)
@@ -233,6 +236,9 @@ jobs:
             set +e
             mkdir -p shots
             adb install -r android/app/build/outputs/apk/tv/release/app-tv-release.apk || true
+            adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION || true
             adb shell wm size 1920x1080 || true
             adb shell wm density 240 || true
             adb shell settings put system font_scale 1.0 || true
