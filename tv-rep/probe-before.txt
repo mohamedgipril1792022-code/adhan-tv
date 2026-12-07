@@ -1,0 +1,38 @@
+LOCALE ar-EG
+READTILE None
+BAR أثناء استخدام التطبيق | تقريبي | دقيق | عدم السماح | هذه المرّة فقط | ‏هل تريد السماح لتطبيق الأذان بالوصول إلى الموقع الجغرافي لهذا الجهاز؟
+REPBTN None desc=?
+PLAYBTN None
+CHIP0 ?
+SHOT before-v1-before-play.png
+TAPPED-PLAY
+ADV 00 ?
+ADV 01 ?
+ADV 02 ?
+ADV 03 ?
+ADV 04 ?
+ADV 05 ?
+ADV 06 ?
+ADV 07 ?
+SHOT before-v2-after-advance.png
+CHIP-AFTER-ADVANCE ?
+REP-ON-DESC ?
+REP-ON-CHIP ?
+SHOT before-v3-repeat-on.png
+REPON 00 ?
+REPON 01 ?
+REPON 02 ?
+REPON 03 ?
+REPON 04 ?
+REP-ON-SEQ ['?', '?', '?', '?', '?']
+REP-OFF-DESC ?
+REP-OFF-CHIP ?
+SHOT before-v4-repeat-off.png
+REPOFF 00 ?
+REPOFF 01 ?
+REPOFF 02 ?
+REPOFF 03 ?
+REPOFF 04 ?
+REP-OFF-SEQ ['?', '?', '?', '?', '?']
+SHOT before-v5-final.png
+DONE
