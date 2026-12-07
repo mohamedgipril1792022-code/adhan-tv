@@ -159,14 +159,14 @@ jobs:
             adb logcat -c
             python3 ui.py > probe.txt 2>&1 || true
             cat probe.txt
-            adb logcat -d > log.txt
+            adb logcat -d > log.txt; adb logcat -d -s adhan-fit > fit.txt; cat fit.txt
             adb logcat -b crash -d > crash.txt || true
             cat crash.txt || true
       - name: Save results on the branch (no release)
         run: |
           mkdir -p results
           cp -r shots results/ || true
-          cp probe.txt log.txt crash.txt results/ || true
+          cp probe.txt log.txt crash.txt fit.txt results/ || true
           git config user.name "ci"; git config user.email "ci@example.invalid"
           git fetch origin emu-verify-latest
           git checkout -f -B res-tmp origin/emu-verify-latest
