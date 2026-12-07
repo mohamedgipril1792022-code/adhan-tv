@@ -1,0 +1,173 @@
+name: Learn picker shots
+# rerun for the bigger ayah font (payload_new4)
+
+on:
+  push:
+    branches: [preview]
+    paths: [".github/workflows/emushots2.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: emushots2
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Download the preview APK
+        run: |
+          curl -sL -o tv.apk "https://github.com/${{ github.repository }}/releases/download/preview/adhan-tv.apk?x=$(date +%s)"
+          ls -l tv.apk
+          sha256sum tv.apk
+          curl -sL -o phone.apk "https://github.com/${{ github.repository }}/releases/download/preview/adhan-phone.apk?x=$(date +%s)"
+          ls -l phone.apk
+          sha256sum phone.apk
+      - name: Write the probe helper
+        run: |
+          cat > ui.py <<'PY'
+          import subprocess, re, sys, time
+          MODE = sys.argv[1] if len(sys.argv) > 1 else "tv"
+          def sh(*a):
+              return subprocess.run(["adb", "shell"] + list(a), capture_output=True, text=True).stdout
+          def dump():
+              sh("uiautomator", "dump", "/sdcard/u.xml")
+              return sh("cat", "/sdcard/u.xml")
+          def nodes(x):
+              out = []
+              for m in re.finditer(r'<node[^>]*>', x):
+                  tag = m.group(0)
+                  t = (re.search(r'text="([^"]*)"', tag) or [None, ""])[1]
+                  d = (re.search(r'content-desc="([^"]*)"', tag) or [None, ""])[1]
+                  c = (re.search(r'class="([^"]*)"', tag) or [None, ""])[1]
+                  b = re.search(r'bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"', tag)
+                  if not b:
+                      continue
+                  out.append((t, d, c, tuple(map(int, b.groups()))))
+              return out
+          def show(x, label):
+              vals = sorted({(t or d) for (t, d, c, b) in nodes(x) if (t or d)})
+              print("TEXTS[" + label + "]: " + " | ".join(vals)[:4000])
+          def tap(b):
+              x1, y1, x2, y2 = b
+              sh("input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+          def tapmatch(x, needle):
+              for (t, d, c, b) in nodes(x):
+                  if needle in (t or "") or needle in (d or ""):
+                      tap(b)
+                      print("TAP " + needle + " " + str(b))
+                      return True
+              return False
+          def shot(name):
+              with open(name, "wb") as f:
+                  subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
+              print("SHOT " + name)
+          PKG = "com.gipril.adhan.phone" if MODE == "phone" else "com.gipril.adhan"
+          def open_learn(surah="2", ayah="1"):
+              print(sh("am", "start", "-n", PKG + "/com.gipril.adhan.LearnActivity", "--ei", "surah", surah, "--ei", "ayah", ayah))
+          open_learn()
+          time.sleep(20)
+          x = dump(); show(x, "learn")
+          print(sh("dumpsys", "window", "windows")[:0])
+          print("FOCUS " + " | ".join(l for l in sh("dumpsys", "window", "windows").splitlines() if "mCurrentFocus" in l))
+          shot("s1-learn-" + MODE + ".png")
+          if tapmatch(x, "شبكة الآيات"):
+              time.sleep(3)
+              x = dump(); show(x, "panel-list")
+              shot("s2-panel-list-" + MODE + ".png")
+              if tapmatch(x, "أرقام"):
+                  time.sleep(3)
+                  x = dump(); show(x, "panel-grid")
+                  shot("s3-panel-grid-" + MODE + ".png")
+              else:
+                  print("NO-GRID-TAB")
+              sh("input", "keyevent", "4")
+              time.sleep(2)
+          else:
+              print("NO-GRID-BUTTON")
+          x = dump(); show(x, "learn2")
+          for (t, d, c, b) in nodes(x):
+              if "EditText" in c:
+                  tap(b)
+                  time.sleep(1)
+                  sh("input", "text", "100")
+                  time.sleep(1)
+                  sh("input", "keyevent", "66")
+                  time.sleep(6)
+                  print("JUMP-100")
+                  break
+          shot("s4-jump100-" + MODE + ".png")
+          sh("am", "force-stop", PKG)
+          time.sleep(2)
+          open_learn()
+          time.sleep(12)
+          x = dump(); show(x, "resume")
+          shot("s5-resume-" + MODE + ".png")
+          print("DONE-" + MODE)
+          PY
+          python3 -c "import ast;ast.parse(open('ui.py').read())" && echo py-ok
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          script: |
+            adb install -r tv.apk
+            adb root
+            sleep 3
+            adb shell setprop debug.shashti.tv 1
+            adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION || true
+            adb shell wm size 1920x1080
+            adb shell wm density 240
+            adb logcat -c
+            python3 ui.py tv > probe-tv.txt 2>&1 || true
+            cat probe-tv.txt
+            adb shell am force-stop com.gipril.adhan
+            adb uninstall com.gipril.adhan || true
+            adb shell setprop debug.shashti.tv 0
+            adb shell wm size 1080x1920
+            adb shell wm density 420
+            adb install -r phone.apk
+            adb root
+            sleep 2
+            adb shell pm list packages | grep -i adhan || true
+            adb shell pm grant com.gipril.adhan.phone android.permission.POST_NOTIFICATIONS || true
+            adb shell pm grant com.gipril.adhan.phone android.permission.ACCESS_FINE_LOCATION || true
+            sleep 2
+            python3 ui.py phone > probe-phone.txt 2>&1 || true
+            cat probe-phone.txt
+            adb logcat -b crash -d > crash-phone.txt || true
+            cat crash-phone.txt || true
+            adb shell dumpsys activity activities | grep -i adhan | head -6 >> probe-phone.txt || true
+            adb logcat -d > log-learn.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: shots4
+          name: adhan learn picker shots 4
+          make_latest: false
+          prerelease: true
+          files: |
+            probe-tv.txt
+            probe-phone.txt
+            log-learn.txt
+            crash-phone.txt
+            s1-learn-tv.png
+            s2-panel-list-tv.png
+            s3-panel-grid-tv.png
+            s4-jump100-tv.png
+            s5-resume-tv.png
+            s1-learn-phone.png
+            s2-panel-list-phone.png
+            s3-panel-grid-phone.png
+            s4-jump100-phone.png
+            s5-resume-phone.png
