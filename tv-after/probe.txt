@@ -1,15 +1,17 @@
 DISPLAY init=320x640 160dpi mMinSizeOfResizeableTaskDp=220 base=1920x1080 240dpi cur=1920x1080 app=1920x1080 rng=1080x1056-1920x1896
 TEXTS[main]: بعدين | حمّل وثبّت | فيه نسخة جديدة | فيه نسخة جديدة رقم 205. التنزيل مش هيبدأ غير لما تدوس.
 SHOT s0-main.png
-GEAR None
-TEXTS[settings]: بعدين | حمّل وثبّت | فيه نسخة جديدة | فيه نسخة جديدة رقم 205. التنزيل مش هيبدأ غير لما تدوس.
+BANNER (981, 529, 1162, 641)
+SHOT s0b-after-banner.png
+GEAR (1522, 115, 1589, 182)
+TEXTS[settings]: &#128214; المصحف في الرئيسية | + | A+ | A− | أذونات التطبيق | الإعدادات | الظهور فوق التطبيقات | القاهرة | المدينة | تحديد تلقائي | حجم الخط | حجم الخط  100% | عدم تقييد البطارية | قبل الأذان بـ10 دقايق | مقاس الشاشة | مقاس الشاشة  90% | › | − | ✓ | ✗
 SHOT s1-settings.png
 SHOT s2-settings-down.png
-FOCUS down1 'بعدين' '' bounds="[981,529][1162,641]"
+FOCUS down1 '' '' bounds="[331,151][1589,237]"
 SHOT s3-settings-down2.png
-FOCUS down2 'بعدين' '' bounds="[981,529][1162,641]"
+FOCUS down2 '' '' bounds="[331,245][1589,331]"
 SHOT s4-settings-up.png
-FOCUS up1 'بعدين' '' bounds="[981,529][1162,641]"
+FOCUS up1 '' '' bounds="[331,151][1589,237]"
 CHECKBTN None
 DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
 DUMP-NOT-APP: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.google.android.apps.nexuslauncher
