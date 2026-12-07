@@ -167,6 +167,37 @@ jobs:
           x = dump(); print("TEXTS[repeat]: " + texts(x)); shot("a9-repeat.png")
           time.sleep(10)
           x = dump(); print("TEXTS[repeat2]: " + texts(x)); shot("a9b-repeat.png")
+
+          # ---- «عرض» button in the listen tab: opens the mushaf page on that surah/ayah
+          sh("am", "force-stop", P)
+          sh("am", "start", "-n", P + "/com.gipril.adhan.QuranActivity")
+          time.sleep(14)
+          x = dump(); print("TEXTS[q0]: " + texts(x)); shot("b1-quran.png")
+          b = find(x, "\u0627\u0644\u0645\u0646\u0634\u0627\u0648\u064a")
+          print("SHEIKHBTN", b)
+          if b: tap(b)
+          time.sleep(5)
+          x = dump(); print("TEXTS[q1]: " + texts(x)); shot("b2-pack.png")
+          b = find(x, "\u0645\u0631\u062a\u0644")
+          print("PACKBTN", b)
+          if b: tap(b)
+          time.sleep(6)
+          x = dump(); print("TEXTS[q2]: " + texts(x)); shot("b3-rows.png")
+          b = find(x, "\u0639\u0631\u0636 \u0635\u0641\u062d\u0629")
+          if not b:
+              sh("input", "swipe", "540", "1500", "540", "700", "300")
+              time.sleep(3)
+              x = dump(); print("TEXTS[q2b]: " + texts(x)); shot("b3b-rows.png")
+              b = find(x, "\u0639\u0631\u0636 \u0635\u0641\u062d\u0629")
+          print("VIEWBTN", b)
+          if b: tap(b)
+          time.sleep(14)
+          x = dump(); print("TEXTS[view]: " + texts(x)); shot("b4-page.png")
+          # deep link straight to one ayah
+          sh("am", "force-stop", P)
+          sh("am", "start", "-n", P + "/com.gipril.adhan.MushafActivity", "--ei", "surah", "1", "--ei", "ayah", "5")
+          time.sleep(26)
+          x = dump(); print("TEXTS[deep]: " + texts(x)); shot("b5-deeplink.png")
           print("DONE")
           PY
           python3 -c "import ast;ast.parse(open('ui.py').read())" && echo py-ok
