@@ -1,0 +1,52 @@
+TEXTS[page1]: سورة الفاتحة · آية ١ · محمد صديق المنشاوي | ↺ | ⏭ | ⏮ | ▶
+SHOT a1-page.png
+PLAYBTN (413, 1800, 533, 1905)
+TEXTS[play1]: البقرة | الجزء الأول | الفاتحة | سورة البقرة | سورة الفاتحة | سورة الفاتحة · آية ٢ · محمد صديق المنشاوي | ١ | ٢ | ↺ | ⏭ | ⏮ | ⏸
+SHOT a2-play1.png
+--- AUDIO after-start
+12-07 16:12:22:837 new player piid:111 uid/pid:10157/766 type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null session:0
+12-07 16:12:57:649 new player piid:119 uid/pid:10174/3258 type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null session:0
+12-07 16:12:58:858 player piid:119 state:started DeviceId:0
+12-07 16:12:58:867 new player piid:127 uid/pid:10174/3258 type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null session:0
+12-07 16:13:04:038 player piid:127 state:started DeviceId:0
+12-07 16:13:04:039 new player piid:135 uid/pid:10174/3258 type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null session:0
+--- MEDIA SESSION after-start
+state=PlaybackState {state=0, position=0, buffered position=0, speed=1.0, updated=37193, actions=8192, custom actions=[], active item id=-1, error=null}
+metadata: null
+state=PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=38787, actions=2409991, custom actions=[Action:mName='Rewind 10 seconds, mIcon=2131234345, mExtras=null, Action:mName='Fast forward 30 second, mIcon=2131234125, mExtras=null, Action:mName='Skip to next episode, mIcon=2131234405, mExtras=null], active item id=-1, error=null}
+metadata: size=0, description=null, null, null
+state=PlaybackState {state=7, position=0, buffered position=0, speed=1.0, updated=41729, actions=11828, custom actions=[], active item id=-1, error=Please sign in to YouTube Music.}
+metadata: null
+--- SERVICE after-start
+* ServiceRecord{dc747aa u0 com.gipril.adhan.phone/com.gipril.adhan.AyahAudio}
+intent={act=start cmp=com.gipril.adhan.phone/com.gipril.adhan.AyahAudio}
+infoAllowStartForeground=[callingPackage: com.gipril.adhan.phone; callingUid: 10174; uidState: TOP ; intent: Intent { act=start cmp=com.gipril.adhan.phone/com.gipril.adhan.AyahAudio (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
+isForeground=true foregroundId=80 foregroundNoti=Notification(channel=ayahplay shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x62 color=0x00000000 category=transport actions=4 vis=PRIVATE)
+SHOT a3-play2.png
+NOTIF: [0] "الآية السابقة" -> PendingIntent{8fb73b: PendingIntentRecord{618ef5a com.gipril.adhan.phone startService (allowlist: 5fe7281:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}} || [2] "الآية التالية" -> PendingIntent{c5dbbb1: PendingIntentRecord{f066668 com.gipril.adhan.phone startService (allowlist: 5fe7281:+30s0ms/0/NOTIFICATION_SERVICE/NotificationManagerService)}} || android.title=String (سورة الفاتحة) || android.text=String (محمد صديق المنشاوي · مرتل (حفص) · آية 2)
+REPEATBTN (680, 1800, 800, 1905)
+SHOT a4-repeat.png
+MODEBTN None
+TEXTS[textmode]: البقرة | الجزء الأول | الفاتحة | سورة البقرة | سورة الفاتحة | سورة الفاتحة · آية ٢ · محمد صديق المنشاوي | ١ | ٢ | ↺ | ⏭ | ⏮ | ⏸
+SHOT a5-text.png
+SHOT a6-text2.png
+--- AUDIO textmode
+12-07 16:12:58:858 player piid:119 state:started DeviceId:0
+12-07 16:12:58:867 new player piid:127 uid/pid:10174/3258 type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null session:0
+12-07 16:13:04:038 player piid:127 state:started DeviceId:0
+12-07 16:13:04:039 new player piid:135 uid/pid:10174/3258 type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null session:0
+12-07 16:13:24:263 new player piid:143 uid/pid:10157/766 type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null session:0
+12-07 16:13:24:890 player piid:143 state:started DeviceId:0
+--- MEDIA SESSION textmode
+state=PlaybackState {state=0, position=0, buffered position=0, speed=1.0, updated=37193, actions=8192, custom actions=[], active item id=-1, error=null}
+metadata: null
+state=PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=38787, actions=2409991, custom actions=[Action:mName='Rewind 10 seconds, mIcon=2131234345, mExtras=null, Action:mName='Fast forward 30 second, mIcon=2131234125, mExtras=null, Action:mName='Skip to next episode, mIcon=2131234405, mExtras=null], active item id=-1, error=null}
+metadata: size=0, description=null, null, null
+state=PlaybackState {state=7, position=0, buffered position=0, speed=1.0, updated=41729, actions=11828, custom actions=[], active item id=-1, error=Please sign in to YouTube Music.}
+metadata: null
+--- SERVICE textmode
+* ServiceRecord{dc747aa u0 com.gipril.adhan.phone/com.gipril.adhan.AyahAudio}
+intent={act=start cmp=com.gipril.adhan.phone/com.gipril.adhan.AyahAudio}
+infoAllowStartForeground=[callingPackage: com.gipril.adhan.phone; callingUid: 10174; uidState: TOP ; intent: Intent { act=start cmp=com.gipril.adhan.phone/com.gipril.adhan.AyahAudio (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
+isForeground=true foregroundId=80 foregroundNoti=Notification(channel=ayahplay shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x62 color=0x00000000 category=transport actions=4 vis=PRIVATE)
+DONE
