@@ -1,4 +1,4 @@
-name: adhan tv check
+name: adhan tv after
 
 on:
   push:
@@ -16,13 +16,199 @@ concurrency:
 jobs:
   tv:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
-      - name: Shipped TV APK (205)
+      - name: Sources (main payload) + TV fix patch
         run: |
-          curl -sL "https://github.com/${{ github.repository }}/releases/download/latest/adhan-tv.apk?x=$RANDOM" -o tv205.apk
-          ls -l tv205.apk
+          curl -sL "https://raw.githubusercontent.com/${{ github.repository }}/main/payload.b64?x=$RANDOM" -o payload.b64
+          ls -l payload.b64
+          base64 -d payload.b64 | tar xz
+          echo 'LS0tIGEvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL011c2hhZkFjdGl2aXR5LmphdmEKKysrIGIvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL011c2hhZkFjdGl2aXR5LmphdmEKQEAgLTEyNywxMyArMTI3LDEzIEBACiAgICAgICAgIGZvciAoQnV0dG9uIHogOiBuZXcgQnV0dG9uW117emluLCB6b3V0fSkgewogICAgICAgICAgICAgei5zZXRUZXh0U2l6ZSh0djAgPyAxNSA6IDIwKTsgei5zZXRBbHBoYSh0djAgPyAwLjVmIDogMC45Zik7CiAgICAgICAgICAgICB6LnNldEJhY2tncm91bmQoVWkuZm9jdXNCZyh0aGlzLCBDb2xvci5wYXJzZUNvbG9yKCIjOGE2ZDNiIiksIChpbnQpICgodHYwID8gMjAgOiAyOCkgKiBkbikpKTsKLSAgICAgICAgICAgIExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMgbHAgPSBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygoaW50KSAoKHR2MCA/IDQwIDogNTYpICogZG4pLCAoaW50KSAoKHR2MCA/IDQwIDogNTYpICogZG4pKTsKKyAgICAgICAgICAgIExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMgbHAgPSBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygoaW50KSAoKHR2MCA/IDQ4IDogNTYpICogZG4pLCAoaW50KSAoKHR2MCA/IDQ4IDogNTYpICogZG4pKTsKICAgICAgICAgICAgIGlmICh0djApIGxwLmxlZnRNYXJnaW4gPSAoaW50KSAoNiAqIGRuKTsgZWxzZSBscC50b3BNYXJnaW4gPSAoaW50KSAoOCAqIGRuKTsKICAgICAgICAgICAgIHpiLmFkZFZpZXcoeiwgbHApOwogICAgICAgICB9CiAgICAgICAgIGFuZHJvaWQud2lkZ2V0LkZyYW1lTGF5b3V0LkxheW91dFBhcmFtcyB6bCA9IG5ldyBhbmRyb2lkLndpZGdldC5GcmFtZUxheW91dC5MYXlvdXRQYXJhbXMoLTIsIC0yLCBHcmF2aXR5LkJPVFRPTSB8IEdyYXZpdHkuTEVGVCk7CiAgICAgICAgIHpsLmxlZnRNYXJnaW4gPSAoaW50KSAoMTAgKiBkbik7IHpsLmJvdHRvbU1hcmdpbiA9IChpbnQpICgxMCAqIGRuKTsKLSAgICAgICAgcm9vdC5hZGRWaWV3KHpiLCB6bCk7CisgICAgICAgIGlmICghdHYwKSByb290LmFkZFZpZXcoemIsIHpsKTsKICAgICAgICAgaHVkID0gbmV3IGFuZHJvaWQud2lkZ2V0LlRleHRWaWV3KHRoaXMpOwogICAgICAgICBodWQuc2V0VGV4dFNpemUodHYwID8gMTYgOiAxOCk7IGh1ZC5zZXRUZXh0Q29sb3IoQ29sb3IuV0hJVEUpOyBodWQuc2V0R3Jhdml0eShHcmF2aXR5LkNFTlRFUik7CiAgICAgICAgIGh1ZC5zZXRCYWNrZ3JvdW5kKFVpLmZvY3VzQmcodGhpcywgQ29sb3IucGFyc2VDb2xvcigiIzE0NTc0YSIpLCAoaW50KSAoMTAgKiBkbikpKTsKQEAgLTE0OCwxNCArMTQ4LDE1IEBACiAgICAgICAgIGFuZHJvaWQud2lkZ2V0LkZyYW1lTGF5b3V0LkxheW91dFBhcmFtcyBwbCA9IG5ldyBhbmRyb2lkLndpZGdldC5GcmFtZUxheW91dC5MYXlvdXRQYXJhbXModHYwID8gLTIgOiAoaW50KSAoOTAgKiBkbiksIChpbnQpICgzNiAqIGRuKSwgR3Jhdml0eS5CT1RUT00gfCBHcmF2aXR5LkNFTlRFUl9IT1JJWk9OVEFMKTsKICAgICAgICAgcGwuYm90dG9tTWFyZ2luID0gKGludCkgKDggKiBkbik7CiAgICAgICAgIGlmICh0djApIGJQYWdlLnNldFBhZGRpbmcoKGludCkgKDE4ICogZG4pLCAwLCAoaW50KSAoMTggKiBkbiksIDApOwotICAgICAgICByb290LmFkZFZpZXcoYlBhZ2UsIHBsKTsKKyAgICAgICAgaWYgKCF0djApIHJvb3QuYWRkVmlldyhiUGFnZSwgcGwpOwogICAgICAgICAvLyBwbGF5ZXIgYmFyOiB0aGUgdmVyc2UgYmVpbmcgcmVjaXRlZCBpcyBoaWdobGlnaHRlZCBvbiB0aGUgcGFnZSwgYW5kIHRoZXNlIGRyaXZlIHRoZSByZWNpdGF0aW9uCiAgICAgICAgIGFiYXIgPSBuZXcgTGluZWFyTGF5b3V0KHRoaXMpOwogICAgICAgICBhYmFyLnNldE9yaWVudGF0aW9uKExpbmVhckxheW91dC5WRVJUSUNBTCk7CiAgICAgICAgIGFiYXIuc2V0R3Jhdml0eShHcmF2aXR5LkNFTlRFUik7CiAgICAgICAgIGJOb3cgPSBuZXcgVGV4dFZpZXcodGhpcyk7CiAgICAgICAgIGJOb3cuc2V0VGV4dENvbG9yKENvbG9yLnBhcnNlQ29sb3IoIiNmOGYxZGUiKSk7Ci0gICAgICAgIGJOb3cuc2V0VGV4dFNpemUodHYwID8gMTQgOiAxMik7CisgICAgICAgIGJOb3cuc2V0VGV4dFNpemUodHYwID8gMTkgOiAxMik7CisgICAgICAgIGJOb3cuc2V0Rm9jdXNhYmxlKHR2MCk7CiAgICAgICAgIGJOb3cuc2V0R3Jhdml0eShHcmF2aXR5LkNFTlRFUik7CiAgICAgICAgIGJOb3cuc2V0UGFkZGluZygoaW50KSAoMTAgKiBkbiksIChpbnQpICgyICogZG4pLCAoaW50KSAoMTAgKiBkbiksIChpbnQpICgyICogZG4pKTsKICAgICAgICAgYk5vdy5zZXRCYWNrZ3JvdW5kKFVpLmZvY3VzQmcodGhpcywgQ29sb3IucGFyc2VDb2xvcigiIzE0NTc0YSIpLCAoaW50KSAoMTAgKiBkbikpKTsKQEAgLTE2OCwxMCArMTY5LDExIEBACiAgICAgICAgIGJOZXh0ID0gdGIoIlx1MjNlZCIsIDAsIG5ldyBWaWV3Lk9uQ2xpY2tMaXN0ZW5lcigpIHsgcHVibGljIHZvaWQgb25DbGljayhWaWV3IHYpIHsgQXlhaEF1ZGlvLnNlbmQoTXVzaGFmQWN0aXZpdHkudGhpcywgIm5leHQiKTsgfSB9KTsKICAgICAgICAgYlJlcCA9IHRiKCJcdTIxYmEiLCAwLCBuZXcgVmlldy5PbkNsaWNrTGlzdGVuZXIoKSB7IHB1YmxpYyB2b2lkIG9uQ2xpY2soVmlldyB2KSB7IEF5YWhBdWRpby5zZW5kKE11c2hhZkFjdGl2aXR5LnRoaXMsICJyZXBlYXQiKTsgfSB9KTsKICAgICAgICAgZm9yIChCdXR0b24geCA6IG5ldyBCdXR0b25bXXtiUHJldiwgYlBsYXksIGJOZXh0LCBiUmVwfSkgewotICAgICAgICAgICAgeC5zZXRUZXh0U2l6ZSh0djAgPyAxNSA6IDE5KTsKKyAgICAgICAgICAgIHguc2V0VGV4dFNpemUodHYwID8gMjAgOiAxOSk7CisgICAgICAgICAgICB4LnNldEZvY3VzYWJsZSh0cnVlKTsKICAgICAgICAgICAgIHguc2V0QmFja2dyb3VuZChVaS5mb2N1c0JnKHRoaXMsIENvbG9yLnBhcnNlQ29sb3IoIiMxNDY1NWEiKSwgKGludCkgKCh0djAgPyAxOCA6IDI0KSAqIGRuKSkpOwotICAgICAgICAgICAgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcyBscCA9IG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKChpbnQpICgodHYwID8gNDAgOiA0NikgKiBkbiksIChpbnQpICgodHYwID8gMzQgOiA0MCkgKiBkbikpOwotICAgICAgICAgICAgbHAubGVmdE1hcmdpbiA9IGxwLnJpZ2h0TWFyZ2luID0gKGludCkgKDMgKiBkbik7CisgICAgICAgICAgICBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zIGxwID0gbmV3IExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMoKGludCkgKCh0djAgPyA2MiA6IDQ2KSAqIGRuKSwgKGludCkgKCh0djAgPyA1MiA6IDQwKSAqIGRuKSk7CisgICAgICAgICAgICBscC5sZWZ0TWFyZ2luID0gbHAucmlnaHRNYXJnaW4gPSAoaW50KSAoKHR2MCA/IDYgOiAzKSAqIGRuKTsKICAgICAgICAgICAgIGFicm93LmFkZFZpZXcoeCwgbHApOwogICAgICAgICB9CiAgICAgICAgIGJSZXAuc2V0Q29udGVudERlc2NyaXB0aW9uKCJcdTA2NDNcdTA2MzFcdTA2MzEgXHUwNjI3XHUwNjQ0XHUwNjIyXHUwNjRhXHUwNjI5Iik7CkBAIC0xNzksMTUgKzE4MSwzMyBAQAogICAgICAgICBiUHJldi5zZXRDb250ZW50RGVzY3JpcHRpb24oIlx1MDYyN1x1MDY0NFx1MDYyMlx1MDY0YVx1MDYyOSBcdTA2MjdcdTA2NDRcdTA2MzNcdTA2MjdcdTA2MjhcdTA2NDJcdTA2MjkiKTsKICAgICAgICAgYk5leHQuc2V0Q29udGVudERlc2NyaXB0aW9uKCJcdTA2MjdcdTA2NDRcdTA2MjJcdTA2NGFcdTA2MjkgXHUwNjI3XHUwNjQ0XHUwNjJhXHUwNjI3XHUwNjQ0XHUwNjRhXHUwNjI5Iik7CiAgICAgICAgIGJOb3cuc2V0Q29udGVudERlc2NyaXB0aW9uKCJcdTA2MjdcdTA2NDRcdTA2NDJcdTA2MjdcdTA2MzFcdTA2MjYiKTsKLSAgICAgICAgYWJhci5hZGRWaWV3KGJOb3csIG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKC0yLCAtMikpOwotICAgICAgICBhYmFyLmFkZFZpZXcoYWJyb3csIG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKC0yLCAtMikpOworICAgICAgICBpZiAodHYwKSB7CisgICAgICAgICAgICAvLyBUVjogZXZlcnkgY29udHJvbCBpbiBvbmUgcm93IHVuZGVyIHRoZSBwYWdlLCB3YWxrYWJsZSB3aXRoIHRoZSByZW1vdGUgYXJyb3dzCisgICAgICAgICAgICBMaW5lYXJMYXlvdXQgcm93ID0gbmV3IExpbmVhckxheW91dCh0aGlzKTsKKyAgICAgICAgICAgIHJvdy5zZXRPcmllbnRhdGlvbihMaW5lYXJMYXlvdXQuSE9SSVpPTlRBTCk7CisgICAgICAgICAgICByb3cuc2V0R3Jhdml0eShHcmF2aXR5LkNFTlRFUik7CisgICAgICAgICAgICByb3cuYWRkVmlldyhhYnJvdywgbmV3IExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMoLTIsIC0yKSk7CisgICAgICAgICAgICBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zIG5sID0gbmV3IExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMoLTIsIC0yKTsKKyAgICAgICAgICAgIG5sLmxlZnRNYXJnaW4gPSBubC5yaWdodE1hcmdpbiA9IChpbnQpICgyNiAqIGRuKTsKKyAgICAgICAgICAgIHJvdy5hZGRWaWV3KGJOb3csIG5sKTsKKyAgICAgICAgICAgIExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMgYmwgPSBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygtMiwgKGludCkgKDQ4ICogZG4pKTsKKyAgICAgICAgICAgIGJsLmxlZnRNYXJnaW4gPSAoaW50KSAoMTAgKiBkbik7CisgICAgICAgICAgICByb3cuYWRkVmlldyhiUGFnZSwgYmwpOworICAgICAgICAgICAgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcyB6bDIgPSBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygtMiwgLTIpOworICAgICAgICAgICAgemwyLmxlZnRNYXJnaW4gPSAoaW50KSAoMTQgKiBkbik7CisgICAgICAgICAgICByb3cuYWRkVmlldyh6YiwgemwyKTsKKyAgICAgICAgICAgIGFiYXIuYWRkVmlldyhyb3csIG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKC0yLCAtMikpOworICAgICAgICB9IGVsc2UgeworICAgICAgICAgICAgYWJhci5hZGRWaWV3KGJOb3csIG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKC0yLCAtMikpOworICAgICAgICAgICAgYWJhci5hZGRWaWV3KGFicm93LCBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygtMiwgLTIpKTsKKyAgICAgICAgfQogICAgICAgICBhbmRyb2lkLndpZGdldC5GcmFtZUxheW91dC5MYXlvdXRQYXJhbXMgYWJsID0gbmV3IGFuZHJvaWQud2lkZ2V0LkZyYW1lTGF5b3V0LkxheW91dFBhcmFtcygtMiwgLTIsIEdyYXZpdHkuQk9UVE9NIHwgR3Jhdml0eS5DRU5URVJfSE9SSVpPTlRBTCk7Ci0gICAgICAgIGFibC5ib3R0b21NYXJnaW4gPSAoaW50KSAoNiAqIGRuKTsKKyAgICAgICAgYWJsLmJvdHRvbU1hcmdpbiA9IChpbnQpICgodHYwID8gMTQgOiA2KSAqIGRuKTsKICAgICAgICAgcm9vdC5hZGRWaWV3KGFiYXIsIGFibCk7CiAgICAgICAgIC8vIG9uZSBsaW5lLCB0aGUgZmlyc3QgdGltZSBvbmx5OiBob3cgdGhlIHR3byBnZXN0dXJlcyB3b3JrIG5vdwogICAgICAgICBpZiAoIXNwLmdldEJvb2xlYW4oImF5YWhfaGludCIsIGZhbHNlKSkgewogICAgICAgICAgICAgYkhpbnQgPSBuZXcgVGV4dFZpZXcodGhpcyk7Ci0gICAgICAgICAgICBiSGludC5zZXRUZXh0KCLZhNmF2LPYqSDYqti02LrZkdmEINmF2YYg2KfZhNii2YrYqdiMINi22LrYt9ipINmF2LfZiNmR2YTYqSDYqtit2LcgwqvZiNmC2YHYqiDZh9mG2KfCuyIpOworICAgICAgICAgICAgYkhpbnQuc2V0VGV4dCh0djAgPyAi2YHZiNmCOiDZgdmH2LHYsyDYp9mE2LPZiNixIMK3INmK2YXZitmGL9i02YXYp9mEOiDZgdmH2LHYsyDYp9mE2KPYrNiy2KfYoSDCtyDYqtit2Ko6INij2LLYsdin2LEg2KfZhNiq2LTYutmK2YQiIDogItmE2YXYs9ipINiq2LTYutmR2YQg2YXZhiDYp9mE2KLZitip2Iwg2LbYuti32Kkg2YXYt9mI2ZHZhNipINiq2K3YtyDCq9mI2YLZgdiqINmH2YbYp8K7Iik7CiAgICAgICAgICAgICBiSGludC5zZXRUZXh0Q29sb3IoQ29sb3IucGFyc2VDb2xvcigiI2Y4ZjFkZSIpKTsKICAgICAgICAgICAgIGJIaW50LnNldFRleHRTaXplKHR2MCA/IDEzIDogMTIpOwogICAgICAgICAgICAgYkhpbnQuc2V0R3Jhdml0eShHcmF2aXR5LkNFTlRFUik7CkBAIC0xOTcsNiArMjE3LDcgQEAKICAgICAgICAgICAgIHNwLmVkaXQoKS5wdXRCb29sZWFuKCJheWFoX2hpbnQiLCB0cnVlKS5hcHBseSgpOwogICAgICAgICAgICAgaC5wb3N0RGVsYXllZChuZXcgUnVubmFibGUoKSB7IHB1YmxpYyB2b2lkIHJ1bigpIHsKICAgICAgICAgICAgICAgICBpZiAoYkhpbnQgIT0gbnVsbCAmJiBiSGludC5nZXRQYXJlbnQoKSA9PSBhYmFyKSBhYmFyLnJlbW92ZVZpZXcoYkhpbnQpOworICAgICAgICAgICAgICAgIGZpdEJvdHRvbSgpOwogICAgICAgICAgICAgfSB9LCAxMjAwMCk7CiAgICAgICAgIH0KICAgICAgICAgQXlhaEF1ZGlvLnBhY2sgPSBzcC5nZXRTdHJpbmcoImF5YWhfcGFjayIsICJtaW5zaGF3aV9yMSIpOwpAQCAtMjA0LDYgKzIyNSw3IEBACiAgICAgICAgIGxvYWQoKTsKICAgICAgICAgLy8gb3BlbmVkIGZyb20gwqvYudix2LYg2LXZgdit2Kkg2KfZhNiz2YjYsdipwrs6IHBhaW50IHRoZSBwaWNrZWQgYXlhaCBvbmNlIHRoZSBwYWdlIGlzIG9uIHNjcmVlbgogICAgICAgICBpZiAoc2hvd25TID4gMCkgaC5wb3N0RGVsYXllZChuZXcgUnVubmFibGUoKSB7IHB1YmxpYyB2b2lkIHJ1bigpIHsgYXBwbHlIbChzaG93blMsIHNob3duQSk7IHN5bmNQbGF5ZXIoKTsgfSB9LCAxMjAwKTsKKyAgICAgICAgZml0Qm90dG9tKCk7CiAgICAgfQogCiAgICAgdm9pZCBtZW51KCkgewpAQCAtNjQ1LDYgKzY2NywyMSBAQAogICAgICAgICBoLnBvc3REZWxheWVkKG5ldyBSdW5uYWJsZSgpIHsgcHVibGljIHZvaWQgcnVuKCkgeyBzeW5jUGxheWVyKCk7IGlmIChzaG93blMgPiAwKSBhcHBseUhsKHNob3duUywgc2hvd25BKTsgfSB9LCA0MDApOwogICAgIH0KIAorICAgIC8qKiBUVjoga2VlcCB0aGUgcGFnZSwgdGhlIHBhZ2UgcGlsbCBhbmQgdGhlIGh1ZCBjbGVhciBvZiB0aGUgcGxheWVyIGJhciwgd2hhdGV2ZXIgaGVpZ2h0IGl0IGVuZHMgdXAuICovCisgICAgdm9pZCBmaXRCb3R0b20oKSB7CisgICAgICAgIGlmIChhYmFyID09IG51bGwgfHwgc3RhZ2UgPT0gbnVsbCB8fCBVaS5waG9uZSh0aGlzKSkgcmV0dXJuOworICAgICAgICBhYmFyLnBvc3QobmV3IFJ1bm5hYmxlKCkgeyBwdWJsaWMgdm9pZCBydW4oKSB7CisgICAgICAgICAgICBpbnQgaCA9IGFiYXIuZ2V0SGVpZ2h0KCk7CisgICAgICAgICAgICBpZiAoaCA8PSAwKSByZXR1cm47CisgICAgICAgICAgICBpbnQgcGFkID0gKGludCkgKDEwICogZ2V0UmVzb3VyY2VzKCkuZ2V0RGlzcGxheU1ldHJpY3MoKS5kZW5zaXR5KTsKKyAgICAgICAgICAgIGludCB3YW50ID0gaCArIHBhZDsKKyAgICAgICAgICAgIGFuZHJvaWQud2lkZ2V0LkZyYW1lTGF5b3V0LkxheW91dFBhcmFtcyBzbCA9IChhbmRyb2lkLndpZGdldC5GcmFtZUxheW91dC5MYXlvdXRQYXJhbXMpIHN0YWdlLmdldExheW91dFBhcmFtcygpOworICAgICAgICAgICAgaWYgKHNsLmJvdHRvbU1hcmdpbiAhPSB3YW50KSB7IHNsLmJvdHRvbU1hcmdpbiA9IHdhbnQ7IHN0YWdlLnNldExheW91dFBhcmFtcyhzbCk7IH0KKyAgICAgICAgICAgIGFuZHJvaWQud2lkZ2V0LkZyYW1lTGF5b3V0LkxheW91dFBhcmFtcyBobCA9IChhbmRyb2lkLndpZGdldC5GcmFtZUxheW91dC5MYXlvdXRQYXJhbXMpIGh1ZC5nZXRMYXlvdXRQYXJhbXMoKTsKKyAgICAgICAgICAgIGlmIChobC5ib3R0b21NYXJnaW4gIT0gd2FudCkgeyBobC5ib3R0b21NYXJnaW4gPSB3YW50OyBodWQuc2V0TGF5b3V0UGFyYW1zKGhsKTsgfQorICAgICAgICB9IH0pOworICAgIH0KKwogICAgIHZvaWQgcGxheVBhdXNlKCkgewogICAgICAgICBpZiAoQXlhaEF1ZGlvLmluc3QgIT0gbnVsbCkgewogICAgICAgICAgICAgaWYgKEF5YWhBdWRpby5wbGF5aW5nKSBBeWFoQXVkaW8uc2VuZCh0aGlzLCAidG9nZ2xlIik7CkBAIC02NjYsNiArNzAzLDcgQEAKICAgICAgICAgaW50IHMgPSBsaXZlID8gQXlhaEF1ZGlvLnN1cmFoIDogc2hvd25TLCBhID0gbGl2ZSA/IEF5YWhBdWRpby5heWFoIDogc2hvd25BOwogICAgICAgICBpZiAocyA8PSAwKSB7IGludFtdIGYgPSBmaXJzdE9mUGFnZShwYWdlKTsgcyA9IGZbMF07IGEgPSBmWzFdOyB9CiAgICAgICAgIGJOb3cuc2V0VGV4dCgi2LPZiNix2KkgIiArIFF1cmFuQWN0aXZpdHkuU1VSQUhbcyAtIDFdICsgIiDCtyDYotmK2KkgIiArIGFyRGlnaXRzKGEpICsgIiDCtyAiICsgc2hvcnRSZWNpdGVyKCkpOworICAgICAgICBmaXRCb3R0b20oKTsKICAgICAgICAgaWYgKGxpdmUgJiYgKHMgIT0gc2hvd25TIHx8IGEgIT0gc2hvd25BKSkgeyBzaG93blMgPSBzOyBzaG93bkEgPSBhOyBmb2xsb3cocywgYSk7IH0KICAgICAgICAgZWxzZSBpZiAoIWxpdmUgJiYgc2hvd25TID09IDApIHsgc2hvd25TID0gczsgc2hvd25BID0gYTsgfQogICAgIH0KQEAgLTcxNyw3ICs3NTUsOCBAQAogICAgICAgICBiUGFnZS5zZXRWaXNpYmlsaXR5KG1vZGUgPT0gMCAmJiBwaG9uZSA/IFZpZXcuR09ORSA6IFZpZXcuVklTSUJMRSk7CiAgICAgICAgIHpiLnNldFZpc2liaWxpdHkobW9kZSA9PSAwICYmIHBob25lID8gVmlldy5HT05FIDogVmlldy5WSVNJQkxFKTsKICAgICAgICAgaW50IGRweCA9IChpbnQpIGdldFJlc291cmNlcygpLmdldERpc3BsYXlNZXRyaWNzKCkuZGVuc2l0eTsKLSAgICAgICAgKChhbmRyb2lkLndpZGdldC5GcmFtZUxheW91dC5MYXlvdXRQYXJhbXMpIGJQYWdlLmdldExheW91dFBhcmFtcygpKS5ib3R0b21NYXJnaW4gPSAobW9kZSA9PSAxID8gMTE4IDogNTIpICogZHB4OworICAgICAgICBpZiAoVWkucGhvbmUodGhpcykpICgoYW5kcm9pZC53aWRnZXQuRnJhbWVMYXlvdXQuTGF5b3V0UGFyYW1zKSBiUGFnZS5nZXRMYXlvdXRQYXJhbXMoKSkuYm90dG9tTWFyZ2luID0gKG1vZGUgPT0gMSA/IDExOCA6IDUyKSAqIGRweDsKKyAgICAgICAgZml0Qm90dG9tKCk7CiAgICAgICAgICgoYW5kcm9pZC53aWRnZXQuRnJhbWVMYXlvdXQuTGF5b3V0UGFyYW1zKSBzdGFnZS5nZXRMYXlvdXRQYXJhbXMoKSkuYm90dG9tTWFyZ2luID0gKFVpLnBob25lKHRoaXMpID8gNzQgOiA5NikgKiBkcHg7CiAgICAgICAgIHdlYi5zZXRCYWNrZ3JvdW5kQ29sb3IoQ29sb3IucGFyc2VDb2xvcihiZygpKSk7CiAgICAgICAgIGlmIChwdiAhPSBudWxsKSBwdi5zZXRCYWNrZ3JvdW5kQ29sb3IoQ29sb3IucGFyc2VDb2xvcihiZygpKSk7CkBAIC05OTYsNyArMTAzNSwxOCBAQAogICAgICAgICBpZiAoZS5nZXRBY3Rpb24oKSA9PSBLZXlFdmVudC5BQ1RJT05fRE9XTikgTG9nLmkoImFkaGFuLXR2IiwgImtleSAiICsgayArICIgem09IiArIHpvb21Nb2RlKTsKICAgICAgICAgVmlldyBmbyA9IGdldEN1cnJlbnRGb2N1cygpOwogICAgICAgICBib29sZWFuIG9uWm9vbSA9IGZvICE9IG51bGwgJiYgKGZvID09IHppbiB8fCBmbyA9PSB6b3V0KTsKLSAgICAgICAgaWYgKChrID09IEtleUV2ZW50LktFWUNPREVfRFBBRF9DRU5URVIgfHwgayA9PSBLZXlFdmVudC5LRVlDT0RFX0VOVEVSKSAmJiBtb2RlID09IDAgJiYgIVVpLnBob25lKHRoaXMpICYmICFkbGcpIHsKKyAgICAgICAgYm9vbGVhbiBvbkJhciA9IGZvICE9IG51bGwgJiYgKGZvID09IGJQcmV2IHx8IGZvID09IGJQbGF5IHx8IGZvID09IGJOZXh0IHx8IGZvID09IGJSZXAgfHwgZm8gPT0gYk5vdyB8fCBmbyA9PSBiUGFnZSB8fCBmbyA9PSB6aW4gfHwgZm8gPT0gem91dCk7CisgICAgICAgIGlmICghVWkucGhvbmUodGhpcykgJiYgIWRsZyAmJiAhem9vbU1vZGUpIHsKKyAgICAgICAgICAgIGlmICgoayA9PSBLZXlFdmVudC5LRVlDT0RFX0RQQURfTEVGVCB8fCBrID09IEtleUV2ZW50LktFWUNPREVfRFBBRF9SSUdIVCkgJiYgIW9uQmFyKSB7CisgICAgICAgICAgICAgICAgaWYgKGUuZ2V0QWN0aW9uKCkgPT0gS2V5RXZlbnQuQUNUSU9OX0RPV04pIGluZGV4KDEpOworICAgICAgICAgICAgICAgIHJldHVybiB0cnVlOworICAgICAgICAgICAgfQorICAgICAgICAgICAgaWYgKGsgPT0gS2V5RXZlbnQuS0VZQ09ERV9EUEFEX1VQICYmICFvbkJhcikgeworICAgICAgICAgICAgICAgIGlmIChlLmdldEFjdGlvbigpID09IEtleUV2ZW50LkFDVElPTl9ET1dOKSBpbmRleCgwKTsKKyAgICAgICAgICAgICAgICByZXR1cm4gdHJ1ZTsKKyAgICAgICAgICAgIH0KKyAgICAgICAgfQorICAgICAgICBpZiAoKGsgPT0gS2V5RXZlbnQuS0VZQ09ERV9EUEFEX0NFTlRFUiB8fCBrID09IEtleUV2ZW50LktFWUNPREVfRU5URVIpICYmIG1vZGUgPT0gMCAmJiAhVWkucGhvbmUodGhpcykgJiYgIWRsZyAmJiAhb25CYXIpIHsKICAgICAgICAgICAgIGlmIChlLmdldEFjdGlvbigpID09IEtleUV2ZW50LkFDVElPTl9ET1dOKSB7CiAgICAgICAgICAgICAgICAgem9vbU1vZGUgPSAhem9vbU1vZGU7CiAgICAgICAgICAgICAgICAgaWYgKHpvb21Nb2RlKSB7IHppbi5yZXF1ZXN0Rm9jdXMoKTsgc2hvd0h1ZCgiXHUwNjRhXHUwNjQ1XHUwNjRhXHUwNjQ2L1x1MDYzNFx1MDY0NVx1MDYyN1x1MDY0NDogXHUwNjJkXHUwNjJjXHUwNjQ1IFx1MDYyN1x1MDY0NFx1MDYyZVx1MDYzNyBcdTAwYjcgT0sgXHUwNjMxXHUwNjJjXHUwNjQ4XHUwNjM5IiwgdHJ1ZSk7IExvZy5pKCJhZGhhbi10diIsICJ6b29tIG1vZGUgb24gb2siKTsgfQpAQCAtMTAwOCw2ICsxMDU4LDE2IEBACiAgICAgICAgICAgICBpZiAoZS5nZXRBY3Rpb24oKSA9PSBLZXlFdmVudC5BQ1RJT05fRE9XTikgem9vbShrID09IEtleUV2ZW50LktFWUNPREVfRFBBRF9SSUdIVCA/IDEgOiAtMSk7CiAgICAgICAgICAgICByZXR1cm4gdHJ1ZTsKICAgICAgICAgfQorICAgICAgICBpZiAoIVVpLnBob25lKHRoaXMpICYmICFvblpvb20gJiYgIXpvb21Nb2RlKSB7CisgICAgICAgICAgICBpZiAoayA9PSBLZXlFdmVudC5LRVlDT0RFX0RQQURfRE9XTiAmJiAhb25CYXIpIHsKKyAgICAgICAgICAgICAgICBpZiAoZS5nZXRBY3Rpb24oKSA9PSBLZXlFdmVudC5BQ1RJT05fRE9XTikgYlBsYXkucmVxdWVzdEZvY3VzKCk7CisgICAgICAgICAgICAgICAgcmV0dXJuIHRydWU7CisgICAgICAgICAgICB9CisgICAgICAgICAgICBpZiAoayA9PSBLZXlFdmVudC5LRVlDT0RFX0RQQURfVVAgJiYgb25CYXIpIHsKKyAgICAgICAgICAgICAgICBpZiAoZS5nZXRBY3Rpb24oKSA9PSBLZXlFdmVudC5BQ1RJT05fRE9XTikgd2ViLnJlcXVlc3RGb2N1cygpOworICAgICAgICAgICAgICAgIHJldHVybiB0cnVlOworICAgICAgICAgICAgfQorICAgICAgICB9CiAgICAgICAgIGlmIChrID09IEtleUV2ZW50LktFWUNPREVfRFBBRF9ET1dOICYmICFvblpvb20gJiYgIXpvb21Nb2RlKSB7CiAgICAgICAgICAgICBpZiAoZS5nZXRBY3Rpb24oKSA9PSBLZXlFdmVudC5BQ1RJT05fRE9XTikgc2Nyb2xsUGFnZSgxKTsKICAgICAgICAgICAgIHJldHVybiB0cnVlOwpAQCAtMTAzMyw2ICsxMDkzLDcgQEAKICAgICAgICAgZWxzZSBpZiAoayA9PSBLZXlFdmVudC5LRVlDT0RFX0RQQURfUklHSFQgfHwgayA9PSBLZXlFdmVudC5LRVlDT0RFX0NIQU5ORUxfRE9XTiB8fCBrID09IEtleUV2ZW50LktFWUNPREVfUEFHRV9ET1dOIHx8IGsgPT0gS2V5RXZlbnQuS0VZQ09ERV9NRURJQV9QUkVWSU9VUykgZCA9IC0xOwogICAgICAgICBpZiAoZCAhPSAwKSB7CiAgICAgICAgICAgICBpZiAoZGxnKSByZXR1cm4gc3VwZXIuZGlzcGF0Y2hLZXlFdmVudChlKTsKKyAgICAgICAgICAgIGlmICghVWkucGhvbmUodGhpcykgJiYgb25CYXIpIHJldHVybiBzdXBlci5kaXNwYXRjaEtleUV2ZW50KGUpOwogICAgICAgICAgICAgaWYgKGUuZ2V0QWN0aW9uKCkgPT0gS2V5RXZlbnQuQUNUSU9OX0RPV04pIHsKICAgICAgICAgICAgICAgICBMb2cuaSgiYWRoYW4tdHYiLCAidHVybiBrZXk9IiArIGsgKyAiIHBhZ2U9IiArIHBhZ2UpOwogICAgICAgICAgICAgICAgIHR1cm4oZCk7Cg==' | base64 -d > tvfix.patch
+          patch -p1 < tvfix.patch
+          grep -c "row.addView(zb" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+          grep -c "boolean onBar" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Adhan audio (public domain, archive.org)
+        run: |
+          mkdir -p android/app/src/main/res/raw
+          curl -sL 'https://archive.org/download/adhan-from-egypt-abdulnasser-harak/Adhan%20from%20Egypt%20Abdulnasser%20Harak.mp3' -o android/app/src/main/res/raw/adhan.mp3
+          ls -l android/app/src/main/res/raw/adhan.mp3
+      - name: Slideshow photos (Wikimedia Commons, CC0 / CC BY / public domain)
+        run: |
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          UA='adhan-app/1.0 (https://github.com/mohamedgipril1792022-code/adhan-tv)'
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Masjid_al-Haram%2C_Tawaf_20092012_1130PM_%288008466944%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide1.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Wide_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide2.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Medium_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide3.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Sultan_Hassan_Mosque%2C_Cairo%2C_Egypt_05.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide4.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Rifa%27i_Mosque%2C_Cairo_37.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide5.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Ibn_Tulun_Mosque%2C_Cairo26.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide6.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Hussein_Mosque_Cairo_%289797478445%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide7.jpg
+          sleep 2
+          ls -l android/app/src/main/res/drawable-nodpi/
+      - name: Signing key
+        env:
+          KS_B64: ${{ secrets.KS_B64 }}
+        run: echo "$KS_B64" | base64 -d > android/app/release.p12
+      - name: Version number
+        run: |
+          code=${{ github.run_number }}
+          sed -i "s/versionCode [0-9]*/versionCode $code/" android/app/build.gradle
+          sed -i "s/versionName '[0-9.]*'/versionName '$code'/" android/app/build.gradle
+
+      - name: Build phone APK
+        working-directory: android
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: gradle :app:assembleTvRelease --no-daemon
+      - name: Collect
+        run: |
+          ls -l android/app/build/outputs/apk/tv/release/
+          cp android/app/build/outputs/apk/tv/release/app-tv-release.apk tv.apk
+          ls -l tv.apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Write the probe helper
+        run: |
+          mkdir -p shots
+          cat > ui.py <<'PY'
+          import subprocess, re, time
+          P = "com.gipril.adhan.phone"
+          def sh(*a):
+              return subprocess.run(["adb", "shell"] + list(a), capture_output=True, text=True).stdout
+          def dump():
+              sh("uiautomator", "dump", "/sdcard/u.xml")
+              return sh("cat", "/sdcard/u.xml")
+          def nodes(x):
+              out = []
+              for m in re.finditer(r'<node[^>]*>', x):
+                  tag = m.group(0)
+                  t = (re.search(r'text="([^"]*)"', tag) or [None, ""])[1]
+                  d = (re.search(r'content-desc="([^"]*)"', tag) or [None, ""])[1]
+                  b = re.search(r'bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"', tag)
+                  if not b: continue
+                  out.append((t, d, tuple(map(int, b.groups()))))
+              return out
+          def find(x, s):
+              for (t, d, b) in nodes(x):
+                  if s in (t or "") or s in (d or ""): return b
+              return None
+          def tap(b):
+              x1, y1, x2, y2 = b
+              sh("input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+          def shot(n):
+              with open("shots/" + n, "wb") as f:
+                  subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
+              print("SHOT " + n)
+          def texts(x):
+              return " | ".join(sorted({(t or d) for (t, d, b) in nodes(x) if (t or d)}))[:900]
+          def audio(tag):
+              print("--- AUDIO " + tag)
+              lines = [l for l in sh("dumpsys", "audio").splitlines() if "state:started" in l]
+              print("\n".join(lines[-4:]))
+
+          # ---- page mode (SVG): the highlight is a rectangle on the page itself
+          sh("am", "force-stop", P)
+          sh("am", "start", "-n", P + "/com.gipril.adhan.MushafActivity")
+          time.sleep(7)
+          x = dump(); print("TEXTS[hint]: " + texts(x)); shot("a1-hint.png")
+          time.sleep(26)
+          x = dump(); print("TEXTS[page1]: " + texts(x)); shot("a1b-page.png")
+          b = find(x, "تشغيل")
+          print("PLAYBTN", b)
+          if b: tap(b)
+          time.sleep(10)
+          x = dump(); print("TEXTS[play1]: " + texts(x)); shot("a2-play1.png")
+          audio("after-start")
+          time.sleep(12)
+          x = dump(); print("TEXTS[play2]: " + texts(x)); shot("a3-play2.png")
+          time.sleep(12)
+          x = dump(); print("TEXTS[play3]: " + texts(x)); shot("a4-play3.png")
+          # pause, then tap verses: playback must start from the tapped ayah
+          b = find(x, "\u0625\u064a\u0642\u0627\u0641")
+          if not b: b = find(x, "\u062a\u0634\u063a\u064a\u0644")
+          print("PAUSEBTN", b)
+          if b: tap(b)
+          time.sleep(3)
+          x = dump(); print("TEXTS[paused]: " + texts(x)); shot("a4b-paused.png")
+          sh("input", "tap", "800", "880")
+          time.sleep(3)
+          x = dump(); print("TEXTS[tapverse]: " + texts(x)); shot("a5-tapverse.png")
+          sh("input", "tap", "500", "975")
+          time.sleep(3)
+          x = dump(); print("TEXTS[tapverse2]: " + texts(x)); shot("a5b-tap2.png")
+          print("NOTIF: " + " || ".join([l.strip() for l in sh("dumpsys", "notification", "--noredact").splitlines() if "\u0633\u0648\u0631\u0629" in l or "\u0627\u0644\u0622\u064a\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629" in l][:6]))
+
+          # ---- text mode: the verse line itself is coloured
+          sh("am", "force-stop", P)
+          sh("am", "start", "-n", P + "/com.gipril.adhan.MushafActivity", "--ez", "text", "true")
+          time.sleep(115)
+          x = dump(); print("TEXTS[textmode]: " + texts(x)); shot("a6-text0.png")
+          b = find(x, "تشغيل")
+          print("PLAYBTN2", b)
+          if b: tap(b)
+          time.sleep(10)
+          x = dump(); print("TEXTS[text1]: " + texts(x)); shot("a7-text1.png")
+          time.sleep(11)
+          x = dump(); print("TEXTS[text2]: " + texts(x)); shot("a8-text2.png")
+          audio("textmode")
+          b = find(x, "\u0643\u0631\u0631")
+          print("REPEATBTN2", b)
+          if b: tap(b)
+          time.sleep(3)
+          x = dump(); print("TEXTS[repeat]: " + texts(x)); shot("a9-repeat.png")
+          time.sleep(10)
+          x = dump(); print("TEXTS[repeat2]: " + texts(x)); shot("a9b-repeat.png")
+
+          # ---- «عرض» button in the listen tab: opens the mushaf page on that surah/ayah
+          sh("am", "force-stop", P)
+          sh("am", "start", "-n", P + "/com.gipril.adhan.QuranActivity")
+          time.sleep(14)
+          x = dump(); print("TEXTS[q0]: " + texts(x)); shot("b1-quran.png")
+          b = find(x, "\u0627\u0644\u0645\u0646\u0634\u0627\u0648\u064a")
+          print("SHEIKHBTN", b)
+          if b: tap(b)
+          time.sleep(5)
+          x = dump(); print("TEXTS[q1]: " + texts(x)); shot("b2-pack.png")
+          b = find(x, "\u0645\u0631\u062a\u0644")
+          print("PACKBTN", b)
+          if b: tap(b)
+          time.sleep(6)
+          x = dump(); print("TEXTS[q2]: " + texts(x)); shot("b3-rows.png")
+          b = find(x, "\u0639\u0631\u0636 \u0635\u0641\u062d\u0629")
+          if not b:
+              sh("input", "swipe", "540", "1500", "540", "700", "300")
+              time.sleep(3)
+              x = dump(); print("TEXTS[q2b]: " + texts(x)); shot("b3b-rows.png")
+              b = find(x, "\u0639\u0631\u0636 \u0635\u0641\u062d\u0629")
+          print("VIEWBTN", b)
+          if b: tap(b)
+          time.sleep(14)
+          x = dump(); print("TEXTS[view]: " + texts(x)); shot("b4-page.png")
+          # deep link straight to one ayah
+          sh("am", "force-stop", P)
+          sh("am", "start", "-n", P + "/com.gipril.adhan.MushafActivity", "--ei", "surah", "1", "--ei", "ayah", "5")
+          time.sleep(26)
+          x = dump(); print("TEXTS[deep]: " + texts(x)); shot("b5-deeplink.png")
+          print("DONE")
+          PY
+          python3 -c "import ast;ast.parse(open('ui.py').read())" && echo py-ok
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 33
@@ -31,7 +217,7 @@ jobs:
           script: |
             set +e
             mkdir -p shots
-            adb install -r tv205.apk || true
+            adb install -r android/app/build/outputs/apk/tv/release/app-tv-release.apk || true
             adb shell wm size 1920x1080 || true
             adb shell wm density 240 || true
             adb shell settings put system font_scale 1.0 || true
@@ -80,6 +266,19 @@ jobs:
             def texts(x):
                 return " | ".join(sorted({(t or d) for (t, d, b) in nodes(x) if (t or d)}))[:1200]
 
+            def bar(x, tag):
+                for (t, d, b) in nodes(x):
+                    if (t or d) and (t or d).strip() in ("\u23ee", "\u25b6", "\u23ed", "\u21ba"):
+                        print("BAR " + tag + " " + (t or d) + " " + str(b))
+
+            def focus(x):
+                for tag in re.findall(r"<node[^>]*>", x):
+                    if 'focused="true"' in tag:
+                        t = (re.search(r'text="([^"]*)"', tag) or [None, ""])[1]
+                        d = (re.search(r'content-desc="([^"]*)"', tag) or [None, ""])[1]
+                        b = re.search(r'bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"', tag)
+                        print("FOCUS " + repr(t) + " " + repr(d) + " " + (b.group(0) if b else ""))
+
             d = sh("shell", "dumpsys", "window", "displays")
             print("DISPLAY " + " ".join([l.strip() for l in d.splitlines() if "init=" in l or "cur=" in l or "app=" in l][:4]))
 
@@ -88,44 +287,80 @@ jobs:
             sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.QuranActivity")
             time.sleep(14)
             x = dump(); print("TEXTS[q0]: " + texts(x)); shot("t1-quran.png")
-            b = find(x, "المنشاوي")
+            b = find(x, "\u0627\u0644\u0645\u0646\u0634\u0627\u0648\u064a")
             print("SHEIKH", b)
             if b: tap(b)
             time.sleep(5)
             x = dump(); print("TEXTS[q1]: " + texts(x)); shot("t2-pack.png")
-            b = find(x, "مرتل")
+            b = find(x, "\u0645\u0631\u062a\u0644")
             print("PACK", b)
             if b: tap(b)
             time.sleep(6)
             x = dump(); print("TEXTS[q2]: " + texts(x)); shot("t3-rows.png")
 
-            # ---- the mushaf screen with the player bar
+            # ---- the mushaf screen: page on top, every control in one row underneath
             sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.MushafActivity")
             time.sleep(24)
             x = dump(); print("TEXTS[m0]: " + texts(x)); shot("t4-mushaf.png")
-            for (t, d, bb) in nodes(x):
-                if "تشغيل" in (t or "") or "تشغيل" in (d or ""):
-                    print("PLAYBTN", bb)
-            b = find(x, "تشغيل")
+            bar(x, "page")
+            for (t, dd, bb) in nodes(x):
+                if (t or dd) and ("\u0627\u0644\u0635\u0641\u062d\u0629" in (t or "") or "\u0627\u0644\u0642\u0627\u0631\u0626" in (t or "") or "\u0633\u0648\u0631\u0629" in (t or "")):
+                    print("ROW " + (t or dd) + " " + str(bb))
+            b = find(x, "\u062a\u0634\u063a\u064a\u0644")
+            print("PLAYBTN", b)
             if b: tap(b)
             time.sleep(12)
             x = dump(); print("TEXTS[m1]: " + texts(x)); shot("t5-playing.png")
+            bar(x, "playing")
 
-            # remote focus walk
-            for i in range(5):
-                sh("shell", "input", "keyevent", "20")
-                time.sleep(1)
-            x = dump(); print("TEXTS[m2]: " + texts(x)); shot("t6-focus.png")
+            # ---- remote: UP opens the surah list
+            sh("shell", "input", "keyevent", "19")
+            time.sleep(3)
+            x = dump()
+            if not find(x, "\u0641\u0647\u0631\u0633 \u0627\u0644\u0633\u0648\u0631"):
+                print("UP1 no list, focus now:")
+                focus(x)
+                sh("shell", "input", "keyevent", "19")
+                time.sleep(3)
+                x = dump()
+            print("TEXTS[up]: " + texts(x)); shot("t6-up-surah.png")
+            print("SURELIST", bool(find(x, "\u0641\u0647\u0631\u0633 \u0627\u0644\u0633\u0648\u0631")))
+            focus(x)
+            sh("shell", "input", "keyevent", "4")
+            time.sleep(2)
 
-            # text mode
+            # ---- remote: side arrow (not on a button) opens the juz list
+            sh("shell", "input", "keyevent", "21")
+            time.sleep(3)
+            x = dump(); print("TEXTS[left]: " + texts(x)); shot("t7-left-juz.png")
+            print("JUZLIST", bool(find(x, "\u0641\u0647\u0631\u0633 \u0627\u0644\u0623\u062c\u0632\u0627\u0621")))
+            sh("shell", "input", "keyevent", "4")
+            time.sleep(2)
+
+            # ---- remote: DOWN reaches the bar, LEFT/RIGHT walk it with a visible focus
+            sh("shell", "input", "keyevent", "20")
+            time.sleep(2)
+            x = dump(); print("TEXTS[down]: " + texts(x)); shot("t8-focus-play.png"); focus(x)
+            sh("shell", "input", "keyevent", "22")
+            time.sleep(2)
+            x = dump(); shot("t9-focus-next.png"); focus(x)
+            sh("shell", "input", "keyevent", "21")
+            time.sleep(2)
+            x = dump(); shot("t9b-focus-back.png"); focus(x)
+            sh("shell", "input", "keyevent", "23")
+            time.sleep(2)
+            x = dump(); shot("t9c-ok.png"); focus(x)
+
+            # ---- text mode
             sh("shell", "am", "force-stop", P)
             sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.MushafActivity", "--ez", "text", "true")
             time.sleep(100)
-            x = dump(); print("TEXTS[t0]: " + texts(x)); shot("t7-text.png")
-            b = find(x, "تشغيل")
+            x = dump(); print("TEXTS[t0]: " + texts(x)); shot("t10-text.png")
+            bar(x, "textmode")
+            b = find(x, "\u062a\u0634\u063a\u064a\u0644")
             if b: tap(b)
             time.sleep(12)
-            x = dump(); print("TEXTS[t1]: " + texts(x)); shot("t8-text-play.png")
+            x = dump(); print("TEXTS[t1]: " + texts(x)); shot("t11-text-play.png")
             print("DONE")
             PY
             python3 tv.py > probe.txt 2>&1 || true
@@ -138,10 +373,10 @@ jobs:
           git config user.name "ci"; git config user.email "ci@example.invalid"
           git fetch origin emu-verify-latest
           git checkout -f -B res-tv origin/emu-verify-latest
-          rm -rf tv-out/shots
-          mkdir -p tv-out
-          cp -r shots tv-out/ || true
-          cp probe.txt log.txt tv-out/ || true
-          git add -f tv-out
-          git commit -m "tv layout check results" || true
+          rm -rf tv-after/shots
+          mkdir -p tv-after
+          cp -r shots tv-after/ || true
+          cp probe.txt log.txt tv-after/ || true
+          git add -f tv-after
+          git commit -m "tv after fix results" || true
           git push origin HEAD:emu-verify-latest
