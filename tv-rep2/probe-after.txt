@@ -1,0 +1,43 @@
+LOCALE ar-EG
+READTILE (1192, 874, 1567, 929)
+OPEN-TRY0 None
+OPEN-TRY1 (1192, 874, 1567, 929)
+OPEN-TRY2 (1192, 874, 1567, 929)
+OPEN-TRY3 (1192, 874, 1567, 929)
+MUSHAF-OK False
+BAR  ✎  | &#127891; | &#127897; عبد الناصر حرك (مصر) | &#127911; | &#128214; | &#128266; عالي | اسمع المصحف | اقرأ المصحف | الشروق | الظهر | العشاء | العصر | الفجر | المغرب | تعلم المصحف | ٠٢:٣٧ م | ٠٤:٥٥ م | ٠٥:٠٦ ص | ٠٦:١٨ م | ٠٦:٣٩ ص | ١١:٤٧ ص | ⚙ ●
+REPBTN None desc=?
+PLAYBTN None
+CHIP0 ?
+SHOT after-v1-before-play.png
+TAPPED-PLAY
+ADV 00 ?
+ADV 01 ?
+ADV 02 ?
+ADV 03 ?
+ADV 04 ?
+ADV 05 ?
+ADV 06 ?
+ADV 07 ?
+SHOT after-v2-after-advance.png
+CHIP-AFTER-ADVANCE ?
+REP-ON-DESC ?
+REP-ON-CHIP ?
+SHOT after-v3-repeat-on.png
+REPON 00 ?
+REPON 01 ?
+REPON 02 ?
+REPON 03 ?
+REPON 04 ?
+REP-ON-SEQ ['?', '?', '?', '?', '?']
+REP-OFF-DESC ?
+REP-OFF-CHIP ?
+SHOT after-v4-repeat-off.png
+REPOFF 00 ?
+REPOFF 01 ?
+REPOFF 02 ?
+REPOFF 03 ?
+REPOFF 04 ?
+REP-OFF-SEQ ['?', '?', '?', '?', '?']
+SHOT after-v5-final.png
+DONE
