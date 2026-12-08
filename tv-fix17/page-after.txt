@@ -1,0 +1,34 @@
+STEP open the mushaf from the read tile
+WAKE page ok
+ID uid=0
+AM[MushafActivity] 'Starting: Intent { cmp=com.gipril.adhan/.MushafActivity }'
+OPEN page=1
+STEP turn to the next page so the reading place is not page 1
+WAKE retry-read-turn ok
+KEY read-turn nav=key 21 focus=page
+READ-PAGE shown=2
+PREFS-RAW total 16 | -rw-rw---- 1 u0_a175 u0_a175 127 2026-12-08 22:27 WebViewChromiumPrefs.xml | -rw-rw---- 1 u0_a175 u0_a175 156 2026-12-08 22:27 adhan.xml
+PREFS-FILE <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <int name="mpage_read" value="2" />     <boolean name="ayah_hint" value="true" /> </map>
+READ-KEY mpage_read=2 mpage=-
+SHOT after-read
+STEP play the ayah from the bar and let the recitation cross a page
+KEY down nav=key 20 focus=page
+KEY walk0 nav=key 21 focus=bar-prev
+PLAY-FOCUS bar-play
+KEY ok nav=key 23 focus=bar-play
+ONAIR started=True ayah=onair 1:1 keep=keepScreen true
+FOLLOW moved=True page=1 ayah=onair 1:2 keep=keepScreen true wake=Awake
+AFTER-PLAY mpage_read=2 mpage=-
+VERDICT read_page_untouched=True (reading page 2, key now 2)
+SHOT after-playing
+STEP press the read tile again (cold start, audio stopped)
+AM[MushafActivity] 'Starting: Intent { cmp=com.gipril.adhan/.MushafActivity }'
+READ-TILE page=2 (reading page 2, recitation page 1)
+VERDICT read_tile=True
+SHOT after-read-tile
+STEP one page turn still works
+WAKE retry-turn ok
+KEY turn nav=key 21 focus=page
+TURN page=3
+VERDICT turn=True
+DONE

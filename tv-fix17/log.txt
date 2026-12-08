@@ -1,0 +1,1466 @@
+--------- beginning of main
+12-08 22:27:31.406  6670  7012 I PermissionControllerServiceImpl: Updating user sensitive for uid 10175
+12-08 22:27:31.407  6670  7012 I PermissionControllerServiceImpl: Updating user sensitive for uid 10175
+12-08 22:27:31.411  2960  2997 W Searchables: No global search activity found
+12-08 22:27:31.429  7283  8499 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(٠)
+12-08 22:27:31.430  7379  7379 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+--------- beginning of system
+12-08 22:27:31.435  2960  4724 I ActivityManager: Force stopping com.gipril.adhan appid=10175 user=0: from pid 9355
+12-08 22:27:31.442  3334  3334 D CarrierSvcBindHelper: onHandleForceStop: [com.gipril.adhan]
+12-08 22:27:31.442  3334  3334 D CarrierSvcBindHelper: No carrier app for: 0
+12-08 22:27:31.445  7283  9276 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-08 22:27:31.450  2960  2970 I system_server: Background concurrent copying GC freed 215085(9892KB) AllocSpace objects, 7(140KB) LOS objects, 48% free, 25MB/49MB, paused 64us,42us total 260.009ms
+12-08 22:27:31.456  7283  9276 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x5000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-08 22:27:31.462  7283  9276 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-08 22:27:31.484  2960  2997 W Searchables: No global search activity found
+12-08 22:27:31.487  7283  8499 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(٠)
+12-08 22:27:31.515  6670  9268 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.googlequicksearchbox, role: android.app.role.ASSISTANT
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: Write failure
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: java.io.IOException: write failed: EPIPE (Broken pipe)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:651)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at java.io.FileOutputStream.write(FileOutputStream.java:401)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.flushBytesLocked(FastPrintWriter.java:354)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.flushLocked(FastPrintWriter.java:370)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.appendLocked(FastPrintWriter.java:322)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.print(FastPrintWriter.java:499)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at java.io.PrintWriter.println(PrintWriter.java:822)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at com.android.server.power.WakeLockLog$LogEntry.dump(WakeLockLog.java:413)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at com.android.server.power.WakeLockLog.dump(WakeLockLog.java:198)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at com.android.server.power.WakeLockLog.dump(WakeLockLog.java:171)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at com.android.server.power.Notifier.dump(Notifier.java:685)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at com.android.server.power.PowerManagerService.dumpInternal(PowerManagerService.java:4622)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at com.android.server.power.PowerManagerService.-$$Nest$mdumpInternal(Unknown Source:0)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at com.android.server.power.PowerManagerService$BinderService.dump(PowerManagerService.java:6466)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at android.os.Binder.doDump(Binder.java:985)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at android.os.Binder.dump(Binder.java:975)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at android.os.Binder.onTransact(Binder.java:856)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at android.os.IPowerManager$Stub.onTransact(IPowerManager.java:1061)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at android.os.Binder.execTransact(Binder.java:1244)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: Caused by: android.system.ErrnoException: write failed: EPIPE (Broken pipe)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at libcore.io.Linux.writeBytes(Native Method)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at libcore.io.Linux.write(Linux.java:296)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at libcore.io.ForwardingOs.write(ForwardingOs.java:943)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at libcore.io.BlockGuardOs.write(BlockGuardOs.java:448)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:646)
+12-08 22:27:31.530  2960  5921 W FastPrintWriter: 	... 19 more
+--------- beginning of kernel
+12-08 22:27:31.803     0     0 I binder  : release 9366:9368 transaction 637372 out, still active
+12-08 22:27:31.549  7379  7436 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-08 22:27:31.561  7379  7436 I Icing   : Indexing done com.google.android.gms-apps
+12-08 22:27:31.561  7379  7436 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-08 22:27:31.572  2960  5037 I ActivityManager: Force stopping com.gipril.adhan appid=10175 user=0: from pid 9373
+12-08 22:27:31.576  3334  3334 D CarrierSvcBindHelper: onHandleForceStop: [com.gipril.adhan]
+12-08 22:27:31.576  3334  3334 D CarrierSvcBindHelper: No carrier app for: 0
+12-08 22:27:31.577  7379  7436 I Icing   : Indexing done com.google.android.gms-apps
+12-08 22:27:31.579  7379  7436 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-08 22:27:31.579  7379  7436 I Icing   : Indexing done com.google.android.gms-apps
+12-08 22:27:31.583  7283  7316 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(٠)
+12-08 22:27:31.856     0     0 I binder  : 2960:5921 transaction failed 29189/0, size 4-0 line 3122
+12-08 22:27:31.861     0     0 I binder  : send failed reply for transaction 637372, target dead
+12-08 22:27:31.588  7283  7316 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(٠)
+12-08 22:27:31.606  7283  8499 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(٠)
+12-08 22:27:31.606  7283  8499 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(٠)
+12-08 22:27:31.805  2960  2998 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-08 22:27:31.805  2960  2998 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-08 22:27:32.113  2960  4724 W ActivityManager: Unable to start service Intent { act=grpc.io.action.BIND cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService } U=0: not found
+12-08 22:27:32.866     0     0 I logd    : logdr: UID=0 GID=0 PID=9377 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:32.608  2960  5037 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.gipril.adhan/.MushafActivity} from uid 0
+12-08 22:27:32.609  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10175; state: DISABLED
+12-08 22:27:32.609  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10175; state: DISABLED
+12-08 22:27:32.609  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10175; state: DISABLED
+12-08 22:27:32.609  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10175; state: DISABLED
+12-08 22:27:32.609  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10175; state: DISABLED
+12-08 22:27:32.609  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10175; state: DISABLED
+12-08 22:27:32.609  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10175; state: DISABLED
+12-08 22:27:32.609  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10175; state: DISABLED
+12-08 22:27:32.609  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10175; state: DISABLED
+12-08 22:27:32.609  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10175; state: DISABLED
+12-08 22:27:32.609  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10175; state: DISABLED
+12-08 22:27:32.609  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10175; state: DISABLED
+12-08 22:27:32.609  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10175; state: DISABLED
+12-08 22:27:32.610  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10175; state: ENABLED
+12-08 22:27:32.611  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10175; state: DISABLED
+12-08 22:27:32.615  3402  3402 D MainContentCaptureSession: Flushing 27 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=TEXT_CHANGE
+12-08 22:27:32.617  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10175; state: DISABLED
+12-08 22:27:32.617  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10175; state: DISABLED
+12-08 22:27:32.617  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10175; state: DISABLED
+12-08 22:27:32.617  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10175; state: DISABLED
+12-08 22:27:32.617  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10175; state: ENABLED
+12-08 22:27:32.618  2960  5037 V SplashScreenExceptionList: SplashScreen checking exception for package com.gipril.adhan (target sdk:33) -> false
+12-08 22:27:32.618  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10175; state: ENABLED
+12-08 22:27:32.621  2960  2980 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10175; state: DISABLED
+12-08 22:27:32.621  2960  2980 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10175; state: DISABLED
+12-08 22:27:32.621  2960  2980 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10175; state: DISABLED
+12-08 22:27:32.621  2960  2980 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10175; state: ENABLED
+12-08 22:27:32.622  2960  2999 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10175; state: ENABLED
+12-08 22:27:32.623  3402  3402 D b/260135164: updateIconAlphaForHome - setIconsAlpha(0), isTaskbarPresent: true
+12-08 22:27:32.628  2894  2894 D Zygote  : Forked child process 9385
+12-08 22:27:32.628  3139  3261 W Parcel  : Expecting binder but got null!
+12-08 22:27:32.632  3139  3254 D SplashScreenView: Build android.window.SplashScreenView{bd5b078 V.E...... ......ID 0,0-0,0}
+12-08 22:27:32.632  3139  3254 D SplashScreenView: Icon: view: android.widget.ImageView{a90e351 V.ED..... ......I. 0,0-0,0 #10204dd android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@699a7b6 size: 240
+12-08 22:27:32.632  3139  3254 D SplashScreenView: Branding: view: android.view.View{d4a0cb7 G.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-08 22:27:32.632  2960  2999 I ActivityManager: Start proc 9385:com.gipril.adhan/u0a175 for next-top-activity {com.gipril.adhan/com.gipril.adhan.MushafActivity}
+12-08 22:27:32.637  3402  3402 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=FULL
+12-08 22:27:32.638  9385  9385 I om.gipril.adhan: Using CollectorTypeCC GC.
+12-08 22:27:32.642  2960  5037 D CoreBackPreview: Window{eaadd57 u0 Splash Screen com.gipril.adhan}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b58ccb0, mPriority=0}
+12-08 22:27:32.644  9385  9385 W om.gipril.adhan: Unexpected CPU variant for x86: x86_64.
+12-08 22:27:32.644  9385  9385 W om.gipril.adhan: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-08 22:27:32.662  3402  3855 D EGL_emulation: app_time_stats: avg=341.80ms min=11.23ms max=1029.60ms count=5
+12-08 22:27:32.939     0     0 I logd    : logdr: UID=0 GID=0 PID=9386 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:32.684  2250  2263 I adbd    : jdwp connection from 9385
+12-08 22:27:32.688  2960  3867 W Binder  : Caught a RuntimeException from the binder stub implementation.
+12-08 22:27:32.688  2960  3867 W Binder  : java.lang.ArrayIndexOutOfBoundsException: Array index out of range: 0
+12-08 22:27:32.688  2960  3867 W Binder  : 	at android.util.ArraySet.valueAt(ArraySet.java:422)
+12-08 22:27:32.688  2960  3867 W Binder  : 	at com.android.server.contentcapture.ContentCapturePerUserService$ContentCaptureServiceRemoteCallback.updateContentCaptureOptions(ContentCapturePerUserService.java:733)
+12-08 22:27:32.688  2960  3867 W Binder  : 	at com.android.server.contentcapture.ContentCapturePerUserService$ContentCaptureServiceRemoteCallback.setContentCaptureWhitelist(ContentCapturePerUserService.java:646)
+12-08 22:27:32.688  2960  3867 W Binder  : 	at android.service.contentcapture.IContentCaptureServiceCallback$Stub.onTransact(IContentCaptureServiceCallback.java:115)
+12-08 22:27:32.688  2960  3867 W Binder  : 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+12-08 22:27:32.688  2960  3867 W Binder  : 	at android.os.Binder.execTransact(Binder.java:1244)
+12-08 22:27:32.705  9385  9385 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10175; state: ENABLED
+12-08 22:27:32.714   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e18270
+12-08 22:27:32.715  9385  9385 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~XnBDGn0Af148PjLZ0nTOKg==/com.gipril.adhan-WnmmlY1ZIE_LGw62g3J00g==/base.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~XnBDGn0Af148PjLZ0nTOKg==/com.gipril.adhan-WnmmlY1ZIE_LGw62g3J00g==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.gipril.adhan
+12-08 22:27:32.716   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e13b30
+12-08 22:27:32.716   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e13b30
+12-08 22:27:32.716   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e18270
+12-08 22:27:32.719  9385  9385 V GraphicsEnvironment: ANGLE Developer option for 'com.gipril.adhan' set to: 'default'
+12-08 22:27:32.719  9385  9385 V GraphicsEnvironment: ANGLE GameManagerService for com.gipril.adhan: false
+12-08 22:27:32.719  9385  9385 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-08 22:27:32.720  9385  9385 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-08 22:27:32.721  9385  9385 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-08 22:27:32.727  9385  9406 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-08 22:27:32.729  9385  9406 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-08 22:27:32.732  9385  9406 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-08 22:27:32.733  3402  3402 D MainContentCaptureSession: Flushing 2 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARING
+12-08 22:27:32.733  3402  3402 D MainContentCaptureSession: Flushing 2 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARED
+12-08 22:27:32.735  9385  9385 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10175; state: ENABLED
+12-08 22:27:32.737  9385  9385 I WebViewFactory: Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+12-08 22:27:32.739  9385  9385 W ziparchive: Unable to open '/data/app/~~WEWWgCGvbC6KgcDQMldzAQ==/com.google.android.trichromelibrary_541412337-dLEyx6hiuuF3nqqADoQ_xw==/TrichromeLibrary.dm': No such file or directory
+12-08 22:27:32.739  9385  9385 W ziparchive: Unable to open '/data/app/~~WEWWgCGvbC6KgcDQMldzAQ==/com.google.android.trichromelibrary_541412337-dLEyx6hiuuF3nqqADoQ_xw==/TrichromeLibrary.dm': No such file or directory
+12-08 22:27:32.739  9385  9385 W om.gipril.adhan: Entry not found
+12-08 22:27:32.739  9385  9385 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~WEWWgCGvbC6KgcDQMldzAQ==/com.google.android.trichromelibrary_541412337-dLEyx6hiuuF3nqqADoQ_xw==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~9_bpqPp4l6DcV_o7keV5gA==/com.google.android.webview-oPyeDLwvTl3ivPG3MxcqAg==/lib/x86_64:/data/app/~~9_bpqPp4l6DcV_o7keV5gA==/com.google.android.webview-oPyeDLwvTl3ivPG3MxcqAg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~WEWWgCGvbC6KgcDQMldzAQ==/com.google.android.trichromelibrary_541412337-dLEyx6hiuuF3nqqADoQ_xw==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-08 22:27:32.740  9385  9385 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~9_bpqPp4l6DcV_o7keV5gA==/com.google.android.webview-oPyeDLwvTl3ivPG3MxcqAg==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~9_bpqPp4l6DcV_o7keV5gA==/com.google.android.webview-oPyeDLwvTl3ivPG3MxcqAg==/lib/x86_64:/data/app/~~9_bpqPp4l6DcV_o7keV5gA==/com.google.android.webview-oPyeDLwvTl3ivPG3MxcqAg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~WEWWgCGvbC6KgcDQMldzAQ==/com.google.android.trichromelibrary_541412337-dLEyx6hiuuF3nqqADoQ_xw==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-08 22:27:32.774  9385  9385 I cr_WVCFactoryProvider: Loaded version=109.0.5414.123 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+12-08 22:27:32.787  9385  9385 I cr_LibraryLoader: Successfully loaded native library
+12-08 22:27:32.787  9385  9385 I cr_CachingUmaRecorder: Flushed 9 samples from 9 histograms.
+12-08 22:27:32.788  9385  9412 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.gipril.adhan/app_webview/variations_seed_new"
+12-08 22:27:32.788  9385  9412 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.gipril.adhan/app_webview/variations_seed"
+12-08 22:27:32.789  9385  9412 I cr_VariationsUtils: Requesting new seed from IVariationsSeedServer
+12-08 22:27:32.791  2960  4724 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10175; state: DISABLED
+12-08 22:27:32.794  2960  5037 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 99002; state: DISABLED
+12-08 22:27:32.794  2960  2999 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10175; state: ENABLED
+12-08 22:27:32.803  3219  3219 D Zygote  : Forked child process 9414
+12-08 22:27:32.807  9414  9414 I ocessService0:0: Using CollectorTypeCC GC.
+12-08 22:27:32.807  9414  9414 W ocessService0:0: Unexpected CPU variant for x86: x86_64.
+12-08 22:27:32.807  9414  9414 W ocessService0:0: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-08 22:27:32.808  2960  2999 I ActivityManager: Start proc 9414:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {com.gipril.adhan/org.chromium.content.app.SandboxedProcessService0:0}
+12-08 22:27:32.823  7379  7379 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.safetynet.service.START pkg=com.google.android.gms }
+12-08 22:27:32.823  7379  7379 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.safetynet.service.START pkg=com.google.android.gms }
+12-08 22:27:32.824  9385  9385 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10175; state: ENABLED
+12-08 22:27:32.827  2250  2263 I adbd    : jdwp connection from 9414
+12-08 22:27:32.828  9414  9414 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 99002; state: ENABLED
+12-08 22:27:32.836  9414  9414 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-08 22:27:32.836  9414  9414 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-08 22:27:32.836  9414  9414 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-08 22:27:32.836  9414  9414 I cr_WebViewApkApp: Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-08 22:27:32.837  9414  9414 I cr_ChildProcessService: Creating new ChildProcessService pid=9414
+12-08 22:27:32.838  9385  9428 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-08 22:27:32.878  9385  9385 D CompatibilityChangeReporter: Compat change id reported: 214741472; UID 10175; state: ENABLED
+12-08 22:27:32.880  9385  9385 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10175; state: ENABLED
+12-08 22:27:32.920  9385  9435 W cr_media: BLUETOOTH_CONNECT permission is missing.
+12-08 22:27:32.920  9385  9435 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-08 22:27:32.924  9414  9437 I cr_LibraryLoader: Successfully loaded native library
+12-08 22:27:32.925  9414  9437 I cr_CachingUmaRecorder: Flushed 3 samples from 3 histograms.
+12-08 22:27:32.933  9385  9385 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10175; state: DISABLED
+12-08 22:27:32.940  9385  9451 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-08 22:27:32.946  9385  9404 W Parcel  : Expecting binder but got null!
+12-08 22:27:32.947  9385  9451 D EGL_emulation: eglCreateContext: 0x763ff8422f10: maj 3 min 0 rcv 3
+12-08 22:27:32.948  9385  9451 D EGL_emulation: eglMakeCurrent: 0x763ff8422f10: ver 3 0 (tinfo 0x764210f28080) (first time)
+12-08 22:27:32.957  2898  9456 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10175 0}
+12-08 22:27:32.962  2898  9458 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-08 22:27:32.965  2960  4724 D CoreBackPreview: Window{fe1cfcd u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@835a393, mPriority=0}
+12-08 22:27:32.969  2898  9457 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-08 22:27:32.971  9414  9437 W SystemServiceRegistry: No service published for: uimode
+12-08 22:27:32.976  8217  8313 I cr_VariationsUtils: Throttling seed download job
+12-08 22:27:32.977  8217  8313 I cr_VariationsUtils: Writing new seed to app's data directory
+12-08 22:27:32.992  9385  9451 D EGL_emulation: eglCreateContext: 0x763ff8422f10: maj 3 min 0 rcv 3
+12-08 22:27:32.999  9385  9385 D CompatibilityChangeReporter: Compat change id reported: 193247900; UID 10175; state: ENABLED
+12-08 22:27:33.008  2898  9458 I resolv  : res_nsend: used send_dg 97 terrno: 0
+12-08 22:27:33.010  2898  9458 I resolv  : doQuery: rcode=0, ancount=2, return value=97
+12-08 22:27:33.015   371   402 W ServiceManager: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10175 pid=0
+12-08 22:27:33.015   371   378 W ServiceManager: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10175 pid=9385
+12-08 22:27:33.015   371   402 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10175 => denied (164 us)
+12-08 22:27:33.015   371   378 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10175 => denied (98 us)
+12-08 22:27:33.015   371   402 W ServiceManager: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10175 pid=0
+12-08 22:27:33.015   371   402 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10175 => denied (61 us)
+12-08 22:27:33.015   371   402 W ServiceManager: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10175 pid=0
+12-08 22:27:33.015   371   402 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10175 => denied (51 us)
+12-08 22:27:33.016   371   378 W ServiceManager: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10175 pid=9385
+12-08 22:27:33.016   371   378 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10175 => denied (204 us)
+12-08 22:27:33.019  2898  9457 I resolv  : res_nsend: used send_dg 109 terrno: 0
+12-08 22:27:33.020  2898  9457 I resolv  : doQuery: rcode=0, ancount=2, return value=109
+12-08 22:27:33.020  9385  9453 D TrafficStats: tagSocket(84) with statsTag=0xffffffff, statsUid=-1
+12-08 22:27:33.024  9385  9404 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-08 22:27:33.025  9385  9404 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-08 22:27:33.025  9385  9404 D EGL_emulation: eglCreateContext: 0x763ff8421e90: maj 3 min 0 rcv 3
+12-08 22:27:33.027  9385  9404 D EGL_emulation: eglMakeCurrent: 0x763ff8421e90: ver 3 0 (tinfo 0x764210f28100) (first time)
+12-08 22:27:33.037   123   123 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-08 22:27:33.038  9385  9404 I Gralloc4: mapper 4.x is not supported
+12-08 22:27:33.050   123   123 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.allocator@4.0::IAllocator/default in either framework or device VINTF manifest.
+12-08 22:27:33.051   122   122 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-08 22:27:33.051  9385  9404 W Gralloc4: allocator 4.x is not supported
+12-08 22:27:33.062  9385  9404 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-08 22:27:33.102  7283  7298 I FontLog : Received query name=Google Sans&weight=700&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-08 22:27:33.102  7283  7298 I FontLog : Query [name=Google Sans&weight=700&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-08 22:27:33.105  7283  7298 I FontLog : Fetch {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-08 22:27:33.118  7283  7298 I FontLog : Pulling font file for id = 9, cache size = 9 [CONTEXT service_id=132 ]
+12-08 22:27:33.120  7283  7298 I FontLog : Received query name=Noto Color Emoji Compat&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-08 22:27:33.120  7283  7298 I FontLog : Query [name=Noto Color Emoji Compat&weight=400&besteffort=false] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-08 22:27:33.121  7283  7298 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-08 22:27:33.127  7283  7298 I FontLog : Pulling font file for id = 10, cache size = 10 [CONTEXT service_id=132 ]
+12-08 22:27:33.129  7283  7298 I FontLog : Received query name=Google Sans&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-08 22:27:33.129  7283  7298 I FontLog : Query [name=Google Sans&weight=400&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-08 22:27:33.129  7283  7298 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-08 22:27:33.129  7283  7298 I FontLog : Fetch {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-08 22:27:33.130  7283  7298 I FontLog : Pulling font file for id = 11, cache size = 11 [CONTEXT service_id=132 ]
+12-08 22:27:33.131  7283  7298 I FontLog : Received query name=Google Sans&weight=500&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-08 22:27:33.131  7283  7298 I FontLog : Query [name=Google Sans&weight=500&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-08 22:27:33.132  7283  7298 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-08 22:27:33.132  7283  7298 I FontLog : Fetch {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-08 22:27:33.134  7283  7298 I FontLog : Pulling font file for id = 12, cache size = 12 [CONTEXT service_id=132 ]
+12-08 22:27:33.422  9385  9451 D EGL_emulation: eglCreateContext: 0x763ff842e310: maj 3 min 0 rcv 3
+12-08 22:27:33.426  2960  2977 I ActivityTaskManager: Displayed com.gipril.adhan/.MushafActivity: +815ms
+12-08 22:27:33.435  2960  5036 D CoreBackPreview: Window{eaadd57 u0 Splash Screen com.gipril.adhan EXITING}: Setting back callback null
+12-08 22:27:33.435  2960  5921 W InputManager-JNI: Input channel object 'eaadd57 Splash Screen com.gipril.adhan (client)' was disposed without first being removed with the input manager!
+12-08 22:27:33.441  3402  3967 D OneSearchSuggestProvider: Shut down the binder channel
+12-08 22:27:33.445  2960  5921 I MediaSessionStack: addSession to bottom of stack | record: com.gipril.adhan/ayah (userId=0)
+12-08 22:27:33.445  3299  3299 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 0
+12-08 22:27:33.446  3299  3299 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-08 22:27:33.448  3299  3299 D MediaPlayerList: onActiveSessionsChanged: controller: com.gipril.adhan
+12-08 22:27:33.449  3299  3299 I MediaPlayerList: Adding wrapped media player: com.gipril.adhan at key: 1
+12-08 22:27:33.465   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e17df0
+12-08 22:27:33.465   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e180f0
+12-08 22:27:33.465   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e18870
+12-08 22:27:33.465   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e18870
+12-08 22:27:33.465   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e17df0
+12-08 22:27:33.465   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e180f0
+12-08 22:27:33.476  9385  9385 V MediaHTTPService: MediaHTTPService(android.media.MediaHTTPService@636d936): Cookies: null
+12-08 22:27:33.478  2897  6714 D NuPlayerDriver: NuPlayerDriver(0x7d33bb22e5b0) created, clientPid(9385)
+12-08 22:27:33.479   123   123 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-08 22:27:33.479  2897  6714 D MediaPlayerService: OMX service is not available
+12-08 22:27:33.486  9385  9400 V MediaHTTPService: makeHTTPConnection: CookieManager created: java.net.CookieManager@14d2037
+12-08 22:27:33.486  9385  9400 V MediaHTTPService: makeHTTPConnection(android.media.MediaHTTPService@636d936): cookieHandler: java.net.CookieManager@14d2037 Cookies: null
+12-08 22:27:33.490  2960  3867 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10175; state: ENABLED
+12-08 22:27:33.492  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-08 22:27:33.493  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-08 22:27:33.493  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.gipril.adhan fieldId=-1 fieldName=null extras=null}, false)
+12-08 22:27:33.493  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-08 22:27:33.493  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-08 22:27:33.500  2898  9480 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10175 0}
+12-08 22:27:33.503  2898  9483 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-08 22:27:33.503  2898  9483 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7aa856a652a0
+12-08 22:27:33.503  2898  9483 I resolv  : doQuery: rcode=0, ancount=1, return value=47
+12-08 22:27:33.507  2898  9482 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-08 22:27:33.507  2898  9482 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7aa866a5d3d0
+12-08 22:27:33.507  2898  9482 I resolv  : doQuery: rcode=0, ancount=1, return value=59
+12-08 22:27:33.508  9385  9400 D TrafficStats: tagSocket(192) with statsTag=0xffffffff, statsUid=-1
+12-08 22:27:33.513   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e164d0
+12-08 22:27:33.786     0     0 I logd    : logdr: UID=0 GID=0 PID=9477 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:33.635  2898  9486 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10175 0}
+12-08 22:27:33.635  2898  9487 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-08 22:27:33.635  2898  9487 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7aa886a5a5b0
+12-08 22:27:33.635  2898  9487 I resolv  : doQuery: rcode=0, ancount=3, return value=115
+12-08 22:27:33.639  2898  9488 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-08 22:27:33.639  2898  9488 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7aa876a60470
+12-08 22:27:33.639  2898  9488 I resolv  : doQuery: rcode=0, ancount=3, return value=79
+12-08 22:27:33.640  9385  9453 D TrafficStats: tagSocket(201) with statsTag=0xffffffff, statsUid=-1
+12-08 22:27:34.326  2897  9489 I NuCachedSource2: caching reached eos.
+12-08 22:27:34.606     0     0 I logd    : logdr: UID=0 GID=0 PID=9490 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:34.380   431   854 E MP3Extractor: Unable to resync. Signalling end of stream.
+12-08 22:27:34.732  2960  4186 D OomAdjuster: Not killing cached processes
+12-08 22:27:34.839  9385  9404 D EGL_emulation: app_time_stats: avg=285.45ms min=42.19ms max=699.26ms count=5
+12-08 22:27:35.422     0     0 I logd    : logdr: UID=0 GID=0 PID=9497 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:35.277  2960  3047 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+12-08 22:27:35.294  4209  9500 W DiskBasedLogger: Disk-based log buffer doesn't exist, so there's nothing to clean up.
+12-08 22:27:35.303  7283  7802 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:4 exec_start_elapsed_seconds: 146 [CONTEXT service_id=218 ]
+12-08 22:27:35.307  7283  7802 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-08 22:27:35.307  7283  7802 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-08 22:27:35.307  7283  7802 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:154)
+12-08 22:27:35.307  7283  7802 W TapAndPay: 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-08 22:27:35.307  7283  7802 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-08 22:27:35.307  7283  7802 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-08 22:27:35.307  7283  7802 W TapAndPay: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-08 22:27:35.307  7283  7802 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-08 22:27:35.307  7283  7802 W TapAndPay: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-08 22:27:35.307  7283  7802 W TapAndPay: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-08 22:27:35.307  7283  7802 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-08 22:27:35.307  7283  7802 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-08 22:27:35.307  7283  7802 W TapAndPay: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-08 22:27:35.307  7283  7802 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+12-08 22:27:35.310  7283  9317 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:4 result: 3 elapsed_millis: 13 uptime_millis: 13 exec_start_elapsed_seconds: 146 [CONTEXT service_id=218 ]
+12-08 22:27:35.322  7283  7802 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService started execution. cause:5 exec_start_elapsed_seconds: 147 [CONTEXT service_id=218 ]
+12-08 22:27:35.332  7283  7336 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.telephonyspam.sync.SpamListSyncTaskService started execution. cause:5 exec_start_elapsed_seconds: 147 [CONTEXT service_id=218 ]
+12-08 22:27:35.333  7379  7481 I TelephonySpamChimeraSer: Running Telephony Spam Chimera Service [CONTEXT service_id=150 ]
+12-08 22:27:35.334  7379  7481 I TelephonySpamChimeraSer: Cleaning SIP Header local table of old entries [CONTEXT service_id=150 ]
+12-08 22:27:35.336  7283  7336 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:5 result: 3 elapsed_millis: 17 uptime_millis: 17 exec_start_elapsed_seconds: 147 [CONTEXT service_id=218 ]
+12-08 22:27:35.337  7379  7481 I SpamListSync: Call spam module disabled. Skipping cleaning cache sip header table. [CONTEXT service_id=150 ]
+12-08 22:27:35.337  7379  7481 I TelephonySpamChimeraSer: Syncing Call Spam List [CONTEXT service_id=150 ]
+12-08 22:27:35.337  7379  7481 I SpamListSync: SpamListSyncChimeraService.syncSpamList called with tag: telephonyspam.SpamListSyncOneOffTask, extras: Bundle[{SpamList Type=0, Action=1.0}] [CONTEXT service_id=150 ]
+12-08 22:27:35.338  7379  7481 I SpamListSync: Call spam module disabled. Skipping spam list syncing. [CONTEXT service_id=150 ]
+12-08 22:27:35.339  7283  9317 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.telephonyspam.sync.SpamListSyncTaskService finished executing. cause:5 result: 1 elapsed_millis: 15 uptime_millis: 15 exec_start_elapsed_seconds: 147 [CONTEXT service_id=218 ]
+12-08 22:27:35.515  9385  9385 I adhan-tv: mushaf page rendered 1
+12-08 22:27:35.603  2898  9502 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10175 0}
+12-08 22:27:35.603  2898  9503 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-08 22:27:35.603  2898  9503 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7aa886a5e930
+12-08 22:27:35.603  2898  9503 I resolv  : doQuery: rcode=3, ancount=0, return value=104
+12-08 22:27:35.607  2898  9504 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-08 22:27:35.611  2898  9504 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7aa886a5bc30
+12-08 22:27:35.611  2898  9504 I resolv  : doQuery: rcode=3, ancount=0, return value=104
+12-08 22:27:35.620  2960  5759 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-08 22:27:36.236     0     0 I logd    : logdr: UID=0 GID=0 PID=9505 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:36.250     0     0 I logd    : logdr: UID=0 GID=0 PID=9508 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:36.263     0     0 I logd    : logdr: UID=0 GID=0 PID=9511 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:36.276     0     0 I logd    : logdr: UID=0 GID=0 PID=9514 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:36.295     0     0 I logd    : logdr: UID=0 GID=0 PID=9517 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:36.039  2960  4186 D InputDispatcher: Touch mode switch rejected, caller (pid=0, uid=10175) doesn't own the focused window nor none of the previously interacted window
+12-08 22:27:36.049  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-08 22:27:36.054  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-08 22:27:36.055  9385  9404 D EGL_emulation: app_time_stats: avg=303.83ms min=49.20ms max=700.50ms count=4
+12-08 22:27:36.056  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.gipril.adhan fieldId=-1 fieldName=null extras=null}, false)
+12-08 22:27:36.056  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-08 22:27:36.056  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-08 22:27:36.729     0     0 I logd    : logdr: UID=0 GID=0 PID=9525 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:37.144     0     0 I logd    : logdr: UID=0 GID=0 PID=9528 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:37.558     0     0 I logd    : logdr: UID=0 GID=0 PID=9531 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: Could not register for notifications with InnerTube: 
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: xvd: wrv: Precondition check failed.
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at xut.apply(Unknown Source:4)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at vws.p(PG:5)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at vws.b(PG:2)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at xuv.d(PG:4)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at acvk.c(PG:51)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at acvk.i(PG:4)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at acvk.c(PG:80)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at acvk.j(PG:38)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at acvk.d(PG:3)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at acvi.run(Unknown Source:2)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:463)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at qhq.run(PG:2)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at qic.run(PG:4)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: Caused by: wrv: Precondition check failed.
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at xtk.k(PG:5)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at wfa.f(PG:17)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at wfa.c(PG:1)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at wdz.run(PG:21)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at vvz.run(PG:11)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	... 1 more
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: Caused by: dlh
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	at wdz.run(PG:14)
+12-08 22:27:37.582  4151  4693 W YouTubeMusic: 	... 4 more
+12-08 22:27:37.644  9385  9404 D EGL_emulation: app_time_stats: avg=397.27ms min=20.90ms max=699.85ms count=4
+12-08 22:27:37.973     0     0 I logd    : logdr: UID=0 GID=0 PID=9534 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:38.387     0     0 I logd    : logdr: UID=0 GID=0 PID=9537 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:38.802     0     0 I logd    : logdr: UID=0 GID=0 PID=9540 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:39.218     0     0 I logd    : logdr: UID=0 GID=0 PID=9543 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:39.061  9385  9404 D EGL_emulation: app_time_stats: avg=708.48ms min=697.95ms max=719.01ms count=2
+12-08 22:27:39.632     0     0 I logd    : logdr: UID=0 GID=0 PID=9550 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:39.960     0     0 I logd    : start watching /data/system/packages.list ...
+12-08 22:27:39.963     0     0 I logd    : ReadPackageList, total packages: 182
+12-08 22:27:40.050     0     0 I logd    : logdr: UID=0 GID=0 PID=9553 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:39.793  2960  2979 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-08 22:27:39.794  2960  2979 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-08 22:27:39.794  2960  2979 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-08 22:27:39.794  2960  2979 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-08 22:27:39.794  2960  2979 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-08 22:27:39.794  2960  2979 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-08 22:27:39.794  2960  2979 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-08 22:27:40.466     0     0 I logd    : logdr: UID=0 GID=0 PID=9556 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:40.327  2960  2998 D OomAdjuster: Not killing cached processes
+12-08 22:27:40.339  7379  9559 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-08 22:27:40.346  7283  7336 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.checkin.CheckinService started execution. cause:4 exec_start_elapsed_seconds: 152 [CONTEXT service_id=218 ]
+12-08 22:27:40.349  7379  9559 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-08 22:27:40.352  7379  9559 I GmsDebugLogger: [73] 1801
+12-08 22:27:40.354  7379  9559 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-08 22:27:40.354  7379  9559 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-08 22:27:40.356  7379  9559 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-08 22:27:40.356  7379  9559 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-08 22:27:40.356  7379  9275 W Vision  : Request for optional module download of ocr failed. Request again.
+12-08 22:27:40.357  7379  9275 W Vision  : Would have logged:
+12-08 22:27:40.357  7379  9275 W Vision  : # dsae@37884fe7
+12-08 22:27:40.357  7379  9275 I Vision  : Schedule retrying download ocr at ١٥٢٠٤١ with backoff ٤٠ seconds
+12-08 22:27:40.364  7283  7802 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.checkin.CheckinService finished executing. cause:4 result: 1 elapsed_millis: 24 uptime_millis: 24 exec_start_elapsed_seconds: 152 [CONTEXT service_id=218 ]
+12-08 22:27:40.384  7283  9317 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService started execution. cause:5 exec_start_elapsed_seconds: 152 [CONTEXT service_id=218 ]
+12-08 22:27:40.386  7283  7292 W .gms.persistent: Cleared Reference was only reachable from finalizer (only reported once)
+12-08 22:27:40.393  7283  8557 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService started execution. cause:5 exec_start_elapsed_seconds: 152 [CONTEXT service_id=218 ]
+12-08 22:27:40.399  7283  7294 W SQLiteConnectionPool: A SQLiteConnection object for database '/data/user/0/com.google.android.gms/databases/metadata.db' was leaked!  Please fix your application to end transactions in progress properly and to close the database when it is no longer needed.
+12-08 22:27:40.399  7283  7294 W System  : A resource failed to call SQLiteConnection.close. 
+12-08 22:27:40.421  7283  7802 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService finished executing. cause:5 result: 1 elapsed_millis: 41 uptime_millis: 41 exec_start_elapsed_seconds: 152 [CONTEXT service_id=218 ]
+12-08 22:27:40.432  7283  8557 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.chimera.container.ConfigService started execution. cause:5 exec_start_elapsed_seconds: 152 [CONTEXT service_id=218 ]
+12-08 22:27:40.433  7379  7481 I ChimeraConfigurator: Starting update, reason: 1 urgentFeatures: 
+12-08 22:27:40.463  7379  7481 I GmsDebugLogger: [73] 1801
+12-08 22:27:40.465  9385  9404 D EGL_emulation: app_time_stats: avg=701.75ms min=701.37ms max=702.14ms count=2
+12-08 22:27:40.466  7379  7481 W ZappDownloader: No successful module downloads for requested features [].
+12-08 22:27:40.466  7379  7481 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[VisionBarcode.optional:231818100800],[MapsCoreDynamite.integ:264320701100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800],[MlkitBarcodeUi.optional:231818100000]
+12-08 22:27:40.472  7379  7481 I ChimeraConfigService: Scheduling checkin for one-off execution between [3300,43201] seconds from now (1796768860472) [CONTEXT service_id=264 ]
+12-08 22:27:40.474  7379  7481 I ChimeraConfigService: Scheduling checkin every 43201 seconds, with flex of 21600 seconds [CONTEXT service_id=264 ]
+12-08 22:27:40.477  7283  8557 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.chimera.container.ConfigService finished executing. cause:5 result: 2 elapsed_millis: 49 uptime_millis: 49 exec_start_elapsed_seconds: 152 [CONTEXT service_id=218 ]
+12-08 22:27:40.490  2898  9569 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10120 0}
+12-08 22:27:40.490  2898  9570 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-08 22:27:40.490  2898  9571 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-08 22:27:40.493  2898  9570 I resolv  : res_nsend: used send_dg 261 terrno: 0
+12-08 22:27:40.493  2898  9570 I resolv  : doQuery: rcode=0, ancount=8, return value=261
+12-08 22:27:40.495  2898  9571 I resolv  : res_nsend: used send_dg 165 terrno: 0
+12-08 22:27:40.495  2898  9571 I resolv  : doQuery: rcode=0, ancount=8, return value=165
+12-08 22:27:40.496  7283  7514 D TrafficStats: tagSocket(172) with statsTag=0x1065fff, statsUid=-1
+12-08 22:27:40.606  7283  7514 D TrafficStats: tagSocket(153) with statsTag=0x1065fff, statsUid=10119
+12-08 22:27:40.883     0     0 I logd    : logdr: UID=0 GID=0 PID=9575 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:41.031  7283  7514 D TrafficStats: tagSocket(51) with statsTag=0x1065fff, statsUid=10144
+12-08 22:27:41.300     0     0 I logd    : logdr: UID=0 GID=0 PID=9578 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: Write failure
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: java.io.IOException: write failed: EPIPE (Broken pipe)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:651)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at java.io.FileOutputStream.write(FileOutputStream.java:401)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.flushBytesLocked(FastPrintWriter.java:354)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.flushLocked(FastPrintWriter.java:370)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.appendLocked(FastPrintWriter.java:322)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.print(FastPrintWriter.java:499)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at java.io.PrintWriter.println(PrintWriter.java:822)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at com.android.server.power.WakeLockLog$LogEntry.dump(WakeLockLog.java:413)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at com.android.server.power.WakeLockLog.dump(WakeLockLog.java:198)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at com.android.server.power.WakeLockLog.dump(WakeLockLog.java:171)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at com.android.server.power.Notifier.dump(Notifier.java:685)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at com.android.server.power.PowerManagerService.dumpInternal(PowerManagerService.java:4622)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at com.android.server.power.PowerManagerService.-$$Nest$mdumpInternal(Unknown Source:0)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at com.android.server.power.PowerManagerService$BinderService.dump(PowerManagerService.java:6466)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at android.os.Binder.doDump(Binder.java:985)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at android.os.Binder.dump(Binder.java:975)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at android.os.Binder.onTransact(Binder.java:856)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at android.os.IPowerManager$Stub.onTransact(IPowerManager.java:1061)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at android.os.Binder.execTransact(Binder.java:1244)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: Caused by: android.system.ErrnoException: write failed: EPIPE (Broken pipe)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at libcore.io.Linux.writeBytes(Native Method)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at libcore.io.Linux.write(Linux.java:296)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at libcore.io.ForwardingOs.write(ForwardingOs.java:943)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at libcore.io.BlockGuardOs.write(BlockGuardOs.java:448)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:646)
+12-08 22:27:41.052  2960  5037 W FastPrintWriter: 	... 19 more
+12-08 22:27:41.327     0     0 I binder  : release 9583:9585 transaction 644075 out, still active
+12-08 22:27:41.343     0     0 I logd    : logdr: UID=0 GID=0 PID=9586 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:41.346     0     0 I binder  : 2960:5037 transaction failed 29189/0, size 4-0 line 3122
+12-08 22:27:41.349     0     0 I binder  : send failed reply for transaction 644075, target dead
+12-08 22:27:41.087  9385  9385 I adhan-tv: key 21 zm=false
+12-08 22:27:41.087  9385  9385 I adhan-nav: key 21 focus=page
+12-08 22:27:41.087  9385  9385 I adhan-tv: turn key=21 page=1
+12-08 22:27:41.109  7283  7514 D TrafficStats: tagSocket(117) with statsTag=0x1065fff, statsUid=10141
+12-08 22:27:41.165  7283  7514 D TrafficStats: tagSocket(129) with statsTag=0x1065fff, statsUid=10139
+12-08 22:27:41.233  9385  9385 I adhan-tv: mushaf page rendered 2
+12-08 22:27:41.276  7283  7514 D TrafficStats: tagSocket(122) with statsTag=0x1065fff, statsUid=10112
+12-08 22:27:41.405  2898  9596 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10175 0}
+12-08 22:27:41.405  2898  9598 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-08 22:27:41.406  2898  9598 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7aa886a5bc30
+12-08 22:27:41.406  2898  9598 I resolv  : doQuery: rcode=3, ancount=0, return value=104
+12-08 22:27:41.406  2898  9597 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-08 22:27:41.406  2898  9597 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7aa886a5e930
+12-08 22:27:41.406  2898  9597 I resolv  : doQuery: rcode=3, ancount=0, return value=104
+12-08 22:27:41.477  9385  9404 D EGL_emulation: app_time_stats: avg=168.71ms min=20.05ms max=764.30ms count=6
+12-08 22:27:41.780     0     0 I logd    : logdr: UID=0 GID=0 PID=9599 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:41.794     0     0 I logd    : logdr: UID=0 GID=0 PID=9602 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:41.713   150  9255 I keystore2: keystore2::watchdog: Watchdog thread idle -> terminating. Have a great day.
+12-08 22:27:41.754  7283  8557 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService finished executing. cause:5 result: 1 elapsed_millis: 1367 uptime_millis: 1367 exec_start_elapsed_seconds: 152 [CONTEXT service_id=218 ]
+12-08 22:27:41.795  2960  2998 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-08 22:27:41.795  2960  2998 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-08 22:27:42.698  9385  9404 D EGL_emulation: app_time_stats: avg=608.68ms min=513.84ms max=703.52ms count=2
+12-08 22:27:44.158     0     0 I logd    : logdr: UID=0 GID=0 PID=9607 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:44.171     0     0 I logd    : logdr: UID=0 GID=0 PID=9610 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:44.101  9385  9404 D EGL_emulation: app_time_stats: avg=701.42ms min=695.71ms max=707.12ms count=2
+12-08 22:27:44.116  9623  9623 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-08 22:27:44.125   123   123 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-08 22:27:44.125  9623  9624 I Gralloc4: mapper 4.x is not supported
+12-08 22:27:44.160  9623  9624 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-08 22:27:44.565     0     0 I logd    : logdr: UID=0 GID=0 PID=9626 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:44.308  9385  9385 I adhan-tv: key 20 zm=false
+12-08 22:27:44.308  9385  9385 I adhan-nav: key 20 focus=page
+12-08 22:27:44.309  9385  9385 I adhan-focus: focus=bar-prev
+12-08 22:27:44.311  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-08 22:27:44.311  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-08 22:27:44.311  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.gipril.adhan fieldId=-1 fieldName=null extras=null}, false)
+12-08 22:27:44.311  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-08 22:27:44.312  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-08 22:27:45.002     0     0 I logd    : logdr: UID=0 GID=0 PID=9634 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:45.016     0     0 I logd    : logdr: UID=0 GID=0 PID=9637 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:45.492  9385  9404 D EGL_emulation: app_time_stats: avg=231.68ms min=19.63ms max=502.94ms count=6
+12-08 22:27:45.566  2960  3867 D OomAdjuster: Not killing cached processes
+12-08 22:27:45.672  7379  7379 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-08 22:27:46.181     0     0 I logd    : logdr: UID=0 GID=0 PID=9640 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:46.194     0     0 I logd    : logdr: UID=0 GID=0 PID=9643 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:45.936  9385  9385 I adhan-tv: key 21 zm=false
+12-08 22:27:45.936  9385  9385 I adhan-nav: key 21 focus=bar-prev
+12-08 22:27:45.936  9385  9385 I adhan-focus: focus=bar-play
+12-08 22:27:45.936  9385  9385 I adhan-tv: bar walk left rtl=true
+12-08 22:27:45.937  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-08 22:27:45.938  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-08 22:27:45.938  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.gipril.adhan fieldId=-1 fieldName=null extras=null}, false)
+12-08 22:27:45.938  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-08 22:27:45.938  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-08 22:27:46.627     0     0 I logd    : logdr: UID=0 GID=0 PID=9651 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:46.641     0     0 I logd    : logdr: UID=0 GID=0 PID=9654 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:46.892  9385  9404 D EGL_emulation: app_time_stats: avg=466.70ms min=242.42ms max=699.19ms count=3
+12-08 22:27:47.609     0     0 I logd    : logdr: UID=0 GID=0 PID=9657 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:47.623     0     0 I logd    : logdr: UID=0 GID=0 PID=9660 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:47.636     0     0 I logd    : logdr: UID=0 GID=0 PID=9663 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:47.650     0     0 I logd    : logdr: UID=0 GID=0 PID=9666 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:47.391  9385  9385 I adhan-tv: key 23 zm=false
+12-08 22:27:47.391  9385  9385 I adhan-nav: key 23 focus=bar-play
+12-08 22:27:47.398  2960  3481 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10175; state: ENABLED
+12-08 22:27:47.401  9385  9385 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10175; state: ENABLED
+12-08 22:27:47.409  9385  9385 I adhan-ayah: onair 1:1
+12-08 22:27:47.409  9385  9385 W AudioManager: Use of stream types is deprecated for operations other than volume control
+12-08 22:27:47.409  9385  9385 W AudioManager: See the documentation of requestAudioFocus() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-08 22:27:47.414  2960  3867 I MediaFocusControl: requestAudioFocus() from uid/pid 10175/9385 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@57d67a0com.gipril.adhan.AyahAudio$2@1b80f59 callingPack=com.gipril.adhan req=1 flags=0x0 sdk=33
+12-08 22:27:47.415  2960  3867 I AudioService.FadeOutManager: unfadeOutUid() uid:10175
+12-08 22:27:47.416  2897  9476 I GenericSource: start
+12-08 22:27:47.416  2960  2960 D MediaSessionService: Media button session is changed to com.gipril.adhan/ayah (userId=0)
+12-08 22:27:47.417  3299  3299 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-08 22:27:47.417   431   854 E MP3Extractor: Unable to resync. Signalling end of stream.
+12-08 22:27:47.417  3299  3299 D MediaPlayerList: onActiveSessionsChanged: controller: com.gipril.adhan
+12-08 22:27:47.417  3299  3299 D MediaPlayerList: Already have a controller for the player: com.gipril.adhan, updating instead
+12-08 22:27:47.417  3299  3299 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.gipril.adhan
+12-08 22:27:47.419  3299  3299 D MediaPlayerList: setActivePlayer(): setting player to com.gipril.adhan
+12-08 22:27:47.419  2960  5037 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: com.gipril.adhan/ayah (userId=0)
+12-08 22:27:47.420  3299  3299 D MediaPlayerList: sendMediaUpdate
+12-08 22:27:47.420  3299  3299 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-08 22:27:47.420  3299  3299 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=1, buffered position=0, speed=1.0, updated=159104, actions=567, custom actions=[], active item id=-1, error=null}
+12-08 22:27:47.420  3299  3299 D AvrcpNativeInterface: sendMediaUpdate: metadata=true playStatus=true queue=true
+12-08 22:27:47.420  3299  3299 D AvrcpTargetJni: sendMediaUpdateNative
+12-08 22:27:47.420  3299  3299 I bt_stack: [INFO:avrcp_service.cc(423)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=1 :  play_state=1 :  queue=1
+12-08 22:27:47.421  3299  3299 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.gipril.adhan
+12-08 22:27:47.421  3299  3299 D MediaPlayerList: sendMediaUpdate
+12-08 22:27:47.421  3299  3299 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-08 22:27:47.421  3299  3299 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=2, buffered position=0, speed=1.0, updated=159105, actions=567, custom actions=[], active item id=-1, error=null}
+12-08 22:27:47.421  3299  3299 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=false queue=false
+12-08 22:27:47.421  3299  3299 D AvrcpTargetJni: sendMediaUpdateNative
+12-08 22:27:47.421  3299  3299 I bt_stack: [INFO:avrcp_service.cc(423)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+12-08 22:27:47.421  3299  3299 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.gipril.adhan : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=159103, actions=567, custom actions=[], active item id=-1, error=null}
+12-08 22:27:47.421  3299  3299 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.gipril.adhan tried to update with no new data
+12-08 22:27:47.424  9385  9385 V MediaHTTPService: MediaHTTPService(android.media.MediaHTTPService@7e1d71e): Cookies: null
+12-08 22:27:47.424  2897  6714 D NuPlayerDriver: NuPlayerDriver(0x7d33bb22ce50) created, clientPid(9385)
+12-08 22:27:47.424   123   123 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-08 22:27:47.424  2897  6714 D MediaPlayerService: OMX service is not available
+12-08 22:27:47.425  2897  9676 D CCodec  : allocate(c2.android.mp3.decoder)
+12-08 22:27:47.426  2897  9676 I CCodec  : setting up 'default' as default (vendor) store
+12-08 22:27:47.426  9385  9492 V MediaHTTPService: makeHTTPConnection: CookieHandler (java.net.CookieManager@14d2037) exists.
+12-08 22:27:47.426  9385  9492 V MediaHTTPService: makeHTTPConnection(android.media.MediaHTTPService@7e1d71e): cookieHandler: java.net.CookieManager@14d2037 Cookies: null
+12-08 22:27:47.429   449  1236 V C2Store : in init
+12-08 22:27:47.429   449  1236 V C2Store : loading dll
+12-08 22:27:47.431  2897  9676 I CCodec  : Created component [c2.android.mp3.decoder]
+12-08 22:27:47.431  2897  9676 D CCodecConfig: read media type: audio/mpeg
+12-08 22:27:47.433  2897  9676 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-08 22:27:47.433  2897  9676 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-08 22:27:47.433  2897  9676 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-08 22:27:47.433  2897  9676 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-08 22:27:47.433  2897  9676 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-08 22:27:47.433  2897  9676 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-08 22:27:47.433  2897  9676 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-08 22:27:47.435  2897  9676 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-08 22:27:47.435  2897  9676 D CCodecConfig: c2 config diff is Dict {
+12-08 22:27:47.435  2897  9676 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-08 22:27:47.435  2897  9676 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-08 22:27:47.435  2897  9676 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-08 22:27:47.435  2897  9676 D CCodecConfig:   string input.media-type.value = "audio/mpeg"
+12-08 22:27:47.435  2897  9676 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-08 22:27:47.435  2897  9676 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-08 22:27:47.435  2897  9676 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-08 22:27:47.435  2897  9676 D CCodecConfig: }
+12-08 22:27:47.435  2897  9676 D MediaCodec: flushMediametrics
+12-08 22:27:47.435  2897  9676 D CCodec  : [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+12-08 22:27:47.435  2897  9676 D CCodecConfig: no c2 equivalents for durationUs
+12-08 22:27:47.435  2897  9676 D CCodecConfig: no c2 equivalents for flags
+12-08 22:27:47.436  2897  9676 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 128000
+12-08 22:27:47.436  2897  9676 W Codec2Client: query -- param skipped: index = 1107298332.
+12-08 22:27:47.436  2897  9676 D CCodec  : encoding statistics level = 0
+12-08 22:27:47.436  2897  9676 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-08 22:27:47.436  2897  9676 D CCodec  :   int32_t bitrate = 128000
+12-08 22:27:47.436  2897  9676 D CCodec  :   int32_t channel-count = 2
+12-08 22:27:47.436  2897  9676 D CCodec  :   int32_t max-input-size = 8192
+12-08 22:27:47.436  2897  9676 D CCodec  :   string mime = "audio/mpeg"
+12-08 22:27:47.436  2897  9676 D CCodec  :   int32_t sample-rate = 44100
+12-08 22:27:47.436  2897  9676 D CCodec  : }
+12-08 22:27:47.436  2897  9676 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-08 22:27:47.436  2897  9676 D CCodec  :   int32_t channel-count = 2
+12-08 22:27:47.436  2897  9676 D CCodec  :   string mime = "audio/raw"
+12-08 22:27:47.436  2897  9676 D CCodec  :   int32_t sample-rate = 44100
+12-08 22:27:47.436  2897  9676 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-08 22:27:47.436  2897  9676 D CCodec  : }
+12-08 22:27:47.437  2897  9676 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-08 22:27:47.437  2897  9676 I MediaCodec: MediaCodec will operate in async mode
+12-08 22:27:47.437  2897  9675 D MediaCodec: keep callback message for reclaim
+12-08 22:27:47.437  2897  9676 W Codec2Client: query -- param skipped: index = 1342179345.
+12-08 22:27:47.437  2897  9676 W Codec2Client: query -- param skipped: index = 2415921170.
+12-08 22:27:47.438  2897  9676 D CCodecBufferChannel: [c2.android.mp3.decoder#925] Created input block pool with allocatorID 16 => poolID 21 - OK (0)
+12-08 22:27:47.439  2897  7774 D BufferPoolAccessor2.0: bufferpool2 0x7d33db227538 : 0(0 size) total buffers - 0(0 size) used buffers - 186/194 (recycle/alloc) - 8/380 (fetch/transfer)
+12-08 22:27:47.439  2897  7774 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7d33db227538 cached: 0/0M, 0/0% in use; allocs: 194, 96% recycled; transfers: 380, 98% unfetched
+12-08 22:27:47.439  2897  9676 I CCodecBufferChannel: [c2.android.mp3.decoder#925] Created output block pool with allocatorID 16 => poolID 39 - OK
+12-08 22:27:47.439  2897  9676 D CCodecBufferChannel: [c2.android.mp3.decoder#925] Configured output block pool ids 39 => OK
+12-08 22:27:47.439  2897  7774 D BufferPoolAccessor2.0: bufferpool2 0x7d33db22a378 : 0(0 size) total buffers - 0(0 size) used buffers - 175/183 (recycle/alloc) - 8/364 (fetch/transfer)
+12-08 22:27:47.439  2897  7774 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7d33db22a378 cached: 0/0M, 0/0% in use; allocs: 183, 96% recycled; transfers: 364, 98% unfetched
+12-08 22:27:47.439   449   817 D BufferPoolAccessor2.0: bufferpool2 0x7a3e38802318 : 0(0 size) total buffers - 0(0 size) used buffers - 186/191 (recycle/alloc) - 6/191 (fetch/transfer)
+12-08 22:27:47.439   449   817 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7a3e38802318 cached: 0/0M, 0/0% in use; allocs: 191, 97% recycled; transfers: 191, 97% unfetched
+12-08 22:27:47.439   449  3180 D BufferPoolAccessor2.0: bufferpool2 0x7a3e388020c8 : 0(0 size) total buffers - 0(0 size) used buffers - 178/182 (recycle/alloc) - 4/182 (fetch/transfer)
+12-08 22:27:47.440   449  3180 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7a3e388020c8 cached: 0/0M, 0/0% in use; allocs: 182, 98% recycled; transfers: 182, 98% unfetched
+12-08 22:27:47.440   449  9680 D SimpleC2Component: Using output block pool with poolID 39 => got 39 - 0
+12-08 22:27:47.442   449  9680 I C2SoftMp3Dec: Reconfiguring decoder: 0->44100 Hz, 0->2 channels
+12-08 22:27:47.445  2895  2939 D AudioFlinger: Client defaulted notificationFrames to 11155 for frameCount 22310
+12-08 22:27:47.445  2895  2939 D AF::TrackHandle: OpPlayAudio: track:59 usage:1 not muted
+12-08 22:27:47.474  2895  2942 D AudioFlinger: mixer(0x7214045449a0) throttle end: throttle time(35)
+12-08 22:27:47.577  9385  9385 I adhan-tv: keepScreen true
+12-08 22:27:47.667  2960  2960 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-08 22:27:47.670  3774  4115 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-08 22:27:47.674  3774  4115 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-08 22:27:47.679  2960  3867 D CompatibilityChangeReporter: Compat change id reported: 203800354; UID 10175; state: ENABLED
+12-08 22:27:47.696  3139  3139 D MediaResumeListener: Checking for service component for com.gipril.adhan
+12-08 22:27:47.698  3139  3261 D EGL_emulation: app_time_stats: avg=28839.63ms min=28839.63ms max=28839.63ms count=1
+12-08 22:27:47.703  2960  3867 I MR2ServiceImpl: startScan | manager: 1
+12-08 22:27:47.710  3139  3268 W LocalMediaManager: BluetoothAdapter is null or muting expected device not exist
+12-08 22:27:47.714  3139  3268 D MediaDeviceManager: Can not get LocalBluetoothLeBroadcast
+12-08 22:27:47.717  7283  7283 W DiscoveryManager: BroadcastReceiver not registered
+12-08 22:27:47.717  7283  8557 I DiscoveryManager: Filter criteria(null) scannerFlags(0)
+12-08 22:27:47.719  3139  3268 D MediaDeviceManager: Can not get LocalBluetoothLeBroadcast
+12-08 22:27:47.720  7283  8557 W DatabaseProcessor: processLocalDevices: failed to get the network info with non-null networkId.
+12-08 22:27:47.723  7283  7283 I CastMediaRouteProvider: Published 0 routes
+12-08 22:27:47.736  3139  3139 W ConstraintSet: id unknown center_vertical_guideline
+12-08 22:27:47.736  3139  3139 W ConstraintSet: id unknown action_button_guideline
+12-08 22:27:47.736  3139  3139 W ConstraintSet: id unknown icon
+12-08 22:27:47.736  3139  3139 W ConstraintSet: id unknown media_seamless
+12-08 22:27:47.736  3139  3139 W ConstraintSet: id unknown media_action_barrier_start
+12-08 22:27:47.736  3139  3139 W ConstraintSet: id unknown media_action_barrier_end
+12-08 22:27:47.736  3139  3139 W ConstraintSet: id unknown media_action_barrier_top
+12-08 22:27:47.736  3139  3139 W ConstraintSet: id unknown remove_text
+12-08 22:27:47.736  3139  3139 W ConstraintSet: id unknown settings
+12-08 22:27:47.736  3139  3139 W ConstraintSet: id unknown dismiss
+12-08 22:27:47.736  3139  3139 W ConstraintSet: id unknown cancel
+12-08 22:27:47.743  3139  3139 W ConstraintSet: id unknown center_vertical_guideline
+12-08 22:27:47.743  3139  3139 W ConstraintSet: id unknown action_button_guideline
+12-08 22:27:47.743  3139  3139 W ConstraintSet: id unknown icon
+12-08 22:27:47.743  3139  3139 W ConstraintSet: id unknown media_seamless
+12-08 22:27:47.744  3139  3139 W ConstraintSet: id unknown media_action_barrier_start
+12-08 22:27:47.745  3139  3139 W ConstraintSet: id unknown media_action_barrier_end
+12-08 22:27:47.749  2897  9684 I NuCachedSource2: caching reached eos.
+12-08 22:27:47.747  3139  3139 W ConstraintSet: id unknown media_action_barrier_top
+12-08 22:27:47.750  3139  3139 W ConstraintSet: id unknown remove_text
+12-08 22:27:47.750  3139  3139 W ConstraintSet: id unknown settings
+12-08 22:27:47.750  3139  3139 W ConstraintSet: id unknown dismiss
+12-08 22:27:47.750  3139  3139 W ConstraintSet: id unknown cancel
+12-08 22:27:47.750   431   854 E MP3Extractor: Unable to resync. Signalling end of stream.
+12-08 22:27:47.755  3139  3139 W ConstraintSet: id unknown center_vertical_guideline
+12-08 22:27:47.755  3139  3139 W ConstraintSet: id unknown action_button_guideline
+12-08 22:27:47.755  3139  3139 W ConstraintSet: id unknown icon
+12-08 22:27:47.755  3139  3139 W ConstraintSet: id unknown media_seamless
+12-08 22:27:47.755  3139  3139 W ConstraintSet: id unknown media_action_barrier_start
+12-08 22:27:47.755  3139  3139 W ConstraintSet: id unknown media_action_barrier_end
+12-08 22:27:47.755  3139  3139 W ConstraintSet: id unknown media_action_barrier_top
+12-08 22:27:47.755  3139  3139 W ConstraintSet: id unknown remove_text
+12-08 22:27:47.755  3139  3139 W ConstraintSet: id unknown settings
+12-08 22:27:47.755  3139  3139 W ConstraintSet: id unknown dismiss
+12-08 22:27:47.756  3139  3139 W ConstraintSet: id unknown cancel
+12-08 22:27:47.758  3139  3139 W ConstraintSet: id unknown center_vertical_guideline
+12-08 22:27:47.758  3139  3139 W ConstraintSet: id unknown action_button_guideline
+12-08 22:27:47.758  3139  3139 W ConstraintSet: id unknown icon
+12-08 22:27:47.758  3139  3139 W ConstraintSet: id unknown media_seamless
+12-08 22:27:47.759  3139  3139 W ConstraintSet: id unknown media_action_barrier_start
+12-08 22:27:47.759  3139  3139 W ConstraintSet: id unknown media_action_barrier_end
+12-08 22:27:47.759  3139  3139 W ConstraintSet: id unknown media_action_barrier_top
+12-08 22:27:47.759  3139  3139 W ConstraintSet: id unknown remove_text
+12-08 22:27:47.759  3139  3139 W ConstraintSet: id unknown settings
+12-08 22:27:47.759  3139  3139 W ConstraintSet: id unknown dismiss
+12-08 22:27:47.759  3139  3139 W ConstraintSet: id unknown cancel
+12-08 22:27:47.771  3139  7754 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-08 22:27:47.772  3139  7754 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-08 22:27:47.772  3139  7754 D EGL_emulation: eglCreateContext: 0x763ff844bc50: maj 3 min 0 rcv 3
+12-08 22:27:47.773  3139  7754 D EGL_emulation: eglMakeCurrent: 0x763ff844bc50: ver 3 0 (tinfo 0x76420c9f0100) (first time)
+12-08 22:27:47.775  3139  3139 W ConstraintSet: id unknown center_vertical_guideline
+12-08 22:27:47.775  3139  3139 W ConstraintSet: id unknown action_button_guideline
+12-08 22:27:47.775  3139  3139 W ConstraintSet: id unknown icon
+12-08 22:27:47.775  3139  3139 W ConstraintSet: id unknown media_seamless
+12-08 22:27:47.775  3139  3139 W ConstraintSet: id unknown media_action_barrier_start
+12-08 22:27:47.775  3139  3139 W ConstraintSet: id unknown media_action_barrier_end
+12-08 22:27:47.775  3139  3139 W ConstraintSet: id unknown media_action_barrier_top
+12-08 22:27:47.775  3139  3139 W ConstraintSet: id unknown remove_text
+12-08 22:27:47.775  3139  3139 W ConstraintSet: id unknown settings
+12-08 22:27:47.775  3139  3139 W ConstraintSet: id unknown dismiss
+12-08 22:27:47.775  3139  3139 W ConstraintSet: id unknown cancel
+12-08 22:27:48.082     0     0 I logd    : logdr: UID=0 GID=0 PID=9687 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:48.096     0     0 I logd    : logdr: UID=0 GID=0 PID=9690 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:48.030  7379  7379 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.safetynet.service.START pkg=com.google.android.gms }
+12-08 22:27:48.055  3299  3482 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-08 22:27:48.055  3299  3482 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-08 22:27:48.292  9385  9404 D EGL_emulation: app_time_stats: avg=466.72ms min=251.25ms max=639.17ms count=3
+12-08 22:27:49.708  9385  9404 D EGL_emulation: app_time_stats: avg=707.91ms min=700.71ms max=715.12ms count=2
+12-08 22:27:50.665     0     0 I logd    : logdr: UID=0 GID=0 PID=9693 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:50.680     0     0 I logd    : logdr: UID=0 GID=0 PID=9696 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:50.701     0     0 I logd    : logdr: UID=0 GID=0 PID=9699 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:51.112  9385  9404 D EGL_emulation: app_time_stats: avg=701.67ms min=700.94ms max=702.39ms count=2
+12-08 22:27:51.799  2897  9676 D CCodecBufferChannel: [c2.android.mp3.decoder#925] buffers after EOS ignored (0 us)
+12-08 22:27:51.799  2897  9676 D CCodecBufferChannel: [c2.android.mp3.decoder#925] buffers after EOS ignored (0 us)
+12-08 22:27:52.053  2897  9674 D AudioTrack: stop(19): called with 218880 frames delivered
+12-08 22:27:52.511  9385  9404 D EGL_emulation: app_time_stats: avg=699.40ms min=696.72ms max=702.08ms count=2
+12-08 22:27:52.601  9385  9385 I adhan-ayah: ended 1:1 pos=4963/4971
+12-08 22:27:52.602  2897  2933 D NuPlayerDriver: reset(0x7d33bb22e5b0) at state 6
+12-08 22:27:52.603  2897  9676 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-08 22:27:52.603  2897  9676 D BufferPoolAccessor2.0: bufferpool2 0x7d33db229a38 : 0(0 size) total buffers - 0(0 size) used buffers - 186/194 (recycle/alloc) - 8/380 (fetch/transfer)
+12-08 22:27:52.603   449   830 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-08 22:27:52.603   449   830 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-08 22:27:52.603   449   830 V C2Store : in ~ComponentModule
+12-08 22:27:52.603   449   830 V C2Store : unloading dll
+12-08 22:27:52.603  2897  9675 D MediaCodec: flushMediametrics
+12-08 22:27:52.603   449   830 D BufferPoolAccessor2.0: bufferpool2 0x7a3e38802a08 : 0(0 size) total buffers - 0(0 size) used buffers - 186/191 (recycle/alloc) - 5/191 (fetch/transfer)
+12-08 22:27:52.604  2897  9476 D NuPlayerDriver: notifyResetComplete(0x7d33bb22e5b0)
+12-08 22:27:52.605  2897  2933 D NuPlayerDriver: reset(0x7d33bb22e5b0) at state 0
+12-08 22:27:52.605  2897  2933 W AMessage: failed to post message as target looper for handler 0 is gone.
+12-08 22:27:52.605  9385  9385 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-08 22:27:52.605  9385  9385 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-08 22:27:52.605  9385  9385 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-08 22:27:52.605  9385  9385 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-08 22:27:52.605  9385  9385 I adhan-ayah: onair 1:2
+12-08 22:27:52.605  9385  9385 W AudioManager: Use of stream types is deprecated for operations other than volume control
+12-08 22:27:52.605  9385  9385 W AudioManager: See the documentation of requestAudioFocus() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-08 22:27:52.605  2960  3481 I MediaFocusControl: requestAudioFocus() from uid/pid 10175/9385 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@57d67a0com.gipril.adhan.AyahAudio$2@1b80f59 callingPack=com.gipril.adhan req=1 flags=0x0 sdk=33
+12-08 22:27:52.606  2897  9678 I GenericSource: start
+12-08 22:27:52.608  3299  3299 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.gipril.adhan
+12-08 22:27:52.608  3299  3299 D MediaPlayerList: sendMediaUpdate
+12-08 22:27:52.608  3299  3299 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-08 22:27:52.608  3299  3299 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=3, position=1, buffered position=0, speed=1.0, updated=164292, actions=567, custom actions=[], active item id=-1, error=null}
+12-08 22:27:52.608  3299  3299 D AvrcpNativeInterface: sendMediaUpdate: metadata=true playStatus=false queue=true
+12-08 22:27:52.608  3299  3299 D AvrcpTargetJni: sendMediaUpdateNative
+12-08 22:27:52.608  3299  3299 I bt_stack: [INFO:avrcp_service.cc(423)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=1 :  play_state=0 :  queue=1
+12-08 22:27:52.608  3299  3299 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.gipril.adhan : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=164291, actions=567, custom actions=[], active item id=-1, error=null}
+12-08 22:27:52.608  3299  3299 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.gipril.adhan tried to update with no new data
+12-08 22:27:52.609   431   854 E MP3Extractor: Unable to resync. Signalling end of stream.
+12-08 22:27:52.609  2897  9705 D CCodec  : allocate(c2.android.mp3.decoder)
+12-08 22:27:52.610  9385  9385 V MediaHTTPService: MediaHTTPService(android.media.MediaHTTPService@9e7ebff): Cookies: null
+12-08 22:27:52.610  2897  5024 D NuPlayerDriver: NuPlayerDriver(0x7d33bb22e5b0) created, clientPid(9385)
+12-08 22:27:52.611  2897  9705 I CCodec  : setting up 'default' as default (vendor) store
+12-08 22:27:52.611   123   123 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-08 22:27:52.611  2897  5024 D MediaPlayerService: OMX service is not available
+12-08 22:27:52.612   449  3180 V C2Store : in init
+12-08 22:27:52.612   449  3180 V C2Store : loading dll
+12-08 22:27:52.613  2897  9705 I CCodec  : Created component [c2.android.mp3.decoder]
+12-08 22:27:52.613  2897  9705 D CCodecConfig: read media type: audio/mpeg
+12-08 22:27:52.613  2897  9705 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-08 22:27:52.613  2897  9705 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-08 22:27:52.613  2897  9705 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-08 22:27:52.613  2897  9705 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-08 22:27:52.613  2897  9705 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-08 22:27:52.613  2897  9705 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-08 22:27:52.614  2897  9705 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-08 22:27:52.614  2897  9705 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-08 22:27:52.614  2897  9705 D CCodecConfig: c2 config diff is Dict {
+12-08 22:27:52.614  2897  9705 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-08 22:27:52.614  2897  9705 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-08 22:27:52.614  2897  9705 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-08 22:27:52.614  2897  9705 D CCodecConfig:   string input.media-type.value = "audio/mpeg"
+12-08 22:27:52.614  2897  9705 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-08 22:27:52.614  2897  9705 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-08 22:27:52.614  2897  9705 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-08 22:27:52.614  2897  9705 D CCodecConfig: }
+12-08 22:27:52.614  2897  9705 D MediaCodec: flushMediametrics
+12-08 22:27:52.614  2897  9705 D CCodec  : [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+12-08 22:27:52.614  2897  9705 D CCodecConfig: no c2 equivalents for durationUs
+12-08 22:27:52.614  2897  9705 D CCodecConfig: no c2 equivalents for flags
+12-08 22:27:52.614  2897  9705 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 128000
+12-08 22:27:52.614  2897  9705 W Codec2Client: query -- param skipped: index = 1107298332.
+12-08 22:27:52.614  2897  9705 D CCodec  : encoding statistics level = 0
+12-08 22:27:52.614  2897  9705 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-08 22:27:52.614  2897  9705 D CCodec  :   int32_t bitrate = 128000
+12-08 22:27:52.614  2897  9705 D CCodec  :   int32_t channel-count = 2
+12-08 22:27:52.614  2897  9705 D CCodec  :   int32_t max-input-size = 8192
+12-08 22:27:52.614  2897  9705 D CCodec  :   string mime = "audio/mpeg"
+12-08 22:27:52.614  2897  9705 D CCodec  :   int32_t sample-rate = 44100
+12-08 22:27:52.614  2897  9705 D CCodec  : }
+12-08 22:27:52.614  2897  9705 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-08 22:27:52.614  2897  9705 D CCodec  :   int32_t channel-count = 2
+12-08 22:27:52.614  2897  9705 D CCodec  :   string mime = "audio/raw"
+12-08 22:27:52.614  2897  9705 D CCodec  :   int32_t sample-rate = 44100
+12-08 22:27:52.614  2897  9705 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-08 22:27:52.614  2897  9705 D CCodec  : }
+12-08 22:27:52.614  2897  9705 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-08 22:27:52.614  2897  9705 I MediaCodec: MediaCodec will operate in async mode
+12-08 22:27:52.615  2897  9704 D MediaCodec: keep callback message for reclaim
+12-08 22:27:52.615  2897  9705 W Codec2Client: query -- param skipped: index = 1342179345.
+12-08 22:27:52.615  2897  9705 W Codec2Client: query -- param skipped: index = 2415921170.
+12-08 22:27:52.615  2897  9705 D CCodecBufferChannel: [c2.android.mp3.decoder#626] Created input block pool with allocatorID 16 => poolID 22 - OK (0)
+12-08 22:27:52.615  2897  9705 I CCodecBufferChannel: [c2.android.mp3.decoder#626] Created output block pool with allocatorID 16 => poolID 40 - OK
+12-08 22:27:52.615  2897  9705 D CCodecBufferChannel: [c2.android.mp3.decoder#626] Configured output block pool ids 40 => OK
+12-08 22:27:52.616  9385  9685 V MediaHTTPService: makeHTTPConnection: CookieHandler (java.net.CookieManager@14d2037) exists.
+12-08 22:27:52.616  9385  9685 V MediaHTTPService: makeHTTPConnection(android.media.MediaHTTPService@9e7ebff): cookieHandler: java.net.CookieManager@14d2037 Cookies: null
+12-08 22:27:52.616   449  9708 D SimpleC2Component: Using output block pool with poolID 40 => got 40 - 0
+12-08 22:27:52.616   449  9708 I C2SoftMp3Dec: Reconfiguring decoder: 0->44100 Hz, 0->2 channels
+12-08 22:27:52.618  2895  3825 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-08 22:27:52.618  2895  3825 D AudioFlinger: Client defaulted notificationFrames to 11155 for frameCount 22310
+12-08 22:27:52.619  2895  3825 D AF::TrackHandle: OpPlayAudio: track:60 usage:1 not muted
+12-08 22:27:52.624  2897  9703 D AudioTrack: getTimestamp_l(20): device stall time corrected using current time 164308955284
+12-08 22:27:52.812  3774  4115 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-08 22:27:52.825  2897  9710 I NuCachedSource2: caching reached eos.
+12-08 22:27:52.826   431   854 E MP3Extractor: Unable to resync. Signalling end of stream.
+12-08 22:27:52.831  3139  3139 W ConstraintSet: id unknown center_vertical_guideline
+12-08 22:27:52.831  3139  3139 W ConstraintSet: id unknown action_button_guideline
+12-08 22:27:52.831  3139  3139 W ConstraintSet: id unknown icon
+12-08 22:27:52.831  3139  3139 W ConstraintSet: id unknown media_seamless
+12-08 22:27:52.831  3139  3139 W ConstraintSet: id unknown media_action_barrier_start
+12-08 22:27:52.831  3139  3139 W ConstraintSet: id unknown media_action_barrier_end
+12-08 22:27:52.831  3139  3139 W ConstraintSet: id unknown media_action_barrier_top
+12-08 22:27:52.831  3139  3139 W ConstraintSet: id unknown remove_text
+12-08 22:27:52.831  3139  3139 W ConstraintSet: id unknown settings
+12-08 22:27:52.831  3139  3139 W ConstraintSet: id unknown dismiss
+12-08 22:27:52.831  3139  3139 W ConstraintSet: id unknown cancel
+12-08 22:27:52.838  3139  3261 D EGL_emulation: app_time_stats: avg=2563.99ms min=4.10ms max=5123.88ms count=2
+12-08 22:27:52.848  3139  3139 W ConstraintSet: id unknown center_vertical_guideline
+12-08 22:27:52.848  3139  3139 W ConstraintSet: id unknown action_button_guideline
+12-08 22:27:52.848  3139  3139 W ConstraintSet: id unknown icon
+12-08 22:27:52.848  3139  3139 W ConstraintSet: id unknown media_seamless
+12-08 22:27:52.848  3139  3139 W ConstraintSet: id unknown media_action_barrier_start
+12-08 22:27:52.848  3139  3139 W ConstraintSet: id unknown media_action_barrier_end
+12-08 22:27:52.848  3139  3139 W ConstraintSet: id unknown media_action_barrier_top
+12-08 22:27:52.848  3139  3139 W ConstraintSet: id unknown remove_text
+12-08 22:27:52.848  3139  3139 W ConstraintSet: id unknown settings
+12-08 22:27:52.848  3139  3139 W ConstraintSet: id unknown dismiss
+12-08 22:27:52.848  3139  3139 W ConstraintSet: id unknown cancel
+12-08 22:27:53.201  9385  9385 I adhan-tv: mushaf page rendered 1
+12-08 22:27:53.242  2898  9713 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10175 0}
+12-08 22:27:53.242  2898  9714 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-08 22:27:53.242  2898  9714 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7aa886a5e930
+12-08 22:27:53.242  2898  9714 I resolv  : doQuery: rcode=3, ancount=0, return value=104
+12-08 22:27:53.242  2898  9715 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-08 22:27:53.242  2898  9715 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7aa886a5bc30
+12-08 22:27:53.242  2898  9715 I resolv  : doQuery: rcode=3, ancount=0, return value=104
+12-08 22:27:53.300  2960  4724 D OomAdjuster: Not killing cached processes
+12-08 22:27:53.439  2897  7112 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+12-08 22:27:53.439   449   797 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+12-08 22:27:53.716     0     0 I logd    : logdr: UID=0 GID=0 PID=9716 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:53.730     0     0 I logd    : logdr: UID=0 GID=0 PID=9719 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:53.744     0     0 I logd    : logdr: UID=0 GID=0 PID=9722 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:53.757     0     0 I logd    : logdr: UID=0 GID=0 PID=9725 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: Write failure
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: java.io.IOException: write failed: EPIPE (Broken pipe)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:651)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at java.io.FileOutputStream.write(FileOutputStream.java:401)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.flushBytesLocked(FastPrintWriter.java:354)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.flushLocked(FastPrintWriter.java:370)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.appendLocked(FastPrintWriter.java:322)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.print(FastPrintWriter.java:499)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at java.io.PrintWriter.println(PrintWriter.java:822)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at com.android.server.power.WakeLockLog$LogEntry.dump(WakeLockLog.java:413)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at com.android.server.power.WakeLockLog.dump(WakeLockLog.java:198)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at com.android.server.power.WakeLockLog.dump(WakeLockLog.java:171)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at com.android.server.power.Notifier.dump(Notifier.java:685)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at com.android.server.power.PowerManagerService.dumpInternal(PowerManagerService.java:4622)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at com.android.server.power.PowerManagerService.-$$Nest$mdumpInternal(Unknown Source:0)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at com.android.server.power.PowerManagerService$BinderService.dump(PowerManagerService.java:6466)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at android.os.Binder.doDump(Binder.java:985)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at android.os.Binder.dump(Binder.java:975)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at android.os.Binder.onTransact(Binder.java:856)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at android.os.IPowerManager$Stub.onTransact(IPowerManager.java:1061)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at android.os.Binder.execTransact(Binder.java:1244)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: Caused by: android.system.ErrnoException: write failed: EPIPE (Broken pipe)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at libcore.io.Linux.writeBytes(Native Method)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at libcore.io.Linux.write(Linux.java:296)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at libcore.io.ForwardingOs.write(ForwardingOs.java:943)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at libcore.io.BlockGuardOs.write(BlockGuardOs.java:448)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:646)
+12-08 22:27:53.499  2960  4724 W FastPrintWriter: 	... 19 more
+12-08 22:27:53.775     0     0 I binder  : release 9730:9732 transaction 648190 out, still active
+12-08 22:27:53.797     0     0 I binder  : 2960:4724 transaction failed 29189/0, size 4-0 line 3122
+12-08 22:27:53.799     0     0 I binder  : send failed reply for transaction 648190, target dead
+12-08 22:27:53.909  9385  9404 D EGL_emulation: app_time_stats: avg=279.13ms min=18.70ms max=702.41ms count=5
+12-08 22:27:54.678  2960  4724 D ConnectivityService: requestNetwork for uid/pid:10110/3623 activeRequest: null callbackRequest: 151 [NetworkRequest [ REQUEST id=152, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10110 RequestorUid: 10110 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-08 22:27:54.680  2960  3086 D ConnectivityService: NetReassign [152 : null → 100] [c ١] [a ٠] [i ١]
+12-08 22:27:54.681  2960  3079 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=152, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10110 RequestorUid: 10110 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-08 22:27:54.681  2960  3079 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=152, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10110 RequestorUid: 10110 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-08 22:27:54.681  2960  3079 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=152, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10110 RequestorUid: 10110 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-08 22:27:54.682  2960  3079 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=152, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10110 RequestorUid: 10110 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-08 22:27:54.691  3623  3623 I DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.startWork:66 starting work
+12-08 22:27:54.693  3623  3674 I DialerCountryCodeProvider: com.android.dialer.businessvoice.verifiedcall.impl.i18n.CountryCodeProvider.getSimCountryCodeInternal:85 returning Redacted-2-chars
+12-08 22:27:54.694  3623  3673 I DialerCachedVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.CachedVerifiedNumberProvider.refreshConstellationInfo:190 Retrieving constellation info and refreshing the cache.
+12-08 22:27:54.698  7379  7379 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-08 22:27:54.698  7379  7379 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-08 22:27:54.719  7379  7379 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-08 22:27:54.719  7379  7379 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-08 22:27:54.720  7379  7379 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-08 22:27:54.721  7379  7481 E constellation: [api_verify_phone_operation] Failed to generate Client Signature
+12-08 22:27:54.721  7379  7481 E constellation: acwp: Stored private key deleted
+12-08 22:27:54.721  7379  7481 E constellation: 	at acos.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-08 22:27:54.721  7379  7481 E constellation: 	at acos.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-08 22:27:54.721  7379  7481 E constellation: 	at acoa.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-08 22:27:54.721  7379  7481 E constellation: 	at acoa.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):12)
+12-08 22:27:54.721  7379  7481 E constellation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-08 22:27:54.721  7379  7481 E constellation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-08 22:27:54.721  7379  7481 E constellation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-08 22:27:54.721  7379  7481 E constellation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-08 22:27:54.721  7379  7481 E constellation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-08 22:27:54.721  7379  7481 E constellation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-08 22:27:54.721  7379  7481 E constellation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-08 22:27:54.721  7379  7481 E constellation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-08 22:27:54.721  7379  7481 E constellation: 	at java.lang.Thread.run(Thread.java:1012)
+12-08 22:27:54.722  3623  3674 W DialerVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.VerifiedNumberProvider.lambda$getConstellationResponse$1:155 Failed to get constellation token.
+12-08 22:27:54.722  3623  3674 W DialerVerifiedNumberProvider: nkq: 5004: 
+12-08 22:27:54.722  3623  3674 W DialerVerifiedNumberProvider: 	at nov.au(PG:1)
+12-08 22:27:54.722  3623  3674 W DialerVerifiedNumberProvider: 	at nnf.g(PG:2)
+12-08 22:27:54.722  3623  3674 W DialerVerifiedNumberProvider: 	at npo.a(Unknown Source:2)
+12-08 22:27:54.722  3623  3674 W DialerVerifiedNumberProvider: 	at npy.dm(PG:9)
+12-08 22:27:54.722  3623  3674 W DialerVerifiedNumberProvider: 	at ncz.onTransact(PG:4)
+12-08 22:27:54.722  3623  3674 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+12-08 22:27:54.722  3623  3674 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransact(Binder.java:1244)
+12-08 22:27:54.727  3623  3673 W DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.lambda$syncConstellation$2:110 Constellation api request failed, status code: 5004
+12-08 22:27:54.727  3623  3675 I WM-WorkerWrapper: Worker result RETRY for Work [ id=2e9e2da0-aef8-43f3-b1ba-6f89b00f3525, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker } ]
+12-08 22:27:55.308  9385  9404 D EGL_emulation: app_time_stats: avg=699.22ms min=698.58ms max=699.86ms count=2
+12-08 22:27:55.477  7283  7283 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.scheduler.ACTION_PROXY_SCHEDULE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-08 22:27:56.570  9738  9738 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-08 22:27:56.579   123   123 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-08 22:27:56.579  9738  9739 I Gralloc4: mapper 4.x is not supported
+12-08 22:27:56.605  9738  9739 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-08 22:27:56.722  9385  9404 D EGL_emulation: app_time_stats: avg=706.85ms min=702.13ms max=711.56ms count=2
+12-08 22:27:56.741  2960  3481 I ActivityManager: Force stopping com.gipril.adhan appid=10175 user=0: from pid 9743
+12-08 22:27:56.744  2960  3481 I ActivityManager: Killing 9385:com.gipril.adhan/u0a175 (adj 0): stop com.gipril.adhan due to from pid 9743
+12-08 22:27:56.746  9414  9414 I cr_ChildProcessService: Destroying ChildProcessService pid=9414
+12-08 22:27:56.747  9414  9414 I ocessService0:0: System.exit called, status: 0
+12-08 22:27:56.747  9414  9414 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-08 22:27:56.751  2960  3000 I libprocessgroup: Successfully killed process cgroup uid 10175 pid 9385 in 0ms
+12-08 22:27:56.766  2894  2894 I Zygote  : Process 9385 exited due to signal 9 (Killed)
+12-08 22:27:57.039     0     0 I binder_alloc: 9414: binder_alloc_buf, no vma
+12-08 22:27:57.042     0     0 I binder  : 2960:3481 transaction failed 29189/-3, size 84-0 line 3371
+12-08 22:27:56.769  2960  5921 I WindowManager: WIN DEATH: Window{fe1cfcd u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+12-08 22:27:56.769  2960  5921 W InputManager-JNI: Input channel object 'fe1cfcd com.gipril.adhan/com.gipril.adhan.MushafActivity (client)' was disposed without first being removed with the input manager!
+12-08 22:27:56.769  2960  4904 I MediaSessionStack: removeSession | record: com.gipril.adhan/ayah (userId=0)
+12-08 22:27:56.769  2960  4904 D MediaSessionService: Media button session is changed to null
+12-08 22:27:56.771  2897  5024 D NuPlayerDriver: reset(0x7d33bb22ce50) at state 5
+12-08 22:27:56.771  3219  3219 I Zygote  : Process 9414 exited cleanly (0)
+12-08 22:27:56.772  3299  3299 W AudioMediaPlayerWrapper: The session was destroyed com.gipril.adhan
+12-08 22:27:56.772  3299  3299 D MediaPlayerList: sessionUpdatedCallback(): packageName: com.gipril.adhan
+12-08 22:27:57.049     0     0 I binder  : 2897:5024 transaction failed 29189/-22, size 88-0 line 3191
+12-08 22:27:56.776  3299  3299 D MediaPlayerList: sendMediaUpdate
+12-08 22:27:56.776  3299  3299 D MediaPlayerList: sendMediaUpdate state=null
+12-08 22:27:56.776  3299  3299 D AvrcpNativeInterface: sendMediaUpdate: metadata=true playStatus=true queue=true
+12-08 22:27:56.776  3299  3299 D AvrcpTargetJni: sendMediaUpdateNative
+12-08 22:27:56.776  3299  3299 I bt_stack: [INFO:avrcp_service.cc(423)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=1 :  play_state=1 :  queue=1
+12-08 22:27:56.776  3299  3299 D MediaPlayerList: Removing media player com.gipril.adhan
+12-08 22:27:56.776  3299  3299 D MediaPlayerList: com.gipril.adhan doesn't have a browse service. Recycle player ID.
+12-08 22:27:56.777  2960  2975 I MediaFocusControl: AudioFocus  removeFocusStackEntryOnDeath(): removing entry for android.os.BinderProxy@a54d6cf
+12-08 22:27:56.782  2960  3481 I ActivityManager: Killing 9414:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a175i2 (adj 0): isolated not needed
+12-08 22:27:56.783  2960  3481 W ActivityTaskManager: Force removing ActivityRecord{41205fe u0 com.gipril.adhan/.MushafActivity} t9 f}}: app died, no saved state
+12-08 22:27:56.783  2960  3000 I libprocessgroup: Successfully killed process cgroup uid 99002 pid 9414 in 0ms
+12-08 22:27:56.791  3402  3402 D b/260135164: updateIconAlphaForHome - setIconsAlpha(1), isTaskbarPresent: true
+12-08 22:27:56.794  3402  3402 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=FULL
+12-08 22:27:56.796   371   371 E BpTransactionCompletedListener: Failed to transact (-32)
+12-08 22:27:56.797   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e16050
+12-08 22:27:56.797   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e148b0
+12-08 22:27:56.797   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e18d50
+12-08 22:27:56.797   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e16050
+12-08 22:27:56.797   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e148b0
+12-08 22:27:56.805  2960  3831 W AppSearchIcing: icing-search-engine.cc:217: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-08 22:27:56.813  2897  9705 D CCodecBuffers: [c2.android.mp3.decoder#626:1D-Output.Impl[N]] Client returned a buffer it does not own according to our record: 0
+12-08 22:27:56.814  2897  9705 D CCodecBuffers: [c2.android.mp3.decoder#626:1D-Output.Impl[N]] Client returned a buffer it does not own according to our record: 1
+12-08 22:27:56.814  2897  9705 D CCodecBuffers: [c2.android.mp3.decoder#626:1D-Output.Impl[N]] Client returned a buffer it does not own according to our record: 2
+12-08 22:27:56.824  3139  3261 D EGL_emulation: app_time_stats: avg=3986.08ms min=3986.08ms max=3986.08ms count=1
+12-08 22:27:56.825  2897  9704 D MediaCodec: flushMediametrics
+12-08 22:27:56.825  2897  9678 D NuPlayerDriver: notifyResetComplete(0x7d33bb22ce50)
+12-08 22:27:56.826  2897  5024 D AudioTrack: stop(20): called with 0 frames delivered
+12-08 22:27:56.826  3402  3967 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=Q0{delegate=L0{logId=26, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=y1.J@19da683
+12-08 22:27:56.826  2895  3825 W AudioFlinger: session id 465 not found for pid 9385
+12-08 22:27:56.826  2897  9749 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-08 22:27:56.828   449   830 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-08 22:27:56.829   449   830 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-08 22:27:56.829   449   830 V C2Store : in ~ComponentModule
+12-08 22:27:56.829   449   830 V C2Store : unloading dll
+12-08 22:27:56.830  2897  5024 D NuPlayerDriver: reset(0x7d33bb22e5b0) at state 4
+12-08 22:27:56.832  3299  3299 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 0
+12-08 22:27:56.834  2897  9707 D NuPlayerDriver: notifyResetComplete(0x7d33bb22e5b0)
+12-08 22:27:57.108     0     0 I binder  : 2897:5024 transaction failed 29189/-22, size 88-0 line 3191
+12-08 22:27:56.840  3774  4035 I AiAiEcho: Predicting[0]: 
+12-08 22:27:56.840  3774  4035 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-08 22:27:56.841  3774  4035 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-08 22:27:56.841  3774  4035 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-08 22:27:56.842  3774  4035 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0
+12-08 22:27:56.842  2960  5925 I MR2ServiceImpl: stopScan | manager: 1
+12-08 22:27:56.844  3402  3402 D MainContentCaptureSession: Flushing 2 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARING
+12-08 22:27:56.844  3402  3402 D MainContentCaptureSession: Flushing 32 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARED
+12-08 22:27:56.860  3139  3139 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-08 22:27:56.864  3402  3402 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARING
+12-08 22:27:56.864  3402  3402 D MainContentCaptureSession: Flushing 2 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARED
+12-08 22:27:56.865   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e15db0
+12-08 22:27:56.865   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e15db0
+12-08 22:27:56.866  3402  3402 D MainContentCaptureSession: Flushing 0 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_ROOT
+12-08 22:27:56.867  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-08 22:27:56.868  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-08 22:27:56.868  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.apps.nexuslauncher fieldId=-1 fieldName=null extras=null}, false)
+12-08 22:27:56.868  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-08 22:27:56.868  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-08 22:27:56.873  2960  2998 W system_server: Long monitor contention with owner binder:2960_9 (3481) at void com.android.server.am.ActivityManagerService.forceStopPackage(java.lang.String, int)(ActivityManagerService.java:4068) waiters=2 in void com.android.server.am.ServiceRecord.signalForegroundServiceNotification(java.lang.String, int, int, boolean) for 117ms
+12-08 22:27:56.873  3774  3774 W ContentCaptureService: handleSendEvents() received empty list of events
+12-08 22:27:56.876  3334  3334 D CarrierSvcBindHelper: onHandleForceStop: [com.gipril.adhan]
+12-08 22:27:56.877  2960  2980 W ActivityManager: setHasOverlayUi called on unknown pid: 9385
+12-08 22:27:56.877  2960  2980 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+12-08 22:27:56.878  2960  4186 W ActivityManager: Unable to start service Intent { act=com.android.launcher3.WINDOW_OVERLAY dat=app://com.google.android.apps.nexuslauncher:10152/... pkg=com.google.android.googlequicksearchbox } U=0: not found
+12-08 22:27:56.878  2960  5037 W system_server: Long monitor contention with owner binder:2960_9 (3481) at void com.android.server.am.ActivityManagerService.forceStopPackage(java.lang.String, int)(ActivityManagerService.java:4068) waiters=3 in void com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied() for 110ms
+12-08 22:27:56.879  2960  5037 V ActivityManager: Got obituary of 9385:com.gipril.adhan
+12-08 22:27:56.879  2960  2975 W ActivityManager: Unable to start service Intent { act=grpc.io.action.BIND cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService } U=0: not found
+12-08 22:27:56.879  2960  4904 W system_server: Long monitor contention with owner binder:2960_9 (3481) at void com.android.server.am.ActivityManagerService.forceStopPackage(java.lang.String, int)(ActivityManagerService.java:4068) waiters=4 in void com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied() for 110ms
+12-08 22:27:56.884   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e164d0
+12-08 22:27:56.886  3334  3334 D CarrierSvcBindHelper: No carrier app for: 0
+12-08 22:27:56.893  3402  9752 E OneSearchSuggestProvider: Unable to get suggestions from AGA
+12-08 22:27:56.893  3402  9752 E OneSearchSuggestProvider: io.grpc.StatusRuntimeException: UNIMPLEMENTED: bindService(Intent { act=grpc.io.action.BIND cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService }) returned false
+12-08 22:27:56.893  3402  9752 E OneSearchSuggestProvider: 	at k2.c.o(Unknown Source:72)
+12-08 22:27:56.893  3402  9752 E OneSearchSuggestProvider: 	at io.grpc.internal.l.b(Unknown Source:32)
+12-08 22:27:56.893  3402  9752 E OneSearchSuggestProvider: 	at io.grpc.internal.l.a(Unknown Source:14)
+12-08 22:27:56.893  3402  9752 E OneSearchSuggestProvider: 	at io.grpc.internal.x.run(Unknown Source:6)
+12-08 22:27:56.893  3402  9752 E OneSearchSuggestProvider: 	at io.grpc.internal.H1.run(Unknown Source:16)
+12-08 22:27:56.893  3402  9752 E OneSearchSuggestProvider: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-08 22:27:56.893  3402  9752 E OneSearchSuggestProvider: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-08 22:27:56.893  3402  9752 E OneSearchSuggestProvider: 	at java.lang.Thread.run(Thread.java:1012)
+12-08 22:27:56.895  2960  3005 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu١/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-08 22:27:56.895  2960  3005 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu٠/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-08 22:27:57.662  2960  2975 W ActivityManager: Unable to start service Intent { act=grpc.io.action.BIND cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService } U=0: not found
+12-08 22:27:58.133     0     0 I logd    : logdr: UID=0 GID=0 PID=9754 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:57.876  2960  2975 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.gipril.adhan/.MushafActivity} from uid 0
+12-08 22:27:57.876  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10175; state: DISABLED
+12-08 22:27:57.876  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10175; state: DISABLED
+12-08 22:27:57.877  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10175; state: DISABLED
+12-08 22:27:57.877  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10175; state: DISABLED
+12-08 22:27:57.877  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10175; state: DISABLED
+12-08 22:27:57.877  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10175; state: DISABLED
+12-08 22:27:57.877  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10175; state: DISABLED
+12-08 22:27:57.877  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10175; state: DISABLED
+12-08 22:27:57.877  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10175; state: DISABLED
+12-08 22:27:57.877  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10175; state: DISABLED
+12-08 22:27:57.877  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10175; state: DISABLED
+12-08 22:27:57.877  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10175; state: DISABLED
+12-08 22:27:57.877  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10175; state: DISABLED
+12-08 22:27:57.877  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10175; state: ENABLED
+12-08 22:27:57.877  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10175; state: DISABLED
+12-08 22:27:57.879  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10175; state: DISABLED
+12-08 22:27:57.879  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10175; state: DISABLED
+12-08 22:27:57.879  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10175; state: DISABLED
+12-08 22:27:57.879  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10175; state: DISABLED
+12-08 22:27:57.881  2960  2975 V SplashScreenExceptionList: SplashScreen checking exception for package com.gipril.adhan (target sdk:33) -> false
+12-08 22:27:57.882  2960  2975 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10175; state: ENABLED
+12-08 22:27:57.887  3139  3261 W Parcel  : Expecting binder but got null!
+12-08 22:27:57.889  3139  3254 D SplashScreenView: Build android.window.SplashScreenView{e32ae0d V.E...... ......ID 0,0-0,0}
+12-08 22:27:57.889  3139  3254 D SplashScreenView: Icon: view: android.widget.ImageView{7aa41c2 V.ED..... ......I. 0,0-0,0 #10204dd android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@1934bd3 size: 240
+12-08 22:27:57.889  3139  3254 D SplashScreenView: Branding: view: android.view.View{503c310 G.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-08 22:27:57.890  2960  2980 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10175; state: DISABLED
+12-08 22:27:57.890  2960  2980 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10175; state: DISABLED
+12-08 22:27:57.890  2960  2980 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10175; state: DISABLED
+12-08 22:27:57.890  2960  2980 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10175; state: ENABLED
+12-08 22:27:57.891  2960  2999 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10175; state: ENABLED
+12-08 22:27:57.892  3402  3402 D b/260135164: updateIconAlphaForHome - setIconsAlpha(0), isTaskbarPresent: true
+12-08 22:27:57.893  3402  3402 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=FULL
+12-08 22:27:57.896  2894  2894 D Zygote  : Forked child process 9762
+12-08 22:27:57.902  2960  2999 I ActivityManager: Start proc 9762:com.gipril.adhan/u0a175 for next-top-activity {com.gipril.adhan/com.gipril.adhan.MushafActivity}
+12-08 22:27:57.902  2960  4186 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10175; state: DISABLED
+12-08 22:27:57.902  2960  4186 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10175; state: DISABLED
+12-08 22:27:57.903  2960  4904 D CoreBackPreview: Window{f43188d u0 Splash Screen com.gipril.adhan}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@65ffa53, mPriority=0}
+12-08 22:27:57.912  9762  9762 I om.gipril.adhan: Using CollectorTypeCC GC.
+12-08 22:27:57.914  9762  9762 W om.gipril.adhan: Unexpected CPU variant for x86: x86_64.
+12-08 22:27:57.914  9762  9762 W om.gipril.adhan: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-08 22:27:57.919  2250  2263 I adbd    : jdwp connection from 9762
+12-08 22:27:57.926  3402  3855 D EGL_emulation: app_time_stats: avg=275.42ms min=20.00ms max=1022.87ms count=4
+12-08 22:27:57.928  9762  9762 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10175; state: ENABLED
+12-08 22:27:57.934  9762  9762 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~XnBDGn0Af148PjLZ0nTOKg==/com.gipril.adhan-WnmmlY1ZIE_LGw62g3J00g==/base.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~XnBDGn0Af148PjLZ0nTOKg==/com.gipril.adhan-WnmmlY1ZIE_LGw62g3J00g==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.gipril.adhan
+12-08 22:27:57.940  9762  9762 V GraphicsEnvironment: ANGLE Developer option for 'com.gipril.adhan' set to: 'default'
+12-08 22:27:57.941  9762  9762 V GraphicsEnvironment: ANGLE GameManagerService for com.gipril.adhan: false
+12-08 22:27:57.941  9762  9762 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-08 22:27:58.217     0     0 I logd    : logdr: UID=0 GID=0 PID=9775 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:57.954  9762  9762 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-08 22:27:57.955  9762  9762 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-08 22:27:57.978  9762  9783 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-08 22:27:57.982   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e16c50
+12-08 22:27:57.982   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e16c50
+12-08 22:27:57.982  9762  9783 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-08 22:27:57.984  9762  9783 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-08 22:27:57.984  9762  9762 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10175; state: ENABLED
+12-08 22:27:57.987  9762  9762 I WebViewFactory: Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+12-08 22:27:57.988  9762  9762 W ziparchive: Unable to open '/data/app/~~WEWWgCGvbC6KgcDQMldzAQ==/com.google.android.trichromelibrary_541412337-dLEyx6hiuuF3nqqADoQ_xw==/TrichromeLibrary.dm': No such file or directory
+12-08 22:27:57.988  9762  9762 W ziparchive: Unable to open '/data/app/~~WEWWgCGvbC6KgcDQMldzAQ==/com.google.android.trichromelibrary_541412337-dLEyx6hiuuF3nqqADoQ_xw==/TrichromeLibrary.dm': No such file or directory
+12-08 22:27:57.989  9762  9762 W om.gipril.adhan: Entry not found
+12-08 22:27:57.989  9762  9762 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~WEWWgCGvbC6KgcDQMldzAQ==/com.google.android.trichromelibrary_541412337-dLEyx6hiuuF3nqqADoQ_xw==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~9_bpqPp4l6DcV_o7keV5gA==/com.google.android.webview-oPyeDLwvTl3ivPG3MxcqAg==/lib/x86_64:/data/app/~~9_bpqPp4l6DcV_o7keV5gA==/com.google.android.webview-oPyeDLwvTl3ivPG3MxcqAg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~WEWWgCGvbC6KgcDQMldzAQ==/com.google.android.trichromelibrary_541412337-dLEyx6hiuuF3nqqADoQ_xw==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-08 22:27:57.990  9762  9762 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~9_bpqPp4l6DcV_o7keV5gA==/com.google.android.webview-oPyeDLwvTl3ivPG3MxcqAg==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~9_bpqPp4l6DcV_o7keV5gA==/com.google.android.webview-oPyeDLwvTl3ivPG3MxcqAg==/lib/x86_64:/data/app/~~9_bpqPp4l6DcV_o7keV5gA==/com.google.android.webview-oPyeDLwvTl3ivPG3MxcqAg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~WEWWgCGvbC6KgcDQMldzAQ==/com.google.android.trichromelibrary_541412337-dLEyx6hiuuF3nqqADoQ_xw==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-08 22:27:58.001  3402  3402 D MainContentCaptureSession: Flushing 2 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARING
+12-08 22:27:58.002  3402  3402 D MainContentCaptureSession: Flushing 2 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARED
+12-08 22:27:58.008  9762  9762 I cr_WVCFactoryProvider: Loaded version=109.0.5414.123 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+12-08 22:27:58.015  9762  9762 I cr_LibraryLoader: Successfully loaded native library
+12-08 22:27:58.015  9762  9762 I cr_CachingUmaRecorder: Flushed 9 samples from 9 histograms.
+12-08 22:27:58.017  9762  9762 I cr_VariationsUtils: Loaded seed with age 64s
+12-08 22:27:58.019  2960  4904 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10175; state: DISABLED
+12-08 22:27:58.024  7379  7379 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.safetynet.service.START pkg=com.google.android.gms }
+12-08 22:27:58.024  7379  7379 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.safetynet.service.START pkg=com.google.android.gms }
+12-08 22:27:58.026  3299  3482 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-08 22:27:58.026  3299  3482 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-08 22:27:58.027  9762  9762 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10175; state: ENABLED
+12-08 22:27:58.033  2960  4904 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 99003; state: DISABLED
+12-08 22:27:58.033  2960  2999 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10175; state: ENABLED
+12-08 22:27:58.037  3219  3219 D Zygote  : Forked child process 9792
+12-08 22:27:58.037  2960  2999 I ActivityManager: Start proc 9792:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {com.gipril.adhan/org.chromium.content.app.SandboxedProcessService0:0}
+12-08 22:27:58.040  9792  9792 I ocessService0:0: Using CollectorTypeCC GC.
+12-08 22:27:58.041  9792  9792 W ocessService0:0: Unexpected CPU variant for x86: x86_64.
+12-08 22:27:58.041  9792  9792 W ocessService0:0: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-08 22:27:58.043  2250  2263 I adbd    : jdwp connection from 9792
+12-08 22:27:58.050  9762  9803 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-08 22:27:58.055  9792  9792 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 99003; state: ENABLED
+12-08 22:27:58.061  9792  9792 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-08 22:27:58.061  9792  9792 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-08 22:27:58.062  9792  9792 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-08 22:27:58.062  9792  9792 I cr_WebViewApkApp: Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-08 22:27:58.063  9792  9792 I cr_ChildProcessService: Creating new ChildProcessService pid=9792
+12-08 22:27:58.081  9762  9762 D CompatibilityChangeReporter: Compat change id reported: 214741472; UID 10175; state: ENABLED
+12-08 22:27:58.083  9762  9762 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10175; state: ENABLED
+12-08 22:27:58.102  9762  9813 W cr_media: BLUETOOTH_CONNECT permission is missing.
+12-08 22:27:58.102  9762  9813 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-08 22:27:58.103  9792  9823 I cr_LibraryLoader: Successfully loaded native library
+12-08 22:27:58.103  9792  9823 I cr_CachingUmaRecorder: Flushed 3 samples from 3 histograms.
+12-08 22:27:58.106  9762  9762 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10175; state: DISABLED
+12-08 22:27:58.107  9792  9823 W SystemServiceRegistry: No service published for: uimode
+12-08 22:27:58.117  9762  9829 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-08 22:27:58.120  9762  9829 D EGL_emulation: eglCreateContext: 0x763ff8422f10: maj 3 min 0 rcv 3
+12-08 22:27:58.120  9762  9829 D EGL_emulation: eglMakeCurrent: 0x763ff8422f10: ver 3 0 (tinfo 0x764210f27080) (first time)
+12-08 22:27:58.127  9762  9781 W Parcel  : Expecting binder but got null!
+12-08 22:27:58.128  2960  4904 D CoreBackPreview: Window{ecb4603 u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@13f9bb9, mPriority=0}
+12-08 22:27:58.142  7283  7299 I FontLog : Received query name=Google Sans&weight=700&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-08 22:27:58.143  7283  7299 I FontLog : Query [name=Google Sans&weight=700&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-08 22:27:58.144  7283  7299 I FontLog : Fetch {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-08 22:27:58.154  9762  9762 D CompatibilityChangeReporter: Compat change id reported: 193247900; UID 10175; state: ENABLED
+12-08 22:27:58.154  7283  7297 I FontLog : Pulling font file for id = 13, cache size = 13 [CONTEXT service_id=132 ]
+12-08 22:27:58.169  9762  9781 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-08 22:27:58.169  9762  9781 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-08 22:27:58.170  9762  9781 D EGL_emulation: eglCreateContext: 0x763ff8421e90: maj 3 min 0 rcv 3
+12-08 22:27:58.170  7283  7299 I FontLog : Received query name=Noto Color Emoji Compat&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-08 22:27:58.171  7283  7299 I FontLog : Query [name=Noto Color Emoji Compat&weight=400&besteffort=false] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-08 22:27:58.171  7283  7299 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-08 22:27:58.171  9762  9781 D EGL_emulation: eglMakeCurrent: 0x763ff8421e90: ver 3 0 (tinfo 0x764210f27100) (first time)
+12-08 22:27:58.176   123   123 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-08 22:27:58.177  9762  9781 I Gralloc4: mapper 4.x is not supported
+12-08 22:27:58.187   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e14730
+12-08 22:27:58.187   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e17310
+12-08 22:27:58.191   123   123 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.allocator@4.0::IAllocator/default in either framework or device VINTF manifest.
+12-08 22:27:58.192   122   122 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-08 22:27:58.192  9762  9781 W Gralloc4: allocator 4.x is not supported
+12-08 22:27:58.193  7283  7299 I FontLog : Pulling font file for id = 14, cache size = 12 [CONTEXT service_id=132 ]
+12-08 22:27:58.195  7283  7299 I FontLog : Received query name=Google Sans&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-08 22:27:58.195  7283  7299 I FontLog : Query [name=Google Sans&weight=400&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-08 22:27:58.196  7283  7299 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-08 22:27:58.198  7283  7299 I FontLog : Fetch {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-08 22:27:58.199  9762  9781 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-08 22:27:58.203  7283  7299 I FontLog : Pulling font file for id = 15, cache size = 11 [CONTEXT service_id=132 ]
+12-08 22:27:58.204  7283  7299 I FontLog : Received query name=Google Sans&weight=500&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-08 22:27:58.204  7283  7299 I FontLog : Query [name=Google Sans&weight=500&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-08 22:27:58.204  7283  7299 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-08 22:27:58.204  7283  7299 I FontLog : Fetch {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-08 22:27:58.206  7283  7299 I FontLog : Pulling font file for id = 16, cache size = 12 [CONTEXT service_id=132 ]
+12-08 22:27:58.439  2897  7112 D BufferPoolAccessor2.0: bufferpool2 0x7d33db229a38 : 0(0 size) total buffers - 0(0 size) used buffers - 186/194 (recycle/alloc) - 8/380 (fetch/transfer)
+12-08 22:27:58.439  2897  7112 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-08 22:27:58.440   449   797 D BufferPoolAccessor2.0: bufferpool2 0x7a3e38802a08 : 0(0 size) total buffers - 0(0 size) used buffers - 186/191 (recycle/alloc) - 5/191 (fetch/transfer)
+12-08 22:27:58.440   449   797 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-08 22:27:58.516  2960  5921 D OomAdjuster: Not killing cached processes
+12-08 22:27:58.518  2960  3481 I MediaSessionStack: addSession to bottom of stack | record: com.gipril.adhan/ayah (userId=0)
+12-08 22:27:58.519  2960  3481 D MediaSessionService: Media button session is changed to com.gipril.adhan/ayah (userId=0)
+12-08 22:27:58.519  3299  3299 W MediaPlayerList: onMediaKeyEventSessionChanged(Token): Addressed Player changed to a player we didn't have a session for
+12-08 22:27:58.520  2960  2977 I ActivityTaskManager: Displayed com.gipril.adhan/.MushafActivity: +640ms
+12-08 22:27:58.520  3299  3299 I MediaPlayerList: Adding wrapped media player: com.gipril.adhan at key: 1
+12-08 22:27:58.521  3299  3299 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.gipril.adhan
+12-08 22:27:58.521  9762  9829 D EGL_emulation: eglCreateContext: 0x763ff8421290: maj 3 min 0 rcv 3
+12-08 22:27:58.523  3299  3299 D MediaPlayerList: setActivePlayer(): setting player to com.gipril.adhan
+12-08 22:27:58.525  3299  3299 D MediaPlayerList: sendMediaUpdate
+12-08 22:27:58.525  3299  3299 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-08 22:27:58.525  3299  3299 D MediaPlayerList: sendMediaUpdate state=null
+12-08 22:27:58.525  3299  3299 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=false queue=false
+12-08 22:27:58.525  3299  3299 D AvrcpTargetJni: sendMediaUpdateNative
+12-08 22:27:58.525  3299  3299 I bt_stack: [INFO:avrcp_service.cc(423)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+12-08 22:27:58.525  3299  3299 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 0
+12-08 22:27:58.525  3299  3299 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 0
+12-08 22:27:58.527  3299  3299 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-08 22:27:58.527  3299  3299 D MediaPlayerList: onActiveSessionsChanged: controller: com.gipril.adhan
+12-08 22:27:58.527  3299  3299 D MediaPlayerList: Already have a controller for the player: com.gipril.adhan, updating instead
+12-08 22:27:58.528  3299  3299 D MediaPlayerList: sendMediaUpdate
+12-08 22:27:58.528  3299  3299 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-08 22:27:58.528  3299  3299 D MediaPlayerList: sendMediaUpdate state=null
+12-08 22:27:58.528  3299  3299 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=false queue=false
+12-08 22:27:58.528  3299  3299 D AvrcpTargetJni: sendMediaUpdateNative
+12-08 22:27:58.528  3299  3299 I bt_stack: [INFO:avrcp_service.cc(423)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+12-08 22:27:58.535  9762  9762 V MediaHTTPService: MediaHTTPService(android.media.MediaHTTPService@bfb4a2d): Cookies: null
+12-08 22:27:58.536  2897  2933 D NuPlayerDriver: NuPlayerDriver(0x7d33bb232910) created, clientPid(9762)
+12-08 22:27:58.537   123   123 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-08 22:27:58.537  2897  2933 D MediaPlayerService: OMX service is not available
+12-08 22:27:58.537  2960  3481 D CoreBackPreview: Window{f43188d u0 Splash Screen com.gipril.adhan EXITING}: Setting back callback null
+12-08 22:27:58.537  2960  5921 W InputManager-JNI: Input channel object 'f43188d Splash Screen com.gipril.adhan (client)' was disposed without first being removed with the input manager!
+12-08 22:27:58.542  9762  9845 V MediaHTTPService: makeHTTPConnection: CookieManager created: java.net.CookieManager@6667b62
+12-08 22:27:58.542  9762  9845 V MediaHTTPService: makeHTTPConnection(android.media.MediaHTTPService@bfb4a2d): cookieHandler: java.net.CookieManager@6667b62 Cookies: null
+12-08 22:27:58.545  2898  9850 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10175 0}
+12-08 22:27:58.546  2898  9851 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-08 22:27:58.546  2898  9851 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7aa866a5d3d0
+12-08 22:27:58.548  3402  3967 D OneSearchSuggestProvider: Shut down the binder channel
+12-08 22:27:58.549  2898  9851 I resolv  : doQuery: rcode=0, ancount=1, return value=59
+12-08 22:27:58.550  9762  9762 I adhan-tv: mushaf page rendered 2
+12-08 22:27:58.552  2898  9852 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-08 22:27:58.553  2898  9852 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7aa856a652a0
+12-08 22:27:58.553  2898  9852 I resolv  : doQuery: rcode=0, ancount=1, return value=47
+12-08 22:27:58.554  2960  5921 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10175; state: ENABLED
+12-08 22:27:58.555  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-08 22:27:58.556  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-08 22:27:58.556  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.gipril.adhan fieldId=-1 fieldName=null extras=null}, false)
+12-08 22:27:58.556  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-08 22:27:58.556  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-08 22:27:58.560  9762  9845 D TrafficStats: tagSocket(190) with statsTag=0xffffffff, statsUid=-1
+12-08 22:27:58.603   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e180f0
+12-08 22:27:58.603   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e17e50
+12-08 22:27:58.603   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e18e10
+12-08 22:27:58.603   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e17e50
+12-08 22:27:58.603   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e136b0
+12-08 22:27:58.603   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e136b0
+12-08 22:27:58.606  9762  9829 D EGL_emulation: eglCreateContext: 0x763ff8421890: maj 3 min 0 rcv 3
+12-08 22:27:58.663  2898  9857 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10175 0}
+12-08 22:27:58.664  2898  9858 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-08 22:27:58.664  2898  9858 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7aa886a5e930
+12-08 22:27:58.664  2898  9858 I resolv  : doQuery: rcode=3, ancount=0, return value=104
+12-08 22:27:58.664  2898  9859 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-08 22:27:58.664  2898  9859 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7aa886a5bc30
+12-08 22:27:58.664  2898  9859 I resolv  : doQuery: rcode=3, ancount=0, return value=104
+12-08 22:27:59.054     0     0 I logd    : logdr: UID=0 GID=0 PID=9860 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:59.074     0     0 I logd    : logdr: UID=0 GID=0 PID=9863 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:58.858  9868  9868 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-08 22:27:58.868   123   123 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-08 22:27:58.868  9868  9869 I Gralloc4: mapper 4.x is not supported
+12-08 22:27:58.935  9868  9869 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-08 22:27:59.331     0     0 I logd    : logdr: UID=0 GID=0 PID=9871 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:59.346     0     0 I logd    : logdr: UID=0 GID=0 PID=9874 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:59.090  2960  3481 D InputDispatcher: Touch mode switch rejected, caller (pid=0, uid=10175) doesn't own the focused window nor none of the previously interacted window
+12-08 22:27:59.098  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-08 22:27:59.102  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-08 22:27:59.102  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.gipril.adhan fieldId=-1 fieldName=null extras=null}, false)
+12-08 22:27:59.102  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-08 22:27:59.104  3707  3707 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-08 22:27:59.505   325   325 E android.hardware.power.stats@1.0-service-mock: Failed to getEnergyData
+12-08 22:27:59.781     0     0 I logd    : logdr: UID=0 GID=0 PID=9883 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:27:59.638  2960  5921 D WifiNl80211Manager: Scan result ready event
+12-08 22:27:59.639  2960  5921 D WifiNative: Scan result ready event
+12-08 22:27:59.790  2897  9882 I NuCachedSource2: caching reached eos.
+12-08 22:27:59.848   431   854 E MP3Extractor: Unable to resync. Signalling end of stream.
+12-08 22:28:00.197     0     0 I logd    : logdr: UID=0 GID=0 PID=9887 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:28:00.036  3774  4035 I AiAiEcho: Predicting[0]: 
+12-08 22:28:00.036  3774  4035 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-08 22:28:00.036  3774  4035 I AiAiEcho: Predicting[0]: 
+12-08 22:28:00.036  3774  4035 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-08 22:28:00.037  3774  4035 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-08 22:28:00.037  3774  4035 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-08 22:28:00.037  3774  4035 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0
+12-08 22:28:00.037  3774  4035 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-08 22:28:00.037  3774  4035 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-08 22:28:00.037  3774  4035 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0
+12-08 22:28:00.040  3139  3261 D EGL_emulation: app_time_stats: avg=3215.24ms min=3215.24ms max=3215.24ms count=1
+12-08 22:28:00.046  3139  3139 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-08 22:28:00.046  3139  3139 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-08 22:28:00.282  9762  9781 D EGL_emulation: app_time_stats: avg=221.12ms min=16.16ms max=702.10ms count=8
+12-08 22:28:00.614     0     0 I logd    : logdr: UID=0 GID=0 PID=9890 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:28:01.031     0     0 I logd    : logdr: UID=0 GID=0 PID=9893 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:28:00.789  2960  5759 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-08 22:28:01.446     0     0 I logd    : logdr: UID=0 GID=0 PID=9896 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: Could not register for notifications with InnerTube: 
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: xvd: wrv: Precondition check failed.
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at xut.apply(Unknown Source:4)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at vws.p(PG:5)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at vws.b(PG:2)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at xuv.d(PG:4)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at acvk.c(PG:51)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at acvk.i(PG:4)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at acvk.c(PG:80)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at acvk.j(PG:38)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at acvk.d(PG:3)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at acvi.run(Unknown Source:2)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:463)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at qhq.run(PG:2)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at qic.run(PG:4)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: Caused by: wrv: Precondition check failed.
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at xtk.k(PG:5)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at wfa.f(PG:17)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at wfa.c(PG:1)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at wdz.run(PG:21)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at vvz.run(PG:11)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	... 1 more
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: Caused by: dlh
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	at wdz.run(PG:14)
+12-08 22:28:01.520  4151  4693 W YouTubeMusic: 	... 4 more
+12-08 22:28:01.532  7379  7436 I ContentMaintenance: Internal cache bytes used: ٠; limit: ١٠٠٠٠٠٠٠٠; download size: ٠
+12-08 22:28:01.535  7379  7436 I RealtimeCacheCleanup: Beginning Realtime garbage collection.
+12-08 22:28:01.535  7379  7436 I RealtimeCacheCleanup: Finished Realtime garbage collection.
+12-08 22:28:01.862     0     0 I logd    : logdr: UID=0 GID=0 PID=9899 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:28:01.677  9762  9781 D EGL_emulation: app_time_stats: avg=697.73ms min=694.81ms max=700.65ms count=2
+12-08 22:28:02.278     0     0 I logd    : logdr: UID=0 GID=0 PID=9902 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:28:02.694     0     0 I logd    : logdr: UID=0 GID=0 PID=9905 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:28:02.440  2897  7112 D BufferPoolAccessor2.0: bufferpool2 0x7d33db228568 : 0(0 size) total buffers - 0(0 size) used buffers - 177/185 (recycle/alloc) - 8/368 (fetch/transfer)
+12-08 22:28:02.440  2897  7112 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-08 22:28:02.441   449   797 D BufferPoolAccessor2.0: bufferpool2 0x7a3e388045c8 : 0(0 size) total buffers - 0(0 size) used buffers - 180/184 (recycle/alloc) - 4/184 (fetch/transfer)
+12-08 22:28:02.441   449   797 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-08 22:28:03.109     0     0 I logd    : logdr: UID=0 GID=0 PID=9908 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:28:03.084  9762  9781 D EGL_emulation: app_time_stats: avg=702.99ms min=700.30ms max=705.68ms count=2
+12-08 22:28:03.526     0     0 I logd    : logdr: UID=0 GID=0 PID=9911 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:28:03.942     0     0 I logd    : logdr: UID=0 GID=0 PID=9914 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:28:04.359     0     0 I logd    : logdr: UID=0 GID=0 PID=9917 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: Write failure
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: java.io.IOException: write failed: EPIPE (Broken pipe)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:651)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at java.io.FileOutputStream.write(FileOutputStream.java:401)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.flushBytesLocked(FastPrintWriter.java:354)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.flushLocked(FastPrintWriter.java:370)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.appendLocked(FastPrintWriter.java:322)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.print(FastPrintWriter.java:499)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at java.io.PrintWriter.println(PrintWriter.java:822)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at com.android.server.power.WakeLockLog$LogEntry.dump(WakeLockLog.java:413)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at com.android.server.power.WakeLockLog.dump(WakeLockLog.java:198)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at com.android.server.power.WakeLockLog.dump(WakeLockLog.java:171)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at com.android.server.power.Notifier.dump(Notifier.java:685)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at com.android.server.power.PowerManagerService.dumpInternal(PowerManagerService.java:4622)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at com.android.server.power.PowerManagerService.-$$Nest$mdumpInternal(Unknown Source:0)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at com.android.server.power.PowerManagerService$BinderService.dump(PowerManagerService.java:6466)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at android.os.Binder.doDump(Binder.java:985)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at android.os.Binder.dump(Binder.java:975)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at android.os.Binder.onTransact(Binder.java:856)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at android.os.IPowerManager$Stub.onTransact(IPowerManager.java:1061)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at android.os.Binder.execTransact(Binder.java:1244)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: Caused by: android.system.ErrnoException: write failed: EPIPE (Broken pipe)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at libcore.io.Linux.writeBytes(Native Method)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at libcore.io.Linux.write(Linux.java:296)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at libcore.io.ForwardingOs.write(ForwardingOs.java:943)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at libcore.io.BlockGuardOs.write(BlockGuardOs.java:448)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:646)
+12-08 22:28:04.101  2960  4904 W FastPrintWriter: 	... 19 more
+12-08 22:28:04.377     0     0 I binder  : release 9922:9924 transaction 652495 out, still active
+12-08 22:28:04.389     0     0 I logd    : logdr: UID=0 GID=0 PID=9925 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:28:04.404     0     0 I binder  : 2960:4904 transaction failed 29189/0, size 4-0 line 3122
+12-08 22:28:04.407     0     0 I binder  : send failed reply for transaction 652495, target dead
+12-08 22:28:04.136  9762  9762 I adhan-tv: key 21 zm=false
+12-08 22:28:04.136  9762  9762 I adhan-nav: key 21 focus=page
+12-08 22:28:04.136  9762  9762 I adhan-tv: turn key=21 page=2
+12-08 22:28:04.152  9762  9762 I adhan-tv: mushaf page rendered 3
+12-08 22:28:04.236  9762  9781 D EGL_emulation: app_time_stats: avg=576.04ms min=458.26ms max=693.83ms count=2
+12-08 22:28:04.274  2898  9934 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10175 0}
+12-08 22:28:04.275  2898  9935 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-08 22:28:04.275  2898  9935 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7aa886a5e930
+12-08 22:28:04.275  2898  9935 I resolv  : doQuery: rcode=3, ancount=0, return value=104
+12-08 22:28:04.291  2898  9936 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-08 22:28:04.291  2898  9936 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7aa886a5bc30
+12-08 22:28:04.291  2898  9936 I resolv  : doQuery: rcode=3, ancount=0, return value=104
+12-08 22:28:04.463  2960  4904 D OomAdjuster: Not killing cached processes
+12-08 22:28:04.825     0     0 I logd    : logdr: UID=0 GID=0 PID=9937 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:28:04.839     0     0 I logd    : logdr: UID=0 GID=0 PID=9940 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:28:05.896  9762  9781 D EGL_emulation: app_time_stats: avg=206.09ms min=15.01ms max=703.07ms count=8
+12-08 22:28:07.006     0     0 I logd    : logdr: UID=0 GID=0 PID=9943 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:28:07.020     0     0 I logd    : logdr: UID=0 GID=0 PID=9946 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 22:28:06.778  2960  4904 I ActivityManager: Force stopping com.gipril.adhan appid=10175 user=0: from pid 9956
+12-08 22:28:06.780  2960  4904 I ActivityManager: Killing 9762:com.gipril.adhan/u0a175 (adj 0): stop com.gipril.adhan due to from pid 9956
+12-08 22:28:06.784  2960  4904 I ActivityManager: Killing 9792:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a175i3 (adj 0): isolated not needed
+12-08 22:28:06.784  2960  4904 W ActivityTaskManager: Force removing ActivityRecord{9e34851 u0 com.gipril.adhan/.MushafActivity} t10 f}}: app died, no saved state
+12-08 22:28:06.784  2960  3000 I libprocessgroup: Successfully killed process cgroup uid 10175 pid 9762 in 0ms
+12-08 22:28:06.790  7379  7379 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.safetynet.service.START pkg=com.google.android.gms }
+12-08 22:28:07.068     0     0 I binder_alloc: 9762: binder_alloc_buf, no vma
+12-08 22:28:07.070     0     0 I binder  : undelivered transaction 652737, process died.
+12-08 22:28:07.070     0     0 I binder  : 2960:4904 transaction failed 29189/-3, size 64-0 line 3371
+12-08 22:28:07.073     0     0 I binder  : undelivered transaction 652738, process died.
+12-08 22:28:06.802  2894  2894 I Zygote  : Process 9762 exited due to signal 9 (Killed)
+12-08 22:28:07.079     0     0 I binder  : undelivered transaction 652740, process died.
+12-08 22:28:06.806  3219  3219 I Zygote  : Process 9792 exited due to signal 9 (Killed)
+12-08 22:28:06.806  2960  3000 I libprocessgroup: Successfully killed process cgroup uid 99003 pid 9792 in 4ms
+12-08 22:28:06.806  2960  3866 I MediaSessionStack: removeSession | record: com.gipril.adhan/ayah (userId=0)
+12-08 22:28:06.806  2960  3866 D MediaSessionService: Media button session is changed to null
+12-08 22:28:06.807  3299  3299 W AudioMediaPlayerWrapper: The session was destroyed com.gipril.adhan
+12-08 22:28:06.807  3299  3299 D MediaPlayerList: sessionUpdatedCallback(): packageName: com.gipril.adhan
+12-08 22:28:06.807  3299  3299 D MediaPlayerList: sendMediaUpdate
+12-08 22:28:06.807  3299  3299 D MediaPlayerList: sendMediaUpdate state=null
+12-08 22:28:06.807  3299  3299 D AvrcpNativeInterface: sendMediaUpdate: metadata=false playStatus=false queue=false
+12-08 22:28:06.807  3299  3299 D AvrcpTargetJni: sendMediaUpdateNative
+12-08 22:28:06.807  3299  3299 I bt_stack: [INFO:avrcp_service.cc(423)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+12-08 22:28:06.807  3299  3299 D MediaPlayerList: Removing media player com.gipril.adhan
+12-08 22:28:06.807  3299  3299 D MediaPlayerList: com.gipril.adhan doesn't have a browse service. Recycle player ID.
+12-08 22:28:06.807  3299  3299 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 0
+12-08 22:28:06.811  2897  2933 D NuPlayerDriver: reset(0x7d33bb232910) at state 4
+12-08 22:28:06.818  2897  9848 D NuPlayerDriver: notifyResetComplete(0x7d33bb232910)
+12-08 22:28:07.088     0     0 I binder  : 2897:2933 transaction failed 29189/-22, size 88-0 line 3191
+12-08 22:28:06.824  2960  4904 W WindowManager: Exception thrown during dispatchAppVisibility Window{ecb4603 u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+12-08 22:28:06.824  2960  4904 W WindowManager: android.os.DeadObjectException
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:536)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3478)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1234)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:392)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6825)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.wm.ActivityRecord.onAnimationFinished(ActivityRecord.java:7647)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5508)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5468)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5472)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.wm.ActivityRecord.onRemovedFromDisplay(ActivityRecord.java:4227)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.wm.DisplayContent.removeAppToken(DisplayContent.java:1446)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.wm.ActivityRecord.removeFromHistory(ActivityRecord.java:3887)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.wm.ActivityRecord.handleAppDied(ActivityRecord.java:4158)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.wm.WindowProcessController.handleAppDied(WindowProcessController.java:1298)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.wm.ActivityTaskManagerService$LocalService.handleAppDied(ActivityTaskManagerService.java:6131)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.am.ActivityManagerService.handleAppDiedLocked(ActivityManagerService.java:3257)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.am.ProcessList.removeProcessLocked(ProcessList.java:2872)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.am.ProcessList.killPackageProcessesLSP(ProcessList.java:2817)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.am.ActivityManagerService.forceStopPackageLocked(ActivityManagerService.java:4534)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.am.ActivityManagerService.forceStopPackageLocked(ActivityManagerService.java:4332)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.am.ActivityManagerService.forceStopPackage(ActivityManagerService.java:4064)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.am.ActivityManagerShellCommand.runForceStop(ActivityManagerShellCommand.java:1177)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.am.ActivityManagerShellCommand.onCommand(ActivityManagerShellCommand.java:248)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at android.os.ShellCommand.exec(ShellCommand.java:38)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.am.ActivityManagerService.onShellCommand(ActivityManagerService.java:9285)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at android.os.Binder.shellCommand(Binder.java:1049)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at android.os.Binder.onTransact(Binder.java:877)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:4731)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2628)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+12-08 22:28:06.824  2960  4904 W WindowManager: 	at android.os.Binder.execTransact(Binder.java:1244)
+12-08 22:28:06.824  2960  4904 I Process : Sending signal. PID: 9762 SIG: 9
+12-08 22:28:06.825  2960  4904 W InputManager-JNI: Input channel object 'ecb4603 com.gipril.adhan/com.gipril.adhan.MushafActivity (client)' was disposed without first being removed with the input manager!
+12-08 22:28:06.829   371   371 E BpTransactionCompletedListener: Failed to transact (-32)
+12-08 22:28:06.831   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e14370
+12-08 22:28:06.831   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e15630
+12-08 22:28:06.831   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e15570
+12-08 22:28:06.833  3402  3402 D b/260135164: updateIconAlphaForHome - setIconsAlpha(1), isTaskbarPresent: true
+12-08 22:28:06.834  2960  2980 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+12-08 22:28:06.837  3299  3482 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-08 22:28:06.837  3299  3482 D BtGatt.ScanManager: uid 10120 isForeground true scanMode -1
+12-08 22:28:06.839  3139  3190 W Looper  : Slow dispatch took 33ms wmshell.main h=android.os.Handler c=android.media.session.MediaSessionManager$SessionsChangedWrapper$1$$ExternalSyntheticLambda0@e6f6ba3 m=0
+12-08 22:28:06.844  2960  2975 W WindowManager: Failed looking up window session=Session{86c6a67 9762:u0a10175} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6050 com.android.server.wm.WindowState$DeathRecipient.binderDied:3119 android.os.IBinder$DeathRecipient.binderDied:317 
+12-08 22:28:06.844  2960  2975 I WindowManager: WIN DEATH: null
+12-08 22:28:06.854   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e14c10
+12-08 22:28:06.859   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e13710
+12-08 22:28:06.868  2960  4186 V ActivityManager: Got obituary of 9762:com.gipril.adhan
+12-08 22:28:06.868  2960  4668 W ActivityManager: Unable to start service Intent { act=com.android.launcher3.WINDOW_OVERLAY dat=app://com.google.android.apps.nexuslauncher:10152/... pkg=com.google.android.googlequicksearchbox } U=0: not found
+12-08 22:28:06.868  2960  2980 W ActivityManager: setHasOverlayUi called on unknown pid: 9762
+12-08 22:28:06.872  3334  3334 D CarrierSvcBindHelper: onHandleForceStop: [com.gipril.adhan]
+12-08 22:28:06.872  3334  3334 D CarrierSvcBindHelper: No carrier app for: 0
+12-08 22:28:06.877  2960  3005 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu١/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-08 22:28:06.878  2960  3005 E KernelCpuSpeedReader: Failed to read cpu-freq: /sys/devices/system/cpu/cpu٠/cpufreq/stats/time_in_state: open failed: ENOENT (No such file or directory)
+12-08 22:28:06.883   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e18f90
+12-08 22:28:06.883   371   380 W TransactionTracing: Could not find layer handle 0x7972f2e148b0
+12-08 22:28:06.883  3402  3402 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=FULL
+12-08 22:28:06.889  2960  3831 W AppSearchIcing: icing-search-engine.cc:217: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-08 22:28:06.890  3774  4035 I AiAiEcho: Predicting[0]: 
+12-08 22:28:06.890  3774  4035 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-08 22:28:06.893  3402  3967 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=Q0{delegate=L0{logId=31, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=y1.J@61510ab
+12-08 22:28:06.894  3402  3402 D MainContentCaptureSession: Flushing 2 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARING
+12-08 22:28:06.894  3402  3402 D MainContentCaptureSession: Flushing 32 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARED
+12-08 22:28:06.919  2960  5037 W ActivityManager: Unable to start service Intent { act=grpc.io.action.BIND cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService } U=0: not found
+12-08 22:28:07.191     0     0 I logd    : logdr: UID=0 GID=0 PID=9960 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
