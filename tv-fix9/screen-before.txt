@@ -1,0 +1,13 @@
+STEP bar + page turns
+AM-START-MAIN 'Activity manager (activity) commands:\n  help\n      Print this help text.\n  start-activity [-D] [-N] [-W] [-P <FILE>] [--'
+DUMP-EMPTY
+OPEN-READ mCurrentFocus=null
+BAR-START page=-1
+Traceback (most recent call last):
+  File "/home/runner/work/adhan-tv/adhan-tv/screen_probe.py", line 88, in <module>
+    shot("bar")
+    ~~~~^^^^^^^
+  File "/home/runner/work/adhan-tv/adhan-tv/screen_probe.py", line 15, in shot
+    with open("shots/" + PRE + "-" + n, "wb") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'shots/before-bar'
