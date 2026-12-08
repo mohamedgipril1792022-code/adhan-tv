@@ -1,0 +1,651 @@
+name: adhan tv fix14
+
+on:
+  push:
+    branches: [emu-verify-latest]
+    paths: [".github/workflows/tv_fix14.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  nav:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: TV apk 206 from release latest (before)
+        run: |
+          curl -sL "https://github.com/mohamedgipril1792022-code/adhan-tv/releases/download/latest/adhan-tv.apk?x=$RANDOM" -o adhan-tv-before.apk
+          ls -l adhan-tv-before.apk
+      - name: Sources (main payload) + nav patch
+        run: |
+          set -e
+          curl -sL "https://raw.githubusercontent.com/mohamedgipril1792022-code/adhan-tv/main/payload.b64?x=$RANDOM" -o payload.b64
+          base64 -d payload.b64 | tar xz
+          echo 'ZGlmZiAtcnVOIGJhc2UvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL0FkaGFuQWN0aXZpdHkuamF2YSBxMTYvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL0FkaGFuQWN0aXZpdHkuamF2YQotLS0gYmFzZS9hbmRyb2lkL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9naXByaWwvYWRoYW4vQWRoYW5BY3Rpdml0eS5qYXZhCTIwMjYtMTItMDcgMTg6MDQ6NDUuMDAwMDAwMDAwICswMjAwCisrKyBxMTYvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL0FkaGFuQWN0aXZpdHkuamF2YQkyMDI2LTEyLTA4IDE4OjAxOjQzLjc3MTk0NTI4NSArMDIwMApAQCAtODksMjEgKzg5LDI3IEBACiAgICAgICAgIHJvb3QuYWRkVmlldyhzbGlkZXMsIG5ldyBGcmFtZUxheW91dC5MYXlvdXRQYXJhbXMoLTEsIC0xKSk7CiAgICAgICAgIEJ1dHRvbiBzdG9wID0gbmV3IEJ1dHRvbih0aGlzKTsKICAgICAgICAgc3RvcC5zZXRUZXh0KCLij60gINiq2K7Yt9mKIik7Ci0gICAgICAgIHN0b3Auc2V0VGV4dFNpemUoVWkuc3AodGhpcywgMzQpKTsKKyAgICAgICAgc3RvcC5zZXRUZXh0U2l6ZShVaS5zcCh0aGlzLCAyNikpOwogICAgICAgICBzdG9wLnNldFRleHRDb2xvcihDb2xvci5XSElURSk7CiAgICAgICAgIHN0b3Auc2V0QWxsQ2FwcyhmYWxzZSk7Ci0gICAgICAgIHN0b3Auc2V0QmFja2dyb3VuZChVaS5mb2N1c0JnKHRoaXMsIENvbG9yLnBhcnNlQ29sb3IoIiNjYzFkNmI1YSIpLCBVaS5weCh0aGlzLCA4MCkpKTsKLSAgICAgICAgc3RvcC5zZXRQYWRkaW5nKFVpLnB4KHRoaXMsIDEyMCksIFVpLnB4KHRoaXMsIDMwKSwgVWkucHgodGhpcywgMTIwKSwgVWkucHgodGhpcywgMzApKTsKKyAgICAgICAgc3RvcC5zZXRCYWNrZ3JvdW5kKFVpLmZvY3VzQmcodGhpcywgQ29sb3IucGFyc2VDb2xvcigiI2NjMWQ2YjVhIiksIFVpLnB4KHRoaXMsIDQ4KSkpOworICAgICAgICBzdG9wLnNldFBhZGRpbmcoVWkucHgodGhpcywgNTYpLCBVaS5weCh0aGlzLCAxNiksIFVpLnB4KHRoaXMsIDU2KSwgVWkucHgodGhpcywgMTYpKTsKICAgICAgICAgc3RvcC5zZXRPbkNsaWNrTGlzdGVuZXIobmV3IFZpZXcuT25DbGlja0xpc3RlbmVyKCkgewogICAgICAgICAgICAgQE92ZXJyaWRlIHB1YmxpYyB2b2lkIG9uQ2xpY2soVmlldyB2KSB7IHN0b3BBZGhhbigpOyB9CiAgICAgICAgIH0pOwogICAgICAgICAvLyDZgdmI2YIg2LTZhdin2YQg2KfZhNi02KfYtNipINis2YjZhyDYp9mE2YXYs9in2K3YqSDYp9mE2KLZhdmG2KkgKNin2YTYqtmE2YHYstmK2YjZhiDYqNmK2YLYtSDYp9mE2K3ZiNin2YEpCiAgICAgICAgIEZyYW1lTGF5b3V0LkxheW91dFBhcmFtcyBscCA9IG5ldyBGcmFtZUxheW91dC5MYXlvdXRQYXJhbXMoLTIsIC0yLCBHcmF2aXR5LlRPUCB8IEdyYXZpdHkuTEVGVCk7Ci0gICAgICAgIGxwLnRvcE1hcmdpbiA9IFVpLnB4KHRoaXMsIDExMCk7Ci0gICAgICAgIGxwLmxlZnRNYXJnaW4gPSBVaS5weCh0aGlzLCAxMTApOworICAgICAgICBscC50b3BNYXJnaW4gPSBVaS5weCh0aGlzLCAyOCk7CisgICAgICAgIGxwLmxlZnRNYXJnaW4gPSBVaS5weCh0aGlzLCAyOCk7CiAgICAgICAgIHJvb3QuYWRkVmlldyhzdG9wLCBscCk7CiAgICAgICAgIHNldENvbnRlbnRWaWV3KHJvb3QpOworICAgICAgICBzdG9wLnNldEZvY3VzYWJsZSh0cnVlKTsKKyAgICAgICAgc3RvcC5zZXRGb2N1c2FibGVJblRvdWNoTW9kZSh0cnVlKTsgICAvLyB0aGUgcmVtb3RlIG11c3QgcmVhY2ggaXQgZXZlbiByaWdodCBhZnRlciBhIHRhcAogICAgICAgICBzdG9wLnJlcXVlc3RGb2N1cygpOworICAgICAgICBzdG9wLnBvc3QobmV3IFJ1bm5hYmxlKCkgeyBAT3ZlcnJpZGUgcHVibGljIHZvaWQgcnVuKCkgeworICAgICAgICAgICAgYm9vbGVhbiBvayA9IHN0b3AucmVxdWVzdEZvY3VzKCk7CisgICAgICAgICAgICBhbmRyb2lkLnV0aWwuTG9nLmkoImFkaGFuLXR2IiwgInNraXAgZm9jdXM9IiArIHN0b3AuaGFzRm9jdXMoKSArICIgcmVxPSIgKyBvayk7CisgICAgICAgIH0gfSk7CiAgICAgICAgIHQwID0gYW5kcm9pZC5vcy5TeXN0ZW1DbG9jay51cHRpbWVNaWxsaXMoKTsKICAgICAgICAgYW5kcm9pZC52aWV3LkNob3Jlb2dyYXBoZXIuZ2V0SW5zdGFuY2UoKS5wb3N0RnJhbWVDYWxsYmFjayhmcmFtZSk7CiAgICAgICAgIGgucG9zdERlbGF5ZWQobmV3IFJ1bm5hYmxlKCkgeyBAT3ZlcnJpZGUgcHVibGljIHZvaWQgcnVuKCkgewpkaWZmIC1ydU4gYmFzZS9hbmRyb2lkL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9naXByaWwvYWRoYW4vTXVzaGFmQWN0aXZpdHkuamF2YSBxMTYvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL011c2hhZkFjdGl2aXR5LmphdmEKLS0tIGJhc2UvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL011c2hhZkFjdGl2aXR5LmphdmEJMjAyNi0xMi0wOCAwMzo0ODo1NC4wMDAwMDAwMDAgKzAyMDAKKysrIHExNi9hbmRyb2lkL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9naXByaWwvYWRoYW4vTXVzaGFmQWN0aXZpdHkuamF2YQkyMDI2LTEyLTA4IDE4OjMzOjA0LjY1MjgyMjkzNiArMDIwMApAQCAtMTUsNiArMTUsNyBAQAogaW1wb3J0IGFuZHJvaWQudmlldy5Nb3Rpb25FdmVudDsKIGltcG9ydCBhbmRyb2lkLnZpZXcuU2NhbGVHZXN0dXJlRGV0ZWN0b3I7CiBpbXBvcnQgYW5kcm9pZC52aWV3LlZpZXc7CitpbXBvcnQgYW5kcm9pZC52aWV3LldpbmRvd01hbmFnZXI7CiBpbXBvcnQgYW5kcm9pZC53ZWJraXQuSmF2YXNjcmlwdEludGVyZmFjZTsKIGltcG9ydCBhbmRyb2lkLndlYmtpdC5XZWJTZXR0aW5nczsKIGltcG9ydCBhbmRyb2lkLndlYmtpdC5XZWJWaWV3OwpAQCAtNzEsMTAgKzcyLDEyIEBACiAgICAgaW50IGxhc3REaXIgPSAwOyAgICAgICAgICAgICAgLy8gZGlyZWN0aW9uIG9mIHRoZSBsYXN0IHR1cm4sIHVzZWQgYnkgdGhlIHNsaWRlLWluCiAgICAgLy8gLS0tLSBheWFoLWJ5LWF5YWggcmVjaXRhdGlvbjogdGhlIHBsYXllciBiYXIsIGFuZCB0aGUgaGlnaGxpZ2h0IHRoYXQgZm9sbG93cyB0aGUgdm9pY2UKICAgICBCdXR0b24gYlBsYXksIGJSZXAsIGJQcmV2LCBiTmV4dDsKKyAgICBCdXR0b24gYlN1cmE7ICAgLy8gdGhlIHN1cmFoIG5hbWUgYm94LCBtb3ZlZCBmcm9tIHRoZSBwYWdlIGludG8gdGhlIGJhcgogICAgIFRleHRWaWV3IGJIaW50OwogICAgIFRleHRWaWV3IGJOb3c7CiAgICAgTGluZWFyTGF5b3V0IGFiYXI7CiAgICAgaW50IHNob3duUyA9IDAsIHNob3duQSA9IDA7CisgICAgYm9vbGVhbiByZWFkUG9zID0gdHJ1ZTsgICAvLyB0aGlzIHZpc2l0IG93bnMgdGhlIHJlYWRpbmcgcGFnZSAob3BlbmVkIGZyb20gwqvYp9mC2LHYoyDYp9mE2YXYtdit2YHCuykKIAogICAgIHN0YXRpYyBGaWxlIHJvb3QoQ29udGV4dCBjKSB7CiAgICAgICAgIEZpbGUgYiA9IGMuZ2V0RXh0ZXJuYWxGaWxlc0RpcihudWxsKTsKQEAgLTg4LDcgKzkxLDggQEAKICAgICAgICAgbW9kZSA9IGdldEludGVudCgpLmdldEJvb2xlYW5FeHRyYSgidGV4dCIsIGZhbHNlKSA/IDEgOiAwOyB0aGVtZSA9IDA7CiAgICAgICAgIGludCBlcyA9IGdldEludGVudCgpLmdldEludEV4dHJhKCJzdXJhaCIsIDApLCBlYSA9IGdldEludGVudCgpLmdldEludEV4dHJhKCJheWFoIiwgMCk7CiAgICAgICAgIGludCBta3AgPSBzcC5nZXRJbnQoIm1rX3AiLCAwKTsKLSAgICAgICAgcGFnZSA9IE1hdGgubWF4KDEsIE1hdGgubWluKDYwNCwgbWtwID4gMCA/IG1rcCA6IHNwLmdldEludCgibXBhZ2UiLCAxKSkpOworICAgICAgICByZWFkUG9zID0gZXMgPD0gMDsgICAvLyBvcGVuZWQgZnJvbSDCq9in2LPZhdi5INin2YTZhdi12K3ZgcK7IG9uIGEgc3VyYWg6IGEgbG9vaywgbm90IHRoZSByZWFkaW5nIHBsYWNlCisgICAgICAgIHBhZ2UgPSBNYXRoLm1heCgxLCBNYXRoLm1pbig2MDQsIG1rcCA+IDAgPyBta3AgOiBzcC5nZXRJbnQoIm1wYWdlX3JlYWQiLCBzcC5nZXRJbnQoIm1wYWdlIiwgMSkpKSk7CiAgICAgICAgIC8vIG9wZW5lZCBmcm9tIMKr2KfYs9mF2Lkg2KfZhNmF2LXYrdmBwrsgb24gYSBjZXJ0YWluIHN1cmFoL2F5YWg6IGxhbmQgb24gaXRzIHBhZ2Ugd2l0aCB0aGF0IGF5YWggcGlja2VkCiAgICAgICAgIGlmIChlcyA+IDApIHsgc2hvd25TID0gZXM7IHNob3duQSA9IE1hdGgubWF4KDEsIGVhKTsgcGFnZSA9IFF1cmFuUGFnZXMucGFnZU9mKHNob3duUywgc2hvd25BKTsgfQogICAgICAgICBhbmRyb2lkLndpZGdldC5GcmFtZUxheW91dCByb290ID0gbmV3IGFuZHJvaWQud2lkZ2V0LkZyYW1lTGF5b3V0KHRoaXMpOwpAQCAtMjAwLDYgKzIwNCwxOSBAQAogICAgICAgICAgICAgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcyBubCA9IG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKC0yLCAtMik7CiAgICAgICAgICAgICBubC5sZWZ0TWFyZ2luID0gbmwucmlnaHRNYXJnaW4gPSAoaW50KSAoMjYgKiBkbik7CiAgICAgICAgICAgICByb3cuYWRkVmlldyhiTm93LCBubCk7CisgICAgICAgICAgICBiU3VyYSA9IG5ldyBCdXR0b24odGhpcyk7CisgICAgICAgICAgICBiU3VyYS5zZXRBbGxDYXBzKGZhbHNlKTsKKyAgICAgICAgICAgIGJTdXJhLnNldFRleHRTaXplKDIwKTsKKyAgICAgICAgICAgIGJTdXJhLnNldFRleHRDb2xvcihDb2xvci5XSElURSk7CisgICAgICAgICAgICBiU3VyYS5zZXRCYWNrZ3JvdW5kKFVpLmZvY3VzQmcodGhpcywgQ29sb3IucGFyc2VDb2xvcigiIzFkNmI1YSIpLCAoaW50KSAoMTggKiBkbikpKTsKKyAgICAgICAgICAgIGJTdXJhLnNldFBhZGRpbmcoKGludCkgKDE0ICogZG4pLCAwLCAoaW50KSAoMTQgKiBkbiksIDApOworICAgICAgICAgICAgYlN1cmEuc2V0TWluV2lkdGgoMCk7IGJTdXJhLnNldE1pbmltdW1XaWR0aCgwKTsgYlN1cmEuc2V0TWluaW11bUhlaWdodCgwKTsKKyAgICAgICAgICAgIGJTdXJhLnNldEZvY3VzYWJsZSh0cnVlKTsKKyAgICAgICAgICAgIGJTdXJhLnNldENvbnRlbnREZXNjcmlwdGlvbigiXHUwNjI3XHUwNjQ0XHUwNjMzXHUwNjQ4XHUwNjMxXHUwNjI5Iik7CisgICAgICAgICAgICBiU3VyYS5zZXRPbkNsaWNrTGlzdGVuZXIobmV3IFZpZXcuT25DbGlja0xpc3RlbmVyKCkgeyBwdWJsaWMgdm9pZCBvbkNsaWNrKFZpZXcgdikgeyBpbmRleCgwKTsgfSB9KTsKKyAgICAgICAgICAgIExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMgc2wyID0gbmV3IExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMoLTIsIChpbnQpICg0OCAqIGRuKSk7CisgICAgICAgICAgICBzbDIubGVmdE1hcmdpbiA9IChpbnQpICgxMCAqIGRuKTsKKyAgICAgICAgICAgIHJvdy5hZGRWaWV3KGJTdXJhLCBzbDIpOwogICAgICAgICAgICAgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcyBibCA9IG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKC0yLCAoaW50KSAoNDggKiBkbikpOwogICAgICAgICAgICAgYmwubGVmdE1hcmdpbiA9IChpbnQpICgxMCAqIGRuKTsKICAgICAgICAgICAgIHJvdy5hZGRWaWV3KGJQYWdlLCBibCk7CkBAIC0yMDksNiArMjI2LDggQEAKICAgICAgICAgICAgIExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMgemwyID0gbmV3IExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMoLTIsIC0yKTsKICAgICAgICAgICAgIHpsMi5sZWZ0TWFyZ2luID0gKGludCkgKDE0ICogZG4pOwogICAgICAgICAgICAgcm93LmFkZFZpZXcoemIsIHpsMik7CisgICAgICAgICAgICAvLyBldmVyeSBiYXIgY29udHJvbCBjYW4gdGFrZSBmb2N1cyBzdHJhaWdodCBhZnRlciBhIHRvdWNoLCBzbyB0aGUgZmlyc3QgcmVtb3RlIGtleSBhZnRlciBhIHRhcCBpcyBub3QgbG9zdAorICAgICAgICAgICAgZm9yIChWaWV3IHggOiBuZXcgVmlld1tde2JQcmV2LCBiUGxheSwgYk5leHQsIGJSZXAsIGJOb3csIGJTdXJhLCBiUGFnZSwgYkp1eiwgemluLCB6b3V0fSkgeC5zZXRGb2N1c2FibGVJblRvdWNoTW9kZSh0cnVlKTsKICAgICAgICAgICAgIGFiYXIuYWRkVmlldyhyb3csIG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKC0yLCAtMikpOwogICAgICAgICB9IGVsc2UgewogICAgICAgICAgICAgYWJhci5hZGRWaWV3KGJOb3csIG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKC0yLCAtMikpOwpAQCAtMjIwLDcgKzIzOSw3IEBACiAgICAgICAgIC8vIG9uZSBsaW5lLCB0aGUgZmlyc3QgdGltZSBvbmx5OiBob3cgdGhlIHR3byBnZXN0dXJlcyB3b3JrIG5vdwogICAgICAgICBpZiAoIXNwLmdldEJvb2xlYW4oImF5YWhfaGludCIsIGZhbHNlKSkgewogICAgICAgICAgICAgYkhpbnQgPSBuZXcgVGV4dFZpZXcodGhpcyk7Ci0gICAgICAgICAgICBiSGludC5zZXRUZXh0KHR2MCA/ICJPSyDYudmE2Ykg2KfZhNi12YHYrdipOiDZgdmH2LHYsyDYp9mE2LPZiNixIMK3INiq2K3Yqjog2LTYsdmK2Lcg2KfZhNij2LLYsdin2LEgwrcg2LTZhdin2YQg2YjZitmF2YrZhjog2LLYsSDYstixIiA6ICLZhNmF2LPYqSDYqti02LrZkdmEINmF2YYg2KfZhNii2YrYqdiMINi22LrYt9ipINmF2LfZiNmR2YTYqSDYqtit2LcgwqvZiNmC2YHYqiDZh9mG2KfCuyIpOworICAgICAgICAgICAgYkhpbnQuc2V0VGV4dCh0djAgPyAi2LTZhdin2YQg2YjZitmF2YrZhjog2KrZgtmE2Kgg2KfZhNi12YHYrdipIMK3INiq2K3Yqjog2LTYsdmK2Lcg2KfZhNij2LLYsdin2LEgwrcg2YHZiNmCOiDYqtix2KzYuSDZhNmE2LXZgdit2KkgwrcgT0sg2LnZhNmJINin2LPZhSDYp9mE2LPZiNix2Kk6INin2YTZgdmH2LHYsyIgOiAi2YTZhdiz2Kkg2KrYtNi62ZHZhCDZhdmGINin2YTYotmK2KnYjCDYtti62LfYqSDZhdi32YjZkdmE2Kkg2KrYrdi3IMKr2YjZgtmB2Kog2YfZhtinwrsiKTsKICAgICAgICAgICAgIGJIaW50LnNldFRleHRDb2xvcihDb2xvci5wYXJzZUNvbG9yKCIjZjhmMWRlIikpOwogICAgICAgICAgICAgYkhpbnQuc2V0VGV4dFNpemUodHYwID8gMTMgOiAxMik7CiAgICAgICAgICAgICBiSGludC5zZXRHcmF2aXR5KEdyYXZpdHkuQ0VOVEVSKTsKQEAgLTQxMiw3ICs0MzEsNyBAQAogICAgICAgICB0dXJuaW5nID0gZmFsc2U7CiAgICAgICAgIGlmICghcGhvbmVQYWdlTW9kZSgpKSByZXR1cm47CiAgICAgICAgIHBhZ2UgPSBNYXRoLm1heCgxLCBNYXRoLm1pbig2MDQsIHBhZ2UgKyBkaXIpKTsKLSAgICAgICAgc3AuZWRpdCgpLnB1dEludCgibXBhZ2UiLCBwYWdlKS5hcHBseSgpOworICAgICAgICBzYXZlUmVhZFBhZ2UoKTsKICAgICAgICAgYlBhZ2Uuc2V0VGV4dChwYWdlICsgIi82MDQiKTsKICAgICAgICAgV2ViVmlldyBmYXI7CiAgICAgICAgIGlmIChkaXIgPiAwKSB7IGZhciA9IHB2OyBwdiA9IHdlYjsgd2ViID0gbnY7IG52ID0gZmFyOyB9CkBAIC03MTcsMTAgKzczNiwyOSBAQAogICAgICAgICB9CiAgICAgfQogCisgICAgLyoqIE9ubHkgYSByZWFkaW5nIHZpc2l0IG1vdmVzIHRoZSByZWFkaW5nIHBhZ2U7IGEgbG9vayBmcm9tIMKr2KfYs9mF2Lkg2KfZhNmF2LXYrdmBwrsgbGVhdmVzIGl0IHdoZXJlIGl0IHdhcy4gKi8KKyAgICB2b2lkIHNhdmVSZWFkUGFnZSgpIHsKKyAgICAgICAgaWYgKCFyZWFkUG9zKSByZXR1cm47CisgICAgICAgIHNwLmVkaXQoKS5wdXRJbnQoIm1wYWdlX3JlYWQiLCBwYWdlKS5hcHBseSgpOworICAgIH0KKwogICAgIFN0cmluZyBzaG9ydFJlY2l0ZXIoKSB7IFN0cmluZyBsID0gQXlhaEF1ZGlvLmxhYmVsKEF5YWhBdWRpby5wYWNrKTsgaW50IGkgPSBsLmluZGV4T2YoIiDCtyAiKTsgcmV0dXJuIGkgPiAwID8gbC5zdWJzdHJpbmcoMCwgaSkgOiBsOyB9CiAKKyAgICAvKiogVGhlIHJlY2l0YXRpb24gaXMgcGxheWluZzoga2VlcCB0aGUgVFYgYXdha2Ugc28gaXQgbmV2ZXIgZHJvcHMgdG8gaXRzIHNjcmVlbnNhdmVyIHdoaWxlIGEgc3VyYWggcnVucy4gKi8KKyAgICBib29sZWFuIGtlZXBPbiA9IGZhbHNlOworICAgIHZvaWQga2VlcFNjcmVlbihib29sZWFuIG9uKSB7CisgICAgICAgIGlmIChvbiA9PSBrZWVwT24pIHJldHVybjsKKyAgICAgICAga2VlcE9uID0gb247CisgICAgICAgIHRyeSB7CisgICAgICAgICAgICBpZiAob24pIGdldFdpbmRvdygpLmFkZEZsYWdzKFdpbmRvd01hbmFnZXIuTGF5b3V0UGFyYW1zLkZMQUdfS0VFUF9TQ1JFRU5fT04pOworICAgICAgICAgICAgZWxzZSBnZXRXaW5kb3coKS5jbGVhckZsYWdzKFdpbmRvd01hbmFnZXIuTGF5b3V0UGFyYW1zLkZMQUdfS0VFUF9TQ1JFRU5fT04pOworICAgICAgICB9IGNhdGNoIChUaHJvd2FibGUgdCkgeyB9CisgICAgICAgIExvZy5pKCJhZGhhbi10diIsICJrZWVwU2NyZWVuICIgKyBvbik7CisgICAgfQorCiAgICAgdm9pZCBzeW5jUGxheWVyKCkgewogICAgICAgICBpZiAoYlBsYXkgPT0gbnVsbCkgcmV0dXJuOworICAgICAgICBrZWVwU2NyZWVuKEF5YWhBdWRpby5wbGF5aW5nKTsKICAgICAgICAgYm9vbGVhbiBsaXZlID0gQXlhaEF1ZGlvLmluc3QgIT0gbnVsbDsKICAgICAgICAgYlBsYXkuc2V0VGV4dChBeWFoQXVkaW8ucGxheWluZyA/ICJcdTIzZjgiIDogIlx1MjViNiIpOwogICAgICAgICBiUGxheS5zZXRDb250ZW50RGVzY3JpcHRpb24oQXlhaEF1ZGlvLnBsYXlpbmcgPyAi2KXZitmC2KfZgSDZhdik2YLYqiIgOiAi2KrYtNi62YrZhCIpOwpAQCAtNzMwLDcgKzc2OCwxMCBAQAogICAgICAgICBiUmVwLnNldENvbnRlbnREZXNjcmlwdGlvbihycCA/ICJcdTA2MmFcdTA2NDNcdTA2MzFcdTA2MjdcdTA2MzEgXHUwNjI3XHUwNjQ0XHUwNjIyXHUwNjRhXHUwNjI5OiBcdTA2NDVcdTA2NDFcdTA2MzlcdTA2NTFcdTA2NDQiIDogIlx1MDYyYVx1MDY0M1x1MDYzMVx1MDYyN1x1MDYzMSBcdTA2MjdcdTA2NDRcdTA2MjJcdTA2NGFcdTA2Mjk6IFx1MDY0NVx1MDYzYVx1MDY0NFx1MDY0MiIpOwogICAgICAgICBpbnQgcyA9IGxpdmUgPyBBeWFoQXVkaW8uc3VyYWggOiBzaG93blMsIGEgPSBsaXZlID8gQXlhaEF1ZGlvLmF5YWggOiBzaG93bkE7CiAgICAgICAgIGlmIChzIDw9IDApIHsgaW50W10gZiA9IGZpcnN0T2ZQYWdlKHBhZ2UpOyBzID0gZlswXTsgYSA9IGZbMV07IH0KLSAgICAgICAgYk5vdy5zZXRUZXh0KCLYs9mI2LHYqSAiICsgUXVyYW5BY3Rpdml0eS5TVVJBSFtzIC0gMV0gKyAiIMK3INii2YrYqSAiICsgYXJEaWdpdHMoYSkgKyAiIMK3ICIgKyBzaG9ydFJlY2l0ZXIoKSArIChycCA/ICIgwrcgXHUwNjJhXHUwNjQzXHUwNjMxXHUwNjI3XHUwNjMxIiA6ICIiKSk7CisgICAgICAgIC8vIFRWOiB0aGUgc3VyYWggbmFtZSBoYXMgaXRzIG93biBib3ggaW4gdGhlIGJhciwgc28gdGhpcyBsaW5lIGNhcnJpZXMgdGhlIGF5YWggYW5kIHRoZSByZWNpdGVyIG9ubHkKKyAgICAgICAgU3RyaW5nIHN1ID0gVWkucGhvbmUodGhpcykgPyAoItiz2YjYsdipICIgKyBRdXJhbkFjdGl2aXR5LlNVUkFIW3MgLSAxXSArICIgwrcgIikgOiAiIjsKKyAgICAgICAgYk5vdy5zZXRUZXh0KHN1ICsgItii2YrYqSAiICsgYXJEaWdpdHMoYSkgKyAiIMK3ICIgKyBzaG9ydFJlY2l0ZXIoKSArIChycCA/ICIgwrcgXHUwNjJhXHUwNjQzXHUwNjMxXHUwNjI3XHUwNjMxIiA6ICIiKSk7CisgICAgICAgIGlmIChiU3VyYSAhPSBudWxsKSBiU3VyYS5zZXRUZXh0KCLYs9mI2LHYqSAiICsgUXVyYW5BY3Rpdml0eS5TVVJBSFtmaXJzdE9mUGFnZShwYWdlKVswXSAtIDFdKTsKICAgICAgICAgZml0Qm90dG9tKCk7CiAgICAgICAgIGlmIChsaXZlICYmIChzICE9IHNob3duUyB8fCBhICE9IHNob3duQSkpIHsgc2hvd25TID0gczsgc2hvd25BID0gYTsgZm9sbG93KHMsIGEpOyB9CiAgICAgICAgIGVsc2UgaWYgKCFsaXZlICYmIHNob3duUyA9PSAwKSB7IHNob3duUyA9IHM7IHNob3duQSA9IGE7IH0KQEAgLTc3NSwxMCArODE2LDExIEBACiAKICAgICB2b2lkIGxvYWQoKSB7CiAgICAgICAgIGZpbmFsIGludCBteSA9ICsrdG9rZW47Ci0gICAgICAgIHNwLmVkaXQoKS5wdXRJbnQoIm1wYWdlIiwgcGFnZSkuYXBwbHkoKTsKKyAgICAgICAgc2F2ZVJlYWRQYWdlKCk7CiAgICAgICAgIGJNb2RlLnNldFRleHQobW9kZSA9PSAwID8gIti12YHYrdipINin2YTZhdi12K3ZgSIgOiAi2YbYtSDZhdix2YrYrSIpOwogICAgICAgICBib29sZWFuIHBob25lID0gVWkucGhvbmUodGhpcyk7CiAgICAgICAgIGJQYWdlLnNldFRleHQocGhvbmUgPyAocGFnZSArICIvNjA0IikgOiAoIti12YHYrdipICIgKyBhckRpZ2l0cyhwYWdlKSArICIg2YXZhiDZptmg2aQiKSk7CisgICAgICAgIGlmIChiU3VyYSAhPSBudWxsKSBiU3VyYS5zZXRUZXh0KCLYs9mI2LHYqSAiICsgUXVyYW5BY3Rpdml0eS5TVVJBSFtmaXJzdE9mUGFnZShwYWdlKVswXSAtIDFdKTsKICAgICAgICAgaWYgKGJKdXogIT0gbnVsbCkgewogICAgICAgICAgICAgYkp1ei5zZXRUZXh0KCLYp9mE2KzYstihICIgKyBKVVpfQVJbanV6T2YocGFnZSkgLSAxXSk7CiAgICAgICAgICAgICBiSnV6LnNldFZpc2liaWxpdHkobW9kZSA9PSAwID8gVmlldy5WSVNJQkxFIDogVmlldy5HT05FKTsKQEAgLTc5OSw2ICs4NDEsMTkgQEAKICAgICAgICAgZWxzZSB7IHB2LnNldFZpc2liaWxpdHkoVmlldy5HT05FKTsgbnYuc2V0VmlzaWJpbGl0eShWaWV3LkdPTkUpOyB3ZWIuc2V0VHJhbnNsYXRpb25YKDApOyBsb2FkQihteSk7IH0KICAgICB9CiAKKyAgICAvKiogQSBuZXcgaW50ZW50IG9uIGFuIGluc3RhbmNlIHRoYXQgaXMgYWxyZWFkeSBvcGVuICh0aGUgbGlzdGVuaW5nIHNjcmVlbidzIHZpZXcgYnV0dG9uKTogbGFuZCBvbiB0aGF0IHN1cmFoLiAqLworICAgIEBPdmVycmlkZSBwcm90ZWN0ZWQgdm9pZCBvbk5ld0ludGVudChhbmRyb2lkLmNvbnRlbnQuSW50ZW50IGl0KSB7CisgICAgICAgIHN1cGVyLm9uTmV3SW50ZW50KGl0KTsKKyAgICAgICAgc2V0SW50ZW50KGl0KTsKKyAgICAgICAgaW50IGVzID0gaXQuZ2V0SW50RXh0cmEoInN1cmFoIiwgMCksIGVhID0gaXQuZ2V0SW50RXh0cmEoImF5YWgiLCAwKTsKKyAgICAgICAgaWYgKGVzIDw9IDApIHJldHVybjsKKyAgICAgICAgcmVhZFBvcyA9IGZhbHNlOworICAgICAgICBzaG93blMgPSBlczsKKyAgICAgICAgc2hvd25BID0gTWF0aC5tYXgoMSwgZWEpOworICAgICAgICBwYWdlID0gUXVyYW5QYWdlcy5wYWdlT2Yoc2hvd25TLCBzaG93bkEpOworICAgICAgICBsb2FkKCk7CisgICAgfQorCiAgICAgLyoqIEEgc2hvcnQgbmFtZSBmb3IgdGhlIGZvY3VzZWQgY29udHJvbCwgc28gdGhlIHJlbW90ZSB3YWxrIGNhbiBiZSByZWFkIGZyb20gdGhlIGxvZy4gKi8KICAgICBTdHJpbmcgZm5hbWUoVmlldyB2KSB7CiAgICAgICAgIGlmICh2ID09IG51bGwpIHJldHVybiAibm9uZSI7CkBAIC04MDgsNiArODYzLDcgQEAKICAgICAgICAgaWYgKHYgPT0gYlBsYXkpIHJldHVybiAiYmFyLXBsYXkiOwogICAgICAgICBpZiAodiA9PSBiTmV4dCkgcmV0dXJuICJiYXItbmV4dCI7CiAgICAgICAgIGlmICh2ID09IGJSZXApIHJldHVybiAiYmFyLXJlcGVhdCI7CisgICAgICAgIGlmICh2ID09IGJTdXJhKSByZXR1cm4gImJhci1zdXJhIjsKICAgICAgICAgaWYgKHYgPT0gYlBhZ2UpIHJldHVybiAiYmFyLXBhZ2UiOwogICAgICAgICBpZiAodiA9PSBiTm93KSByZXR1cm4gImJhci1yZWNpdGVyIjsKICAgICAgICAgaWYgKHYgPT0gemluKSByZXR1cm4gInpvb20tcGx1cyI7CkBAIC04OTcsNyArOTUzLDcgQEAKICAgICAgICAgICAgICsgIi52Lm17YmFja2dyb3VuZDpyZ2JhKDI1NSwxOTMsNywwLjM4KTtib3JkZXItcmFkaXVzOjZweH0iCiAgICAgICAgICAgICArICIudi5we2JhY2tncm91bmQ6cmdiYSgyMCwxMDEsOTAsMC4zMCk7Ym9yZGVyLXJhZGl1czo2cHh9IgogICAgICAgICAgICAgICAgICAgICAgICAgKyAiPC9zdHlsZT48L2hlYWQ+PGJvZHk+PGRpdiBpZD0nd3JhcCc+IgotICAgICAgICAgICAgKyAiPGRpdiBpZD0naGQnPiIgKyAoVWkucGhvbmUodGhpcykgPyAiPHNwYW4gaWQ9J2hqJyBvbmNsaWNrPSdBcHAuaWR4KDEpJyBzdHlsZT0nY3Vyc29yOnBvaW50ZXInPtin2YTYrNiy2KEgIiArIEpVWl9BUltqdXpPZihwZykgLSAxXSArICI8L3NwYW4+IiA6ICIiKSArICI8c3BhbiBpZD0naHMnIG9uY2xpY2s9J0FwcC5pZHgoMCknIHN0eWxlPSdjdXJzb3I6cG9pbnRlcic+IiArIFF1cmFuQWN0aXZpdHkuU1VSQUhbc2ldICsgIjwvc3Bhbj48L2Rpdj4iCisgICAgICAgICAgICArIChVaS5waG9uZSh0aGlzKSA/ICI8ZGl2IGlkPSdoZCc+PHNwYW4gaWQ9J2hqJyBvbmNsaWNrPSdBcHAuaWR4KDEpJyBzdHlsZT0nY3Vyc29yOnBvaW50ZXInPtin2YTYrNiy2KEgIiArIEpVWl9BUltqdXpPZihwZykgLSAxXSArICI8L3NwYW4+PHNwYW4gaWQ9J2hzJyBvbmNsaWNrPSdBcHAuaWR4KDApJyBzdHlsZT0nY3Vyc29yOnBvaW50ZXInPiIgKyBRdXJhbkFjdGl2aXR5LlNVUkFIW3NpXSArICI8L3NwYW4+PC9kaXY+IiA6ICIiKQogICAgICAgICAgICAgKyAiPGRpdiBpZD0ndyc+PGRpdiBpZD0ndCc+IiArIHNiICsgIjwvZGl2PjwvZGl2PiIKICAgICAgICAgICAgICsgIjwvZGl2PjxzY3JpcHQ+IgogICAgICAgICAgICAgKyAidmFyIENVUlM9MCxDVVJBPTA7IgpAQCAtOTYzLDcgKzEwMTksNyBAQAogICAgICAgICAgICAgKyAiLmF5YWgtbWFyay1vcm5hbWVudCBwYXRoe2ZpbGw6I0E2M0M0OCAhaW1wb3J0YW50fSIKICAgICAgICAgICAgICsgIi5iYW5uZXJ7cG9zaXRpb246YWJzb2x1dGU7bGVmdDo0JTtyaWdodDo0JTtiYWNrZ3JvdW5kOiMxNDY1NWE7Ym9yZGVyOjJweCBzb2xpZCAjY2FhNjRiO2JvcmRlci1yYWRpdXM6MTBweDtkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2p1c3RpZnktY29udGVudDpjZW50ZXI7Y29sb3I6I2Y4ZjFkZTtmb250OmJvbGQgMjBweCBzZXJpZn0iCiAgICAgICAgICAgICArICI8L3N0eWxlPjwvaGVhZD48Ym9keT48ZGl2IGlkPSd3cmFwJz4iCi0gICAgICAgICAgICArICI8ZGl2IGlkPSdoZCc+IiArIChVaS5waG9uZSh0aGlzKSA/ICI8c3BhbiBpZD0naGonIG9uY2xpY2s9J0FwcC5pZHgoMSknIHN0eWxlPSdjdXJzb3I6cG9pbnRlcic+2KfZhNis2LLYoSAiICsgSlVaX0FSW2p1ek9mKHBnKSAtIDFdICsgIjwvc3Bhbj4iIDogIiIpICsgIjxzcGFuIGlkPSdocycgb25jbGljaz0nQXBwLmlkeCgwKScgc3R5bGU9J2N1cnNvcjpwb2ludGVyJz4iICsgUXVyYW5BY3Rpdml0eS5TVVJBSFtzaV0gKyAiPC9zcGFuPjwvZGl2PiIKKyAgICAgICAgICAgICsgKFVpLnBob25lKHRoaXMpID8gIjxkaXYgaWQ9J2hkJz48c3BhbiBpZD0naGonIG9uY2xpY2s9J0FwcC5pZHgoMSknIHN0eWxlPSdjdXJzb3I6cG9pbnRlcic+2KfZhNis2LLYoSAiICsgSlVaX0FSW2p1ek9mKHBnKSAtIDFdICsgIjwvc3Bhbj48c3BhbiBpZD0naHMnIG9uY2xpY2s9J0FwcC5pZHgoMCknIHN0eWxlPSdjdXJzb3I6cG9pbnRlcic+IiArIFF1cmFuQWN0aXZpdHkuU1VSQUhbc2ldICsgIjwvc3Bhbj48L2Rpdj4iIDogIiIpCiAgICAgICAgICAgICArICI8ZGl2IGlkPSd3Jz4iICsgc3ZnICsgYmFubmVyICsgIjwvZGl2PiIKICAgICAgICAgICAgICsgIjxkaXYgaWQ9J2Z0Jz4iICsgYXJEaWdpdHMocGcpICsgIjwvZGl2PjwvZGl2PjxzY3JpcHQ+IgogICAgICAgICAgICAgKyAidmFyIEQ9IiArIGpzb24gKyAiO3ZhciBTPWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdwZycpLE5TPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zyc7IgpAQCAtMTA3OCw3ICsxMTM0LDcgQEAKICAgICB9CiAKICAgICAvKiogVFY6IHRoZSBiYXIgaXMgd2Fsa2VkIG9uZSBjb250cm9sIHBlciBwcmVzcywgaW4gdGhlIG9yZGVyIHRoZSBjb250cm9scyBhcmUgZHJhd24gb24gc2NyZWVuIChyaWdodCB0byBsZWZ0IG9uIGFuIFJUTCBzY3JlZW4pLiAqLwotICAgIFZpZXdbXSBiYXJPcmRlcigpIHsgcmV0dXJuIG5ldyBWaWV3W117YlByZXYsIGJQbGF5LCBiTmV4dCwgYlJlcCwgYk5vdywgYlBhZ2UsIGJKdXosIHppbiwgem91dH07IH0KKyAgICBWaWV3W10gYmFyT3JkZXIoKSB7IHJldHVybiBuZXcgVmlld1tde2JQcmV2LCBiUGxheSwgYk5leHQsIGJSZXAsIGJOb3csIGJTdXJhLCBiUGFnZSwgYkp1eiwgemluLCB6b3V0fTsgfQogCiAgICAgYm9vbGVhbiBiYXJSdGwoKSB7IHJldHVybiBnZXRXaW5kb3coKS5nZXREZWNvclZpZXcoKS5nZXRMYXlvdXREaXJlY3Rpb24oKSA9PSBWaWV3LkxBWU9VVF9ESVJFQ1RJT05fUlRMOyB9CiAKQEAgLTEwODksNiArMTE0NSw3IEBACiAgICAgdm9pZCBmb2N1c1YoVmlldyB2KSB7CiAgICAgICAgIGlmICh2ID09IG51bGwpIHJldHVybjsKICAgICAgICAgaWYgKCF2LnJlcXVlc3RGb2N1cygpKSB2LnJlcXVlc3RGb2N1c0Zyb21Ub3VjaCgpOworICAgICAgICBMb2cuaSgiYWRoYW4tZm9jdXMiLCAiZm9jdXM9IiArIGZuYW1lKHYpKTsKICAgICB9CiAKICAgICB2b2lkIHdhbGtCYXIoVmlldyBmcm9tLCBib29sZWFuIHJpZ2h0KSB7CkBAIC0xMTEyLDcgKzExNjksNyBAQAogICAgICAgICBpZiAoZS5nZXRBY3Rpb24oKSA9PSBLZXlFdmVudC5BQ1RJT05fRE9XTikgTG9nLmkoImFkaGFuLW5hdiIsICJrZXkgIiArIGsgKyAiIGZvY3VzPSIgKyBmbmFtZShnZXRDdXJyZW50Rm9jdXMoKSkpOwogICAgICAgICBWaWV3IGZvID0gZ2V0Q3VycmVudEZvY3VzKCk7CiAgICAgICAgIGJvb2xlYW4gb25ab29tID0gZm8gIT0gbnVsbCAmJiAoZm8gPT0gemluIHx8IGZvID09IHpvdXQpOwotICAgICAgICBib29sZWFuIG9uQmFyID0gZm8gIT0gbnVsbCAmJiAoZm8gPT0gYlByZXYgfHwgZm8gPT0gYlBsYXkgfHwgZm8gPT0gYk5leHQgfHwgZm8gPT0gYlJlcCB8fCBmbyA9PSBiTm93IHx8IGZvID09IGJQYWdlIHx8IGZvID09IGJKdXogfHwgZm8gPT0gemluIHx8IGZvID09IHpvdXQpOworICAgICAgICBib29sZWFuIG9uQmFyID0gZm8gIT0gbnVsbCAmJiAoZm8gPT0gYlByZXYgfHwgZm8gPT0gYlBsYXkgfHwgZm8gPT0gYk5leHQgfHwgZm8gPT0gYlJlcCB8fCBmbyA9PSBiTm93IHx8IGZvID09IGJTdXJhIHx8IGZvID09IGJQYWdlIHx8IGZvID09IGJKdXogfHwgZm8gPT0gemluIHx8IGZvID09IHpvdXQpOwogICAgICAgICBib29sZWFuIG9uSnV6ID0gZm8gIT0gbnVsbCAmJiBmbyA9PSBiSnV6OwogICAgICAgICBpZiAoIVVpLnBob25lKHRoaXMpICYmICFkbGcgJiYgIXpvb21Nb2RlICYmIG9uSnV6KSB7CiAgICAgICAgICAgICAvLyB0aGUganV6IGJ1dHRvbiBzaXRzIGluIHRoZSBiYXIgbmV4dCB0byB0aGUgcGFnZSBudW1iZXI6IE9LIG9wZW5zIHRoZSBqdXogbGlzdCwgdXAgZ29lcyBiYWNrIHRvIHRoZSBwYWdlCkBAIC0xMTI2LDEzICsxMTgzLDkgQEAKICAgICAgICAgICAgIH0KICAgICAgICAgfQogICAgICAgICBpZiAoIVVpLnBob25lKHRoaXMpICYmICFkbGcgJiYgIXpvb21Nb2RlICYmICFvbkJhciAmJiAhb25KdXopIHsKLSAgICAgICAgICAgIC8vIHRoZSBwYWdlIGl0c2VsZjogbGVmdCByZWFjaGVzIHRoZSBqdXogbGFiZWwsIHVwIGtlZXBzIHRoZSBzdXJhaCBpbmRleAotICAgICAgICAgICAgaWYgKGsgPT0gS2V5RXZlbnQuS0VZQ09ERV9EUEFEX0xFRlQpIHsKLSAgICAgICAgICAgICAgICBpZiAoZS5nZXRBY3Rpb24oKSA9PSBLZXlFdmVudC5BQ1RJT05fRE9XTikgZm9jdXNWKGJKdXopOwotICAgICAgICAgICAgICAgIHJldHVybiB0cnVlOwotICAgICAgICAgICAgfQorICAgICAgICAgICAgLy8gdGhlIHBhZ2UgaXRzZWxmOiBsZWZ0L3JpZ2h0IHR1cm4gdGhlIHBhZ2VzIChiZWxvdyk7IHVwIGRvZXMgbm90aGluZyBoZXJlLCBiZWNhdXNlIHVwIGlzCisgICAgICAgICAgICAvLyB0aGUgd2F5IGJhY2sgZnJvbSB0aGUgYmFyIHRvIHRoZSBwYWdlIGFuZCBtdXN0IG5ldmVyIG9wZW4gYSBkaWFsb2cgdGhhdCBzd2FsbG93cyB0aGUgcmVtb3RlCiAgICAgICAgICAgICBpZiAoayA9PSBLZXlFdmVudC5LRVlDT0RFX0RQQURfVVApIHsKLSAgICAgICAgICAgICAgICBpZiAoZS5nZXRBY3Rpb24oKSA9PSBLZXlFdmVudC5BQ1RJT05fRE9XTikgaW5kZXgoMCk7CiAgICAgICAgICAgICAgICAgcmV0dXJuIHRydWU7CiAgICAgICAgICAgICB9CiAgICAgICAgIH0KZGlmZiAtcnVOIGJhc2UvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL1F1cmFuQWN0aXZpdHkuamF2YSBxMTYvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL1F1cmFuQWN0aXZpdHkuamF2YQotLS0gYmFzZS9hbmRyb2lkL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9naXByaWwvYWRoYW4vUXVyYW5BY3Rpdml0eS5qYXZhCTIwMjYtMTItMDcgMTk6MTc6NTYuMDAwMDAwMDAwICswMjAwCisrKyBxMTYvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL1F1cmFuQWN0aXZpdHkuamF2YQkyMDI2LTEyLTA4IDE0OjU2OjI4LjEwMTIxMTk2NyArMDIwMApAQCAtMjYsNiArMjYsNyBAQAogICAgIExpbmVhckxheW91dCBib3g7CiAgICAgU3RyaW5nIG9wZW5TaGVpa2ggPSBudWxsOyAgIC8vIGFjY29yZGlvbjogb25lIHNoZWlraCBvcGVuIGF0IGEgdGltZQogICAgIFN0cmluZyBwaWQgPSBudWxsOyAgICAgICAgICAvLyB0aGUgb3BlbiBwYWNrIHVuZGVyIGhpbQorICAgIGludCBsYXN0U3VyYWggPSAwOyAgICAgICAgICAvLyB3aGVyZSB0aGUgbGlzdGVuaW5nIHN0b3BwZWQsIGFwcGxpZWQgb25jZSB3aGVuIHRoZSBzY3JlZW4gb3BlbnMKICAgICBUZXh0VmlldyBzdGF0dXMsIHRtOwogICAgIFByb2dyZXNzQmFyIGJhcjsKICAgICBTZWVrQmFyIHNlZWs7CkBAIC04Nyw2ICs4OCwxNCBAQAogICAgIEBPdmVycmlkZSBwcm90ZWN0ZWQgdm9pZCBvbkNyZWF0ZShhbmRyb2lkLm9zLkJ1bmRsZSBiKSB7CiAgICAgICAgIHN1cGVyLm9uQ3JlYXRlKGIpOwogICAgICAgICBDdXN0b21SZWMubG9hZCh0aGlzKTsKKyAgICAgICAgLy8gYmFjayBpbnRvIHRoZSBwYWNrIGFuZCBzdXJhaCBoZSB3YXMgbGlzdGVuaW5nIHRvICh0aGUgcmVhZGluZyBwYWdlIGlzIGEgZGlmZmVyZW50IHBsYWNlKQorICAgICAgICBhbmRyb2lkLmNvbnRlbnQuU2hhcmVkUHJlZmVyZW5jZXMgbHAgPSBTY2hlZHVsZXIucHJlZnModGhpcyk7CisgICAgICAgIFN0cmluZyBscGlkID0gbHAuZ2V0U3RyaW5nKCJsc19waWQiLCAiIik7CisgICAgICAgIGxhc3RTdXJhaCA9IGxwLmdldEludCgibHNfc3VyYWgiLCAwKTsKKyAgICAgICAgaWYgKGxwaWQgIT0gbnVsbCAmJiAhbHBpZC5pc0VtcHR5KCkpIHsKKyAgICAgICAgICAgIGZvciAoU3RyaW5nW10gcCA6IFF1cmFuU2VydmljZS5hbGwoKSkgaWYgKHBbMF0uZXF1YWxzKGxwaWQpKSB7IHBpZCA9IGxwaWQ7IG9wZW5TaGVpa2ggPSBzaGVpa2hPZihwKTsgYnJlYWs7IH0KKyAgICAgICAgICAgIGlmIChwaWQgPT0gbnVsbCkgbGFzdFN1cmFoID0gMDsKKyAgICAgICAgfQogICAgICAgICBTY3JvbGxWaWV3IHN2ID0gbmV3IFNjcm9sbFZpZXcodGhpcyk7CiAgICAgICAgIHN2LnNldEJhY2tncm91bmRDb2xvcihDb2xvci5wYXJzZUNvbG9yKCIjMGIzZDJlIikpOwogICAgICAgICBzdi5zZXRGaWxsVmlld3BvcnQodHJ1ZSk7CkBAIC0xNzYsNiArMTg1LDcgQEAKICAgICAgICAgYWRkQi5zZXRPbkNsaWNrTGlzdGVuZXIobmV3IFZpZXcuT25DbGlja0xpc3RlbmVyKCkgeyBAT3ZlcnJpZGUgcHVibGljIHZvaWQgb25DbGljayhWaWV3IHYpIHsgYWRkTWVudSgpOyB9IH0pOwogICAgICAgICBib3guYWRkVmlldyhhZGRCLCBtdygyNCkpOwogICAgICAgICBpZiAoZm9jdXNUYXJnZXQgIT0gbnVsbCkgZm9jdXNUYXJnZXQucmVxdWVzdEZvY3VzKCk7CisgICAgICAgIGlmIChwaWQgIT0gbnVsbCAmJiBsYXN0U3VyYWggPj0gMSAmJiBsYXN0U3VyYWggPD0gMTE0ICYmIHJvd3NbbGFzdFN1cmFoXSAhPSBudWxsKSB7IHJvd3NbbGFzdFN1cmFoXS5yZXF1ZXN0Rm9jdXMoKTsgbGFzdFN1cmFoID0gMDsgfQogICAgICAgICByZWZyZXNoKCk7CiAgICAgICAgIGtpY2tTdGF0cygpOwogICAgICAgICBMb2cuaSgiYWRoYW4tdHYiLCAicXVyYW4gYnVpbGQgbXM9IiArIChhbmRyb2lkLm9zLlN5c3RlbUNsb2NrLnVwdGltZU1pbGxpcygpIC0gdDApKTsKZGlmZiAtcnVOIGJhc2UvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL1F1cmFuUGxheVNlcnZpY2UuamF2YSBxMTYvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL1F1cmFuUGxheVNlcnZpY2UuamF2YQotLS0gYmFzZS9hbmRyb2lkL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9naXByaWwvYWRoYW4vUXVyYW5QbGF5U2VydmljZS5qYXZhCTIwMjYtMTItMDcgMTg6MDQ6NDUuMDAwMDAwMDAwICswMjAwCisrKyBxMTYvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL1F1cmFuUGxheVNlcnZpY2UuamF2YQkyMDI2LTEyLTA4IDE0OjU2OjI4LjEwMDg4NzAzMyArMDIwMApAQCAtMTU1LDYgKzE1NSw4IEBACiAKICAgICB2b2lkIHN0YXJ0KFN0cmluZyBwLCBpbnQgbikgewogICAgICAgICBwaWQgPSBwOyBjdXIgPSBNYXRoLm1heCgxLCBNYXRoLm1pbigxMTQsIG4pKTsKKyAgICAgICAgLy8gwqvYp9iz2YXYuSDYp9mE2YXYtdit2YHCuyBrZWVwcyBpdHMgb3duIHBsYWNlOyB0aGUgbXVzaGFmIG5ldmVyIHJlYWRzIHRoZXNlIGtleXMKKyAgICAgICAgdHJ5IHsgU2NoZWR1bGVyLnByZWZzKHRoaXMpLmVkaXQoKS5wdXRTdHJpbmcoImxzX3BpZCIsIHBpZCkucHV0SW50KCJsc19zdXJhaCIsIGN1cikuYXBwbHkoKTsgfSBjYXRjaCAoVGhyb3dhYmxlIHQpIHsgfQogICAgICAgICByZWxlYXNlKCk7CiAgICAgICAgIHRyeSB7CiAgICAgICAgICAgICBGaWxlIGYgPSBRdXJhblNlcnZpY2UuZmlsZSh0aGlzLCBwLCBjdXIpOwo=' | base64 -d > tvfix_all.patch
+          patch -p1 < tvfix_all.patch
+          grep -c "walkBar" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+          grep -c "adhan-nav" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Adhan audio (public domain, archive.org)
+        run: |
+          mkdir -p android/app/src/main/res/raw
+          curl -sL 'https://archive.org/download/adhan-from-egypt-abdulnasser-harak/Adhan%20from%20Egypt%20Abdulnasser%20Harak.mp3' -o android/app/src/main/res/raw/adhan.mp3
+          ls -l android/app/src/main/res/raw/adhan.mp3
+      - name: Slideshow photos (Wikimedia Commons, CC0 / CC BY / public domain)
+        run: |
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          UA='adhan-app/1.0 (https://github.com/mohamedgipril1792022-code/adhan-tv)'
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Masjid_al-Haram%2C_Tawaf_20092012_1130PM_%288008466944%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide1.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Wide_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide2.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Medium_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide3.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Sultan_Hassan_Mosque%2C_Cairo%2C_Egypt_05.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide4.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Rifa%27i_Mosque%2C_Cairo_37.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide5.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Ibn_Tulun_Mosque%2C_Cairo26.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide6.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Hussein_Mosque_Cairo_%289797478445%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide7.jpg
+          sleep 2
+          ls -l android/app/src/main/res/drawable-nodpi/
+      - name: Signing key
+        env:
+          KS_B64: ${{ secrets.KS_B64 }}
+        run: echo "$KS_B64" | base64 -d > android/app/release.p12
+      - name: Version number
+        run: |
+          sed -i "s/versionCode [0-9]*/versionCode 999/" android/app/build.gradle
+          sed -i "s/versionName '[0-9.]*'/versionName '999'/" android/app/build.gradle
+      - name: Build TV APK
+        working-directory: android
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: gradle :app:assembleTvRelease --no-daemon
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Write the state probe
+        run: |
+          cat > state_probe.py <<'PY'
+          import re, os, subprocess, time, sys
+          PRE = sys.argv[1] if len(sys.argv) > 1 else "x"
+          P = "com.gipril.adhan"
+          MUSHAF = P + "/" + P + ".MushafActivity"
+          QURAN = P + "/" + P + ".QuranActivity"
+          ADHAN = P + "/" + P + ".AdhanActivity"
+
+          def sh(*a):
+              return subprocess.run(["adb"] + list(a), capture_output=True, text=True).stdout
+          def shell(cmd):
+              return sh("shell", cmd).strip()
+          def shot(n):
+              os.makedirs("shots", exist_ok=True)
+              with open("shots/" + PRE + "-" + n, "wb") as f:
+                  subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
+              print("SHOT " + PRE + "-" + n)
+          def win():
+              return shell("dumpsys window | grep -m1 mCurrentFocus")
+          def winshort():
+              w = win()
+              return (w.split("u0 ")[-1].split("}")[0][-44:]) if "u0 " in w else w[-44:]
+          def awake():
+              return shell("dumpsys power | grep -m1 mWakefulness=").replace("mWakefulness=", "").strip()
+          def wakeup(tag=""):
+              for i in range(4):
+                  if awake() == "Awake":
+                      print("WAKE %s ok" % tag)
+                      return True
+                  shell("input keyevent KEYCODE_WAKEUP")
+                  time.sleep(1.0)
+                  shell("input keyevent KEYCODE_MENU")
+                  time.sleep(0.6)
+              print("WAKE %s state=%s" % (tag, awake()))
+              return awake() == "Awake"
+          def logtag(tag):
+              return sh("shell", "logcat -d -s " + tag + ":V")
+          def navlines():
+              return [l.split("adhan-nav: ")[-1].strip() for l in logtag("adhan-nav").splitlines() if "key " in l]
+          def focuslog():
+              return [l.split("adhan-focus: ")[-1].strip() for l in logtag("adhan-focus").splitlines() if "focus=" in l]
+          def focus_cur():
+              f = focuslog()
+              if not f:
+                  return "?"
+              return f[-1].replace("focus=", "").strip()
+          def renderlines():
+              return [l for l in logtag("adhan-tv").splitlines() if "mushaf page rendered" in l]
+          def rendercount():
+              return len(renderlines())
+          def rendered():
+              ls = renderlines()
+              if not ls:
+                  return -1
+              try:
+                  return int(ls[-1].split("mushaf page rendered")[-1].strip())
+              except Exception:
+                  return -1
+          def wait_render(timeout=30, base=None):
+              if base is None:
+                  base = rendercount()
+              t0 = time.time()
+              while time.time() - t0 < timeout:
+                  time.sleep(1.0)
+                  if rendercount() > base:
+                      return rendered()
+              return rendered()
+          def keeplog():
+              ls = [l.split("adhan-tv: ")[-1].strip() for l in logtag("adhan-tv").splitlines() if "keepScreen" in l]
+              return ls[-1] if ls else "-"
+          def ayahl():
+              ls = [l.split("adhan-ayah: ")[-1].strip() for l in logtag("adhan-ayah").splitlines() if ("onair" in l or "ended" in l)]
+              return ls[-1][:58] if ls else "-"
+          def media():
+              x = shell("dumpsys media_session | grep -E 'com.gipril.adhan|state=PlaybackState' | head -4")
+              return " | ".join(s.strip()[:44] for s in x.splitlines())[:150]
+          def prefs():
+              x = shell("cat /data/data/%s/shared_prefs/adhan.xml" % P)
+              d = {}
+              for m in re.finditer(r'<int\s+name="([^"]+)"\s+value="([^"]*)"', x):
+                  d[m.group(1)] = m.group(2)
+              for m in re.finditer(r'<string\s+name="([^"]+)"\s*>([^<]*)</string>', x):
+                  d[m.group(1)] = m.group(2)
+              return d
+          def pv(d, k):
+              return d.get(k, "-")
+          def key(code, wait=1.6):
+              shell("input keyevent " + code)
+              time.sleep(wait)
+          def keyk(code, tag, wait=1.6):
+              for attempt in (1, 2):
+                  before = len(navlines())
+                  t0 = time.time()
+                  shell("input keyevent " + code)
+                  while time.time() - t0 < 5:
+                      time.sleep(0.4)
+                      if len(navlines()) > before:
+                          print("KEY %s nav=%s" % (tag, navlines()[-1][:58]))
+                          time.sleep(max(0.0, wait - (time.time() - t0)))
+                          return True
+                  wakeup("retry-" + tag)
+              print("KEY %s LOST" % tag)
+              return False
+          def am(comp, extras=""):
+              out = shell("am start -n " + comp + extras)
+              print("AM[" + comp.split(".")[-1] + extras.strip() + "] " + repr(out.strip()[:100]))
+              return out
+          def timeout_ms(v):
+              shell("settings put system screen_off_timeout %d" % v)
+          def wait_n(n, timeout=15):
+              t0 = time.time()
+              while time.time() - t0 < timeout:
+                  if rendercount() >= n:
+                      return rendered()
+                  time.sleep(0.8)
+              return rendered()
+          print("STEP reading position")
+          timeout_ms(600000)
+          wakeup("state")
+          shell("am force-stop " + P)
+          time.sleep(1)
+          b0 = rendercount()
+          am(MUSHAF)
+          R0 = wait_n(b0 + 1, 35)
+          print("R1 page=%d" % R0)
+          b1 = rendercount()
+          keyk("KEYCODE_CHANNEL_UP", "r1", 2.4)
+          keyk("KEYCODE_CHANNEL_UP", "r2", 2.4)
+          X = wait_n(b1 + 2)
+          print("R2 reading_page=%d" % X)
+          shot("read")
+          print("STEP listen to surah 36 (the listening screen owns its own place)")
+          shell("am startservice -n " + P + "/" + P + ".QuranPlayService -a play --es pack husary_r1 --ei n 36")
+          time.sleep(6)
+          d = prefs()
+          print("LS-SAVED ls_pid=%s ls_surah=%s mpage=%s mpage_read=%s" % (pv(d, "ls_pid"), pv(d, "ls_surah"), pv(d, "mpage"), pv(d, "mpage_read")))
+          print("STEP open the listening screen, then press its view button")
+          am(QURAN)
+          time.sleep(7)
+          print("LISTEN-WIN %s" % winshort())
+          shot("listen")
+          b2 = rendercount()
+          am(MUSHAF, " --ei surah 36 --ei ayah 1")
+          S = wait_n(b2 + 1, 35)
+          print("LISTEN-VIEW page=%d (surah 36 starts at page 440)" % S)
+          shot("listen-view")
+          print("VERDICT listen_view=%s" % (S == 440))
+          print("STEP back to the read tile (no extras) - must land on the reading page")
+          shell("am force-stop " + P)
+          time.sleep(1)
+          b3 = rendercount()
+          am(MUSHAF)
+          L = wait_n(b3 + 1, 35)
+          print("LOOK page=%d (reading was %d)" % (L, X))
+          print("VERDICT read_kept=%s" % (L == X))
+          shot("look")
+          d = prefs()
+          print("AFTER ls_pid=%s ls_surah=%s mpage=%s mpage_read=%s" % (pv(d, "ls_pid"), pv(d, "ls_surah"), pv(d, "mpage"), pv(d, "mpage_read")))
+          shell("am force-stop " + P)
+          print("DONE")
+          PY
+      - name: Write the screen probe
+        run: |
+          cat > screen_probe.py <<'PY'
+          import re, os, subprocess, time, sys
+          PRE = sys.argv[1] if len(sys.argv) > 1 else "x"
+          P = "com.gipril.adhan"
+          MUSHAF = P + "/" + P + ".MushafActivity"
+          QURAN = P + "/" + P + ".QuranActivity"
+          ADHAN = P + "/" + P + ".AdhanActivity"
+
+          def sh(*a):
+              return subprocess.run(["adb"] + list(a), capture_output=True, text=True).stdout
+          def shell(cmd):
+              return sh("shell", cmd).strip()
+          def shot(n):
+              os.makedirs("shots", exist_ok=True)
+              with open("shots/" + PRE + "-" + n, "wb") as f:
+                  subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
+              print("SHOT " + PRE + "-" + n)
+          def win():
+              return shell("dumpsys window | grep -m1 mCurrentFocus")
+          def winshort():
+              w = win()
+              return (w.split("u0 ")[-1].split("}")[0][-44:]) if "u0 " in w else w[-44:]
+          def awake():
+              return shell("dumpsys power | grep -m1 mWakefulness=").replace("mWakefulness=", "").strip()
+          def wakeup(tag=""):
+              for i in range(4):
+                  if awake() == "Awake":
+                      print("WAKE %s ok" % tag)
+                      return True
+                  shell("input keyevent KEYCODE_WAKEUP")
+                  time.sleep(1.0)
+                  shell("input keyevent KEYCODE_MENU")
+                  time.sleep(0.6)
+              print("WAKE %s state=%s" % (tag, awake()))
+              return awake() == "Awake"
+          def logtag(tag):
+              return sh("shell", "logcat -d -s " + tag + ":V")
+          def navlines():
+              return [l.split("adhan-nav: ")[-1].strip() for l in logtag("adhan-nav").splitlines() if "key " in l]
+          def focuslog():
+              return [l.split("adhan-focus: ")[-1].strip() for l in logtag("adhan-focus").splitlines() if "focus=" in l]
+          def focus_cur():
+              f = focuslog()
+              if not f:
+                  return "?"
+              return f[-1].replace("focus=", "").strip()
+          def renderlines():
+              return [l for l in logtag("adhan-tv").splitlines() if "mushaf page rendered" in l]
+          def rendercount():
+              return len(renderlines())
+          def rendered():
+              ls = renderlines()
+              if not ls:
+                  return -1
+              try:
+                  return int(ls[-1].split("mushaf page rendered")[-1].strip())
+              except Exception:
+                  return -1
+          def wait_render(timeout=30, base=None):
+              if base is None:
+                  base = rendercount()
+              t0 = time.time()
+              while time.time() - t0 < timeout:
+                  time.sleep(1.0)
+                  if rendercount() > base:
+                      return rendered()
+              return rendered()
+          def keeplog():
+              ls = [l.split("adhan-tv: ")[-1].strip() for l in logtag("adhan-tv").splitlines() if "keepScreen" in l]
+              return ls[-1] if ls else "-"
+          def ayahl():
+              ls = [l.split("adhan-ayah: ")[-1].strip() for l in logtag("adhan-ayah").splitlines() if ("onair" in l or "ended" in l)]
+              return ls[-1][:58] if ls else "-"
+          def media():
+              x = shell("dumpsys media_session | grep -E 'com.gipril.adhan|state=PlaybackState' | head -4")
+              return " | ".join(s.strip()[:44] for s in x.splitlines())[:150]
+          def prefs():
+              x = shell("cat /data/data/%s/shared_prefs/adhan.xml" % P)
+              d = {}
+              for m in re.finditer(r'<int\s+name="([^"]+)"\s+value="([^"]*)"', x):
+                  d[m.group(1)] = m.group(2)
+              for m in re.finditer(r'<string\s+name="([^"]+)"\s*>([^<]*)</string>', x):
+                  d[m.group(1)] = m.group(2)
+              return d
+          def pv(d, k):
+              return d.get(k, "-")
+          def key(code, wait=1.6):
+              shell("input keyevent " + code)
+              time.sleep(wait)
+          def keyk(code, tag, wait=1.6):
+              for attempt in (1, 2):
+                  before = len(navlines())
+                  t0 = time.time()
+                  shell("input keyevent " + code)
+                  while time.time() - t0 < 5:
+                      time.sleep(0.4)
+                      if len(navlines()) > before:
+                          print("KEY %s nav=%s" % (tag, navlines()[-1][:58]))
+                          time.sleep(max(0.0, wait - (time.time() - t0)))
+                          return True
+                  wakeup("retry-" + tag)
+              print("KEY %s LOST" % tag)
+              return False
+          def am(comp, extras=""):
+              out = shell("am start -n " + comp + extras)
+              print("AM[" + comp.split(".")[-1] + extras.strip() + "] " + repr(out.strip()[:100]))
+              return out
+          def timeout_ms(v):
+              shell("settings put system screen_off_timeout %d" % v)
+          def wait_n(n, timeout=15):
+              t0 = time.time()
+              while time.time() - t0 < timeout:
+                  if rendercount() >= n:
+                      return rendered()
+                  time.sleep(0.8)
+              return rendered()
+          print("STEP bar + page turns")
+          timeout_ms(600000)
+          wakeup("start")
+          shell("am force-stop " + P)
+          time.sleep(1)
+          b0 = rendercount()
+          am(MUSHAF)
+          P0 = wait_n(b0 + 1, 35)
+          print("OPEN page=%d win=%s" % (P0, winshort()))
+          b1 = rendercount()
+          keyk("KEYCODE_CHANNEL_UP", "turn1", 2.4)
+          keyk("KEYCODE_CHANNEL_UP", "turn2", 2.4)
+          P2 = wait_n(b1 + 2)
+          print("TURN page=%d (start %d)" % (P2, P0))
+          shot("turns")
+          keyk("KEYCODE_DPAD_DOWN", "down", 1.6)
+          DF = focus_cur()
+          print("DOWN focus=%s" % DF)
+          shot("bar-focus")
+          keyk("KEYCODE_DPAD_UP", "up", 1.6)
+          UF = focus_cur()
+          print("UP focus=%s" % UF)
+          shot("back-page")
+          b2 = rendercount()
+          keyk("KEYCODE_DPAD_LEFT", "left1", 2.6)
+          L1 = wait_n(b2 + 1)
+          print("LEFT1 page=%d" % L1)
+          b3 = rendercount()
+          keyk("KEYCODE_DPAD_LEFT", "left2", 2.6)
+          L2 = wait_n(b3 + 1)
+          print("LEFT2 page=%d" % L2)
+          b4 = rendercount()
+          keyk("KEYCODE_DPAD_RIGHT", "right1", 2.6)
+          L3 = wait_n(b4 + 1)
+          print("RIGHT1 page=%d" % L3)
+          print("VERDICT turns=%s pages=%d,%d,%d,%d (left is the next page on an RTL screen)" % (L1 == P2 + 1 and L2 == P2 + 2 and L3 == P2 + 1, P2, L1, L2, L3))
+          print("VERDICT bar=%s up=%s" % (DF.startswith("bar-"), UF == "page"))
+          shot("turns2")
+          print("STEP playback on the page")
+          keyk("KEYCODE_DPAD_DOWN", "down2", 1.6)
+          print("PLAY-BAR focus=%s" % focus_cur())
+          for i in range(6):
+              if focus_cur() == "bar-play":
+                  break
+              keyk("KEYCODE_DPAD_LEFT", "walk%d" % i, 1.4)
+              print("WALK focus=%s" % focus_cur())
+          print("PLAY-FOCUS %s" % focus_cur())
+          PB = rendered()
+          A0 = ayahl()
+          print("PLAY-BEFORE page=%d ayah=%s keep=%s media=%s" % (PB, A0, keeplog(), media()))
+          keyk("KEYCODE_DPAD_CENTER", "ok", 1.0)
+          t0 = time.time()
+          started = False
+          while time.time() - t0 < 30:
+              time.sleep(2)
+              if ayahl() != A0 or "state=3" in media():
+                  started = True
+                  break
+          print("PLAY-ONAIR started=%s ayah=%s keep=%s media=%s" % (started, ayahl(), keeplog(), media()))
+          if started:
+              timeout_ms(15000)
+              aw = []
+              for i in range(12):
+                  a = awake()
+                  aw.append(a)
+                  print("P %02d wake=%s ayah=%s keep=%s" % (i, a, ayahl(), keeplog()))
+                  time.sleep(3)
+              shot("playing")
+              PC = rendered()
+              print("VERDICT stayed_awake=%s" % all(x == "Awake" for x in aw))
+              print("VERDICT page_kept=%s (%d -> %d)" % (PB == PC, PB, PC))
+              print("STEP turn a page while it plays")
+              keyk("KEYCODE_DPAD_UP", "up2", 1.4)
+              print("AFTER-UP focus=%s" % focus_cur())
+              b5 = rendercount()
+              keyk("KEYCODE_CHANNEL_UP", "turn3", 2.6)
+              PD = wait_n(b5 + 1)
+              print("PLAY-TURN page=%d keep=%s ayah=%s" % (PD, keeplog(), ayahl()))
+              for i in range(4):
+                  print("T %02d wake=%s ayah=%s" % (i, awake(), ayahl()))
+                  time.sleep(3)
+              shot("after-turn")
+              print("VERDICT play_turn=%s (%d -> %d)" % (PD == PC + 1, PC, PD))
+          else:
+              print("VERDICT stayed_awake=unverified (playback never started)")
+          shot("final")
+          timeout_ms(600000)
+          shell("am force-stop " + P)
+          print("DONE")
+          PY
+      - name: Write the adhan-screen probe
+        run: |
+          cat > adhan_probe.py <<'PY'
+          import re, os, subprocess, time, sys
+          PRE = sys.argv[1] if len(sys.argv) > 1 else "x"
+          P = "com.gipril.adhan"
+          MUSHAF = P + "/" + P + ".MushafActivity"
+          QURAN = P + "/" + P + ".QuranActivity"
+          ADHAN = P + "/" + P + ".AdhanActivity"
+
+          def sh(*a):
+              return subprocess.run(["adb"] + list(a), capture_output=True, text=True).stdout
+          def shell(cmd):
+              return sh("shell", cmd).strip()
+          def shot(n):
+              os.makedirs("shots", exist_ok=True)
+              with open("shots/" + PRE + "-" + n, "wb") as f:
+                  subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
+              print("SHOT " + PRE + "-" + n)
+          def win():
+              return shell("dumpsys window | grep -m1 mCurrentFocus")
+          def winshort():
+              w = win()
+              return (w.split("u0 ")[-1].split("}")[0][-44:]) if "u0 " in w else w[-44:]
+          def awake():
+              return shell("dumpsys power | grep -m1 mWakefulness=").replace("mWakefulness=", "").strip()
+          def wakeup(tag=""):
+              for i in range(4):
+                  if awake() == "Awake":
+                      print("WAKE %s ok" % tag)
+                      return True
+                  shell("input keyevent KEYCODE_WAKEUP")
+                  time.sleep(1.0)
+                  shell("input keyevent KEYCODE_MENU")
+                  time.sleep(0.6)
+              print("WAKE %s state=%s" % (tag, awake()))
+              return awake() == "Awake"
+          def logtag(tag):
+              return sh("shell", "logcat -d -s " + tag + ":V")
+          def navlines():
+              return [l.split("adhan-nav: ")[-1].strip() for l in logtag("adhan-nav").splitlines() if "key " in l]
+          def focuslog():
+              return [l.split("adhan-focus: ")[-1].strip() for l in logtag("adhan-focus").splitlines() if "focus=" in l]
+          def focus_cur():
+              f = focuslog()
+              if not f:
+                  return "?"
+              return f[-1].replace("focus=", "").strip()
+          def renderlines():
+              return [l for l in logtag("adhan-tv").splitlines() if "mushaf page rendered" in l]
+          def rendercount():
+              return len(renderlines())
+          def rendered():
+              ls = renderlines()
+              if not ls:
+                  return -1
+              try:
+                  return int(ls[-1].split("mushaf page rendered")[-1].strip())
+              except Exception:
+                  return -1
+          def wait_render(timeout=30, base=None):
+              if base is None:
+                  base = rendercount()
+              t0 = time.time()
+              while time.time() - t0 < timeout:
+                  time.sleep(1.0)
+                  if rendercount() > base:
+                      return rendered()
+              return rendered()
+          def keeplog():
+              ls = [l.split("adhan-tv: ")[-1].strip() for l in logtag("adhan-tv").splitlines() if "keepScreen" in l]
+              return ls[-1] if ls else "-"
+          def ayahl():
+              ls = [l.split("adhan-ayah: ")[-1].strip() for l in logtag("adhan-ayah").splitlines() if ("onair" in l or "ended" in l)]
+              return ls[-1][:58] if ls else "-"
+          def media():
+              x = shell("dumpsys media_session | grep -E 'com.gipril.adhan|state=PlaybackState' | head -4")
+              return " | ".join(s.strip()[:44] for s in x.splitlines())[:150]
+          def prefs():
+              x = shell("cat /data/data/%s/shared_prefs/adhan.xml" % P)
+              d = {}
+              for m in re.finditer(r'<int\s+name="([^"]+)"\s+value="([^"]*)"', x):
+                  d[m.group(1)] = m.group(2)
+              for m in re.finditer(r'<string\s+name="([^"]+)"\s*>([^<]*)</string>', x):
+                  d[m.group(1)] = m.group(2)
+              return d
+          def pv(d, k):
+              return d.get(k, "-")
+          def key(code, wait=1.6):
+              shell("input keyevent " + code)
+              time.sleep(wait)
+          def keyk(code, tag, wait=1.6):
+              for attempt in (1, 2):
+                  before = len(navlines())
+                  t0 = time.time()
+                  shell("input keyevent " + code)
+                  while time.time() - t0 < 5:
+                      time.sleep(0.4)
+                      if len(navlines()) > before:
+                          print("KEY %s nav=%s" % (tag, navlines()[-1][:58]))
+                          time.sleep(max(0.0, wait - (time.time() - t0)))
+                          return True
+                  wakeup("retry-" + tag)
+              print("KEY %s LOST" % tag)
+              return False
+          def am(comp, extras=""):
+              out = shell("am start -n " + comp + extras)
+              print("AM[" + comp.split(".")[-1] + extras.strip() + "] " + repr(out.strip()[:100]))
+              return out
+          def timeout_ms(v):
+              shell("settings put system screen_off_timeout %d" % v)
+          def wait_n(n, timeout=15):
+              t0 = time.time()
+              while time.time() - t0 < timeout:
+                  if rendercount() >= n:
+                      return rendered()
+                  time.sleep(0.8)
+              return rendered()
+          print("STEP adhan screen and the skip button")
+          timeout_ms(600000)
+          wakeup("adhan")
+          for how in ("am startservice -n " + P + "/" + P + ".AdhanService --es name test --ei vol 0",
+                      "am start -n " + ADHAN + " --ez preview true"):
+              print("ADHAN-TRY " + repr(shell(how).strip()[:100]))
+              time.sleep(8)
+              print("ADHAN-WIN " + winshort())
+              if "AdhanActivity" in win():
+                  break
+          shot("adhan")
+          k = [l.split("adhan-tv: ")[-1].strip() for l in logtag("adhan-tv").splitlines() if "skip focus" in l]
+          print("ADHAN-SKIP " + (k[-1] if k else "-"))
+          key("KEYCODE_DPAD_CENTER", 3.0)
+          print("ADHAN-AFTER-OK " + winshort())
+          shot("adhan-after-ok")
+          print("VERDICT skip_reachable=%s" % ("AdhanActivity" not in win()))
+          shell("am startservice -n " + P + "/" + P + ".AdhanService -a stop")
+          print("DONE")
+          PY
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          script: |
+            set +e
+            adb root; sleep 3; adb wait-for-device
+            adb shell settings put system system_locales ar-EG
+            adb shell setprop persist.sys.locale ar-EG
+            adb shell setprop ctl.restart zygote
+            sleep 50
+            adb wait-for-device
+            adb shell settings put global heads_up_notifications_enabled 0
+            adb shell am force-stop com.google.android.googlequicksearchbox || true
+            adb shell am force-stop com.android.vending || true
+            adb shell pm disable-user --user 0 com.google.android.googlequicksearchbox || true
+            adb shell wm size 1920x1080 || true
+            adb shell wm density 240 || true
+            adb shell settings put system screen_off_timeout 15000 || true
+            adb shell svc power stayon false || true
+            adb shell settings put system screen_off_timeout 600000 || true
+            adb install -r adhan-tv-before.apk || true
+            adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION || true
+            adb logcat -c || true
+            python3 -u adhan_probe.py before > adhan-before.txt 2>&1 || true
+            adb shell am force-stop com.gipril.adhan || true
+            adb logcat -c || true
+            python3 -u screen_probe.py before > screen-before.txt 2>&1 || true
+            python3 -u state_probe.py before > probe-before.txt 2>&1 || true
+            adb uninstall com.gipril.adhan || true
+            adb install -r android/app/build/outputs/apk/tv/release/app-tv-release.apk || true
+            adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION || true
+            adb logcat -c || true
+            python3 -u adhan_probe.py after > adhan-after.txt 2>&1 || true
+            adb shell am force-stop com.gipril.adhan || true
+            python3 -u screen_probe.py after > screen-after.txt 2>&1 || true
+            python3 -u state_probe.py after > probe-after.txt 2>&1 || true
+            adb logcat -d > log.txt || true
+            cat adhan-before.txt adhan-after.txt screen-before.txt screen-after.txt probe-before.txt probe-after.txt
+            echo NAV-STEP-END
+      - name: Save results on the branch
+        if: always()
+        run: |
+          git config user.name "ci"; git config user.email "ci@example.invalid"
+          git fetch origin emu-verify-latest
+          git checkout -f -B res-fix12 origin/emu-verify-latest
+          rm -rf tv-fix14
+          mkdir -p tv-fix14
+          cp -r shots tv-fix14/ || true
+          cp probe-before.txt probe-after.txt screen-before.txt screen-after.txt adhan-before.txt adhan-after.txt log.txt tv-fix14/ || true
+          git add -f tv-fix14
+          git commit -m "tv nav walk results" || true
+          for i in 1 2 3 4 5; do
+            git fetch origin emu-verify-latest
+            git rebase origin/emu-verify-latest || git rebase --abort || true
+            git push origin HEAD:emu-verify-latest && break
+            sleep 12
+          done
