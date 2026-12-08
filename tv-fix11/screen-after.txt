@@ -1,0 +1,43 @@
+STEP bar + page turns
+LAUNCH[monkey] 'bash arg: -p\n  bash arg: com.gipril.adhan\n  bash arg: -c\n  bash arg: android.intent.catego'
+LAUNCH[am] 'Starting: Intent { cmp=com.gipril.adhan/.MainActivity }'
+LAUNCH[am] 'Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] p'
+LAUNCH-FAILED win=mCurrentFocus=null who=uid=0(root) gid=0(root) groups
+OPEN-READ mCurrentFocus=null
+BAR-START page=-1
+SHOT after-bar
+FOCUS-ON-PAGE ?
+LEFT1 page=-1
+LEFT2 page=-1
+RIGHT1 page=-1
+SHOT after-turns
+VERDICT flips=False pages=-1,-1,-1,-1
+BAR-TEXTS skipped (no dump on the mushaf; the screenshot shows the bar)
+STEP playback keeps the screen and the page
+BAR-FOCUS ?
+BAR-FOCUS ?
+BAR-FOCUS ?
+BAR-FOCUS ?
+BAR-FOCUS ?
+BAR-FOCUS ?
+BAR-FOCUS ?
+BAR-FOCUS ?
+P 00 wake=Asleep win=mCurrentFocus=null ayah=?
+P 01 wake=Asleep win=mCurrentFocus=null ayah=?
+P 02 wake=Asleep win=mCurrentFocus=null ayah=?
+P 03 wake=Asleep win=mCurrentFocus=null ayah=?
+P 04 wake=Asleep win=mCurrentFocus=null ayah=?
+P 05 wake=Asleep win=mCurrentFocus=null ayah=?
+P 06 wake=Asleep win=mCurrentFocus=null ayah=?
+P 07 wake=Asleep win=mCurrentFocus=null ayah=?
+P 08 wake=Asleep win=mCurrentFocus=null ayah=?
+P 09 wake=Asleep win=mCurrentFocus=null ayah=?
+P 10 wake=Asleep win=mCurrentFocus=null ayah=?
+P 11 wake=Asleep win=mCurrentFocus=null ayah=?
+SHOT after-playing
+T 00 wake=Asleep win=mCurrentFocus=null ayah=?
+T 01 wake=Asleep win=mCurrentFocus=null ayah=?
+T 02 wake=Asleep win=mCurrentFocus=null ayah=?
+T 03 wake=Asleep win=mCurrentFocus=null ayah=?
+SHOT after-after-turn
+DONE

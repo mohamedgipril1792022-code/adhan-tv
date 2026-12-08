@@ -1,0 +1,9 @@
+ADHAN-TRY[startservice] 'Starting service: Intent { cmp=com.gipril.adhan/.AdhanService (has extras) }'
+ADHAN-WIN mCurrentFocus=null
+ADHAN-TRY[start] 'Starting: Intent { cmp=com.gipril.adhan/.AdhanActivity (has extras) }'
+ADHAN-WIN mCurrentFocus=Window{6ed727c u0 com.gipril.adhan/com.gipril.adhan.AdhanActivity}
+SHOT before-adhan
+ADHAN-BTN none screen=1920x1080 texts=[]
+ADHAN-FOCUSED-NODE False
+ADHAN-AFTER-CENTER mCurrentFocus=Window{6ed727c u0 com.gipril.adhan/com.gipril.adhan.AdhanActivity}
+DONE

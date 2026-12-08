@@ -1,0 +1,20 @@
+STEP R1 open the reading screen
+LAUNCH[monkey] 'bash arg: -p\n  bash arg: com.gipril.adhan\n  bash arg: -c\n  bash arg: android.intent.catego'
+LAUNCH[am] 'Starting: Intent { cmp=com.gipril.adhan/.MainActivity }'
+LAUNCH[am] 'Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] p'
+LAUNCH-FAILED win=mCurrentFocus=null who=uid=0(root) gid=0(root) groups
+OPEN-READ mCurrentFocus=null
+R1 page=2 onscreen=False
+R2 reading_page=2
+SHOT before-read
+STEP L open the mushaf from the listening screen (its view button)
+LAUNCH[monkey] 'bash arg: -p\n  bash arg: com.gipril.adhan\n  bash arg: -c\n  bash arg: android.intent.catego'
+LAUNCH[am] 'Starting: Intent { cmp=com.gipril.adhan/.MainActivity }'
+LAUNCH[am] 'Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] p'
+LAUNCH-FAILED win=mCurrentFocus=null who=uid=0(root) gid=0(root) groups
+LISTEN-TILE None
+Traceback (most recent call last):
+  File "/home/runner/work/adhan-tv/adhan-tv/state_probe.py", line 118, in <module>
+    v = open_listen_to_rows(); print("VIEW-BTN " + repr(v))
+        ^^^^^^^^^^^^^^^^^^^
+NameError: name 'open_listen_to_rows' is not defined
