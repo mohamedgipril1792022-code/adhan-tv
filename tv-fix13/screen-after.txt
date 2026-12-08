@@ -1,0 +1,66 @@
+STEP bar + page turns
+WAKE start ok
+AM[MushafActivity] 'Starting: Intent { cmp=com.gipril.adhan/.MushafActivity }'
+OPEN win=mCurrentFocus=null page=1
+KEY turn1 nav=key 166 focus=none
+KEY turn2 nav=key 166 focus=none
+TURN page=3 (start 1)
+SHOT after-turns
+WAKE retry-down ok
+KEY down nav=key 20 focus=page
+DOWN focus=focus=bar-prev win=mCurrentFocus=null
+SHOT after-bar-focus
+KEY up nav=key 19 focus=bar-prev
+UP focus=focus=page win=mCurrentFocus=null
+SHOT after-back-page
+KEY left1 nav=key 21 focus=page
+LEFT1 page=4
+KEY left2 nav=key 21 focus=page
+LEFT2 page=5
+KEY right1 nav=key 22 focus=page
+RIGHT1 page=4
+VERDICT turns=False pages=1,4,5,4
+VERDICT bar=False up=False
+VERDICT no_dialog=False win=mCurrentFocus=null
+STEP playback on the page
+KEY down2 nav=key 20 focus=page
+PLAY-BAR focus=focus=bar-prev
+KEY walk0 nav=key 21 focus=bar-prev
+KEY walk1 nav=key 21 focus=bar-play
+KEY walk2 nav=key 21 focus=bar-next
+KEY walk3 nav=key 21 focus=bar-repeat
+KEY walk4 nav=key 21 focus=bar-reciter
+PLAY-FOCUS focus=bar-sura
+PLAY-BEFORE page=4 ayah=- keep=- media=state=PlaybackState {state=7, position=0, bu | state=PlaybackState {state=7, position=0, bu | state=PlaybackState {state=0, position=0, bu | state=Pla
+KEY ok nav=key 23 focus=bar-sura
+PLAY-ONAIR started=False ayah=- keep=- media=state=PlaybackState {state=7, position=0, bu | state=PlaybackState {state=7, position=0, bu | state=PlaybackState {state=0, position=0, bu | state=Pla
+P 00 wake=Dozing win=mCurrentFocus=null ayah=- keep=-
+P 01 wake=Asleep win=mCurrentFocus=null ayah=- keep=-
+P 02 wake=Asleep win=mCurrentFocus=null ayah=- keep=-
+P 03 wake=Asleep win=mCurrentFocus=null ayah=- keep=-
+P 04 wake=Asleep win=mCurrentFocus=null ayah=- keep=-
+P 05 wake=Asleep win=mCurrentFocus=null ayah=- keep=-
+P 06 wake=Asleep win=mCurrentFocus=null ayah=- keep=-
+P 07 wake=Asleep win=mCurrentFocus=null ayah=- keep=-
+P 08 wake=Asleep win=mCurrentFocus=null ayah=- keep=-
+P 09 wake=Asleep win=mCurrentFocus=null ayah=- keep=-
+P 10 wake=Asleep win=mCurrentFocus=null ayah=- keep=-
+P 11 wake=Asleep win=mCurrentFocus=null ayah=- keep=-
+SHOT after-playing
+VERDICT stayed_awake=False
+VERDICT window_ok=False
+VERDICT page_kept=True (4 -> 4)
+STEP turn a page while it plays
+WAKE retry-up2 ok
+WAKE retry-up2 ok
+KEY up2 LOST
+AFTER-UP focus=focus=bar-sura
+KEY turn3 nav=key 166 focus=page
+PLAY-TURN page=5 keep=- ayah=-
+T 00 wake=Awake win=mCurrentFocus=null
+T 01 wake=Awake win=mCurrentFocus=null
+T 02 wake=Awake win=mCurrentFocus=null
+T 03 wake=Awake win=mCurrentFocus=null
+SHOT after-after-turn
+VERDICT play_turn=True (4 -> 5)
+DONE

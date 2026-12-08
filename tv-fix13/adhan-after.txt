@@ -1,0 +1,12 @@
+STEP adhan screen and the skip button
+WAKE adhan ok
+ADHAN-TRY 'Starting service: Intent { cmp=com.gipril.adhan/.AdhanService (has extras) }'
+ADHAN-WIN mCurrentFocus=null
+ADHAN-TRY 'Starting: Intent { cmp=com.gipril.adhan/.AdhanActivity (has extras) }'
+ADHAN-WIN mCurrentFocus=null
+SHOT after-adhan
+ADHAN-SKIP skip focus=true req=true
+ADHAN-AFTER-OK mCurrentFocus=null
+SHOT after-adhan-after-ok
+VERDICT skip_reachable=True
+DONE
