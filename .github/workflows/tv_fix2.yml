@@ -237,6 +237,7 @@ jobs:
             cat probe-before.txt probe-after.txt
             echo NAV-STEP-END
       - name: Save results on the branch
+        if: always()
         run: |
           git config user.name "ci"; git config user.email "ci@example.invalid"
           git fetch origin emu-verify-latest
