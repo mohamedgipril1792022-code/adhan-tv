@@ -1,0 +1,488 @@
+name: adhan tv fix16
+
+on:
+  push:
+    branches: [emu-verify-latest]
+    paths: [".github/workflows/tv_fix16.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  nav:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: TV apk 206 from release latest (before)
+        run: |
+          curl -sL "https://github.com/mohamedgipril1792022-code/adhan-tv/releases/download/latest/adhan-tv.apk?x=$RANDOM" -o adhan-tv-before.apk
+          ls -l adhan-tv-before.apk
+      - name: Sources (main payload) + nav patch
+        run: |
+          set -e
+          curl -sL "https://raw.githubusercontent.com/mohamedgipril1792022-code/adhan-tv/main/payload.b64?x=$RANDOM" -o payload.b64
+          base64 -d payload.b64 | tar xz
+          echo 'ZGlmZiAtcnVOIGJhc2UvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL011c2hhZkFjdGl2aXR5LmphdmEgcTE3L2FuZHJvaWQvYXBwL3NyYy9tYWluL2phdmEvY29tL2dpcHJpbC9hZGhhbi9NdXNoYWZBY3Rpdml0eS5qYXZhCi0tLSBiYXNlL2FuZHJvaWQvYXBwL3NyYy9tYWluL2phdmEvY29tL2dpcHJpbC9hZGhhbi9NdXNoYWZBY3Rpdml0eS5qYXZhCTIwMjYtMTItMDggMjM6MDI6MTMuMDAwMDAwMDAwICswMjAwCisrKyBxMTcvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL011c2hhZkFjdGl2aXR5LmphdmEJMjAyNi0xMi0wOCAyMzoyMjoxMS4wMjM3Mjk1OTQgKzAyMDAKQEAgLTczNiw5ICs3MzYsMTAgQEAKICAgICAgICAgfQogICAgIH0KIAotICAgIC8qKiBPbmx5IGEgcmVhZGluZyB2aXNpdCBtb3ZlcyB0aGUgcmVhZGluZyBwYWdlOyBhIGxvb2sgZnJvbSDCq9in2LPZhdi5INin2YTZhdi12K3ZgcK7IGxlYXZlcyBpdCB3aGVyZSBpdCB3YXMuICovCisgICAgLyoqIE9ubHkgYSByZWFkaW5nIHZpc2l0IG1vdmVzIHRoZSByZWFkaW5nIHBhZ2U7IGEgbG9vayBmcm9tIMKr2KfYs9mF2Lkg2KfZhNmF2LXYrdmBwrsgbGVhdmVzIGl0IHdoZXJlIGl0IHdhcywKKyAgICAgKiAgYW5kIHNvIGRvZXMgdGhlIHBhZ2UgbW92aW5nIGJlY2F1c2UgdGhlIHJlY2l0YXRpb24gbW92ZWQgdG8gdGhlIG5leHQgcGFnZS4gKi8KICAgICB2b2lkIHNhdmVSZWFkUGFnZSgpIHsKLSAgICAgICAgaWYgKCFyZWFkUG9zKSByZXR1cm47CisgICAgICAgIGlmICghcmVhZFBvcyB8fCBmb2xsb3dKdW1wKSByZXR1cm47CiAgICAgICAgIHNwLmVkaXQoKS5wdXRJbnQoIm1wYWdlX3JlYWQiLCBwYWdlKS5hcHBseSgpOwogICAgIH0KIApAQCAtNzc4LDExICs3NzksMTUgQEAKICAgICB9CiAKICAgICAvKiogVHVybnMgdG8gdGhlIHBhZ2UgdGhlIHJlY2l0ZWQgYXlhaCBpcyBwcmludGVkIG9uLCB0aGVuIGhpZ2hsaWdodHMgaXQgdGhlcmUuICovCisgICAgYm9vbGVhbiBmb2xsb3dKdW1wID0gZmFsc2U7ICAgLy8gdGhlIHBhZ2UgbW92ZWQgYmVjYXVzZSB0aGUgcmVjaXRhdGlvbiBtb3ZlZCwgbm90IGJlY2F1c2UgdGhlIHJlYWRlciB0dXJuZWQgaXQKKwogICAgIHZvaWQgZm9sbG93KGludCBzLCBpbnQgYSkgewogICAgICAgICBpbnQgcGcgPSBRdXJhblBhZ2VzLnBhZ2VPZihzLCBhKTsKICAgICAgICAgaWYgKHBnICE9IHBhZ2UpIHsKKyAgICAgICAgICAgIGZvbGxvd0p1bXAgPSB0cnVlOwogICAgICAgICAgICAgcGFnZSA9IHBnOwogICAgICAgICAgICAgbG9hZCgpOworICAgICAgICAgICAgZm9sbG93SnVtcCA9IGZhbHNlOwogICAgICAgICAgICAgaC5wb3N0RGVsYXllZChuZXcgUnVubmFibGUoKSB7IHB1YmxpYyB2b2lkIHJ1bigpIHsgYXBwbHlIbChzaG93blMsIHNob3duQSk7IH0gfSwgMTgwMCk7CiAgICAgICAgICAgICByZXR1cm47CiAgICAgICAgIH0K' | base64 -d > tvfix_all.patch
+          patch -p1 < tvfix_all.patch
+          grep -c "walkBar" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+          grep -c "adhan-nav" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Adhan audio (public domain, archive.org)
+        run: |
+          mkdir -p android/app/src/main/res/raw
+          curl -sL 'https://archive.org/download/adhan-from-egypt-abdulnasser-harak/Adhan%20from%20Egypt%20Abdulnasser%20Harak.mp3' -o android/app/src/main/res/raw/adhan.mp3
+          ls -l android/app/src/main/res/raw/adhan.mp3
+      - name: Slideshow photos (Wikimedia Commons, CC0 / CC BY / public domain)
+        run: |
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          UA='adhan-app/1.0 (https://github.com/mohamedgipril1792022-code/adhan-tv)'
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Masjid_al-Haram%2C_Tawaf_20092012_1130PM_%288008466944%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide1.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Wide_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide2.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Medium_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide3.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Sultan_Hassan_Mosque%2C_Cairo%2C_Egypt_05.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide4.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Rifa%27i_Mosque%2C_Cairo_37.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide5.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Ibn_Tulun_Mosque%2C_Cairo26.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide6.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Hussein_Mosque_Cairo_%289797478445%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide7.jpg
+          sleep 2
+          ls -l android/app/src/main/res/drawable-nodpi/
+      - name: Signing key
+        env:
+          KS_B64: ${{ secrets.KS_B64 }}
+        run: echo "$KS_B64" | base64 -d > android/app/release.p12
+      - name: Version number
+        run: |
+          sed -i "s/versionCode [0-9]*/versionCode 999/" android/app/build.gradle
+          sed -i "s/versionName '[0-9.]*'/versionName '999'/" android/app/build.gradle
+      - name: Build TV APK
+        working-directory: android
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: gradle :app:assembleTvRelease --no-daemon
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Write the state probe
+        run: |
+          cat > state_probe.py <<'PY'
+          import re, os, subprocess, time, sys
+          PRE = sys.argv[1] if len(sys.argv) > 1 else "x"
+          P = "com.gipril.adhan"
+          MUSHAF = P + "/" + P + ".MushafActivity"
+          QURAN = P + "/" + P + ".QuranActivity"
+          ADHAN = P + "/" + P + ".AdhanActivity"
+
+          def sh(*a):
+              return subprocess.run(["adb"] + list(a), capture_output=True, text=True).stdout
+          def shell(cmd):
+              return sh("shell", cmd).strip()
+          def shot(n):
+              os.makedirs("shots", exist_ok=True)
+              with open("shots/" + PRE + "-" + n, "wb") as f:
+                  subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
+              print("SHOT " + PRE + "-" + n)
+          def win():
+              return shell("dumpsys window | grep -m1 mCurrentFocus")
+          def winshort():
+              w = win()
+              return (w.split("u0 ")[-1].split("}")[0][-44:]) if "u0 " in w else w[-44:]
+          def awake():
+              return shell("dumpsys power | grep -m1 mWakefulness=").replace("mWakefulness=", "").strip()
+          def wakeup(tag=""):
+              for i in range(4):
+                  if awake() == "Awake":
+                      print("WAKE %s ok" % tag)
+                      return True
+                  shell("input keyevent KEYCODE_WAKEUP")
+                  time.sleep(1.0)
+                  shell("input keyevent KEYCODE_MENU")
+                  time.sleep(0.6)
+              print("WAKE %s state=%s" % (tag, awake()))
+              return awake() == "Awake"
+          def logtag(tag):
+              return sh("shell", "logcat -d -s " + tag + ":V")
+          def navlines():
+              return [l.split("adhan-nav: ")[-1].strip() for l in logtag("adhan-nav").splitlines() if "key " in l]
+          def focuslog():
+              return [l.split("adhan-focus: ")[-1].strip() for l in logtag("adhan-focus").splitlines() if "focus=" in l]
+          def focus_cur():
+              f = focuslog()
+              if not f:
+                  return "?"
+              return f[-1].replace("focus=", "").strip()
+          def renderlines():
+              return [l for l in logtag("adhan-tv").splitlines() if "mushaf page rendered" in l]
+          def rendercount():
+              return len(renderlines())
+          def rendered():
+              ls = renderlines()
+              if not ls:
+                  return -1
+              try:
+                  return int(ls[-1].split("mushaf page rendered")[-1].strip())
+              except Exception:
+                  return -1
+          def wait_render(timeout=30, base=None):
+              if base is None:
+                  base = rendercount()
+              t0 = time.time()
+              while time.time() - t0 < timeout:
+                  time.sleep(1.0)
+                  if rendercount() > base:
+                      return rendered()
+              return rendered()
+          def keeplog():
+              ls = [l.split("adhan-tv: ")[-1].strip() for l in logtag("adhan-tv").splitlines() if "keepScreen" in l]
+              return ls[-1] if ls else "-"
+          def ayahl():
+              ls = [l.split("adhan-ayah: ")[-1].strip() for l in logtag("adhan-ayah").splitlines() if ("onair" in l or "ended" in l)]
+              return ls[-1][:58] if ls else "-"
+          def media():
+              x = shell("dumpsys media_session | grep -E 'com.gipril.adhan|state=PlaybackState' | head -4")
+              return " | ".join(s.strip()[:44] for s in x.splitlines())[:150]
+          def prefs():
+              x = shell("cat /data/data/%s/shared_prefs/adhan.xml" % P)
+              d = {}
+              for m in re.finditer(r'<int\s+name="([^"]+)"\s+value="([^"]*)"', x):
+                  d[m.group(1)] = m.group(2)
+              for m in re.finditer(r'<string\s+name="([^"]+)"\s*>([^<]*)</string>', x):
+                  d[m.group(1)] = m.group(2)
+              return d
+          def pv(d, k):
+              return d.get(k, "-")
+          def key(code, wait=1.6):
+              shell("input keyevent " + code)
+              time.sleep(wait)
+          def keyk(code, tag, wait=1.6):
+              for attempt in (1, 2):
+                  before = len(navlines())
+                  t0 = time.time()
+                  shell("input keyevent " + code)
+                  while time.time() - t0 < 5:
+                      time.sleep(0.4)
+                      if len(navlines()) > before:
+                          print("KEY %s nav=%s" % (tag, navlines()[-1][:58]))
+                          time.sleep(max(0.0, wait - (time.time() - t0)))
+                          return True
+                  wakeup("retry-" + tag)
+              print("KEY %s LOST" % tag)
+              return False
+          def am(comp, extras=""):
+              out = shell("am start -n " + comp + extras)
+              print("AM[" + comp.split(".")[-1] + extras.strip() + "] " + repr(out.strip()[:100]))
+              return out
+          def timeout_ms(v):
+              shell("settings put system screen_off_timeout %d" % v)
+          def wait_n(n, timeout=15):
+              t0 = time.time()
+              while time.time() - t0 < timeout:
+                  if rendercount() >= n:
+                      return rendered()
+                  time.sleep(0.8)
+              return rendered()
+          print("STEP reading position")
+          timeout_ms(600000)
+          wakeup("state")
+          shell("am force-stop " + P)
+          time.sleep(1)
+          b0 = rendercount()
+          am(MUSHAF)
+          R0 = wait_n(b0 + 1, 35)
+          print("R1 page=%d" % R0)
+          b1 = rendercount()
+          keyk("KEYCODE_CHANNEL_UP", "r1", 2.4)
+          keyk("KEYCODE_CHANNEL_UP", "r2", 2.4)
+          X = wait_n(b1 + 2)
+          print("R2 reading_page=%d" % X)
+          shot("read")
+          print("STEP listen to surah 36 (the listening screen owns its own place)")
+          shell("am startservice -n " + P + "/" + P + ".QuranPlayService -a play --es pack husary_r1 --ei n 36")
+          time.sleep(6)
+          d = prefs()
+          print("LS-SAVED ls_pid=%s ls_surah=%s mpage=%s mpage_read=%s" % (pv(d, "ls_pid"), pv(d, "ls_surah"), pv(d, "mpage"), pv(d, "mpage_read")))
+          print("STEP open the listening screen, then press its view button")
+          am(QURAN)
+          time.sleep(7)
+          print("LISTEN-WIN %s" % winshort())
+          shot("listen")
+          b2 = rendercount()
+          am(MUSHAF, " --ei surah 36 --ei ayah 1")
+          S = wait_n(b2 + 1, 35)
+          print("LISTEN-VIEW page=%d (surah 36 starts at page 440)" % S)
+          shot("listen-view")
+          print("VERDICT listen_view=%s" % (S == 440))
+          print("STEP back to the read tile (no extras) - must land on the reading page")
+          shell("am force-stop " + P)
+          time.sleep(1)
+          b3 = rendercount()
+          am(MUSHAF)
+          L = wait_n(b3 + 1, 35)
+          print("LOOK page=%d (reading was %d)" % (L, X))
+          print("VERDICT read_kept=%s" % (L == X))
+          shot("look")
+          d = prefs()
+          print("AFTER ls_pid=%s ls_surah=%s mpage=%s mpage_read=%s" % (pv(d, "ls_pid"), pv(d, "ls_surah"), pv(d, "mpage"), pv(d, "mpage_read")))
+          shell("am force-stop " + P)
+          print("DONE")
+          PY
+      - name: Write the page probe
+        run: |
+          cat > page_probe.py <<'PY'
+          import re, os, subprocess, time, sys
+          PRE = sys.argv[1] if len(sys.argv) > 1 else "x"
+          P = "com.gipril.adhan"
+          MUSHAF = P + "/" + P + ".MushafActivity"
+          QURAN = P + "/" + P + ".QuranActivity"
+          ADHAN = P + "/" + P + ".AdhanActivity"
+
+          def sh(*a):
+              return subprocess.run(["adb"] + list(a), capture_output=True, text=True).stdout
+          def shell(cmd):
+              return sh("shell", cmd).strip()
+          def shot(n):
+              os.makedirs("shots", exist_ok=True)
+              with open("shots/" + PRE + "-" + n, "wb") as f:
+                  subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
+              print("SHOT " + PRE + "-" + n)
+          def win():
+              return shell("dumpsys window | grep -m1 mCurrentFocus")
+          def winshort():
+              w = win()
+              return (w.split("u0 ")[-1].split("}")[0][-44:]) if "u0 " in w else w[-44:]
+          def awake():
+              return shell("dumpsys power | grep -m1 mWakefulness=").replace("mWakefulness=", "").strip()
+          def wakeup(tag=""):
+              for i in range(4):
+                  if awake() == "Awake":
+                      print("WAKE %s ok" % tag)
+                      return True
+                  shell("input keyevent KEYCODE_WAKEUP")
+                  time.sleep(1.0)
+                  shell("input keyevent KEYCODE_MENU")
+                  time.sleep(0.6)
+              print("WAKE %s state=%s" % (tag, awake()))
+              return awake() == "Awake"
+          def logtag(tag):
+              return sh("shell", "logcat -d -s " + tag + ":V")
+          def navlines():
+              return [l.split("adhan-nav: ")[-1].strip() for l in logtag("adhan-nav").splitlines() if "key " in l]
+          def focuslog():
+              return [l.split("adhan-focus: ")[-1].strip() for l in logtag("adhan-focus").splitlines() if "focus=" in l]
+          def focus_cur():
+              f = focuslog()
+              if not f:
+                  return "?"
+              return f[-1].replace("focus=", "").strip()
+          def renderlines():
+              return [l for l in logtag("adhan-tv").splitlines() if "mushaf page rendered" in l]
+          def rendercount():
+              return len(renderlines())
+          def rendered():
+              ls = renderlines()
+              if not ls:
+                  return -1
+              try:
+                  return int(ls[-1].split("mushaf page rendered")[-1].strip())
+              except Exception:
+                  return -1
+          def wait_render(timeout=30, base=None):
+              if base is None:
+                  base = rendercount()
+              t0 = time.time()
+              while time.time() - t0 < timeout:
+                  time.sleep(1.0)
+                  if rendercount() > base:
+                      return rendered()
+              return rendered()
+          def keeplog():
+              ls = [l.split("adhan-tv: ")[-1].strip() for l in logtag("adhan-tv").splitlines() if "keepScreen" in l]
+              return ls[-1] if ls else "-"
+          def ayahl():
+              ls = [l.split("adhan-ayah: ")[-1].strip() for l in logtag("adhan-ayah").splitlines() if ("onair" in l or "ended" in l)]
+              return ls[-1][:58] if ls else "-"
+          def media():
+              x = shell("dumpsys media_session | grep -E 'com.gipril.adhan|state=PlaybackState' | head -4")
+              return " | ".join(s.strip()[:44] for s in x.splitlines())[:150]
+          def prefs():
+              x = shell("cat /data/data/%s/shared_prefs/adhan.xml" % P)
+              d = {}
+              for m in re.finditer(r'<int\s+name="([^"]+)"\s+value="([^"]*)"', x):
+                  d[m.group(1)] = m.group(2)
+              for m in re.finditer(r'<string\s+name="([^"]+)"\s*>([^<]*)</string>', x):
+                  d[m.group(1)] = m.group(2)
+              return d
+          def pv(d, k):
+              return d.get(k, "-")
+          def key(code, wait=1.6):
+              shell("input keyevent " + code)
+              time.sleep(wait)
+          def keyk(code, tag, wait=1.6):
+              for attempt in (1, 2):
+                  before = len(navlines())
+                  t0 = time.time()
+                  shell("input keyevent " + code)
+                  while time.time() - t0 < 5:
+                      time.sleep(0.4)
+                      if len(navlines()) > before:
+                          print("KEY %s nav=%s" % (tag, navlines()[-1][:58]))
+                          time.sleep(max(0.0, wait - (time.time() - t0)))
+                          return True
+                  wakeup("retry-" + tag)
+              print("KEY %s LOST" % tag)
+              return False
+          def am(comp, extras=""):
+              out = shell("am start -n " + comp + extras)
+              print("AM[" + comp.split(".")[-1] + extras.strip() + "] " + repr(out.strip()[:100]))
+              return out
+          def timeout_ms(v):
+              shell("settings put system screen_off_timeout %d" % v)
+          def wait_n(n, timeout=15):
+              t0 = time.time()
+              while time.time() - t0 < timeout:
+                  if rendercount() >= n:
+                      return rendered()
+                  time.sleep(0.8)
+              return rendered()
+          print("STEP reading page, then the ayah audio across a page")
+          timeout_ms(600000)
+          wakeup("page")
+          shell("am force-stop " + P)
+          time.sleep(1)
+          b0 = rendercount()
+          am(MUSHAF)
+          R = wait_n(b0 + 1, 35)
+          print("OPEN page=%d" % R)
+          for i in range(8):
+              if rendered() == 1:
+                  break
+              bb = rendercount()
+              keyk("KEYCODE_DPAD_RIGHT", "prev%d" % i, 2.2)
+              wait_n(bb + 1, 12)
+          P = rendered()
+          d = prefs()
+          print("READ-PAGE shown=%d mpage_read=%s mpage=%s" % (P, pv(d, "mpage_read"), pv(d, "mpage")))
+          shot("read")
+          print("STEP start the ayah audio from the bar")
+          keyk("KEYCODE_DPAD_DOWN", "down", 1.6)
+          for i in range(6):
+              if focus_cur() == "bar-play":
+                  break
+              keyk("KEYCODE_DPAD_LEFT", "walk%d" % i, 1.4)
+          print("PLAY-FOCUS %s" % focus_cur())
+          A0 = ayahl()
+          keyk("KEYCODE_DPAD_CENTER", "ok", 1.0)
+          t0 = time.time()
+          started = False
+          while time.time() - t0 < 30:
+              time.sleep(2)
+              if ayahl() != A0 or "state=3" in media():
+                  started = True
+                  break
+          print("ONAIR started=%s ayah=%s keep=%s" % (started, ayahl(), keeplog()))
+          moved = False
+          t0 = time.time()
+          while time.time() - t0 < 200:
+              time.sleep(3)
+              if rendered() != P:
+                  moved = True
+                  break
+          F = rendered()
+          print("FOLLOW moved=%s page=%d ayah=%s keep=%s wake=%s" % (moved, F, ayahl(), keeplog(), awake()))
+          shot("playing")
+          d = prefs()
+          R2 = pv(d, "mpage_read")
+          print("AFTER-PLAY mpage_read=%s mpage=%s" % (R2, pv(d, "mpage")))
+          print("VERDICT read_page_untouched=%s (reading page %d, key now %s)" % (R2 == str(P), P, R2))
+          print("STEP press the read tile again")
+          shell("am force-stop " + P)
+          time.sleep(1)
+          b2 = rendercount()
+          am(MUSHAF)
+          L = wait_n(b2 + 1, 35)
+          print("READ-TILE page=%d (reading page %d, recitation page %d)" % (L, P, F))
+          print("VERDICT read_tile=%s" % (L == P))
+          shot("read-tile")
+          print("STEP one page turn still works")
+          b3 = rendercount()
+          keyk("KEYCODE_DPAD_LEFT", "turn", 2.6)
+          T = wait_n(b3 + 1, 12)
+          print("TURN page=%d" % T)
+          print("VERDICT turn=%s" % (T == L + 1))
+          timeout_ms(600000)
+          shell("am force-stop " + P)
+          print("DONE")
+          PY
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          script: |
+            set +e
+            adb root; sleep 3; adb wait-for-device
+            adb shell settings put system system_locales ar-EG
+            adb shell setprop persist.sys.locale ar-EG
+            adb shell setprop ctl.restart zygote
+            sleep 50
+            adb wait-for-device
+            adb shell settings put global heads_up_notifications_enabled 0
+            adb shell am force-stop com.google.android.googlequicksearchbox || true
+            adb shell am force-stop com.android.vending || true
+            adb shell pm disable-user --user 0 com.google.android.googlequicksearchbox || true
+            adb shell wm size 1920x1080 || true
+            adb shell wm density 240 || true
+            adb shell settings put system screen_off_timeout 15000 || true
+            adb shell svc power stayon false || true
+            adb shell settings put system screen_off_timeout 600000 || true
+            adb install -r adhan-tv-before.apk || true
+            adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION || true
+            adb logcat -c || true
+            adb shell am force-stop com.gipril.adhan || true
+            adb logcat -c || true
+            python3 -u page_probe.py before > page-before.txt 2>&1 || true
+            adb uninstall com.gipril.adhan || true
+            adb install -r android/app/build/outputs/apk/tv/release/app-tv-release.apk || true
+            adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION || true
+            adb logcat -c || true
+            adb shell am force-stop com.gipril.adhan || true
+            python3 -u page_probe.py after > page-after.txt 2>&1 || true
+            adb logcat -d > log.txt || true
+            cat page-before.txt page-after.txt
+            echo NAV-STEP-END
+      - name: Save results on the branch
+        if: always()
+        run: |
+          git config user.name "ci"; git config user.email "ci@example.invalid"
+          git fetch origin emu-verify-latest
+          git checkout -f -B res-fix12 origin/emu-verify-latest
+          rm -rf tv-fix16
+          mkdir -p tv-fix16
+          cp -r shots tv-fix16/ || true
+          cp page-before.txt page-after.txt log.txt tv-fix16/ || true
+          git add -f tv-fix16
+          git commit -m "tv nav walk results" || true
+          for i in 1 2 3 4 5; do
+            git fetch origin emu-verify-latest
+            git rebase origin/emu-verify-latest || git rebase --abort || true
+            git push origin HEAD:emu-verify-latest && break
+            sleep 12
+          done
