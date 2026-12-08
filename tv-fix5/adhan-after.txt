@@ -1,0 +1,6 @@
+ADHAN-ACT mCurrentFocus=Window{1539a03 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+SHOT after-adhan-after.png
+ADHAN-BTN none screen=1920x1080
+ADHAN-FOCUSED-NODE True
+ADHAN-AFTER-CENTER mCurrentFocus=Window{1539a03 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+ADHAN-DONE

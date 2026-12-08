@@ -1,0 +1,6 @@
+ADHAN-ACT mCurrentFocus=null
+SHOT before-adhan-before.png
+ADHAN-BTN none screen=1920x1080
+ADHAN-FOCUSED-NODE False
+ADHAN-AFTER-CENTER mCurrentFocus=null
+ADHAN-DONE
