@@ -1,0 +1,45 @@
+LOCALE ar-EG
+FOCUS-WINDOW Window{4affb2a u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+SHOT after-f1-mushaf.png
+KEY DOWN-bar     code=20  focus=?            win=Window{4affb2a u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+PASS-DOWN-ENTERS-BAR False
+SHOT after-f2-bar.png
+KEY LEFT-1       code=21  focus=page         win=Window{4affb2a u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+SHOT after-f3-left1.png
+KEY LEFT-2       code=21  focus=juz          win=Window{4affb2a u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+SHOT after-f3-left2.png
+KEY LEFT-3       code=21  focus=zoom-plus    win=Window{4affb2a u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+BAR-SEQ ['?', 'page', 'juz', 'zoom-plus']
+AT zoom-plus
+SHOT after-f4-at-plus.png
+KEY OK-plus      code=23  focus=zoom-minus   win=Window{4affb2a u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+SHOT after-f5-zoom-in.png
+KEY LEFT-from-plus code=21  focus=zoom-minus   win=Window{4affb2a u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+PASS-LEFT-FROM-PLUS-TO-MINUS True
+SHOT after-f6-at-minus.png
+KEY OK-minus     code=23  focus=zoom-minus   win=Window{4affb2a u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+SHOT after-f7-zoom-out.png
+KEY UP-to-page   code=19  focus=zoom-minus   win=Window{4affb2a u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+TAPPED-PLAY
+S 00 الفاتحة:2
+S 01 الفاتحة:2
+S 02 الفاتحة:2
+S 03 الفاتحة:3
+S 04 الفاتحة:3
+S 05 الفاتحة:4
+S 06 الفاتحة:4
+S 07 الفاتحة:5
+S 08 الفاتحة:5
+S 09 الفاتحة:5
+S 10 الفاتحة:5
+S 11 الفاتحة:6
+S 12 الفاتحة:6
+S 13 الفاتحة:7
+S 14 الفاتحة:7
+S 15 الفاتحة:7
+S 16 الفاتحة:7
+S 17 الفاتحة:7
+SEQ ['الفاتحة:2', 'الفاتحة:2', 'الفاتحة:2', 'الفاتحة:3', 'الفاتحة:3', 'الفاتحة:4', 'الفاتحة:4', 'الفاتحة:5', 'الفاتحة:5', 'الفاتحة:5', 'الفاتحة:5', 'الفاتحة:6', 'الفاتحة:6', 'الفاتحة:7', 'الفاتحة:7', 'الفاتحة:7', 'الفاتحة:7', 'الفاتحة:7']
+AYAH-LOG ['9630 I adhan-ayah: onair 1:2', '9630 I adhan-ayah: ended 1:2 pos=5590/5598', '9630 I adhan-ayah: onair 1:3', '9630 I adhan-ayah: ended 1:3 pos=4336/4344', '9630 I adhan-ayah: onair 1:4', '9630 I adhan-ayah: ended 1:4 pos=4127/4135', '9630 I adhan-ayah: onair 1:5', '9630 I adhan-ayah: ended 1:5 pos=6243/6251', '9630 I adhan-ayah: onair 1:6', '9630 I adhan-ayah: ended 1:6 pos=5042/5050', '9630 I adhan-ayah: onair 1:7']
+SHOT after-f8-playing.png
+DONE
