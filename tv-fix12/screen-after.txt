@@ -1,0 +1,44 @@
+STEP bar + page turns
+WAKE start ok
+AM[MushafActivity] 'Starting: Intent { cmp=com.gipril.adhan/.MushafActivity }'
+OPEN mCurrentFocus=null
+BAR-START page=4
+SHOT after-bar
+BAR-FOCUS none
+PAGE-FOCUS page
+LEFT1 page=4
+LEFT2 page=4
+RIGHT1 page=4
+SHOT after-turns
+VERDICT flips=False pages=4,4,4,4
+STEP playback keeps the screen and the page
+WAKE play ok
+WALK page
+WALK page
+WALK page
+WALK page
+WALK page
+WALK page
+WALK page
+WALK page
+WALK page
+WALK page
+P 00 wake=Awake win=mCurrentFocus=null ayah=?
+P 01 wake=Awake win=mCurrentFocus=null ayah=?
+P 02 wake=Awake win=mCurrentFocus=null ayah=?
+P 03 wake=Awake win=mCurrentFocus=null ayah=?
+P 04 wake=Asleep win=mCurrentFocus=null ayah=?
+P 05 wake=Asleep win=mCurrentFocus=null ayah=?
+P 06 wake=Asleep win=mCurrentFocus=null ayah=?
+P 07 wake=Asleep win=mCurrentFocus=null ayah=?
+P 08 wake=Asleep win=mCurrentFocus=null ayah=?
+P 09 wake=Asleep win=mCurrentFocus=null ayah=?
+P 10 wake=Asleep win=mCurrentFocus=null ayah=?
+P 11 wake=Asleep win=mCurrentFocus=null ayah=?
+SHOT after-playing
+T 00 wake=Asleep win=mCurrentFocus=null ayah=?
+T 01 wake=Asleep win=mCurrentFocus=null ayah=?
+T 02 wake=Asleep win=mCurrentFocus=null ayah=?
+T 03 wake=Asleep win=mCurrentFocus=null ayah=?
+SHOT after-after-turn
+DONE

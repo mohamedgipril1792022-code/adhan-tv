@@ -1,0 +1,21 @@
+STEP reading position
+WAKE state ok
+AM[MushafActivity] 'Starting: Intent { cmp=com.gipril.adhan/.MushafActivity }'
+R1 page=2 win=mCurrentFocus=null
+R2 reading_page=4
+SHOT before-read
+STEP look from the listening screen (the intent its view button sends)
+AM[MushafActivity--ei surah 1 --ei ayah 1] 'Starting: Intent { cmp=com.gipril.adhan/.MushafActivity (has extras) }'
+L1 shown_page=4 reading_key=- old_mpage=4
+SHOT before-look
+STEP reading again
+AM[MushafActivity] 'Starting: Intent { cmp=com.gipril.adhan/.MushafActivity }'
+R3 reading_page=4
+SHOT before-read-again
+VERDICT reading=4 after_look=4 kept=True
+STEP listening place is saved on its own
+LS-SAVED ls_pid=- ls_surah=-
+AM[QuranActivity] 'Starting: Intent { cmp=com.gipril.adhan/.QuranActivity }'
+LISTEN-WIN mCurrentFocus=null
+SHOT before-listen
+DONE

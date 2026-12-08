@@ -1,0 +1,10 @@
+WAKE adhan ok
+ADHAN-TRY[startservice] 'Starting service: Intent { cmp=com.gipril.adhan/.AdhanService (has extras) }'
+ADHAN-WIN mCurrentFocus=null
+ADHAN-TRY[start] 'Starting: Intent { cmp=com.gipril.adhan/.AdhanActivity (has extras) }'
+ADHAN-WIN mCurrentFocus=null
+SHOT after-adhan
+ADHAN-BTN no-dump screen=1920x1080
+ADHAN-FOCUSED-NODE False
+ADHAN-AFTER-CENTER mCurrentFocus=null
+DONE
