@@ -1,0 +1,289 @@
+name: adhan tv fix6
+
+on:
+  push:
+    branches: [emu-verify-latest]
+    paths: [".github/workflows/tv_fix6.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  nav:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: TV apk 206 from release latest (before)
+        run: |
+          curl -sL "https://github.com/mohamedgipril1792022-code/adhan-tv/releases/download/latest/adhan-tv.apk?x=$RANDOM" -o adhan-tv-before.apk
+          ls -l adhan-tv-before.apk
+      - name: Sources (main payload) + nav patch
+        run: |
+          set -e
+          curl -sL "https://raw.githubusercontent.com/mohamedgipril1792022-code/adhan-tv/main/payload.b64?x=$RANDOM" -o payload.b64
+          base64 -d payload.b64 | tar xz
+          echo 'ZGlmZiAtcnVOIHExMi9hbmRyb2lkL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9naXByaWwvYWRoYW4vTXVzaGFmQWN0aXZpdHkuamF2YSBxMTMvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL011c2hhZkFjdGl2aXR5LmphdmEKLS0tIHExMi9hbmRyb2lkL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9naXByaWwvYWRoYW4vTXVzaGFmQWN0aXZpdHkuamF2YQkyMDI2LTEyLTA4IDE0OjM5OjA4LjYwNDA5MzgwNiArMDIwMAorKysgcTEzL2FuZHJvaWQvYXBwL3NyYy9tYWluL2phdmEvY29tL2dpcHJpbC9hZGhhbi9NdXNoYWZBY3Rpdml0eS5qYXZhCTIwMjYtMTItMDggMTQ6NTY6MjguMTAwNzE0OTI5ICswMjAwCkBAIC03Niw2ICs3Niw3IEBACiAgICAgVGV4dFZpZXcgYk5vdzsKICAgICBMaW5lYXJMYXlvdXQgYWJhcjsKICAgICBpbnQgc2hvd25TID0gMCwgc2hvd25BID0gMDsKKyAgICBib29sZWFuIHJlYWRQb3MgPSB0cnVlOyAgIC8vIHRoaXMgdmlzaXQgb3ducyB0aGUgcmVhZGluZyBwYWdlIChvcGVuZWQgZnJvbSDCq9in2YLYsdijINin2YTZhdi12K3ZgcK7KQogCiAgICAgc3RhdGljIEZpbGUgcm9vdChDb250ZXh0IGMpIHsKICAgICAgICAgRmlsZSBiID0gYy5nZXRFeHRlcm5hbEZpbGVzRGlyKG51bGwpOwpAQCAtODksNyArOTAsOCBAQAogICAgICAgICBtb2RlID0gZ2V0SW50ZW50KCkuZ2V0Qm9vbGVhbkV4dHJhKCJ0ZXh0IiwgZmFsc2UpID8gMSA6IDA7IHRoZW1lID0gMDsKICAgICAgICAgaW50IGVzID0gZ2V0SW50ZW50KCkuZ2V0SW50RXh0cmEoInN1cmFoIiwgMCksIGVhID0gZ2V0SW50ZW50KCkuZ2V0SW50RXh0cmEoImF5YWgiLCAwKTsKICAgICAgICAgaW50IG1rcCA9IHNwLmdldEludCgibWtfcCIsIDApOwotICAgICAgICBwYWdlID0gTWF0aC5tYXgoMSwgTWF0aC5taW4oNjA0LCBta3AgPiAwID8gbWtwIDogc3AuZ2V0SW50KCJtcGFnZSIsIDEpKSk7CisgICAgICAgIHJlYWRQb3MgPSBlcyA8PSAwOyAgIC8vIG9wZW5lZCBmcm9tIMKr2KfYs9mF2Lkg2KfZhNmF2LXYrdmBwrsgb24gYSBzdXJhaDogYSBsb29rLCBub3QgdGhlIHJlYWRpbmcgcGxhY2UKKyAgICAgICAgcGFnZSA9IE1hdGgubWF4KDEsIE1hdGgubWluKDYwNCwgbWtwID4gMCA/IG1rcCA6IHNwLmdldEludCgibXBhZ2VfcmVhZCIsIHNwLmdldEludCgibXBhZ2UiLCAxKSkpKTsKICAgICAgICAgLy8gb3BlbmVkIGZyb20gwqvYp9iz2YXYuSDYp9mE2YXYtdit2YHCuyBvbiBhIGNlcnRhaW4gc3VyYWgvYXlhaDogbGFuZCBvbiBpdHMgcGFnZSB3aXRoIHRoYXQgYXlhaCBwaWNrZWQKICAgICAgICAgaWYgKGVzID4gMCkgeyBzaG93blMgPSBlczsgc2hvd25BID0gTWF0aC5tYXgoMSwgZWEpOyBwYWdlID0gUXVyYW5QYWdlcy5wYWdlT2Yoc2hvd25TLCBzaG93bkEpOyB9CiAgICAgICAgIGFuZHJvaWQud2lkZ2V0LkZyYW1lTGF5b3V0IHJvb3QgPSBuZXcgYW5kcm9pZC53aWRnZXQuRnJhbWVMYXlvdXQodGhpcyk7CkBAIC00MTUsNyArNDE3LDcgQEAKICAgICAgICAgdHVybmluZyA9IGZhbHNlOwogICAgICAgICBpZiAoIXBob25lUGFnZU1vZGUoKSkgcmV0dXJuOwogICAgICAgICBwYWdlID0gTWF0aC5tYXgoMSwgTWF0aC5taW4oNjA0LCBwYWdlICsgZGlyKSk7Ci0gICAgICAgIHNwLmVkaXQoKS5wdXRJbnQoIm1wYWdlIiwgcGFnZSkuYXBwbHkoKTsKKyAgICAgICAgc2F2ZVJlYWRQYWdlKCk7CiAgICAgICAgIGJQYWdlLnNldFRleHQocGFnZSArICIvNjA0Iik7CiAgICAgICAgIFdlYlZpZXcgZmFyOwogICAgICAgICBpZiAoZGlyID4gMCkgeyBmYXIgPSBwdjsgcHYgPSB3ZWI7IHdlYiA9IG52OyBudiA9IGZhcjsgfQpAQCAtNzIwLDYgKzcyMiwxMiBAQAogICAgICAgICB9CiAgICAgfQogCisgICAgLyoqIE9ubHkgYSByZWFkaW5nIHZpc2l0IG1vdmVzIHRoZSByZWFkaW5nIHBhZ2U7IGEgbG9vayBmcm9tIMKr2KfYs9mF2Lkg2KfZhNmF2LXYrdmBwrsgbGVhdmVzIGl0IHdoZXJlIGl0IHdhcy4gKi8KKyAgICB2b2lkIHNhdmVSZWFkUGFnZSgpIHsKKyAgICAgICAgaWYgKCFyZWFkUG9zKSByZXR1cm47CisgICAgICAgIHNwLmVkaXQoKS5wdXRJbnQoIm1wYWdlX3JlYWQiLCBwYWdlKS5hcHBseSgpOworICAgIH0KKwogICAgIFN0cmluZyBzaG9ydFJlY2l0ZXIoKSB7IFN0cmluZyBsID0gQXlhaEF1ZGlvLmxhYmVsKEF5YWhBdWRpby5wYWNrKTsgaW50IGkgPSBsLmluZGV4T2YoIiDCtyAiKTsgcmV0dXJuIGkgPiAwID8gbC5zdWJzdHJpbmcoMCwgaSkgOiBsOyB9CiAKICAgICAvKiogVGhlIHJlY2l0YXRpb24gaXMgcGxheWluZzoga2VlcCB0aGUgVFYgYXdha2Ugc28gaXQgbmV2ZXIgZHJvcHMgdG8gaXRzIHNjcmVlbnNhdmVyIHdoaWxlIGEgc3VyYWggcnVucy4gKi8KQEAgLTc4Nyw3ICs3OTUsNyBAQAogCiAgICAgdm9pZCBsb2FkKCkgewogICAgICAgICBmaW5hbCBpbnQgbXkgPSArK3Rva2VuOwotICAgICAgICBzcC5lZGl0KCkucHV0SW50KCJtcGFnZSIsIHBhZ2UpLmFwcGx5KCk7CisgICAgICAgIHNhdmVSZWFkUGFnZSgpOwogICAgICAgICBiTW9kZS5zZXRUZXh0KG1vZGUgPT0gMCA/ICLYtdmB2K3YqSDYp9mE2YXYtdit2YEiIDogItmG2LUg2YXYsdmK2K0iKTsKICAgICAgICAgYm9vbGVhbiBwaG9uZSA9IFVpLnBob25lKHRoaXMpOwogICAgICAgICBiUGFnZS5zZXRUZXh0KHBob25lID8gKHBhZ2UgKyAiLzYwNCIpIDogKCLYtdmB2K3YqSAiICsgYXJEaWdpdHMocGFnZSkgKyAiINmF2YYg2abZoNmkIikpOwpkaWZmIC1ydU4gcTEyL2FuZHJvaWQvYXBwL3NyYy9tYWluL2phdmEvY29tL2dpcHJpbC9hZGhhbi9RdXJhbkFjdGl2aXR5LmphdmEgcTEzL2FuZHJvaWQvYXBwL3NyYy9tYWluL2phdmEvY29tL2dpcHJpbC9hZGhhbi9RdXJhbkFjdGl2aXR5LmphdmEKLS0tIHExMi9hbmRyb2lkL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9naXByaWwvYWRoYW4vUXVyYW5BY3Rpdml0eS5qYXZhCTIwMjYtMTItMDcgMTk6MTc6NTYuMDAwMDAwMDAwICswMjAwCisrKyBxMTMvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL1F1cmFuQWN0aXZpdHkuamF2YQkyMDI2LTEyLTA4IDE0OjU2OjI4LjEwMTIxMTk2NyArMDIwMApAQCAtMjYsNiArMjYsNyBAQAogICAgIExpbmVhckxheW91dCBib3g7CiAgICAgU3RyaW5nIG9wZW5TaGVpa2ggPSBudWxsOyAgIC8vIGFjY29yZGlvbjogb25lIHNoZWlraCBvcGVuIGF0IGEgdGltZQogICAgIFN0cmluZyBwaWQgPSBudWxsOyAgICAgICAgICAvLyB0aGUgb3BlbiBwYWNrIHVuZGVyIGhpbQorICAgIGludCBsYXN0U3VyYWggPSAwOyAgICAgICAgICAvLyB3aGVyZSB0aGUgbGlzdGVuaW5nIHN0b3BwZWQsIGFwcGxpZWQgb25jZSB3aGVuIHRoZSBzY3JlZW4gb3BlbnMKICAgICBUZXh0VmlldyBzdGF0dXMsIHRtOwogICAgIFByb2dyZXNzQmFyIGJhcjsKICAgICBTZWVrQmFyIHNlZWs7CkBAIC04Nyw2ICs4OCwxNCBAQAogICAgIEBPdmVycmlkZSBwcm90ZWN0ZWQgdm9pZCBvbkNyZWF0ZShhbmRyb2lkLm9zLkJ1bmRsZSBiKSB7CiAgICAgICAgIHN1cGVyLm9uQ3JlYXRlKGIpOwogICAgICAgICBDdXN0b21SZWMubG9hZCh0aGlzKTsKKyAgICAgICAgLy8gYmFjayBpbnRvIHRoZSBwYWNrIGFuZCBzdXJhaCBoZSB3YXMgbGlzdGVuaW5nIHRvICh0aGUgcmVhZGluZyBwYWdlIGlzIGEgZGlmZmVyZW50IHBsYWNlKQorICAgICAgICBhbmRyb2lkLmNvbnRlbnQuU2hhcmVkUHJlZmVyZW5jZXMgbHAgPSBTY2hlZHVsZXIucHJlZnModGhpcyk7CisgICAgICAgIFN0cmluZyBscGlkID0gbHAuZ2V0U3RyaW5nKCJsc19waWQiLCAiIik7CisgICAgICAgIGxhc3RTdXJhaCA9IGxwLmdldEludCgibHNfc3VyYWgiLCAwKTsKKyAgICAgICAgaWYgKGxwaWQgIT0gbnVsbCAmJiAhbHBpZC5pc0VtcHR5KCkpIHsKKyAgICAgICAgICAgIGZvciAoU3RyaW5nW10gcCA6IFF1cmFuU2VydmljZS5hbGwoKSkgaWYgKHBbMF0uZXF1YWxzKGxwaWQpKSB7IHBpZCA9IGxwaWQ7IG9wZW5TaGVpa2ggPSBzaGVpa2hPZihwKTsgYnJlYWs7IH0KKyAgICAgICAgICAgIGlmIChwaWQgPT0gbnVsbCkgbGFzdFN1cmFoID0gMDsKKyAgICAgICAgfQogICAgICAgICBTY3JvbGxWaWV3IHN2ID0gbmV3IFNjcm9sbFZpZXcodGhpcyk7CiAgICAgICAgIHN2LnNldEJhY2tncm91bmRDb2xvcihDb2xvci5wYXJzZUNvbG9yKCIjMGIzZDJlIikpOwogICAgICAgICBzdi5zZXRGaWxsVmlld3BvcnQodHJ1ZSk7CkBAIC0xNzYsNiArMTg1LDcgQEAKICAgICAgICAgYWRkQi5zZXRPbkNsaWNrTGlzdGVuZXIobmV3IFZpZXcuT25DbGlja0xpc3RlbmVyKCkgeyBAT3ZlcnJpZGUgcHVibGljIHZvaWQgb25DbGljayhWaWV3IHYpIHsgYWRkTWVudSgpOyB9IH0pOwogICAgICAgICBib3guYWRkVmlldyhhZGRCLCBtdygyNCkpOwogICAgICAgICBpZiAoZm9jdXNUYXJnZXQgIT0gbnVsbCkgZm9jdXNUYXJnZXQucmVxdWVzdEZvY3VzKCk7CisgICAgICAgIGlmIChwaWQgIT0gbnVsbCAmJiBsYXN0U3VyYWggPj0gMSAmJiBsYXN0U3VyYWggPD0gMTE0ICYmIHJvd3NbbGFzdFN1cmFoXSAhPSBudWxsKSB7IHJvd3NbbGFzdFN1cmFoXS5yZXF1ZXN0Rm9jdXMoKTsgbGFzdFN1cmFoID0gMDsgfQogICAgICAgICByZWZyZXNoKCk7CiAgICAgICAgIGtpY2tTdGF0cygpOwogICAgICAgICBMb2cuaSgiYWRoYW4tdHYiLCAicXVyYW4gYnVpbGQgbXM9IiArIChhbmRyb2lkLm9zLlN5c3RlbUNsb2NrLnVwdGltZU1pbGxpcygpIC0gdDApKTsKZGlmZiAtcnVOIHExMi9hbmRyb2lkL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9naXByaWwvYWRoYW4vUXVyYW5QbGF5U2VydmljZS5qYXZhIHExMy9hbmRyb2lkL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9naXByaWwvYWRoYW4vUXVyYW5QbGF5U2VydmljZS5qYXZhCi0tLSBxMTIvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL1F1cmFuUGxheVNlcnZpY2UuamF2YQkyMDI2LTEyLTA3IDE4OjA0OjQ1LjAwMDAwMDAwMCArMDIwMAorKysgcTEzL2FuZHJvaWQvYXBwL3NyYy9tYWluL2phdmEvY29tL2dpcHJpbC9hZGhhbi9RdXJhblBsYXlTZXJ2aWNlLmphdmEJMjAyNi0xMi0wOCAxNDo1NjoyOC4xMDA4ODcwMzMgKzAyMDAKQEAgLTE1NSw2ICsxNTUsOCBAQAogCiAgICAgdm9pZCBzdGFydChTdHJpbmcgcCwgaW50IG4pIHsKICAgICAgICAgcGlkID0gcDsgY3VyID0gTWF0aC5tYXgoMSwgTWF0aC5taW4oMTE0LCBuKSk7CisgICAgICAgIC8vIMKr2KfYs9mF2Lkg2KfZhNmF2LXYrdmBwrsga2VlcHMgaXRzIG93biBwbGFjZTsgdGhlIG11c2hhZiBuZXZlciByZWFkcyB0aGVzZSBrZXlzCisgICAgICAgIHRyeSB7IFNjaGVkdWxlci5wcmVmcyh0aGlzKS5lZGl0KCkucHV0U3RyaW5nKCJsc19waWQiLCBwaWQpLnB1dEludCgibHNfc3VyYWgiLCBjdXIpLmFwcGx5KCk7IH0gY2F0Y2ggKFRocm93YWJsZSB0KSB7IH0KICAgICAgICAgcmVsZWFzZSgpOwogICAgICAgICB0cnkgewogICAgICAgICAgICAgRmlsZSBmID0gUXVyYW5TZXJ2aWNlLmZpbGUodGhpcywgcCwgY3VyKTsK' | base64 -d > tvfix_all.patch
+          patch -p1 < tvfix_all.patch
+          grep -c "walkBar" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+          grep -c "adhan-nav" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Adhan audio (public domain, archive.org)
+        run: |
+          mkdir -p android/app/src/main/res/raw
+          curl -sL 'https://archive.org/download/adhan-from-egypt-abdulnasser-harak/Adhan%20from%20Egypt%20Abdulnasser%20Harak.mp3' -o android/app/src/main/res/raw/adhan.mp3
+          ls -l android/app/src/main/res/raw/adhan.mp3
+      - name: Slideshow photos (Wikimedia Commons, CC0 / CC BY / public domain)
+        run: |
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          UA='adhan-app/1.0 (https://github.com/mohamedgipril1792022-code/adhan-tv)'
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Masjid_al-Haram%2C_Tawaf_20092012_1130PM_%288008466944%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide1.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Wide_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide2.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Medium_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide3.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Sultan_Hassan_Mosque%2C_Cairo%2C_Egypt_05.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide4.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Rifa%27i_Mosque%2C_Cairo_37.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide5.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Ibn_Tulun_Mosque%2C_Cairo26.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide6.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Hussein_Mosque_Cairo_%289797478445%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide7.jpg
+          sleep 2
+          ls -l android/app/src/main/res/drawable-nodpi/
+      - name: Signing key
+        env:
+          KS_B64: ${{ secrets.KS_B64 }}
+        run: echo "$KS_B64" | base64 -d > android/app/release.p12
+      - name: Version number
+        run: |
+          sed -i "s/versionCode [0-9]*/versionCode 999/" android/app/build.gradle
+          sed -i "s/versionName '[0-9.]*'/versionName '999'/" android/app/build.gradle
+      - name: Build TV APK
+        working-directory: android
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: gradle :app:assembleTvRelease --no-daemon
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Write the probe helper
+        run: |
+          mkdir -p shots
+          cat > tv_fix6.py <<'PY'
+          import re, subprocess, time, sys
+          PRE = sys.argv[1] if len(sys.argv) > 1 else "x"
+          P = "com.gipril.adhan"
+          MUSHAF = P + "/" + P + ".MushafActivity"
+          QURAN = P + "/" + P + ".QuranActivity"
+          def sh(*a):
+              return subprocess.run(["adb"] + list(a), capture_output=True, text=True).stdout
+          def shell(cmd):
+              return sh("shell", "sh", "-c", cmd).strip()
+          def shot(n):
+              with open("shots/" + PRE + "-" + n, "wb") as f:
+                  subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
+              print("SHOT " + PRE + "-" + n)
+          def dump():
+              for _ in range(3):
+                  sh("shell", "rm", "-f", "/sdcard/u.xml")
+                  sh("shell", "uiautomator", "dump", "/sdcard/u.xml")
+                  x = sh("shell", "cat", "/sdcard/u.xml")
+                  if "<hierarchy" in x:
+                      return x
+                  time.sleep(1.2)
+              return ""
+          def prefs():
+              x = shell("cat /data/data/%s/shared_prefs/adhan.xml" % P)
+              d = {}
+              for m in re.finditer(r'<int\s+name="([^"]+)"\s+value="([^"]*)"', x): d[m.group(1)] = m.group(2)
+              for m in re.finditer(r'<string\s+name="([^"]+)"\s*>([^<]*)</string>', x): d[m.group(1)] = m.group(2)
+              for m in re.finditer(r'<boolean\s+name="([^"]+)"\s+value="([^"]*)"', x): d[m.group(1)] = m.group(2)
+              return d
+          def pv(d, k):
+              v = d.get(k)
+              return v if v is not None else "-"
+          def start(extras):
+              return shell("am start -n " + MUSHAF + extras)
+          def turn():
+              shell("input keyevent DPAD_UP"); time.sleep(0.6)
+              shell("input keyevent DPAD_RIGHT"); time.sleep(2.4)
+          def pageof(d):
+              # the reading page the mushaf will open on: its own key, with the old one as fallback
+              for k in ("mpage_read", "mpage"):
+                  if d.get(k) not in (None, "", "?"):
+                      return d[k]
+              return "-"
+          shell("am force-stop " + P); time.sleep(1); sh("logcat", "-c")
+
+          print("STEP R1 read-open")
+          start(""); time.sleep(6)
+          d1 = prefs(); print("R1 read=%s old_mpage=%s" % (pageof(d1), pv(d1, "mpage")))
+          X = pageof(d1)
+          for i in range(2):
+              turn()
+          d2 = prefs(); X = pageof(d2)
+          print("R2 read=%s (after two page turns)" % X)
+          shot("read-page")
+
+          print("STEP L look-from-listening (surah 36, what the listening screen's view button does)")
+          start(" --ei surah 36 --ei ayah 1"); time.sleep(6)
+          d3 = prefs(); print("L1 read=%s old_mpage=%s" % (pageof(d3), pv(d3, "mpage")))
+          x = dump(); print("L1 page-label " + repr([t for t in re.findall(r'text="([^"]*)"', x) if "/" in t][:2]))
+
+          print("STEP R3 read-open again")
+          start(""); time.sleep(6)
+          d4 = prefs(); Y = pageof(d4)
+          print("R3 read=%s" % Y)
+          shot("read-again")
+          x = dump(); print("R3 page-label " + repr([t for t in re.findall(r'text="([^"]*)"', x) if "/" in t][:2]))
+          print("VERDICT read_page_X=%s after_listen_look=%s kept=%s" % (X, Y, str(X == Y)))
+
+          print("STEP PLAY inside the mushaf (must start from this page, not the listening place)")
+          shell("input keyevent DPAD_DOWN"); time.sleep(0.8)
+          shell("input keyevent DPAD_LEFT"); time.sleep(0.6)
+          shell("input keyevent DPAD_CENTER"); time.sleep(5)
+          lg = sh("logcat", "-d", "-s", "adhan-ayah:V")
+          print("PLAY-LOG " + repr([l for l in lg.splitlines() if "onair" in l or "ended" in l][:4]))
+          shot("playing")
+          shell("am force-stop " + P); time.sleep(1)
+
+          print("STEP LISTEN (start the listening player, then open the listening screen)")
+          shell("am startservice -n " + P + "/" + P + ".QuranPlayService -a play --es pack husary_r1 --ei n 36")
+          time.sleep(4)
+          d5 = prefs(); print("LS-SAVED ls_pid=%s ls_surah=%s" % (pv(d5, "ls_pid"), pv(d5, "ls_surah")))
+          shell("am start -n " + QURAN); time.sleep(6)
+          x = dump()
+          t = re.findall(r'<node[^>]*>', x)
+          foc = [z for z in t if 'focused="true"' in z]
+          def txt(z):
+              m = re.search(r'text="([^"]*)"', z); return m.group(1) if m else ""
+          print("LISTEN-SCREEN focus=" + repr(txt(foc[0])[:60] if foc else None))
+          print("LISTEN-SCREEN surah-rows=" + repr([txt(z)[:14] for z in t if re.match(r'text="(\u25b6|\u23f8)?\s*\d+\.', txt(z))][:3]))
+          shot("listen-open")
+          shell("am force-stop " + P)
+          print("DONE")
+          PY
+      - name: Write the adhan-screen probe
+        run: |
+          cat > adhan_probe.py <<'PY'
+          import re, subprocess, time, sys
+          PRE = sys.argv[1] if len(sys.argv) > 1 else "x"
+          def sh(*a):
+              return subprocess.run(["adb"] + list(a), capture_output=True, text=True).stdout
+          def shell(cmd):
+              return sh("shell", "sh", "-c", cmd).strip()
+          def shot(n):
+              with open("shots/" + PRE + "-" + n, "wb") as f:
+                  subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
+              print("SHOT " + PRE + "-" + n)
+          def dump():
+              for _ in range(4):
+                  sh("shell", "rm", "-f", "/sdcard/a.xml")
+                  sh("shell", "uiautomator", "dump", "/sdcard/a.xml")
+                  x = sh("shell", "cat", "/sdcard/a.xml")
+                  if "<hierarchy" in x:
+                      return x
+                  time.sleep(1.2)
+              return ""
+          def focus():
+              return shell("dumpsys window | grep -m1 mCurrentFocus")
+          def size():
+              o = shell("wm size")
+              m = re.search(r"(\d+)x(\d+)", o.split(":")[-1])
+              return (int(m.group(1)), int(m.group(2))) if m else (1920, 1080)
+          shell("am start -n com.gipril.adhan/com.gipril.adhan.AdhanActivity --ez preview true")
+          time.sleep(6)
+          print("ADHAN-ACT " + focus())
+          shot("adhan-" + PRE + ".png")
+          x = dump()
+          open("shots/adhan-" + PRE + ".xml", "w").write(x)
+          SW, SH = size()
+          btn = None
+          for tag in re.findall(r"<node[^>]*>", x):
+              if 'class="android.widget.Button"' in tag:
+                  b = re.search(r'bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"', tag)
+                  if b:
+                      btn = (tag, tuple(map(int, b.groups())))
+                      break
+          if btn:
+              tag, (x1, y1, x2, y2) = btn
+              print("ADHAN-BTN screen=%dx%d x1=%d y1=%d w=%d h=%d right_gap=%d bottom_gap=%d focused=%s clickable=%s" % (
+                  SW, SH, x1, y1, x2 - x1, y2 - y1, SW - x2, SH - y2,
+                  'focused="true"' in tag, 'clickable="true"' in tag))
+          else:
+              print("ADHAN-BTN none screen=%dx%d" % (SW, SH))
+          print("ADHAN-FOCUSED-NODE " + str('focused="true"' in x))
+          shell("input keyevent KEYCODE_DPAD_CENTER")
+          time.sleep(3)
+          print("ADHAN-AFTER-CENTER " + focus())
+          print("ADHAN-DONE")
+          PY
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          script: |
+            set +e
+            adb root; sleep 3; adb wait-for-device
+            adb shell settings put system system_locales ar-EG
+            adb shell setprop persist.sys.locale ar-EG
+            adb shell setprop ctl.restart zygote
+            sleep 50
+            adb wait-for-device
+            adb shell settings put global heads_up_notifications_enabled 0
+            adb shell am force-stop com.google.android.googlequicksearchbox || true
+            adb shell am force-stop com.android.vending || true
+            adb shell pm disable-user --user 0 com.google.android.googlequicksearchbox || true
+            adb shell wm size 1920x1080 || true
+            adb shell wm density 240 || true
+            adb shell settings put system screen_off_timeout 15000 || true
+            adb shell svc power stayon false || true
+            adb install -r adhan-tv-before.apk || true
+            adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION || true
+            python3 adhan_probe.py before > adhan-before.txt 2>&1 || true
+            adb shell am force-stop com.gipril.adhan || true
+            adb logcat -c || true
+            python3 tv_fix6.py before > probe-before.txt 2>&1 || true
+            adb uninstall com.gipril.adhan || true
+            adb install -r android/app/build/outputs/apk/tv/release/app-tv-release.apk || true
+            adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION || true
+            python3 adhan_probe.py after > adhan-after.txt 2>&1 || true
+            adb shell am force-stop com.gipril.adhan || true
+            python3 tv_fix6.py after > probe-after.txt 2>&1 || true
+            adb logcat -d > log.txt || true
+            cat adhan-before.txt adhan-after.txt probe-before.txt probe-after.txt
+            echo NAV-STEP-END
+      - name: Save results on the branch
+        if: always()
+        run: |
+          git config user.name "ci"; git config user.email "ci@example.invalid"
+          git fetch origin emu-verify-latest
+          git checkout -f -B res-fix6 origin/emu-verify-latest
+          rm -rf tv-fix6
+          mkdir -p tv-fix6
+          cp -r shots tv-fix6/ || true
+          cp probe-before.txt probe-after.txt adhan-before.txt adhan-after.txt log.txt tv-fix6/ || true
+          git add -f tv-fix6
+          git commit -m "tv nav walk results" || true
+          for i in 1 2 3 4 5; do
+            git fetch origin emu-verify-latest
+            git rebase origin/emu-verify-latest || git rebase --abort || true
+            git push origin HEAD:emu-verify-latest && break
+            sleep 12
+          done
