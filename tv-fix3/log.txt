@@ -1,0 +1,51 @@
+--------- beginning of main
+12-08 01:38:55.652  3615  3615 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=1475.0, y[0]=897.99963, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=451687, downTime=451687, deviceId=-1, source=0x1002, displayId=0, eventId=-587254920 }
+12-08 01:38:55.653  3615  3615 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=1475.0, y[0]=897.99963, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=451687, downTime=451687, deviceId=-1, source=0x1002, displayId=0, eventId=-415478070 }
+12-08 01:38:55.665  3928  3928 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-08 01:38:55.666  3928  3928 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-08 01:38:55.666  3928  3928 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.gipril.adhan fieldId=-1 fieldName=null extras=null}, false)
+12-08 01:38:55.666  3928  3928 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-08 01:38:55.666  3928  3928 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-08 01:38:56.325 10135 10153 D EGL_emulation: app_time_stats: avg=349.15ms min=11.75ms max=703.79ms count=4
+--------- beginning of system
+12-08 01:38:57.333  3170  3237 D OomAdjuster: Not killing cached processes
+12-08 01:38:57.724 10135 10153 D EGL_emulation: app_time_stats: avg=699.18ms min=698.43ms max=699.93ms count=2
+12-08 01:38:59.124 10135 10153 D EGL_emulation: app_time_stats: avg=700.10ms min=699.45ms max=700.75ms count=2
+12-08 01:39:00.016  3965  4207 I AiAiEcho: Predicting[0]: 
+12-08 01:39:00.016  3965  4207 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-08 01:39:00.016  3965  4207 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-08 01:39:00.017  3965  4207 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-08 01:39:00.017  3965  4207 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0
+12-08 01:39:00.033  3351  3351 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-08 01:39:00.036  3351  3452 D EGL_emulation: app_time_stats: avg=59999.75ms min=59999.75ms max=59999.75ms count=1
+12-08 01:39:00.524 10135 10153 D EGL_emulation: app_time_stats: avg=699.90ms min=699.42ms max=700.38ms count=2
+12-08 01:39:01.925 10135 10153 D EGL_emulation: app_time_stats: avg=700.10ms min=699.58ms max=700.62ms count=2
+12-08 01:39:03.324 10135 10153 D EGL_emulation: app_time_stats: avg=699.48ms min=699.30ms max=699.65ms count=2
+12-08 01:39:04.725 10135 10153 D EGL_emulation: app_time_stats: avg=700.54ms min=699.39ms max=701.69ms count=2
+12-08 01:39:05.252  3170  4380 D OomAdjuster: Not killing cached processes
+12-08 01:39:06.124 10135 10153 D EGL_emulation: app_time_stats: avg=699.55ms min=699.05ms max=700.05ms count=2
+12-08 01:39:07.541 10135 10153 D EGL_emulation: app_time_stats: avg=708.49ms min=699.78ms max=717.21ms count=2
+12-08 01:39:08.941 10135 10153 D EGL_emulation: app_time_stats: avg=699.83ms min=699.29ms max=700.38ms count=2
+12-08 01:39:10.341 10135 10153 D EGL_emulation: app_time_stats: avg=699.83ms min=699.66ms max=700.00ms count=2
+12-08 01:39:11.741 10135 10153 D EGL_emulation: app_time_stats: avg=699.92ms min=699.66ms max=700.17ms count=2
+12-08 01:39:13.142 10135 10153 D EGL_emulation: app_time_stats: avg=700.65ms min=700.46ms max=700.84ms count=2
+12-08 01:39:14.541 10135 10153 D EGL_emulation: app_time_stats: avg=699.61ms min=698.14ms max=701.09ms count=2
+12-08 01:39:15.944 10135 10153 D EGL_emulation: app_time_stats: avg=701.10ms min=699.12ms max=703.07ms count=2
+12-08 01:39:17.341 10135 10153 D EGL_emulation: app_time_stats: avg=698.58ms min=696.74ms max=700.42ms count=2
+12-08 01:39:18.757 10135 10153 D EGL_emulation: app_time_stats: avg=708.11ms min=699.98ms max=716.24ms count=2
+12-08 01:39:20.157 10135 10153 D EGL_emulation: app_time_stats: avg=699.98ms min=699.81ms max=700.16ms count=2
+12-08 01:39:21.557 10135 10153 D EGL_emulation: app_time_stats: avg=700.00ms min=699.15ms max=700.84ms count=2
+12-08 01:39:21.648  3351  3452 D EGL_emulation: app_time_stats: avg=21612.49ms min=21612.49ms max=21612.49ms count=1
+12-08 01:39:22.958 10135 10153 D EGL_emulation: app_time_stats: avg=700.45ms min=700.08ms max=700.81ms count=2
+12-08 01:39:24.357 10135 10153 D EGL_emulation: app_time_stats: avg=699.41ms min=698.98ms max=699.83ms count=2
+12-08 01:39:25.758 10135 10153 D EGL_emulation: app_time_stats: avg=700.16ms min=697.43ms max=702.90ms count=2
+12-08 01:39:27.157 10135 10153 D EGL_emulation: app_time_stats: avg=699.71ms min=698.32ms max=701.10ms count=2
+12-08 01:39:28.557 10135 10153 D EGL_emulation: app_time_stats: avg=699.87ms min=699.76ms max=699.98ms count=2
+12-08 01:39:29.974 10135 10153 D EGL_emulation: app_time_stats: avg=708.51ms min=701.01ms max=716.00ms count=2
+12-08 01:39:31.374 10135 10153 D EGL_emulation: app_time_stats: avg=699.61ms min=698.30ms max=700.91ms count=2
+--------- beginning of kernel
+12-08 01:39:32.156     0     0 I logd    : logdr: UID=0 GID=0 PID=10808 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 01:39:31.997 10813 10813 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-08 01:39:32.000   128   128 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-08 01:39:32.000 10813 10814 I Gralloc4: mapper 4.x is not supported
+12-08 01:39:32.019 10813 10814 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 

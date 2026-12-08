@@ -1,0 +1,56 @@
+LOCALE ar-EG
+FOCUS-WINDOW Window{5189aa8 u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+SHOT after-f1-mushaf.png
+KEY DOWN-1       code=20  focus=?            win=Window{5189aa8 u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+FOCUS1 None
+SHOT after-f2-bar.png
+KEY DOWN-2       code=20  focus=page         win=Window{5189aa8 u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+FOCUS2 None
+SHOT after-f3-bar.png
+TVLOG ['adhan-tv: key 20 zm=false']
+PASS-DOWN-ON-BAR False
+KEY LEFT-1       code=21  focus=bar-prev     win=Window{5189aa8 u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+SHOT after-f3-left1.png
+KEY LEFT-2       code=21  focus=bar-play     win=Window{5189aa8 u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+SHOT after-f3-left2.png
+KEY LEFT-3       code=21  focus=bar-next     win=Window{5189aa8 u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+KEY LEFT-4       code=21  focus=bar-repeat   win=Window{5189aa8 u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+KEY LEFT-5       code=21  focus=bar-reciter  win=Window{5189aa8 u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+KEY LEFT-6       code=21  focus=bar-page     win=Window{5189aa8 u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+KEY LEFT-7       code=21  focus=juz          win=Window{5189aa8 u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+KEY LEFT-8       code=21  focus=zoom-plus    win=Window{5189aa8 u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+BAR-SEQ ['bar-prev', 'bar-play', 'bar-next', 'bar-repeat', 'bar-reciter', 'bar-page', 'juz', 'zoom-plus']
+ZOOMLOG0 []
+AT zoom-plus
+SHOT after-f4-at-minus.png
+KEY OK-on-minus  code=23  focus=zoom-minus   win=Window{5189aa8 u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+PASS-FOCUS-ON-MINUS True
+SHOT after-f5-zoom-out.png
+ZOOMLOG1 ['adhan-tv: mushaf zoom 90% (d=-1)']
+KEY OK-on-minus-2 code=23  focus=zoom-minus   win=Window{5189aa8 u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+SHOT after-f6-zoom-out2.png
+ZOOMLOG2 ['adhan-tv: mushaf zoom 90% (d=-1)', 'adhan-tv: mushaf zoom 80% (d=-1)']
+KEY UP-to-page   code=19  focus=zoom-minus   win=Window{5189aa8 u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+TAPPED-PLAY
+S 00 ?
+S 01 ?
+S 02 ?
+S 03 ?
+S 04 ?
+S 05 ?
+S 06 ?
+S 07 ?
+S 08 ?
+S 09 ?
+S 10 ?
+S 11 ?
+S 12 ?
+S 13 ?
+S 14 ?
+S 15 ?
+S 16 ?
+S 17 ?
+SEQ ['?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?']
+AYAH-LOG []
+SHOT after-f8-playing.png
+DONE
