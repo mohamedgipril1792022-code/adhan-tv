@@ -1,0 +1,97 @@
+--------- beginning of main
+12-08 01:25:53.375  3487  3487 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=1475.0, y[0]=897.99963, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=330328, downTime=330328, deviceId=-1, source=0x1002, displayId=0, eventId=-817369590 }
+12-08 01:25:53.376  3487  3487 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=1475.0, y[0]=897.99963, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=330328, downTime=330328, deviceId=-1, source=0x1002, displayId=0, eventId=-789106711 }
+12-08 01:25:53.397  9945  9961 D EGL_emulation: app_time_stats: avg=63.62ms min=11.01ms max=821.20ms count=17
+12-08 01:25:54.720  9945  9961 D EGL_emulation: app_time_stats: avg=698.56ms min=697.34ms max=699.78ms count=2
+12-08 01:25:54.995  9945  9961 D EGL_emulation: app_time_stats: avg=1598.39ms min=1598.39ms max=1598.39ms count=1
+12-08 01:25:56.120  9945  9961 D EGL_emulation: app_time_stats: avg=699.87ms min=697.33ms max=702.41ms count=2
+12-08 01:25:57.520  9945  9961 D EGL_emulation: app_time_stats: avg=699.98ms min=697.74ms max=702.23ms count=2
+12-08 01:25:57.778  3772  9105 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-08 01:25:57.778  3772  3772 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCompleted:118 discarding deferred status [CONTEXT enable_persistent_logger=true ]
+12-08 01:25:57.779  3772  3772 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.prepareStop:371 no more tasks, stopping service if no task are added in 5000 millis [CONTEXT enable_persistent_logger=true ]
+--------- beginning of system
+12-08 01:25:57.779  3074  3111 D OomAdjuster: Not killing cached processes
+12-08 01:25:57.780  3772  3772 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_AUTO_RETRY_ACTIVATION
+12-08 01:25:57.781  3772  3772 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:68 task received [CONTEXT enable_persistent_logger=true ]
+12-08 01:25:57.781  3772  3772 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:73 TaskExecutor already running [CONTEXT enable_persistent_logger=true ]
+12-08 01:25:57.781  3772  3772 I DialerTasks: com.android.voicemail.impl.scheduling.Tasks.createTask:59 Task.createTask create task:com.android.voicemail.impl.ActivationTask [CONTEXT enable_persistent_logger=true ]
+12-08 01:25:57.782  3772  3772 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCreate:81 retry #4 for com.android.voicemail.impl.ActivationTask@a691562 queued, executing in 5000 [CONTEXT enable_persistent_logger=true ]
+12-08 01:25:57.783  3772  3772 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.addTask:299 com.android.voicemail.impl.ActivationTask@a691562 added [CONTEXT enable_persistent_logger=true ]
+12-08 01:25:57.784  3772  3772 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.runNextTask:345 minimal wait time:4998 [CONTEXT enable_persistent_logger=true ]
+12-08 01:25:57.784  3772  3772 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.sleep:355 sleep for 4998 millis [CONTEXT enable_persistent_logger=true ]
+12-08 01:25:58.920  9945  9961 D EGL_emulation: app_time_stats: avg=700.04ms min=699.78ms max=700.29ms count=2
+12-08 01:26:00.023  3890  4177 I AiAiEcho: Predicting[0]: 
+12-08 01:26:00.024  3890  4177 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-08 01:26:00.025  3890  4177 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-08 01:26:00.025  3890  4177 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-08 01:26:00.026  3890  4177 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0
+12-08 01:26:00.026  3254  3360 D EGL_emulation: app_time_stats: avg=59986.69ms min=59986.69ms max=59986.69ms count=1
+12-08 01:26:00.036  3254  3254 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-08 01:26:00.337  9945  9961 D EGL_emulation: app_time_stats: avg=708.19ms min=702.18ms max=714.20ms count=2
+12-08 01:26:01.736  9945  9961 D EGL_emulation: app_time_stats: avg=699.69ms min=698.28ms max=701.09ms count=2
+12-08 01:26:01.791  3772  3772 I DialerCallerIdFeedbackDeletionWorker: com.android.dialer.calleridfeedback.impl.database.retention.CallerIdFeedbackDeletionWorker.startWork:60 startWork
+12-08 01:26:01.791  3772  3772 I DialerCallerIdFeedbackEnabledFn: com.android.dialer.calleridfeedback.impl.CallerIdFeedbackEnabledFn.isEnabled:41 Caller ID feedback enabled [CONTEXT ratelimit_period="1 MINUTES [skipped: 1]" ]
+12-08 01:26:01.794  3772  3810 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=216139c3-6002-498a-ae71-33fc16d1a951, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.calleridfeeback.impl.database.retention.CallerIdFeedbackDeletionWorker } ]
+12-08 01:26:01.804  3772  3809 I DialerCallerIdFeedbackDatabase: com.android.dialer.calleridfeedback.impl.database.CallerIdFeedbackDatabase.deleteAllMatching:409 feedbackCreationTimestamp list empty
+12-08 01:26:01.804  3772  3809 I DialerCallerIdFeedbackDatabase: com.android.dialer.calleridfeedback.impl.database.CallerIdFeedbackDatabase$1.onSuccess:351 Deleted old caller IDs.
+12-08 01:26:02.288  3772  3772 I DialerXatuMetricsWorker: com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker.startWork:66 enter
+12-08 01:26:02.298  3772  3799 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=01bce26f-1210-4e83-b2a0-6cf071faff6a, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker } ]
+12-08 01:26:02.783  3772  9105 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor$WorkerThreadHandler.handleMessage:221 executing task com.android.voicemail.impl.ActivationTask@a691562 [CONTEXT enable_persistent_logger=true ]
+12-08 01:26:02.784  3772  3772 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_ACTIVATION_STARTED
+12-08 01:26:02.785  3772  9105 I DialerPreOMigrationHandler: com.android.voicemail.impl.PreOMigrationHandler.migrate:76 ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} already migrated [CONTEXT enable_persistent_logger=true ]
+12-08 01:26:02.789  3772  9105 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.isCarrierAppInstalled:637 carrier app not installed in this device [CONTEXT ratelimit_period="1 MINUTES [skipped: 4]" ]
+12-08 01:26:02.789  3772  9105 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-08 01:26:02.790  3772  9105 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-08 01:26:02.794  3772 10451 I DialerRestVoicemailEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVoicemailEnabledFn.isEnabled:51 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 23]" ]
+12-08 01:26:02.794  3772 10451 I DialerCvvmEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.omtp.protocol.cvvm.CvvmEnabledFn.isEnabled:37 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 11]" ]
+12-08 01:26:02.807  3772 10451 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-08 01:26:02.808  3772 10451 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-08 01:26:02.809  3772  9105 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:292 VVM content provider configured - vvm_type_cvvm PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-08 01:26:02.809  3772  9105 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.updateVoicemailsWithIccId:477 conversion disabled [CONTEXT enable_persistent_logger=true ]
+12-08 01:26:02.810  3772  9105 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-08 01:26:02.810  3772  9105 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-08 01:26:02.811  3772  9105 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-08 01:26:02.821  3772 10451 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-08 01:26:02.821  3772 10451 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-08 01:26:02.823  3772  9105 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:339 sending an activation request [CONTEXT enable_persistent_logger=true ]
+12-08 01:26:02.825  3445  3747 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-08 01:26:02.825  3445  3747 D SmsNumberUtils: destAddr is not formatted.
+12-08 01:26:02.825  3445  3747 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-08 01:26:02.827  3074  4405 D OomAdjuster: Not killing cached processes
+12-08 01:26:02.829  3772  9105 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:46 Impression: CVVM_SEND_VVM_SMS
+12-08 01:26:02.833  3772  3772 I DialerStatusSmsFetcher: com.android.voicemail.impl.sms.StatusSmsFetcher.onReceive:106 Request SMS successfully sent [CONTEXT enable_persistent_logger=true ]
+12-08 01:26:03.135  9945  9961 D EGL_emulation: app_time_stats: avg=699.46ms min=698.72ms max=700.19ms count=2
+12-08 01:26:04.538  9945  9961 D EGL_emulation: app_time_stats: avg=701.37ms min=700.97ms max=701.77ms count=2
+12-08 01:26:05.936  9945  9961 D EGL_emulation: app_time_stats: avg=698.88ms min=697.77ms max=699.98ms count=2
+12-08 01:26:07.337  9945  9961 D EGL_emulation: app_time_stats: avg=700.05ms min=698.41ms max=701.69ms count=2
+12-08 01:26:08.737  9945  9961 D EGL_emulation: app_time_stats: avg=700.07ms min=699.49ms max=700.64ms count=2
+12-08 01:26:10.137  9945  9961 D EGL_emulation: app_time_stats: avg=699.70ms min=698.84ms max=700.57ms count=2
+12-08 01:26:11.120  3254  3360 D EGL_emulation: app_time_stats: avg=11094.05ms min=11094.05ms max=11094.05ms count=1
+12-08 01:26:11.554  9945  9961 D EGL_emulation: app_time_stats: avg=708.70ms min=699.58ms max=717.83ms count=2
+12-08 01:26:12.954  9945  9961 D EGL_emulation: app_time_stats: avg=700.05ms min=698.56ms max=701.55ms count=2
+12-08 01:26:14.353  9945  9961 D EGL_emulation: app_time_stats: avg=698.98ms min=697.86ms max=700.10ms count=2
+12-08 01:26:15.754  9945  9961 D EGL_emulation: app_time_stats: avg=700.40ms min=699.64ms max=701.16ms count=2
+12-08 01:26:16.299  3074  3093 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-08 01:26:16.300  3074  3093 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-08 01:26:16.300  3074  3093 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-08 01:26:16.301  3074  3093 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-08 01:26:17.152  9945  9961 D EGL_emulation: app_time_stats: avg=699.14ms min=698.87ms max=699.42ms count=2
+12-08 01:26:17.871  3074  4979 D OomAdjuster: Not killing cached processes
+12-08 01:26:18.302  3074  3111 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-08 01:26:18.302  3074  3111 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-08 01:26:18.553  9945  9961 D EGL_emulation: app_time_stats: avg=700.33ms min=699.76ms max=700.89ms count=2
+12-08 01:26:19.953  9945  9961 D EGL_emulation: app_time_stats: avg=700.02ms min=699.45ms max=700.60ms count=2
+12-08 01:26:21.355  9945  9961 D EGL_emulation: app_time_stats: avg=700.82ms min=700.59ms max=701.04ms count=2
+12-08 01:26:22.772  9945  9961 D EGL_emulation: app_time_stats: avg=708.33ms min=695.75ms max=720.92ms count=2
+12-08 01:26:24.170  9945  9961 D EGL_emulation: app_time_stats: avg=698.72ms min=696.32ms max=701.12ms count=2
+12-08 01:26:25.318  3074  4224 D OomAdjuster: Not killing cached processes
+12-08 01:26:25.568  9945  9961 D EGL_emulation: app_time_stats: avg=699.04ms min=696.01ms max=702.07ms count=2
+12-08 01:26:26.969  9945  9961 D EGL_emulation: app_time_stats: avg=700.34ms min=696.93ms max=703.75ms count=2
+12-08 01:26:28.369  9945  9961 D EGL_emulation: app_time_stats: avg=699.98ms min=699.63ms max=700.34ms count=2
+--------- beginning of kernel
+12-08 01:26:29.946     0     0 I logd    : logdr: UID=0 GID=0 PID=10500 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-08 01:26:29.773  9945  9961 D EGL_emulation: app_time_stats: avg=701.61ms min=699.67ms max=703.56ms count=2
+12-08 01:26:29.808 10505 10505 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-08 01:26:29.813   127   127 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-08 01:26:29.814 10505 10506 I Gralloc4: mapper 4.x is not supported
+12-08 01:26:29.831 10505 10506 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 

@@ -1,0 +1,56 @@
+LOCALE ar-EG
+FOCUS-WINDOW Window{442ccc7 u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+SHOT after-f1-mushaf.png
+KEY DOWN-1       code=20  focus=?            win=Window{442ccc7 u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+SHOT after-f2-bar.png
+KEY UP-1         code=19  focus=page         win=Window{363bb5f u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+PASS-DOWN-ON-BAR False
+KEY DOWN-2       code=20  focus=page         win=Window{363bb5f u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+KEY UP-2         code=19  focus=page         win=Window{363bb5f u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+PASS-DOWN-AGAIN False
+KEY LEFT-1       code=21  focus=page         win=Window{363bb5f u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+SHOT after-f3-left1.png
+KEY LEFT-2       code=21  focus=page         win=Window{363bb5f u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+SHOT after-f3-left2.png
+KEY LEFT-3       code=21  focus=page         win=Window{363bb5f u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+KEY LEFT-4       code=21  focus=page         win=Window{363bb5f u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+KEY LEFT-5       code=21  focus=page         win=Window{363bb5f u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+KEY LEFT-6       code=21  focus=page         win=Window{363bb5f u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+KEY LEFT-7       code=21  focus=page         win=Window{363bb5f u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+KEY LEFT-8       code=21  focus=page         win=Window{363bb5f u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+KEY LEFT-9       code=21  focus=page         win=Window{363bb5f u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+BAR-SEQ ['page', 'page', 'page', 'page', 'page', 'page', 'page', 'page', 'page']
+ZOOMLOG0 []
+AT page
+SHOT after-f4-at-minus.png
+KEY OK-on-minus  code=23  focus=page         win=Window{442ccc7 u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+PASS-FOCUS-ON-MINUS False
+SHOT after-f5-zoom-out.png
+ZOOMLOG1 []
+KEY OK-on-minus-2 code=23  focus=page         win=Window{419a6bc u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+SHOT after-f6-zoom-out2.png
+ZOOMLOG2 []
+KEY UP-to-page   code=19  focus=page         win=Window{419a6bc u0 com.gipril.adhan/com.gipril.adhan.MushafActivity}
+TAPPED-PLAY
+S 00 ?
+S 01 ?
+S 02 ?
+S 03 ?
+S 04 ?
+S 05 ?
+S 06 ?
+S 07 ?
+S 08 ?
+S 09 ?
+S 10 ?
+S 11 ?
+S 12 ?
+S 13 ?
+S 14 ?
+S 15 ?
+S 16 ?
+S 17 ?
+SEQ ['?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?', '?']
+AYAH-LOG []
+SHOT after-f8-playing.png
+DONE
