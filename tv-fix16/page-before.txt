@@ -1,0 +1,23 @@
+STEP reading page, then the ayah audio across a page
+WAKE page ok
+AM[MushafActivity] 'Starting: Intent { cmp=com.gipril.adhan/.MushafActivity }'
+OPEN page=1
+READ-PAGE shown=1 mpage_read=- mpage=-
+SHOT before-read
+STEP start the ayah audio from the bar
+WAKE retry-down ok
+KEY down nav=key 20 focus=page
+KEY walk0 nav=key 21 focus=bar-prev
+PLAY-FOCUS bar-play
+KEY ok nav=key 23 focus=bar-play
+ONAIR started=True ayah=onair 1:1 keep=keepScreen true
+FOLLOW moved=True page=2 ayah=onair 2:1 keep=keepScreen true wake=Awake
+SHOT before-playing
+AFTER-PLAY mpage_read=- mpage=-
+VERDICT read_page_untouched=False (reading page 1, key now -)
+STEP press the read tile again
+Traceback (most recent call last):
+  File "/home/runner/work/adhan-tv/adhan-tv/page_probe.py", line 167, in <module>
+    shell("am force-stop " + P)
+          ~~~~~~~~~~~~~~~~~^~~
+TypeError: can only concatenate str (not "int") to str
