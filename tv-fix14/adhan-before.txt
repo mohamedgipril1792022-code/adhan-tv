@@ -1,0 +1,12 @@
+STEP adhan screen and the skip button
+WAKE adhan ok
+ADHAN-TRY 'Starting service: Intent { cmp=com.gipril.adhan/.AdhanService (has extras) }'
+ADHAN-WIN com.google.android.apps.nexuslauncher
+ADHAN-TRY 'Starting: Intent { cmp=com.gipril.adhan/.AdhanActivity (has extras) }'
+ADHAN-WIN .gipril.adhan/com.gipril.adhan.AdhanActivity
+SHOT before-adhan
+ADHAN-SKIP -
+ADHAN-AFTER-OK .gipril.adhan/com.gipril.adhan.AdhanActivity
+SHOT before-adhan-after-ok
+VERDICT skip_reachable=False
+DONE

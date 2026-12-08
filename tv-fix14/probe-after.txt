@@ -1,0 +1,25 @@
+STEP reading position
+WAKE state ok
+AM[MushafActivity] 'Starting: Intent { cmp=com.gipril.adhan/.MushafActivity }'
+R1 page=2
+KEY r1 nav=key 166 focus=none
+KEY r2 nav=key 166 focus=none
+R2 reading_page=4
+SHOT after-read
+STEP listen to surah 36 (the listening screen owns its own place)
+LS-SAVED ls_pid=husary_r1 ls_surah=36 mpage=- mpage_read=4
+STEP open the listening screen, then press its view button
+AM[QuranActivity] 'Starting: Intent { cmp=com.gipril.adhan/.QuranActivity }'
+LISTEN-WIN .gipril.adhan/com.gipril.adhan.QuranActivity
+SHOT after-listen
+AM[MushafActivity--ei surah 36 --ei ayah 1] 'Starting: Intent { cmp=com.gipril.adhan/.MushafActivity (has extras) }'
+LISTEN-VIEW page=4 (surah 36 starts at page 440)
+SHOT after-listen-view
+VERDICT listen_view=False
+STEP back to the read tile (no extras) - must land on the reading page
+AM[MushafActivity] 'Starting: Intent { cmp=com.gipril.adhan/.MushafActivity }'
+LOOK page=4 (reading was 4)
+VERDICT read_kept=True
+SHOT after-look
+AFTER ls_pid=husary_r1 ls_surah=36 mpage=- mpage_read=4
+DONE

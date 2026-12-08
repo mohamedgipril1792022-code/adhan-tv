@@ -1,0 +1,61 @@
+STEP bar + page turns
+WAKE start ok
+AM[MushafActivity] 'Starting: Intent { cmp=com.gipril.adhan/.MushafActivity }'
+OPEN page=1 win=gipril.adhan/com.gipril.adhan.MushafActivity
+KEY turn1 nav=key 166 focus=none
+KEY turn2 nav=key 166 focus=none
+TURN page=3 (start 1)
+SHOT after-turns
+WAKE retry-down ok
+KEY down nav=key 20 focus=page
+DOWN focus=bar-prev
+SHOT after-bar-focus
+KEY up nav=key 19 focus=bar-prev
+UP focus=page
+SHOT after-back-page
+KEY left1 nav=key 21 focus=page
+LEFT1 page=4
+KEY left2 nav=key 21 focus=page
+LEFT2 page=5
+KEY right1 nav=key 22 focus=page
+RIGHT1 page=4
+VERDICT turns=True pages=3,4,5,4 (left is the next page on an RTL screen)
+VERDICT bar=True up=True
+SHOT after-turns2
+STEP playback on the page
+KEY down2 nav=key 20 focus=page
+PLAY-BAR focus=bar-prev
+KEY walk0 nav=key 21 focus=bar-prev
+WALK focus=bar-play
+PLAY-FOCUS bar-play
+PLAY-BEFORE page=4 ayah=- keep=- media=state=PlaybackState {state=7, position=0, bu | state=PlaybackState {state=7, position=0, bu | state=PlaybackState {state=7, position=0, bu | state=Pla
+KEY ok nav=key 23 focus=bar-play
+PLAY-ONAIR started=True ayah=onair 1:1 keep=keepScreen true media=Media button session is com.gipril.adhan/aya | ayah com.gipril.adhan/ayah (userId=0) | package=com.gipril.adhan | state=PlaybackState {state=3, positi
+P 00 wake=Awake ayah=onair 1:1 keep=keepScreen true
+P 01 wake=Awake ayah=onair 1:2 keep=keepScreen true
+P 02 wake=Awake ayah=onair 1:2 keep=keepScreen true
+P 03 wake=Awake ayah=onair 1:3 keep=keepScreen true
+P 04 wake=Awake ayah=onair 1:3 keep=keepScreen true
+P 05 wake=Awake ayah=onair 1:4 keep=keepScreen true
+P 06 wake=Awake ayah=onair 1:5 keep=keepScreen true
+P 07 wake=Awake ayah=onair 1:5 keep=keepScreen true
+P 08 wake=Awake ayah=onair 1:6 keep=keepScreen true
+P 09 wake=Awake ayah=onair 1:6 keep=keepScreen true
+P 10 wake=Awake ayah=onair 1:7 keep=keepScreen true
+P 11 wake=Awake ayah=onair 1:7 keep=keepScreen true
+SHOT after-playing
+VERDICT stayed_awake=True
+VERDICT page_kept=False (4 -> 1)
+STEP turn a page while it plays
+KEY up2 nav=key 19 focus=bar-play
+AFTER-UP focus=page
+KEY turn3 nav=key 166 focus=page
+PLAY-TURN page=2 keep=keepScreen true ayah=onair 1:7
+T 00 wake=Awake ayah=onair 1:7
+T 01 wake=Awake ayah=onair 2:1
+T 02 wake=Awake ayah=onair 2:1
+T 03 wake=Awake ayah=onair 2:2
+SHOT after-after-turn
+VERDICT play_turn=True (1 -> 2)
+SHOT after-final
+DONE
