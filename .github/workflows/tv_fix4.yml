@@ -1,0 +1,238 @@
+name: adhan tv fix4
+
+on:
+  push:
+    branches: [emu-verify-latest]
+    paths: [".github/workflows/tv_fix4.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  nav:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: TV apk 206 from release latest (before)
+        run: |
+          curl -sL "https://github.com/mohamedgipril1792022-code/adhan-tv/releases/download/latest/adhan-tv.apk?x=$RANDOM" -o adhan-tv-before.apk
+          ls -l adhan-tv-before.apk
+      - name: Sources (main payload) + nav patch
+        run: |
+          set -e
+          curl -sL "https://raw.githubusercontent.com/mohamedgipril1792022-code/adhan-tv/main/payload.b64?x=$RANDOM" -o payload.b64
+          base64 -d payload.b64 | tar xz
+          echo 'ZGlmZiAtcnVOIGJhc2UvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL011c2hhZkFjdGl2aXR5LmphdmEgcTExL2FuZHJvaWQvYXBwL3NyYy9tYWluL2phdmEvY29tL2dpcHJpbC9hZGhhbi9NdXNoYWZBY3Rpdml0eS5qYXZhCi0tLSBiYXNlL2FuZHJvaWQvYXBwL3NyYy9tYWluL2phdmEvY29tL2dpcHJpbC9hZGhhbi9NdXNoYWZBY3Rpdml0eS5qYXZhCTIwMjYtMTItMDggMDM6NDg6NTQuMDAwMDAwMDAwICswMjAwCisrKyBxMTEvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL011c2hhZkFjdGl2aXR5LmphdmEJMjAyNi0xMi0wOCAxNDoyNTowNi45ODMwNjE4MjMgKzAyMDAKQEAgLTIwOSw2ICsyMDksOCBAQAogICAgICAgICAgICAgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcyB6bDIgPSBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygtMiwgLTIpOwogICAgICAgICAgICAgemwyLmxlZnRNYXJnaW4gPSAoaW50KSAoMTQgKiBkbik7CiAgICAgICAgICAgICByb3cuYWRkVmlldyh6YiwgemwyKTsKKyAgICAgICAgICAgIC8vIGV2ZXJ5IGJhciBjb250cm9sIGNhbiB0YWtlIGZvY3VzIHN0cmFpZ2h0IGFmdGVyIGEgdG91Y2gsIHNvIHRoZSBmaXJzdCByZW1vdGUga2V5IGFmdGVyIGEgdGFwIGlzIG5vdCBsb3N0CisgICAgICAgICAgICBmb3IgKFZpZXcgeCA6IG5ldyBWaWV3W117YlByZXYsIGJQbGF5LCBiTmV4dCwgYlJlcCwgYk5vdywgYlBhZ2UsIGJKdXosIHppbiwgem91dH0pIHguc2V0Rm9jdXNhYmxlSW5Ub3VjaE1vZGUodHJ1ZSk7CiAgICAgICAgICAgICBhYmFyLmFkZFZpZXcocm93LCBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygtMiwgLTIpKTsKICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgIGFiYXIuYWRkVmlldyhiTm93LCBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygtMiwgLTIpKTsKQEAgLTcxOSw4ICs3MjEsMTcgQEAKIAogICAgIFN0cmluZyBzaG9ydFJlY2l0ZXIoKSB7IFN0cmluZyBsID0gQXlhaEF1ZGlvLmxhYmVsKEF5YWhBdWRpby5wYWNrKTsgaW50IGkgPSBsLmluZGV4T2YoIiDCtyAiKTsgcmV0dXJuIGkgPiAwID8gbC5zdWJzdHJpbmcoMCwgaSkgOiBsOyB9CiAKKyAgICAvKiogVGhlIHJlY2l0YXRpb24gaXMgcGxheWluZzoga2VlcCB0aGUgVFYgYXdha2Ugc28gaXQgbmV2ZXIgZHJvcHMgdG8gaXRzIHNjcmVlbnNhdmVyIHdoaWxlIGEgc3VyYWggcnVucy4gKi8KKyAgICB2b2lkIGtlZXBTY3JlZW4oYm9vbGVhbiBvbikgeworICAgICAgICB0cnkgeworICAgICAgICAgICAgaWYgKG9uKSBnZXRXaW5kb3coKS5hZGRGbGFncyhXaW5kb3dNYW5hZ2VyLkxheW91dFBhcmFtcy5GTEFHX0tFRVBfU0NSRUVOX09OKTsKKyAgICAgICAgICAgIGVsc2UgZ2V0V2luZG93KCkuY2xlYXJGbGFncyhXaW5kb3dNYW5hZ2VyLkxheW91dFBhcmFtcy5GTEFHX0tFRVBfU0NSRUVOX09OKTsKKyAgICAgICAgfSBjYXRjaCAoVGhyb3dhYmxlIHQpIHsgfQorICAgIH0KKwogICAgIHZvaWQgc3luY1BsYXllcigpIHsKICAgICAgICAgaWYgKGJQbGF5ID09IG51bGwpIHJldHVybjsKKyAgICAgICAga2VlcFNjcmVlbihBeWFoQXVkaW8ucGxheWluZyk7CiAgICAgICAgIGJvb2xlYW4gbGl2ZSA9IEF5YWhBdWRpby5pbnN0ICE9IG51bGw7CiAgICAgICAgIGJQbGF5LnNldFRleHQoQXlhaEF1ZGlvLnBsYXlpbmcgPyAiXHUyM2Y4IiA6ICJcdTI1YjYiKTsKICAgICAgICAgYlBsYXkuc2V0Q29udGVudERlc2NyaXB0aW9uKEF5YWhBdWRpby5wbGF5aW5nID8gItil2YrZgtin2YEg2YXYpNmC2KoiIDogItiq2LTYutmK2YQiKTsK' | base64 -d > tvfix_all.patch
+          patch -p1 < tvfix_all.patch
+          grep -c "walkBar" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+          grep -c "adhan-nav" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Adhan audio (public domain, archive.org)
+        run: |
+          mkdir -p android/app/src/main/res/raw
+          curl -sL 'https://archive.org/download/adhan-from-egypt-abdulnasser-harak/Adhan%20from%20Egypt%20Abdulnasser%20Harak.mp3' -o android/app/src/main/res/raw/adhan.mp3
+          ls -l android/app/src/main/res/raw/adhan.mp3
+      - name: Slideshow photos (Wikimedia Commons, CC0 / CC BY / public domain)
+        run: |
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          UA='adhan-app/1.0 (https://github.com/mohamedgipril1792022-code/adhan-tv)'
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Masjid_al-Haram%2C_Tawaf_20092012_1130PM_%288008466944%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide1.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Wide_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide2.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Medium_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide3.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Sultan_Hassan_Mosque%2C_Cairo%2C_Egypt_05.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide4.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Rifa%27i_Mosque%2C_Cairo_37.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide5.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Ibn_Tulun_Mosque%2C_Cairo26.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide6.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Hussein_Mosque_Cairo_%289797478445%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide7.jpg
+          sleep 2
+          ls -l android/app/src/main/res/drawable-nodpi/
+      - name: Signing key
+        env:
+          KS_B64: ${{ secrets.KS_B64 }}
+        run: echo "$KS_B64" | base64 -d > android/app/release.p12
+      - name: Version number
+        run: |
+          sed -i "s/versionCode [0-9]*/versionCode 999/" android/app/build.gradle
+          sed -i "s/versionName '[0-9.]*'/versionName '999'/" android/app/build.gradle
+      - name: Build TV APK
+        working-directory: android
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: gradle :app:assembleTvRelease --no-daemon
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Write the probe helper
+        run: |
+          mkdir -p shots
+          cat > tv_fix4.py <<'PY'
+          import re, subprocess, time, sys
+          PRE = sys.argv[1] if len(sys.argv) > 1 else "x"
+          P = "com.gipril.adhan"
+          TILE = "\u0627\u0642\u0631\u0623 \u0627\u0644\u0645\u0635\u062d\u0641"
+          def sh(*a):
+              return subprocess.run(["adb"] + list(a), capture_output=True, text=True).stdout
+          def shell(cmd):
+              return sh("shell", "sh", "-c", cmd).strip()
+          def shot(n):
+              with open("shots/" + PRE + "-" + n, "wb") as f:
+                  subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
+              print("SHOT " + PRE + "-" + n)
+          def dump():
+              for _ in range(3):
+                  sh("shell", "rm", "-f", "/sdcard/u.xml")
+                  sh("shell", "uiautomator", "dump", "/sdcard/u.xml")
+                  x = sh("shell", "cat", "/sdcard/u.xml")
+                  if "<hierarchy" in x:
+                      return x
+                  time.sleep(1.2)
+              return ""
+          def find(x, s):
+              for tag in re.findall(r"<node[^>]*>", x):
+                  t = (re.search(r'text="([^"]*)"', tag) or [None, ""])[1]
+                  d = (re.search(r'content-desc="([^"]*)"', tag) or [None, ""])[1]
+                  b = re.search(r'bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"', tag)
+                  if b and (s in t or s in d):
+                      return tuple(map(int, b.groups()))
+              return None
+          def win():
+              return shell("dumpsys window | grep -m1 mCurrentFocus")
+          def ensure():
+              w = win()
+              for _ in range(3):
+                  if P in w:
+                      return w
+                  sh("shell", "input", "tap", "1200", "500")
+                  time.sleep(1.5)
+                  w = win()
+              return w
+          def wake():
+              return shell("dumpsys power | grep -m1 mWakefulness=").replace(" ", "")
+          def act():
+              a = shell("dumpsys activity activities | grep -m1 mResumedActivity")
+              m = re.search(r"([\w.]+/[\w.$]+)", a)
+              return m.group(1) if m else "?"
+          def alog():
+              d = sh("shell", "logcat", "-d", "-s", "adhan-ayah:I", "adhan-nav:I", "adhan-tv:I")
+              return [l.split(" ", 5)[-1].strip() for l in d.splitlines() if "adhan-" in l]
+          def lastfocus():
+              for l in reversed(alog()):
+                  m = re.search(r"focus=(\S+)", l)
+                  if m:
+                      return m.group(1)
+              return "?"
+          def ayah():
+              d = sh("shell", "dumpsys", "notification", "--noredact")
+              m = re.findall(r"\u0622\u064a\u0629\s*([0-9\u0660-\u0669]+)", d)
+              s = re.findall(r"\u0633\u0648\u0631\u0629\s*([\u0600-\u06FF]+)", d)
+              return (s[-1] + ":" + m[-1]) if m else "?"
+          def key(k, tag, gap=2.6):
+              ensure()
+              sh("shell", "input", "keyevent", str(k))
+              time.sleep(gap)
+              f = lastfocus()
+              print("KEY %-14s code=%-3d focus=%-12s win=%s" % (tag, k, f, win()[:60]))
+              return f
+          print("LOCALE " + shell("getprop persist.sys.locale"))
+          print("SCREEN-OFF-TIMEOUT " + shell("settings get system screen_off_timeout"))
+          sh("shell", "am", "force-stop", P)
+          sh("shell", "logcat", "-c")
+          sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.MainActivity")
+          time.sleep(18)
+          x = dump()
+          b = find(x, TILE) or (1192, 874, 1567, 929)
+          sh("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2))
+          time.sleep(26)
+          print("FOCUS-WINDOW " + win())
+          shot("f1-mushaf.png")
+          print("BEFORE-PLAY wake=%s act=%s" % (wake(), act()))
+          key(20, "DOWN")
+          key(21, "LEFT-to-play")
+          print("AT " + lastfocus())
+          key(23, "OK-play", 3.5)
+          print("AFTER-PLAY wake=%s act=%s ayah=%s" % (wake(), act(), ayah()))
+          shot("f2-playing.png")
+          for i in range(16):
+              time.sleep(3)
+              print("P %02d wake=%s act=%s ayah=%s" % (i, wake(), act(), ayah()))
+              if i in (4, 11):
+                  shot("f3-play-%d.png" % i)
+          key(19, "UP-to-page")
+          key(22, "RIGHT-turn", 3.0)
+          print("AFTER-TURN wake=%s act=%s" % (wake(), act()))
+          for i in range(6):
+              time.sleep(3)
+              print("T %02d wake=%s act=%s ayah=%s" % (i, wake(), act(), ayah()))
+          shot("f4-after-turn.png")
+          print("AYAH-LOG " + repr(alog()[-14:]))
+          print("DONE")
+          PY
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          script: |
+            set +e
+            adb root; sleep 3; adb wait-for-device
+            adb shell settings put system system_locales ar-EG
+            adb shell setprop persist.sys.locale ar-EG
+            adb shell setprop ctl.restart zygote
+            sleep 50
+            adb wait-for-device
+            adb shell settings put global heads_up_notifications_enabled 0
+            adb shell am force-stop com.google.android.googlequicksearchbox || true
+            adb shell am force-stop com.android.vending || true
+            adb shell pm disable-user --user 0 com.google.android.googlequicksearchbox || true
+            adb shell wm size 1920x1080 || true
+            adb shell wm density 240 || true
+            adb shell settings put system screen_off_timeout 15000 || true
+            adb shell svc power stayon false || true
+            adb install -r adhan-tv-before.apk || true
+            adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION || true
+            adb logcat -c || true
+            python3 tv_fix4.py before > probe-before.txt 2>&1 || true
+            adb uninstall com.gipril.adhan || true
+            adb install -r android/app/build/outputs/apk/tv/release/app-tv-release.apk || true
+            adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION || true
+            python3 tv_fix4.py after > probe-after.txt 2>&1 || true
+            adb logcat -d > log.txt || true
+            cat probe-before.txt probe-after.txt
+            echo NAV-STEP-END
+      - name: Save results on the branch
+        if: always()
+        run: |
+          git config user.name "ci"; git config user.email "ci@example.invalid"
+          git fetch origin emu-verify-latest
+          git checkout -f -B res-fix4 origin/emu-verify-latest
+          rm -rf tv-fix4
+          mkdir -p tv-fix4
+          cp -r shots tv-fix4/ || true
+          cp probe-before.txt probe-after.txt log.txt tv-fix4/ || true
+          git add -f tv-fix4
+          git commit -m "tv nav walk results" || true
+          for i in 1 2 3 4 5; do
+            git fetch origin emu-verify-latest
+            git rebase origin/emu-verify-latest || git rebase --abort || true
+            git push origin HEAD:emu-verify-latest && break
+            sleep 12
+          done
