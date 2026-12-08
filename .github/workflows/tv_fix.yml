@@ -1,0 +1,253 @@
+name: adhan tv fix
+
+on:
+  push:
+    branches: [emu-verify-latest]
+    paths: [".github/workflows/tv_fix.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  nav:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: TV apk 206 from release latest (before)
+        run: |
+          curl -sL "https://github.com/mohamedgipril1792022-code/adhan-tv/releases/download/latest/adhan-tv.apk?x=$RANDOM" -o adhan-tv-before.apk
+          ls -l adhan-tv-before.apk
+      - name: Sources (main payload) + nav patch
+        run: |
+          set -e
+          curl -sL "https://raw.githubusercontent.com/mohamedgipril1792022-code/adhan-tv/main/payload.b64?x=$RANDOM" -o payload.b64
+          base64 -d payload.b64 | tar xz
+          echo 'ZGlmZiAtcnVOIHExL2FuZHJvaWQvYXBwL3NyYy9tYWluL2phdmEvY29tL2dpcHJpbC9hZGhhbi9BeWFoQXVkaW8uamF2YSBxOC9hbmRyb2lkL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9naXByaWwvYWRoYW4vQXlhaEF1ZGlvLmphdmEKLS0tIHExL2FuZHJvaWQvYXBwL3NyYy9tYWluL2phdmEvY29tL2dpcHJpbC9hZGhhbi9BeWFoQXVkaW8uamF2YQkyMDI2LTEyLTA3IDE4OjIyOjI0LjIwMjA1MTY1NSArMDIwMAorKysgcTgvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL0F5YWhBdWRpby5qYXZhCTIwMjYtMTItMDggMDI6MDI6NDIuMTg1OTg5OTg0ICswMjAwCkBAIC02MiwxMSArNjIsMTQgQEAKIAogICAgIE1lZGlhUGxheWVyIG1wLCBwcmU7CiAgICAgYm9vbGVhbiBtcFJlYWR5OworICAgIGludCBnZW4gPSAwLCBlcnJDb3VudCA9IDA7CisgICAgbG9uZyBzdGFydGVkQXQgPSAwOworICAgIFN0cmluZyBjdXJUYWcgPSAiIjsKICAgICAvKiogQm90aCB0aGUgcGxheWluZyBwbGF5ZXIgYW5kIHRoZSBwcmVsb2FkZWQgb25lIGVuZCB1cCBoZXJlOiB3aGljaGV2ZXIgaXMgb24gYWlyIGFkdmFuY2VzIHRoZSByZWNpdGF0aW9uLiAqLwogICAgIGZpbmFsIE1lZGlhUGxheWVyLk9uQ29tcGxldGlvbkxpc3RlbmVyIGRvbmUgPSBuZXcgTWVkaWFQbGF5ZXIuT25Db21wbGV0aW9uTGlzdGVuZXIoKSB7CiAgICAgICAgIEBPdmVycmlkZSBwdWJsaWMgdm9pZCBvbkNvbXBsZXRpb24oZmluYWwgTWVkaWFQbGF5ZXIgbSkgewotICAgICAgICAgICAgaWYgKG0gIT0gbXApIHJldHVybjsKLSAgICAgICAgICAgIGgucG9zdChuZXcgUnVubmFibGUoKSB7IEBPdmVycmlkZSBwdWJsaWMgdm9pZCBydW4oKSB7IGlmIChtICE9IG1wKSByZXR1cm47IGF5YWhEb25lKCk7IH0gfSk7CisgICAgICAgICAgICBmaW5hbCBpbnQgZyA9IGdlbjsKKyAgICAgICAgICAgIGgucG9zdChuZXcgUnVubmFibGUoKSB7IEBPdmVycmlkZSBwdWJsaWMgdm9pZCBydW4oKSB7IGlmIChtICE9IG1wIHx8IGcgIT0gZ2VuKSByZXR1cm47IGF5YWhEb25lKCk7IH0gfSk7CiAgICAgICAgIH0KICAgICB9OwogICAgIFN0cmluZyBwcmVUYWcgPSBudWxsOwpAQCAtODcsNiArOTAsMTQgQEAKICAgICBzdGF0aWMgdm9pZCB0b2dnbGUoQ29udGV4dCBjKSB7IGlmIChwbGF5aW5nKSBzZW5kKGMsICJ0b2dnbGUiKTsgZWxzZSBzdGFydEZyb20oYywgc3VyYWgsIGF5YWgpOyB9CiAgICAgc3RhdGljIHZvaWQgc2V0UGFjayhDb250ZXh0IGMsIFN0cmluZyBwKSB7IHBhY2sgPSBwOyB9CiAKKyAgICAvKiogTG9hZHMgb25lIGF5YWggaW4gdGhlIGJhY2tncm91bmQgc28gcHJlc3NpbmcgcGxheSBzdGFydHMgaXQgd2l0aG91dCBhIG5ldHdvcmsgd2FpdC4gKi8KKyAgICBzdGF0aWMgdm9pZCB3YXJtKENvbnRleHQgYywgaW50IHMsIGludCBhKSB7CisgICAgICAgIHRyeSB7CisgICAgICAgICAgICBJbnRlbnQgaSA9IG5ldyBJbnRlbnQoYywgQXlhaEF1ZGlvLmNsYXNzKS5zZXRBY3Rpb24oIndhcm0iKS5wdXRFeHRyYSgicGFjayIsIHBhY2spLnB1dEV4dHJhKCJzIiwgcykucHV0RXh0cmEoImEiLCBhKTsKKyAgICAgICAgICAgIGMuc3RhcnRTZXJ2aWNlKGkpOworICAgICAgICB9IGNhdGNoIChUaHJvd2FibGUgdCkgeyB9CisgICAgfQorCiAgICAgQE92ZXJyaWRlIHB1YmxpYyB2b2lkIG9uQ3JlYXRlKCkgewogICAgICAgICBzdXBlci5vbkNyZWF0ZSgpOwogICAgICAgICBpbnN0ID0gdGhpczsKQEAgLTExMSwxMSArMTIyLDIxIEBACiAgICAgQE92ZXJyaWRlIHB1YmxpYyBpbnQgb25TdGFydENvbW1hbmQoSW50ZW50IGluLCBpbnQgZmxhZ3MsIGludCBpZCkgewogICAgICAgICBTdHJpbmcgYSA9IGluID09IG51bGwgPyBudWxsIDogaW4uZ2V0QWN0aW9uKCk7CiAgICAgICAgIGlmIChhID09IG51bGwpIGEgPSAic3RhcnQiOworICAgICAgICBpZiAoIndhcm0iLmVxdWFscyhhKSkgeworICAgICAgICAgICAgU3RyaW5nIHAgPSBpbi5nZXRTdHJpbmdFeHRyYSgicGFjayIpOworICAgICAgICAgICAgaWYgKHAgIT0gbnVsbCkgcGFjayA9IHA7CisgICAgICAgICAgICBpbnQgcyA9IE1hdGgubWF4KDEsIE1hdGgubWluKDExNCwgaW4uZ2V0SW50RXh0cmEoInMiLCAxKSkpOworICAgICAgICAgICAgaW50IHYgPSBNYXRoLm1heCgxLCBNYXRoLm1pbihheWFocyhzKSwgaW4uZ2V0SW50RXh0cmEoImEiLCAxKSkpOworICAgICAgICAgICAgc3VyYWggPSBzOyBheWFoID0gdjsKKyAgICAgICAgICAgIGlmICghcGxheWluZykgcHJlcGFyZVByZShzLCB2KTsKKyAgICAgICAgICAgIHJldHVybiBTVEFSVF9OT1RfU1RJQ0tZOworICAgICAgICB9CiAgICAgICAgIGlmICgic3RhcnQiLmVxdWFscyhhKSkgewogICAgICAgICAgICAgU3RyaW5nIHAgPSBpbi5nZXRTdHJpbmdFeHRyYSgicGFjayIpOwogICAgICAgICAgICAgaWYgKHAgIT0gbnVsbCkgcGFjayA9IHA7CiAgICAgICAgICAgICBpbnQgcyA9IE1hdGgubWF4KDEsIE1hdGgubWluKDExNCwgaW4uZ2V0SW50RXh0cmEoInMiLCBzdXJhaCkpKTsKICAgICAgICAgICAgIGludCB2ID0gTWF0aC5tYXgoMSwgTWF0aC5taW4oYXlhaHMocyksIGluLmdldEludEV4dHJhKCJhIiwgMSkpKTsKKyAgICAgICAgICAgIGlmICghcGxheWluZykgcmVwZWF0ID0gZmFsc2U7CiAgICAgICAgICAgICBzdGFydEZnKCk7CiAgICAgICAgICAgICBwbGF5KHMsIHYpOwogICAgICAgICB9IGVsc2UgaGFuZGxlKGEpOwpAQCAtMTM5LDggKzE2MCwxMyBAQAogCiAgICAgLyoqIFN0YXJ0cyB0aGlzIGF5YWggbm93OyB0aGUgbmV4dCBvbmUgaXMgbG9hZGVkIHdoaWxlIGl0IHBsYXlzIHNvIHRoZSBjaGFuZ2UgaXMgc2VhbWxlc3MuICovCiAgICAgdm9pZCBwbGF5KGludCBzLCBpbnQgYSkgewotICAgICAgICBzdXJhaCA9IHM7IGF5YWggPSBhOwogICAgICAgICBTdHJpbmcgdGFnID0gcyArICI6IiArIGE7CisgICAgICAgIGxvbmcgbm93ID0gYW5kcm9pZC5vcy5TeXN0ZW1DbG9jay5lbGFwc2VkUmVhbHRpbWUoKTsKKyAgICAgICAgaWYgKHRhZy5lcXVhbHMoY3VyVGFnKSAmJiBwbGF5aW5nICYmIG1wUmVhZHkgJiYgbm93IC0gc3RhcnRlZEF0IDwgMjUwMCkgeworICAgICAgICAgICAgYW5kcm9pZC51dGlsLkxvZy5pKCJhZGhhbi1heWFoIiwgImR1cCBwbGF5IGlnbm9yZWQgIiArIHRhZyk7CisgICAgICAgICAgICByZXR1cm47CisgICAgICAgIH0KKyAgICAgICAgZ2VuKys7IGN1clRhZyA9IHRhZzsgc3RhcnRlZEF0ID0gbm93OyBlcnJDb3VudCA9IDA7CiAgICAgICAgIHRyeSB7CiAgICAgICAgICAgICByZWxlYXNlQ3VyKCk7CiAgICAgICAgICAgICBpZiAocHJlICE9IG51bGwgJiYgcHJlUmVhZHkgJiYgdGFnLmVxdWFscyhwcmVUYWcpKSB7IG1wID0gcHJlOyBwcmUgPSBudWxsOyBwcmVUYWcgPSBudWxsOyBwcmVSZWFkeSA9IGZhbHNlOyBtcFJlYWR5ID0gdHJ1ZTsgfQpAQCAtMTUzLDI4ICsxNzksNDcgQEAKICAgICAgICAgICAgICAgICBtcC5zZXRPblByZXBhcmVkTGlzdGVuZXIobmV3IE1lZGlhUGxheWVyLk9uUHJlcGFyZWRMaXN0ZW5lcigpIHsgQE92ZXJyaWRlIHB1YmxpYyB2b2lkIG9uUHJlcGFyZWQoTWVkaWFQbGF5ZXIgbSkgewogICAgICAgICAgICAgICAgICAgICBtcFJlYWR5ID0gdHJ1ZTsKICAgICAgICAgICAgICAgICAgICAgYW0ucmVxdWVzdEF1ZGlvRm9jdXMoZm9jdXMsIEF1ZGlvTWFuYWdlci5TVFJFQU1fTVVTSUMsIEF1ZGlvTWFuYWdlci5BVURJT0ZPQ1VTX0dBSU4pOwotICAgICAgICAgICAgICAgICAgICBtLnN0YXJ0KCk7IHBsYXlpbmcgPSB0cnVlOyByZWZyZXNoVWkoKTsgcHJlbG9hZE5leHQoKTsKKyAgICAgICAgICAgICAgICAgICAgc3RhcnROb3cocywgYSk7CiAgICAgICAgICAgICAgICAgfSB9KTsKICAgICAgICAgICAgICAgICBtcC5zZXRPbkNvbXBsZXRpb25MaXN0ZW5lcihkb25lKTsKICAgICAgICAgICAgICAgICBtcC5zZXRPbkVycm9yTGlzdGVuZXIobmV3IE1lZGlhUGxheWVyLk9uRXJyb3JMaXN0ZW5lcigpIHsgQE92ZXJyaWRlIHB1YmxpYyBib29sZWFuIG9uRXJyb3IoTWVkaWFQbGF5ZXIgbSwgaW50IHcsIGludCBlKSB7Ci0gICAgICAgICAgICAgICAgICAgIGFuZHJvaWQudXRpbC5Mb2cuZSgiYWRoYW4tYXlhaCIsICJwbGF5ZXIgZXJyb3IgIiArIHcgKyAiLyIgKyBlICsgIiBheWFoICIgKyBzdXJhaCArICI6IiArIGF5YWgpOwotICAgICAgICAgICAgICAgICAgICBwbGF5aW5nID0gZmFsc2U7IHJlZnJlc2hVaSgpOyByZXR1cm4gdHJ1ZTsgfSB9KTsKKyAgICAgICAgICAgICAgICAgICAgYW5kcm9pZC51dGlsLkxvZy5lKCJhZGhhbi1heWFoIiwgInBsYXllciBlcnJvciAiICsgdyArICIvIiArIGUgKyAiIGF5YWggIiArIHN1cmFoICsgIjoiICsgYXlhaCArICIgdHJ5ICIgKyBlcnJDb3VudCk7CisgICAgICAgICAgICAgICAgICAgIHBsYXlpbmcgPSBmYWxzZTsgcmVmcmVzaFVpKCk7CisgICAgICAgICAgICAgICAgICAgIGZpbmFsIGludCBmcyA9IHN1cmFoLCBmYSA9IGF5YWg7CisgICAgICAgICAgICAgICAgICAgIGlmIChlcnJDb3VudCA8IDEpIHsgZXJyQ291bnQrKzsgaC5wb3N0RGVsYXllZChuZXcgUnVubmFibGUoKSB7IHB1YmxpYyB2b2lkIHJ1bigpIHsgcGxheShmcywgZmEpOyB9IH0sIDYwMCk7IH0KKyAgICAgICAgICAgICAgICAgICAgZWxzZSBoLnBvc3REZWxheWVkKG5ldyBSdW5uYWJsZSgpIHsgcHVibGljIHZvaWQgcnVuKCkgeyBza2lwQWZ0ZXIoZnMsIGZhKTsgfSB9LCA0MDApOworICAgICAgICAgICAgICAgICAgICByZXR1cm4gdHJ1ZTsgfSB9KTsKICAgICAgICAgICAgICAgICBwbGF5aW5nID0gZmFsc2U7CiAgICAgICAgICAgICAgICAgcmVmcmVzaFVpKCk7CiAgICAgICAgICAgICAgICAgbXAucHJlcGFyZUFzeW5jKCk7CiAgICAgICAgICAgICB9Ci0gICAgICAgICAgICBpZiAobXBSZWFkeSkgeyBhbS5yZXF1ZXN0QXVkaW9Gb2N1cyhmb2N1cywgQXVkaW9NYW5hZ2VyLlNUUkVBTV9NVVNJQywgQXVkaW9NYW5hZ2VyLkFVRElPRk9DVVNfR0FJTik7IG1wLnN0YXJ0KCk7IHBsYXlpbmcgPSB0cnVlOyByZWZyZXNoVWkoKTsgcHJlbG9hZE5leHQoKTsgfQorICAgICAgICAgICAgaWYgKG1wUmVhZHkpIHN0YXJ0Tm93KHMsIGEpOwogICAgICAgICB9IGNhdGNoIChUaHJvd2FibGUgdCkgewogICAgICAgICAgICAgYW5kcm9pZC51dGlsLkxvZy5lKCJhZGhhbi1heWFoIiwgInBsYXkgZmFpbGVkICIgKyB0KTsKICAgICAgICAgICAgIHBsYXlpbmcgPSBmYWxzZTsgcmVmcmVzaFVpKCk7CiAgICAgICAgIH0KICAgICB9CiAKLSAgICAvKiogTG9hZHMgdGhlIGF5YWggdGhhdCBjb21lcyBhZnRlciB0aGUgY3VycmVudCBvbmUgaW4gdGhlIGJhY2tncm91bmQsIHJlYWR5IHRvIHN0YXJ0IGluc3RhbnRseS4gKi8KLSAgICB2b2lkIHByZWxvYWROZXh0KCkgeworICAgIC8qKiBUaGUgYXVkaW8gaXMgcmVhbGx5IHN0YXJ0aW5nIG5vdzogdGhpcyBpcyB0aGUgbW9tZW50IHRoZSBwYWdlIGFuZCB0aGUgaGlnaGxpZ2h0IG1vdmUgdG8gdGhpcyBheWFoLiAqLworICAgIHZvaWQgc3RhcnROb3coaW50IHMsIGludCBhKSB7CisgICAgICAgIHN1cmFoID0gczsgYXlhaCA9IGE7CisgICAgICAgIGFuZHJvaWQudXRpbC5Mb2cuaSgiYWRoYW4tYXlhaCIsICJvbmFpciAiICsgcyArICI6IiArIGEpOworICAgICAgICB0cnkgeyBhbS5yZXF1ZXN0QXVkaW9Gb2N1cyhmb2N1cywgQXVkaW9NYW5hZ2VyLlNUUkVBTV9NVVNJQywgQXVkaW9NYW5hZ2VyLkFVRElPRk9DVVNfR0FJTik7IH0gY2F0Y2ggKFRocm93YWJsZSB0KSB7IH0KKyAgICAgICAgdHJ5IHsgbXAuc3RhcnQoKTsgfSBjYXRjaCAoVGhyb3dhYmxlIHQpIHsgcGxheWluZyA9IGZhbHNlOyByZWZyZXNoVWkoKTsgcmV0dXJuOyB9CisgICAgICAgIHBsYXlpbmcgPSB0cnVlOyBzdGFydGVkQXQgPSBhbmRyb2lkLm9zLlN5c3RlbUNsb2NrLmVsYXBzZWRSZWFsdGltZSgpOworICAgICAgICByZWZyZXNoVWkoKTsgcHJlbG9hZE5leHQocywgYSk7CisgICAgfQorCisgICAgLyoqIExvYWRzIHRoZSBheWFoIHRoYXQgY29tZXMgYWZ0ZXIgdGhlIG9uZSB0aGF0IGlzIHBsYXlpbmcsIHJlYWR5IHRvIHN0YXJ0IHRoZSBtb21lbnQgaXQgZW5kcy4gKi8KKyAgICB2b2lkIHByZWxvYWROZXh0KGludCBzLCBpbnQgYSkgewogICAgICAgICBpZiAocmVwZWF0KSByZXR1cm47Ci0gICAgICAgIGludCBzID0gc3VyYWgsIGEgPSBheWFoICsgMTsKLSAgICAgICAgaWYgKGEgPiBheWFocyhzKSkgeyBpZiAocyA8IDExNCkgeyBzKys7IGEgPSAxOyB9IGVsc2UgcmV0dXJuOyB9CisgICAgICAgIGludCBucyA9IHMsIG5hID0gYSArIDE7CisgICAgICAgIGlmIChuYSA+IGF5YWhzKHMpKSB7IGlmIChzIDwgMTE0KSB7IG5zID0gcyArIDE7IG5hID0gMTsgfSBlbHNlIHJldHVybjsgfQorICAgICAgICBwcmVwYXJlUHJlKG5zLCBuYSk7CisgICAgfQorCisgICAgLyoqIFByZXBhcmVzIG9uZSBheWFoIGludG8gdGhlIHN0YW5kYnkgcGxheWVyLiAqLworICAgIHZvaWQgcHJlcGFyZVByZShpbnQgcywgaW50IGEpIHsKICAgICAgICAgZmluYWwgU3RyaW5nIHRhZyA9IHMgKyAiOiIgKyBhOwogICAgICAgICBpZiAocHJlICE9IG51bGwgJiYgdGFnLmVxdWFscyhwcmVUYWcpKSByZXR1cm47CiAgICAgICAgIHJlbGVhc2VQcmUoKTsKQEAgLTE5MiwxMiArMjM3LDI3IEBACiAKICAgICAvKiogVGhlIGF5YWggdGhhdCBqdXN0IGZpbmlzaGVkOiByZXBlYXQgaXQgKG5vIHJlLWRvd25sb2FkKSwgbW92ZSBvbiwgb3IgZmluaXNoIHRoZSBzdXJhaC4gKi8KICAgICB2b2lkIGF5YWhEb25lKCkgeworICAgICAgICB0cnkgeyBhbmRyb2lkLnV0aWwuTG9nLmkoImFkaGFuLWF5YWgiLCAiZW5kZWQgIiArIGN1clRhZyArICIgcG9zPSIgKyBtcC5nZXRDdXJyZW50UG9zaXRpb24oKSArICIvIiArIG1wLmdldER1cmF0aW9uKCkpOyB9IGNhdGNoIChUaHJvd2FibGUgdCkgeyB9CiAgICAgICAgIGlmIChyZXBlYXQpIHsKICAgICAgICAgICAgIHRyeSB7IGlmIChtcCAhPSBudWxsICYmIG1wUmVhZHkpIHsgbXAuc2Vla1RvKDApOyBtcC5zdGFydCgpOyBwbGF5aW5nID0gdHJ1ZTsgcmVmcmVzaFVpKCk7IHJldHVybjsgfSB9IGNhdGNoIChUaHJvd2FibGUgdCkgeyB9CiAgICAgICAgICAgICBwbGF5KHN1cmFoLCBheWFoKTsKICAgICAgICAgICAgIHJldHVybjsKICAgICAgICAgfQorICAgICAgICBza2lwT24oKTsKKyAgICB9CisKKyAgICAvKiogTW92ZXMgdG8gdGhlIG5leHQgYXlhaCwgb3IgdGhlIG5leHQgc3VyYWggd2hlbiB0aGlzIG9uZSBlbmRzLiBOZXZlciByZXBsYXlzIHRoZSBjdXJyZW50IGF5YWguICovCisgICAgdm9pZCBza2lwT24oKSB7CiAgICAgICAgIGlmIChheWFoIDwgYXlhaHMoc3VyYWgpKSBwbGF5KHN1cmFoLCBheWFoICsgMSk7CisgICAgICAgIGVsc2UgaWYgKHN1cmFoIDwgMTE0KSBwbGF5KHN1cmFoICsgMSwgMSk7CisgICAgICAgIGVsc2Ugc2h1dGRvd24oKTsKKyAgICB9CisKKyAgICAvKiogQWZ0ZXIgYW4gYXlhaCB0aGF0IGNhbm5vdCBsb2FkIHR3aWNlOiBtb3ZlIHBhc3QgaXQgaW5zdGVhZCBvZiByZXBsYXlpbmcgaXQuICovCisgICAgdm9pZCBza2lwQWZ0ZXIoaW50IHMsIGludCBhKSB7CisgICAgICAgIGFuZHJvaWQudXRpbC5Mb2cudygiYWRoYW4tYXlhaCIsICJza2lwcGluZyBwYXN0ICIgKyBzICsgIjoiICsgYSk7CisgICAgICAgIGlmIChhIDwgYXlhaHMocykpIHBsYXkocywgYSArIDEpOworICAgICAgICBlbHNlIGlmIChzIDwgMTE0KSBwbGF5KHMgKyAxLCAxKTsKICAgICAgICAgZWxzZSBzaHV0ZG93bigpOwogICAgIH0KIApAQCAtMjA3LDYgKzI2NywxMiBAQAogICAgIH0KIAogICAgIHZvaWQgcmVzdW1lKCkgeworICAgICAgICB0cnkgeworICAgICAgICAgICAgaWYgKG1wICE9IG51bGwgJiYgbXBSZWFkeSkgeworICAgICAgICAgICAgICAgIGludCBwID0gbXAuZ2V0Q3VycmVudFBvc2l0aW9uKCksIGQgPSBtcC5nZXREdXJhdGlvbigpOworICAgICAgICAgICAgICAgIGlmIChkID4gMCAmJiBwID49IGQgLSA1MDApIHsgYW5kcm9pZC51dGlsLkxvZy5pKCJhZGhhbi1heWFoIiwgInJlc3VtZSBhdCBlbmQgb2YgIiArIGN1clRhZyArICIgLT4gbmV4dCIpOyBza2lwT24oKTsgcmV0dXJuOyB9CisgICAgICAgICAgICB9CisgICAgICAgIH0gY2F0Y2ggKFRocm93YWJsZSB0KSB7IH0KICAgICAgICAgdHJ5IHsgaWYgKG1wICE9IG51bGwgJiYgbXBSZWFkeSkgeyBhbS5yZXF1ZXN0QXVkaW9Gb2N1cyhmb2N1cywgQXVkaW9NYW5hZ2VyLlNUUkVBTV9NVVNJQywgQXVkaW9NYW5hZ2VyLkFVRElPRk9DVVNfR0FJTik7IG1wLnN0YXJ0KCk7IHBsYXlpbmcgPSB0cnVlOyB9IH0KICAgICAgICAgY2F0Y2ggKFRocm93YWJsZSB0KSB7IHBsYXlpbmcgPSBmYWxzZTsgfQogICAgICAgICByZWZyZXNoVWkoKTsKZGlmZiAtcnVOIHExL2FuZHJvaWQvYXBwL3NyYy9tYWluL2phdmEvY29tL2dpcHJpbC9hZGhhbi9NdXNoYWZBY3Rpdml0eS5qYXZhIHE4L2FuZHJvaWQvYXBwL3NyYy9tYWluL2phdmEvY29tL2dpcHJpbC9hZGhhbi9NdXNoYWZBY3Rpdml0eS5qYXZhCi0tLSBxMS9hbmRyb2lkL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9naXByaWwvYWRoYW4vTXVzaGFmQWN0aXZpdHkuamF2YQkyMDI2LTEyLTA3IDIxOjQwOjM2LjE5NTYzMzI2OSArMDIwMAorKysgcTgvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL011c2hhZkFjdGl2aXR5LmphdmEJMjAyNi0xMi0wOCAwMjowMjozNC4wMDkxNDI4MTQgKzAyMDAKQEAgLTU1LDcgKzU1LDcgQEAKICAgICBqYXZhLnV0aWwuTWFwPFdlYlZpZXcsSW50ZWdlcj4gbGF5ZXJQZyA9IG5ldyBqYXZhLnV0aWwuSGFzaE1hcDw+KCk7CiAgICAgamF2YS51dGlsLk1hcDxXZWJWaWV3LEludGVnZXI+IGxheWVyVHJpZXMgPSBuZXcgamF2YS51dGlsLkhhc2hNYXA8PigpOwogICAgIGphdmEudXRpbC5NYXA8V2ViVmlldyxCb29sZWFuPiBsYXllck9rID0gbmV3IGphdmEudXRpbC5IYXNoTWFwPD4oKTsKLSAgICBCdXR0b24gYk1vZGUsIGJQYWdlLCBiRGwsIHppbiwgem91dDsKKyAgICBCdXR0b24gYk1vZGUsIGJQYWdlLCBiRGwsIHppbiwgem91dCwgYkp1ejsKICAgICBib29sZWFuIHpvb21Nb2RlOwogICAgIGFuZHJvaWQud2lkZ2V0LlRleHRWaWV3IGh1ZDsKICAgICBsb25nIGh1ZFQ7CkBAIC0xODMsNiArMTgzLDE2IEBACiAgICAgICAgIGJOb3cuc2V0Q29udGVudERlc2NyaXB0aW9uKCJcdTA2MjdcdTA2NDRcdTA2NDJcdTA2MjdcdTA2MzFcdTA2MjYiKTsKICAgICAgICAgaWYgKHR2MCkgewogICAgICAgICAgICAgLy8gVFY6IGV2ZXJ5IGNvbnRyb2wgaW4gb25lIHJvdyB1bmRlciB0aGUgcGFnZSwgd2Fsa2FibGUgd2l0aCB0aGUgcmVtb3RlIGFycm93cworICAgICAgICAgICAgYkp1eiA9IG5ldyBCdXR0b24odGhpcyk7CisgICAgICAgICAgICBiSnV6LnNldEFsbENhcHMoZmFsc2UpOworICAgICAgICAgICAgYkp1ei5zZXRUZXh0U2l6ZSgyMCk7CisgICAgICAgICAgICBiSnV6LnNldFRleHRDb2xvcihDb2xvci5XSElURSk7CisgICAgICAgICAgICBiSnV6LnNldEJhY2tncm91bmQoVWkuZm9jdXNCZyh0aGlzLCBDb2xvci5wYXJzZUNvbG9yKCIjMTQ2NTVhIiksIChpbnQpICgxOCAqIGRuKSkpOworICAgICAgICAgICAgYkp1ei5zZXRQYWRkaW5nKChpbnQpICgxMiAqIGRuKSwgMCwgKGludCkgKDEyICogZG4pLCAwKTsKKyAgICAgICAgICAgIGJKdXouc2V0TWluV2lkdGgoMCk7IGJKdXouc2V0TWluaW11bVdpZHRoKDApOyBiSnV6LnNldE1pbmltdW1IZWlnaHQoMCk7CisgICAgICAgICAgICBiSnV6LnNldEZvY3VzYWJsZSh0cnVlKTsKKyAgICAgICAgICAgIGJKdXouc2V0Q29udGVudERlc2NyaXB0aW9uKCJcdTA2MjdcdTA2NDRcdTA2MmNcdTA2MzJcdTA2MjEiKTsKKyAgICAgICAgICAgIGJKdXouc2V0T25DbGlja0xpc3RlbmVyKG5ldyBWaWV3Lk9uQ2xpY2tMaXN0ZW5lcigpIHsgcHVibGljIHZvaWQgb25DbGljayhWaWV3IHYpIHsgaW5kZXgoMSk7IH0gfSk7CiAgICAgICAgICAgICBMaW5lYXJMYXlvdXQgcm93ID0gbmV3IExpbmVhckxheW91dCh0aGlzKTsKICAgICAgICAgICAgIHJvdy5zZXRPcmllbnRhdGlvbihMaW5lYXJMYXlvdXQuSE9SSVpPTlRBTCk7CiAgICAgICAgICAgICByb3cuc2V0R3Jhdml0eShHcmF2aXR5LkNFTlRFUik7CkBAIC0xOTMsNiArMjAzLDkgQEAKICAgICAgICAgICAgIExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMgYmwgPSBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygtMiwgKGludCkgKDQ4ICogZG4pKTsKICAgICAgICAgICAgIGJsLmxlZnRNYXJnaW4gPSAoaW50KSAoMTAgKiBkbik7CiAgICAgICAgICAgICByb3cuYWRkVmlldyhiUGFnZSwgYmwpOworICAgICAgICAgICAgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcyBqbDIgPSBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygtMiwgKGludCkgKDQ4ICogZG4pKTsKKyAgICAgICAgICAgIGpsMi5sZWZ0TWFyZ2luID0gKGludCkgKDEwICogZG4pOworICAgICAgICAgICAgcm93LmFkZFZpZXcoYkp1eiwgamwyKTsKICAgICAgICAgICAgIExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMgemwyID0gbmV3IExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMoLTIsIC0yKTsKICAgICAgICAgICAgIHpsMi5sZWZ0TWFyZ2luID0gKGludCkgKDE0ICogZG4pOwogICAgICAgICAgICAgcm93LmFkZFZpZXcoemIsIHpsMik7CkBAIC0yMDcsNyArMjIwLDcgQEAKICAgICAgICAgLy8gb25lIGxpbmUsIHRoZSBmaXJzdCB0aW1lIG9ubHk6IGhvdyB0aGUgdHdvIGdlc3R1cmVzIHdvcmsgbm93CiAgICAgICAgIGlmICghc3AuZ2V0Qm9vbGVhbigiYXlhaF9oaW50IiwgZmFsc2UpKSB7CiAgICAgICAgICAgICBiSGludCA9IG5ldyBUZXh0Vmlldyh0aGlzKTsKLSAgICAgICAgICAgIGJIaW50LnNldFRleHQodHYwID8gItmB2YjZgjog2YHZh9ix2LMg2KfZhNiz2YjYsSDCtyDZitmF2YrZhi/YtNmF2KfZhDog2YHZh9ix2LMg2KfZhNij2KzYstin2KEgwrcg2KrYrdiqOiDYo9iy2LHYp9ixINin2YTYqti02LrZitmEIiA6ICLZhNmF2LPYqSDYqti02LrZkdmEINmF2YYg2KfZhNii2YrYqdiMINi22LrYt9ipINmF2LfZiNmR2YTYqSDYqtit2LcgwqvZiNmC2YHYqiDZh9mG2KfCuyIpOworICAgICAgICAgICAgYkhpbnQuc2V0VGV4dCh0djAgPyAiT0sg2LnZhNmJINin2YTYtdmB2K3YqTog2YHZh9ix2LMg2KfZhNiz2YjYsSDCtyDYqtit2Ko6INi02LHZiti3INin2YTYo9iy2LHYp9ixIMK3INi02YXYp9mEINmI2YrZhdmK2YY6INiy2LEg2LLYsSIgOiAi2YTZhdiz2Kkg2KrYtNi62ZHZhCDZhdmGINin2YTYotmK2KnYjCDYtti62LfYqSDZhdi32YjZkdmE2Kkg2KrYrdi3IMKr2YjZgtmB2Kog2YfZhtinwrsiKTsKICAgICAgICAgICAgIGJIaW50LnNldFRleHRDb2xvcihDb2xvci5wYXJzZUNvbG9yKCIjZjhmMWRlIikpOwogICAgICAgICAgICAgYkhpbnQuc2V0VGV4dFNpemUodHYwID8gMTMgOiAxMik7CiAgICAgICAgICAgICBiSGludC5zZXRHcmF2aXR5KEdyYXZpdHkuQ0VOVEVSKTsKQEAgLTU3OCw5ICs1OTEsMTUgQEAKICAgICAgICAgZGxnID0gdHJ1ZTsgYWQyLnNldE9uRGlzbWlzc0xpc3RlbmVyKG5ldyBEaWFsb2dJbnRlcmZhY2UuT25EaXNtaXNzTGlzdGVuZXIoKSB7IHB1YmxpYyB2b2lkIG9uRGlzbWlzcyhEaWFsb2dJbnRlcmZhY2UgZCkgeyBkbGcgPSBmYWxzZTsgfSB9KTsKICAgICB9CiAKKyAgICBpbnQgd2FybWVkUGFnZSA9IC0xOwogICAgIFJ1bm5hYmxlIHRpY2sgPSBuZXcgUnVubmFibGUoKSB7IHB1YmxpYyB2b2lkIHJ1bigpIHsKICAgICAgICAgYkRsLnNldFRleHQoTXVzaGFmRGxTZXJ2aWNlLnJ1bm5pbmcgPyAi4qyHICIgKyBNdXNoYWZEbFNlcnZpY2UuZG9uZSArICIvIiArIE11c2hhZkRsU2VydmljZS50b3RhbCA6ICLirIciKTsKICAgICAgICAgc3luY1BsYXllcigpOworICAgICAgICAvLyBoYXZlIHRoZSBmaXJzdCBheWFoIG9mIHRoaXMgcGFnZSBhbHJlYWR5IGxvYWRlZCwgc28gcGxheSBzdGFydHMgYXQgb25jZQorICAgICAgICBpZiAoIUF5YWhBdWRpby5wbGF5aW5nICYmIG1vZGUgPT0gMCAmJiB3YXJtZWRQYWdlICE9IHBhZ2UgJiYgc2hvd25TID4gMCkgeworICAgICAgICAgICAgd2FybWVkUGFnZSA9IHBhZ2U7CisgICAgICAgICAgICBBeWFoQXVkaW8ud2FybShNdXNoYWZBY3Rpdml0eS50aGlzLCBzaG93blMsIHNob3duQSk7CisgICAgICAgIH0KICAgICAgICAgaC5wb3N0RGVsYXllZCh0aGlzLCA3MDApOwogICAgIH0gfTsKICAgICBAT3ZlcnJpZGUgcHJvdGVjdGVkIHZvaWQgb25SZXN1bWUoKSB7IHN1cGVyLm9uUmVzdW1lKCk7IGgucG9zdCh0aWNrKTsgfQpAQCAtNzA1LDEwICs3MjQsMTMgQEAKICAgICAgICAgYm9vbGVhbiBsaXZlID0gQXlhaEF1ZGlvLmluc3QgIT0gbnVsbDsKICAgICAgICAgYlBsYXkuc2V0VGV4dChBeWFoQXVkaW8ucGxheWluZyA/ICJcdTIzZjgiIDogIlx1MjViNiIpOwogICAgICAgICBiUGxheS5zZXRDb250ZW50RGVzY3JpcHRpb24oQXlhaEF1ZGlvLnBsYXlpbmcgPyAi2KXZitmC2KfZgSDZhdik2YLYqiIgOiAi2KrYtNi62YrZhCIpOwotICAgICAgICBiUmVwLnNldEFscGhhKEF5YWhBdWRpby5yZXBlYXQgPyAxZiA6IDAuNWYpOworICAgICAgICBib29sZWFuIHJwID0gQXlhaEF1ZGlvLnJlcGVhdDsKKyAgICAgICAgYlJlcC5zZXRBbHBoYShycCA/IDFmIDogMC41Zik7CisgICAgICAgIHRyeSB7IGJSZXAuc2V0QmFja2dyb3VuZChVaS5mb2N1c0JnKHRoaXMsIENvbG9yLnBhcnNlQ29sb3IocnAgPyAiI2NhYTY0YiIgOiAiIzE0NjU1YSIpLCAoaW50KSAoMTggKiBnZXRSZXNvdXJjZXMoKS5nZXREaXNwbGF5TWV0cmljcygpLmRlbnNpdHkpKSk7IH0gY2F0Y2ggKFRocm93YWJsZSB0KSB7IH0KKyAgICAgICAgYlJlcC5zZXRDb250ZW50RGVzY3JpcHRpb24ocnAgPyAiXHUwNjJhXHUwNjQzXHUwNjMxXHUwNjI3XHUwNjMxIFx1MDYyN1x1MDY0NFx1MDYyMlx1MDY0YVx1MDYyOTogXHUwNjQ1XHUwNjQxXHUwNjM5XHUwNjUxXHUwNjQ0IiA6ICJcdTA2MmFcdTA2NDNcdTA2MzFcdTA2MjdcdTA2MzEgXHUwNjI3XHUwNjQ0XHUwNjIyXHUwNjRhXHUwNjI5OiBcdTA2NDVcdTA2M2FcdTA2NDRcdTA2NDIiKTsKICAgICAgICAgaW50IHMgPSBsaXZlID8gQXlhaEF1ZGlvLnN1cmFoIDogc2hvd25TLCBhID0gbGl2ZSA/IEF5YWhBdWRpby5heWFoIDogc2hvd25BOwogICAgICAgICBpZiAocyA8PSAwKSB7IGludFtdIGYgPSBmaXJzdE9mUGFnZShwYWdlKTsgcyA9IGZbMF07IGEgPSBmWzFdOyB9Ci0gICAgICAgIGJOb3cuc2V0VGV4dCgi2LPZiNix2KkgIiArIFF1cmFuQWN0aXZpdHkuU1VSQUhbcyAtIDFdICsgIiDCtyDYotmK2KkgIiArIGFyRGlnaXRzKGEpICsgIiDCtyAiICsgc2hvcnRSZWNpdGVyKCkpOworICAgICAgICBiTm93LnNldFRleHQoItiz2YjYsdipICIgKyBRdXJhbkFjdGl2aXR5LlNVUkFIW3MgLSAxXSArICIgwrcg2KLZitipICIgKyBhckRpZ2l0cyhhKSArICIgwrcgIiArIHNob3J0UmVjaXRlcigpICsgKHJwID8gIiDCtyBcdTA2MmFcdTA2NDNcdTA2MzFcdTA2MjdcdTA2MzEiIDogIiIpKTsKICAgICAgICAgZml0Qm90dG9tKCk7CiAgICAgICAgIGlmIChsaXZlICYmIChzICE9IHNob3duUyB8fCBhICE9IHNob3duQSkpIHsgc2hvd25TID0gczsgc2hvd25BID0gYTsgZm9sbG93KHMsIGEpOyB9CiAgICAgICAgIGVsc2UgaWYgKCFsaXZlICYmIHNob3duUyA9PSAwKSB7IHNob3duUyA9IHM7IHNob3duQSA9IGE7IH0KQEAgLTc1Nyw2ICs3NzksMTAgQEAKICAgICAgICAgYk1vZGUuc2V0VGV4dChtb2RlID09IDAgPyAi2LXZgdit2Kkg2KfZhNmF2LXYrdmBIiA6ICLZhti1INmF2LHZititIik7CiAgICAgICAgIGJvb2xlYW4gcGhvbmUgPSBVaS5waG9uZSh0aGlzKTsKICAgICAgICAgYlBhZ2Uuc2V0VGV4dChwaG9uZSA/IChwYWdlICsgIi82MDQiKSA6ICgi2LXZgdit2KkgIiArIGFyRGlnaXRzKHBhZ2UpICsgIiDZhdmGINmm2aDZpCIpKTsKKyAgICAgICAgaWYgKGJKdXogIT0gbnVsbCkgeworICAgICAgICAgICAgYkp1ei5zZXRUZXh0KCLYp9mE2KzYstihICIgKyBKVVpfQVJbanV6T2YocGFnZSkgLSAxXSk7CisgICAgICAgICAgICBiSnV6LnNldFZpc2liaWxpdHkobW9kZSA9PSAwID8gVmlldy5WSVNJQkxFIDogVmlldy5HT05FKTsKKyAgICAgICAgfQogICAgICAgICBiUGFnZS5hbmltYXRlKCkuY2FuY2VsKCk7IGJQYWdlLnNldFNjYWxlWCgwLjhmKTsgYlBhZ2Uuc2V0U2NhbGVZKDAuOGYpOwogICAgICAgICBiUGFnZS5hbmltYXRlKCkuc2NhbGVYKDFmKS5zY2FsZVkoMWYpLnNldER1cmF0aW9uKDE1MCkuc3RhcnQoKTsKICAgICAgICAgYlBhZ2Uuc2V0VmlzaWJpbGl0eShtb2RlID09IDAgJiYgcGhvbmUgPyBWaWV3LkdPTkUgOiBWaWV3LlZJU0lCTEUpOwpAQCAtNzczLDYgKzc5OSwyMiBAQAogICAgICAgICBlbHNlIHsgcHYuc2V0VmlzaWJpbGl0eShWaWV3LkdPTkUpOyBudi5zZXRWaXNpYmlsaXR5KFZpZXcuR09ORSk7IHdlYi5zZXRUcmFuc2xhdGlvblgoMCk7IGxvYWRCKG15KTsgfQogICAgIH0KIAorICAgIC8qKiBBIHNob3J0IG5hbWUgZm9yIHRoZSBmb2N1c2VkIGNvbnRyb2wsIHNvIHRoZSByZW1vdGUgd2FsayBjYW4gYmUgcmVhZCBmcm9tIHRoZSBsb2cuICovCisgICAgU3RyaW5nIGZuYW1lKFZpZXcgdikgeworICAgICAgICBpZiAodiA9PSBudWxsKSByZXR1cm4gIm5vbmUiOworICAgICAgICBpZiAodiA9PSB3ZWIpIHJldHVybiAicGFnZSI7CisgICAgICAgIGlmICh2ID09IGJKdXopIHJldHVybiAianV6IjsKKyAgICAgICAgaWYgKHYgPT0gYlByZXYpIHJldHVybiAiYmFyLXByZXYiOworICAgICAgICBpZiAodiA9PSBiUGxheSkgcmV0dXJuICJiYXItcGxheSI7CisgICAgICAgIGlmICh2ID09IGJOZXh0KSByZXR1cm4gImJhci1uZXh0IjsKKyAgICAgICAgaWYgKHYgPT0gYlJlcCkgcmV0dXJuICJiYXItcmVwZWF0IjsKKyAgICAgICAgaWYgKHYgPT0gYlBhZ2UpIHJldHVybiAiYmFyLXBhZ2UiOworICAgICAgICBpZiAodiA9PSBiTm93KSByZXR1cm4gImJhci1yZWNpdGVyIjsKKyAgICAgICAgaWYgKHYgPT0gemluKSByZXR1cm4gInpvb20tcGx1cyI7CisgICAgICAgIGlmICh2ID09IHpvdXQpIHJldHVybiAiem9vbS1taW51cyI7CisgICAgICAgIHJldHVybiB2LmdldENsYXNzKCkuZ2V0U2ltcGxlTmFtZSgpOworICAgIH0KKwogICAgIHZvaWQgbXNnKFN0cmluZyB0KSB7IHdlYi5sb2FkRGF0YVdpdGhCYXNlVVJMKG51bGwsICI8aHRtbD48Ym9keSBzdHlsZT0nYmFja2dyb3VuZDoiICsgYmcoKSArICI7Y29sb3I6IiArIGluaygpICsgIjt0ZXh0LWFsaWduOmNlbnRlcjtmb250LXNpemU6MjJweDtwYWRkaW5nLXRvcDo0MCUnPiIgKyB0ICsgIjwvYm9keT48L2h0bWw+IiwgInRleHQvaHRtbCIsICJ1dGYtOCIsIG51bGwpOyB9CiAKICAgICBzdGF0aWMgYnl0ZVtdIGZldGNoKFN0cmluZyB1KSB0aHJvd3MgRXhjZXB0aW9uIHsKQEAgLTg1NSw3ICs4OTcsNyBAQAogICAgICAgICAgICAgKyAiLnYubXtiYWNrZ3JvdW5kOnJnYmEoMjU1LDE5Myw3LDAuMzgpO2JvcmRlci1yYWRpdXM6NnB4fSIKICAgICAgICAgICAgICsgIi52LnB7YmFja2dyb3VuZDpyZ2JhKDIwLDEwMSw5MCwwLjMwKTtib3JkZXItcmFkaXVzOjZweH0iCiAgICAgICAgICAgICAgICAgICAgICAgICArICI8L3N0eWxlPjwvaGVhZD48Ym9keT48ZGl2IGlkPSd3cmFwJz4iCi0gICAgICAgICAgICArICI8ZGl2IGlkPSdoZCc+PHNwYW4gaWQ9J2hqJyBvbmNsaWNrPSdBcHAuaWR4KDEpJyBzdHlsZT0nY3Vyc29yOnBvaW50ZXInPtin2YTYrNiy2KEgIiArIEpVWl9BUltqdXpPZihwZykgLSAxXSArICI8L3NwYW4+PHNwYW4gaWQ9J2hzJyBvbmNsaWNrPSdBcHAuaWR4KDApJyBzdHlsZT0nY3Vyc29yOnBvaW50ZXInPiIgKyBRdXJhbkFjdGl2aXR5LlNVUkFIW3NpXSArICI8L3NwYW4+PC9kaXY+IgorICAgICAgICAgICAgKyAiPGRpdiBpZD0naGQnPiIgKyAoVWkucGhvbmUodGhpcykgPyAiPHNwYW4gaWQ9J2hqJyBvbmNsaWNrPSdBcHAuaWR4KDEpJyBzdHlsZT0nY3Vyc29yOnBvaW50ZXInPtin2YTYrNiy2KEgIiArIEpVWl9BUltqdXpPZihwZykgLSAxXSArICI8L3NwYW4+IiA6ICIiKSArICI8c3BhbiBpZD0naHMnIG9uY2xpY2s9J0FwcC5pZHgoMCknIHN0eWxlPSdjdXJzb3I6cG9pbnRlcic+IiArIFF1cmFuQWN0aXZpdHkuU1VSQUhbc2ldICsgIjwvc3Bhbj48L2Rpdj4iCiAgICAgICAgICAgICArICI8ZGl2IGlkPSd3Jz48ZGl2IGlkPSd0Jz4iICsgc2IgKyAiPC9kaXY+PC9kaXY+IgogICAgICAgICAgICAgKyAiPC9kaXY+PHNjcmlwdD4iCiAgICAgICAgICAgICArICJ2YXIgQ1VSUz0wLENVUkE9MDsiCkBAIC05MjEsNyArOTYzLDcgQEAKICAgICAgICAgICAgICsgIi5heWFoLW1hcmstb3JuYW1lbnQgcGF0aHtmaWxsOiNBNjNDNDggIWltcG9ydGFudH0iCiAgICAgICAgICAgICArICIuYmFubmVye3Bvc2l0aW9uOmFic29sdXRlO2xlZnQ6NCU7cmlnaHQ6NCU7YmFja2dyb3VuZDojMTQ2NTVhO2JvcmRlcjoycHggc29saWQgI2NhYTY0Yjtib3JkZXItcmFkaXVzOjEwcHg7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyO2NvbG9yOiNmOGYxZGU7Zm9udDpib2xkIDIwcHggc2VyaWZ9IgogICAgICAgICAgICAgKyAiPC9zdHlsZT48L2hlYWQ+PGJvZHk+PGRpdiBpZD0nd3JhcCc+IgotICAgICAgICAgICAgKyAiPGRpdiBpZD0naGQnPjxzcGFuIGlkPSdoaicgb25jbGljaz0nQXBwLmlkeCgxKScgc3R5bGU9J2N1cnNvcjpwb2ludGVyJz7Yp9mE2KzYstihICIgKyBKVVpfQVJbanV6T2YocGcpIC0gMV0gKyAiPC9zcGFuPjxzcGFuIGlkPSdocycgb25jbGljaz0nQXBwLmlkeCgwKScgc3R5bGU9J2N1cnNvcjpwb2ludGVyJz4iICsgUXVyYW5BY3Rpdml0eS5TVVJBSFtzaV0gKyAiPC9zcGFuPjwvZGl2PiIKKyAgICAgICAgICAgICsgIjxkaXYgaWQ9J2hkJz4iICsgKFVpLnBob25lKHRoaXMpID8gIjxzcGFuIGlkPSdoaicgb25jbGljaz0nQXBwLmlkeCgxKScgc3R5bGU9J2N1cnNvcjpwb2ludGVyJz7Yp9mE2KzYstihICIgKyBKVVpfQVJbanV6T2YocGcpIC0gMV0gKyAiPC9zcGFuPiIgOiAiIikgKyAiPHNwYW4gaWQ9J2hzJyBvbmNsaWNrPSdBcHAuaWR4KDApJyBzdHlsZT0nY3Vyc29yOnBvaW50ZXInPiIgKyBRdXJhbkFjdGl2aXR5LlNVUkFIW3NpXSArICI8L3NwYW4+PC9kaXY+IgogICAgICAgICAgICAgKyAiPGRpdiBpZD0ndyc+IiArIHN2ZyArIGJhbm5lciArICI8L2Rpdj4iCiAgICAgICAgICAgICArICI8ZGl2IGlkPSdmdCc+IiArIGFyRGlnaXRzKHBnKSArICI8L2Rpdj48L2Rpdj48c2NyaXB0PiIKICAgICAgICAgICAgICsgInZhciBEPSIgKyBqc29uICsgIjt2YXIgUz1kb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncGcnKSxOUz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnOyIKQEAgLTEwMzUsMzkgKzEwNzcsNzUgQEAKICAgICAgICAgICAgICsgIjwvc2NyaXB0PjwvYm9keT48L2h0bWw+IjsKICAgICB9CiAKKyAgICAvKiogVFY6IHRoZSBiYXIgaXMgd2Fsa2VkIG9uZSBjb250cm9sIHBlciBwcmVzcywgaW4gdGhlIG9yZGVyIHRoZSBjb250cm9scyBhcmUgZHJhd24gb24gc2NyZWVuIChyaWdodCB0byBsZWZ0IG9uIGFuIFJUTCBzY3JlZW4pLiAqLworICAgIFZpZXdbXSBiYXJPcmRlcigpIHsgcmV0dXJuIG5ldyBWaWV3W117YlByZXYsIGJQbGF5LCBiTmV4dCwgYlJlcCwgYk5vdywgYlBhZ2UsIGJKdXosIHppbiwgem91dH07IH0KKworICAgIGJvb2xlYW4gYmFyUnRsKCkgeyByZXR1cm4gZ2V0V2luZG93KCkuZ2V0RGVjb3JWaWV3KCkuZ2V0TGF5b3V0RGlyZWN0aW9uKCkgPT0gVmlldy5MQVlPVVRfRElSRUNUSU9OX1JUTDsgfQorCisgICAgLyoqIHRoZSBjb250cm9sIHRoZSBiYXIgc3RhcnRzIG9uOiB0aGUgZmlyc3Qgb25lIGluIHJlYWRpbmcgb3JkZXIgKi8KKyAgICBWaWV3IGJhckZpcnN0KCkgeyByZXR1cm4gYlByZXY7IH0KKworICAgIHZvaWQgd2Fsa0JhcihWaWV3IGZyb20sIGJvb2xlYW4gcmlnaHQpIHsKKyAgICAgICAgVmlld1tdIGIgPSBiYXJPcmRlcigpOworICAgICAgICBpbnQgYXQgPSAtMTsKKyAgICAgICAgZm9yIChpbnQgaSA9IDA7IGkgPCBiLmxlbmd0aDsgaSsrKSBpZiAoYltpXSA9PSBmcm9tKSBhdCA9IGk7CisgICAgICAgIGlmIChhdCA8IDApIHJldHVybjsKKyAgICAgICAgaW50IHN0ZXAgPSByaWdodCA/IDEgOiAtMTsKKyAgICAgICAgaWYgKGJhclJ0bCgpKSBzdGVwID0gLXN0ZXA7CisgICAgICAgIGludCBueCA9IGF0ICsgc3RlcDsKKyAgICAgICAgaWYgKG54IDwgMCkgbnggPSAwOworICAgICAgICBpZiAobnggPiBiLmxlbmd0aCAtIDEpIG54ID0gYi5sZW5ndGggLSAxOworICAgICAgICBiW254XS5yZXF1ZXN0Rm9jdXMoKTsKKyAgICB9CisKICAgICAvKiogVFY6IGxlZnQvcmlnaHQsIGNoYW5uZWwgdXAvZG93biBhbmQgcGFnZSBrZXlzIGFsbCB0dXJuIG9uZSBwYWdlLCBoYW5kbGVkIGluIG9uZSBwbGFjZSBzbyBhIGtleSBuZXZlciBjb3VudHMgdHdpY2UuICovCiAgICAgQE92ZXJyaWRlIHB1YmxpYyBib29sZWFuIGRpc3BhdGNoS2V5RXZlbnQoS2V5RXZlbnQgZSkgewogICAgICAgICBpZiAoZSA9PSBudWxsKSByZXR1cm4gc3VwZXIuZGlzcGF0Y2hLZXlFdmVudChlKTsKICAgICAgICAgaW50IGsgPSBlLmdldEtleUNvZGUoKTsKICAgICAgICAgaWYgKGUuZ2V0QWN0aW9uKCkgPT0gS2V5RXZlbnQuQUNUSU9OX0RPV04pIExvZy5pKCJhZGhhbi10diIsICJrZXkgIiArIGsgKyAiIHptPSIgKyB6b29tTW9kZSk7CisgICAgICAgIGlmIChlLmdldEFjdGlvbigpID09IEtleUV2ZW50LkFDVElPTl9ET1dOKSBMb2cuaSgiYWRoYW4tbmF2IiwgImtleSAiICsgayArICIgZm9jdXM9IiArIGZuYW1lKGdldEN1cnJlbnRGb2N1cygpKSk7CiAgICAgICAgIFZpZXcgZm8gPSBnZXRDdXJyZW50Rm9jdXMoKTsKICAgICAgICAgYm9vbGVhbiBvblpvb20gPSBmbyAhPSBudWxsICYmIChmbyA9PSB6aW4gfHwgZm8gPT0gem91dCk7Ci0gICAgICAgIGJvb2xlYW4gb25CYXIgPSBmbyAhPSBudWxsICYmIChmbyA9PSBiUHJldiB8fCBmbyA9PSBiUGxheSB8fCBmbyA9PSBiTmV4dCB8fCBmbyA9PSBiUmVwIHx8IGZvID09IGJOb3cgfHwgZm8gPT0gYlBhZ2UgfHwgZm8gPT0gemluIHx8IGZvID09IHpvdXQpOwotICAgICAgICBpZiAoIVVpLnBob25lKHRoaXMpICYmICFkbGcgJiYgIXpvb21Nb2RlKSB7Ci0gICAgICAgICAgICBpZiAoKGsgPT0gS2V5RXZlbnQuS0VZQ09ERV9EUEFEX0xFRlQgfHwgayA9PSBLZXlFdmVudC5LRVlDT0RFX0RQQURfUklHSFQpICYmICFvbkJhcikgeworICAgICAgICBib29sZWFuIG9uQmFyID0gZm8gIT0gbnVsbCAmJiAoZm8gPT0gYlByZXYgfHwgZm8gPT0gYlBsYXkgfHwgZm8gPT0gYk5leHQgfHwgZm8gPT0gYlJlcCB8fCBmbyA9PSBiTm93IHx8IGZvID09IGJQYWdlIHx8IGZvID09IGJKdXogfHwgZm8gPT0gemluIHx8IGZvID09IHpvdXQpOworICAgICAgICBib29sZWFuIG9uSnV6ID0gZm8gIT0gbnVsbCAmJiBmbyA9PSBiSnV6OworICAgICAgICBpZiAoIVVpLnBob25lKHRoaXMpICYmICFkbGcgJiYgIXpvb21Nb2RlICYmIG9uSnV6KSB7CisgICAgICAgICAgICAvLyB0aGUganV6IGJ1dHRvbiBzaXRzIGluIHRoZSBiYXIgbmV4dCB0byB0aGUgcGFnZSBudW1iZXI6IE9LIG9wZW5zIHRoZSBqdXogbGlzdCwgdXAgZ29lcyBiYWNrIHRvIHRoZSBwYWdlCisgICAgICAgICAgICBpZiAoayA9PSBLZXlFdmVudC5LRVlDT0RFX0RQQURfQ0VOVEVSIHx8IGsgPT0gS2V5RXZlbnQuS0VZQ09ERV9FTlRFUikgewogICAgICAgICAgICAgICAgIGlmIChlLmdldEFjdGlvbigpID09IEtleUV2ZW50LkFDVElPTl9ET1dOKSBpbmRleCgxKTsKICAgICAgICAgICAgICAgICByZXR1cm4gdHJ1ZTsKICAgICAgICAgICAgIH0KLSAgICAgICAgICAgIGlmIChrID09IEtleUV2ZW50LktFWUNPREVfRFBBRF9VUCAmJiAhb25CYXIpIHsKLSAgICAgICAgICAgICAgICBpZiAoZS5nZXRBY3Rpb24oKSA9PSBLZXlFdmVudC5BQ1RJT05fRE9XTikgaW5kZXgoMCk7CisgICAgICAgICAgICBpZiAoayA9PSBLZXlFdmVudC5LRVlDT0RFX0RQQURfVVApIHsKKyAgICAgICAgICAgICAgICBpZiAoZS5nZXRBY3Rpb24oKSA9PSBLZXlFdmVudC5BQ1RJT05fRE9XTikgd2ViLnJlcXVlc3RGb2N1cygpOwogICAgICAgICAgICAgICAgIHJldHVybiB0cnVlOwogICAgICAgICAgICAgfQogICAgICAgICB9Ci0gICAgICAgIGlmICgoayA9PSBLZXlFdmVudC5LRVlDT0RFX0RQQURfQ0VOVEVSIHx8IGsgPT0gS2V5RXZlbnQuS0VZQ09ERV9FTlRFUikgJiYgbW9kZSA9PSAwICYmICFVaS5waG9uZSh0aGlzKSAmJiAhZGxnICYmICFvbkJhcikgewotICAgICAgICAgICAgaWYgKGUuZ2V0QWN0aW9uKCkgPT0gS2V5RXZlbnQuQUNUSU9OX0RPV04pIHsKLSAgICAgICAgICAgICAgICB6b29tTW9kZSA9ICF6b29tTW9kZTsKLSAgICAgICAgICAgICAgICBpZiAoem9vbU1vZGUpIHsgemluLnJlcXVlc3RGb2N1cygpOyBzaG93SHVkKCJcdTA2NGFcdTA2NDVcdTA2NGFcdTA2NDYvXHUwNjM0XHUwNjQ1XHUwNjI3XHUwNjQ0OiBcdTA2MmRcdTA2MmNcdTA2NDUgXHUwNjI3XHUwNjQ0XHUwNjJlXHUwNjM3IFx1MDBiNyBPSyBcdTA2MzFcdTA2MmNcdTA2NDhcdTA2MzkiLCB0cnVlKTsgTG9nLmkoImFkaGFuLXR2IiwgInpvb20gbW9kZSBvbiBvayIpOyB9Ci0gICAgICAgICAgICAgICAgZWxzZSB7IHdlYi5yZXF1ZXN0Rm9jdXMoKTsgaWYgKGh1ZCAhPSBudWxsKSBodWQuc2V0VmlzaWJpbGl0eShWaWV3LkdPTkUpOyBMb2cuaSgiYWRoYW4tdHYiLCAiem9vbSBtb2RlIG9mZiBvayIpOyB9CisgICAgICAgIGlmICghVWkucGhvbmUodGhpcykgJiYgIWRsZyAmJiAhem9vbU1vZGUgJiYgIW9uQmFyICYmICFvbkp1eikgeworICAgICAgICAgICAgLy8gdGhlIHBhZ2UgaXRzZWxmOiBsZWZ0IHJlYWNoZXMgdGhlIGp1eiBsYWJlbCwgdXAga2VlcHMgdGhlIHN1cmFoIGluZGV4CisgICAgICAgICAgICBpZiAoayA9PSBLZXlFdmVudC5LRVlDT0RFX0RQQURfTEVGVCkgeworICAgICAgICAgICAgICAgIGlmIChlLmdldEFjdGlvbigpID09IEtleUV2ZW50LkFDVElPTl9ET1dOKSBiSnV6LnJlcXVlc3RGb2N1cygpOworICAgICAgICAgICAgICAgIHJldHVybiB0cnVlOworICAgICAgICAgICAgfQorICAgICAgICAgICAgaWYgKGsgPT0gS2V5RXZlbnQuS0VZQ09ERV9EUEFEX1VQKSB7CisgICAgICAgICAgICAgICAgaWYgKGUuZ2V0QWN0aW9uKCkgPT0gS2V5RXZlbnQuQUNUSU9OX0RPV04pIGluZGV4KDApOworICAgICAgICAgICAgICAgIHJldHVybiB0cnVlOwogICAgICAgICAgICAgfQorICAgICAgICB9CisgICAgICAgIGlmICgoayA9PSBLZXlFdmVudC5LRVlDT0RFX0RQQURfQ0VOVEVSIHx8IGsgPT0gS2V5RXZlbnQuS0VZQ09ERV9FTlRFUikgJiYgbW9kZSA9PSAwICYmICFVaS5waG9uZSh0aGlzKSAmJiAhZGxnICYmICFvbkJhciAmJiAhb25KdXopIHsKKyAgICAgICAgICAgIC8vIE9LIG9uIHRoZSBwYWdlIG9wZW5zIHRoZSBzdXJhaCBsaXN0CisgICAgICAgICAgICBpZiAoZS5nZXRBY3Rpb24oKSA9PSBLZXlFdmVudC5BQ1RJT05fRE9XTikgaW5kZXgoMCk7CiAgICAgICAgICAgICByZXR1cm4gdHJ1ZTsKICAgICAgICAgfQotICAgICAgICBpZiAob25ab29tICYmIChrID09IEtleUV2ZW50LktFWUNPREVfRFBBRF9MRUZUIHx8IGsgPT0gS2V5RXZlbnQuS0VZQ09ERV9EUEFEX1JJR0hUKSkgewotICAgICAgICAgICAgaWYgKGUuZ2V0QWN0aW9uKCkgPT0gS2V5RXZlbnQuQUNUSU9OX0RPV04pIHpvb20oayA9PSBLZXlFdmVudC5LRVlDT0RFX0RQQURfUklHSFQgPyAxIDogLTEpOworICAgICAgICBpZiAob25ab29tICYmIGsgPT0gS2V5RXZlbnQuS0VZQ09ERV9EUEFEX0xFRlQgJiYgZm8gPT0gemluKSB7CisgICAgICAgICAgICBpZiAoZS5nZXRBY3Rpb24oKSA9PSBLZXlFdmVudC5BQ1RJT05fRE9XTikgem91dC5yZXF1ZXN0Rm9jdXMoKTsKKyAgICAgICAgICAgIHJldHVybiB0cnVlOworICAgICAgICB9CisgICAgICAgIGlmIChvblpvb20gJiYgayA9PSBLZXlFdmVudC5LRVlDT0RFX0RQQURfUklHSFQgJiYgZm8gPT0gem91dCkgeworICAgICAgICAgICAgaWYgKGUuZ2V0QWN0aW9uKCkgPT0gS2V5RXZlbnQuQUNUSU9OX0RPV04pIHppbi5yZXF1ZXN0Rm9jdXMoKTsKICAgICAgICAgICAgIHJldHVybiB0cnVlOwogICAgICAgICB9CiAgICAgICAgIGlmICghVWkucGhvbmUodGhpcykgJiYgIW9uWm9vbSAmJiAhem9vbU1vZGUpIHsKICAgICAgICAgICAgIGlmIChrID09IEtleUV2ZW50LktFWUNPREVfRFBBRF9ET1dOICYmICFvbkJhcikgewotICAgICAgICAgICAgICAgIGlmIChlLmdldEFjdGlvbigpID09IEtleUV2ZW50LkFDVElPTl9ET1dOKSBiUGxheS5yZXF1ZXN0Rm9jdXMoKTsKKyAgICAgICAgICAgICAgICBpZiAoZS5nZXRBY3Rpb24oKSA9PSBLZXlFdmVudC5BQ1RJT05fRE9XTikgYmFyRmlyc3QoKS5yZXF1ZXN0Rm9jdXMoKTsKICAgICAgICAgICAgICAgICByZXR1cm4gdHJ1ZTsKICAgICAgICAgICAgIH0KICAgICAgICAgICAgIGlmIChrID09IEtleUV2ZW50LktFWUNPREVfRFBBRF9VUCAmJiBvbkJhcikgewpAQCAtMTEwMCw3ICsxMTc4LDEzIEBACiAgICAgICAgIGVsc2UgaWYgKGsgPT0gS2V5RXZlbnQuS0VZQ09ERV9EUEFEX1JJR0hUIHx8IGsgPT0gS2V5RXZlbnQuS0VZQ09ERV9DSEFOTkVMX0RPV04gfHwgayA9PSBLZXlFdmVudC5LRVlDT0RFX1BBR0VfRE9XTiB8fCBrID09IEtleUV2ZW50LktFWUNPREVfTUVESUFfUFJFVklPVVMpIGQgPSAtMTsKICAgICAgICAgaWYgKGQgIT0gMCkgewogICAgICAgICAgICAgaWYgKGRsZykgcmV0dXJuIHN1cGVyLmRpc3BhdGNoS2V5RXZlbnQoZSk7Ci0gICAgICAgICAgICBpZiAoIVVpLnBob25lKHRoaXMpICYmIG9uQmFyKSByZXR1cm4gc3VwZXIuZGlzcGF0Y2hLZXlFdmVudChlKTsKKyAgICAgICAgICAgIGlmICghVWkucGhvbmUodGhpcykgJiYgb25CYXIpIHsKKyAgICAgICAgICAgICAgICBpZiAoZS5nZXRBY3Rpb24oKSA9PSBLZXlFdmVudC5BQ1RJT05fRE9XTiAmJiAoayA9PSBLZXlFdmVudC5LRVlDT0RFX0RQQURfTEVGVCB8fCBrID09IEtleUV2ZW50LktFWUNPREVfRFBBRF9SSUdIVCkpIHsKKyAgICAgICAgICAgICAgICAgICAgd2Fsa0JhcihmbywgayA9PSBLZXlFdmVudC5LRVlDT0RFX0RQQURfUklHSFQpOworICAgICAgICAgICAgICAgICAgICBMb2cuaSgiYWRoYW4tdHYiLCAiYmFyIHdhbGsgIiArIChrID09IEtleUV2ZW50LktFWUNPREVfRFBBRF9SSUdIVCA/ICJyaWdodCIgOiAibGVmdCIpICsgIiBydGw9IiArIGJhclJ0bCgpKTsKKyAgICAgICAgICAgICAgICB9CisgICAgICAgICAgICAgICAgcmV0dXJuIHRydWU7CisgICAgICAgICAgICB9CiAgICAgICAgICAgICBpZiAoZS5nZXRBY3Rpb24oKSA9PSBLZXlFdmVudC5BQ1RJT05fRE9XTikgewogICAgICAgICAgICAgICAgIExvZy5pKCJhZGhhbi10diIsICJ0dXJuIGtleT0iICsgayArICIgcGFnZT0iICsgcGFnZSk7CiAgICAgICAgICAgICAgICAgdHVybihkKTsK' | base64 -d > tvfix_all.patch
+          patch -p1 < tvfix_all.patch
+          grep -c "walkBar" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+          grep -c "adhan-nav" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Adhan audio (public domain, archive.org)
+        run: |
+          mkdir -p android/app/src/main/res/raw
+          curl -sL 'https://archive.org/download/adhan-from-egypt-abdulnasser-harak/Adhan%20from%20Egypt%20Abdulnasser%20Harak.mp3' -o android/app/src/main/res/raw/adhan.mp3
+          ls -l android/app/src/main/res/raw/adhan.mp3
+      - name: Slideshow photos (Wikimedia Commons, CC0 / CC BY / public domain)
+        run: |
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          UA='adhan-app/1.0 (https://github.com/mohamedgipril1792022-code/adhan-tv)'
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Masjid_al-Haram%2C_Tawaf_20092012_1130PM_%288008466944%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide1.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Wide_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide2.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Medium_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide3.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Sultan_Hassan_Mosque%2C_Cairo%2C_Egypt_05.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide4.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Rifa%27i_Mosque%2C_Cairo_37.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide5.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Ibn_Tulun_Mosque%2C_Cairo26.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide6.jpg
+          sleep 2
+          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Hussein_Mosque_Cairo_%289797478445%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide7.jpg
+          sleep 2
+          ls -l android/app/src/main/res/drawable-nodpi/
+      - name: Signing key
+        env:
+          KS_B64: ${{ secrets.KS_B64 }}
+        run: echo "$KS_B64" | base64 -d > android/app/release.p12
+      - name: Version number
+        run: |
+          sed -i "s/versionCode [0-9]*/versionCode 999/" android/app/build.gradle
+          sed -i "s/versionName '[0-9.]*'/versionName '999'/" android/app/build.gradle
+      - name: Build TV APK
+        working-directory: android
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: gradle :app:assembleTvRelease --no-daemon
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Write the probe helper
+        run: |
+          mkdir -p shots
+          cat > tv_fix.py <<'PY'
+          import re, subprocess, time, sys
+          PRE = sys.argv[1] if len(sys.argv) > 1 else "x"
+          P = "com.gipril.adhan"
+          TILE = "\u0627\u0642\u0631\u0623 \u0627\u0644\u0645\u0635\u062d\u0641"
+          def sh(*a):
+              return subprocess.run(["adb"] + list(a), capture_output=True, text=True).stdout
+          def shot(n):
+              with open("shots/" + PRE + "-" + n, "wb") as f:
+                  subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
+              print("SHOT " + PRE + "-" + n)
+          def dump():
+              for _ in range(3):
+                  sh("shell", "rm", "-f", "/sdcard/u.xml")
+                  sh("shell", "uiautomator", "dump", "/sdcard/u.xml")
+                  x = sh("shell", "cat", "/sdcard/u.xml")
+                  if "<hierarchy" in x:
+                      return x
+                  time.sleep(1.2)
+              return ""
+          def nodes(x):
+              out = []
+              for tag in re.findall(r"<node[^>]*>", tag if False else x):
+                  t = (re.search(r'text="([^"]*)"', tag) or [None, ""])[1]
+                  d = (re.search(r'content-desc="([^"]*)"', tag) or [None, ""])[1]
+                  b = re.search(r'bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"', tag)
+                  if not b:
+                      continue
+                  out.append((t, d, tuple(map(int, b.groups()))))
+              return out
+          def find(x, s):
+              for (t, d, b) in nodes(x):
+                  if s in (t or "") or s in (d or ""):
+                      return b
+              return None
+          def win():
+              d = sh("shell", "dumpsys", "window")
+              return d.split("mCurrentFocus=")[-1].splitlines()[0][:70]
+          def ensure():
+              w = win()
+              for _ in range(3):
+                  if P in w:
+                      return w
+                  sh("shell", "input", "tap", "1200", "500")
+                  time.sleep(1.5)
+                  w = win()
+              return w
+          def alog():
+              d = sh("shell", "logcat", "-d", "-s", "adhan-ayah:I", "adhan-nav:I")
+              return [l.split(" ", 5)[-1].strip() for l in d.splitlines() if "adhan-ayah" in l or "adhan-nav" in l]
+          def lastfocus():
+              for l in reversed(alog()):
+                  m = re.search(r"focus=(\S+)", l)
+                  if m:
+                      return m.group(1)
+              return "?"
+          def ayah():
+              d = sh("shell", "dumpsys", "notification", "--noredact")
+              m = re.findall(r"\u0622\u064a\u0629\s*([0-9\u0660-\u0669]+)", d)
+              s = re.findall(r"\u0633\u0648\u0631\u0629\s*([\u0600-\u06FF]+)", d)
+              return (s[-1] + ":" + m[-1]) if m else "?"
+          def key(k, tag, gap=2.6):
+              ensure()
+              sh("shell", "input", "keyevent", str(k))
+              time.sleep(gap)
+              f = lastfocus()
+              print("KEY %-12s code=%-3d focus=%-12s win=%s" % (tag, k, f, win()))
+              return f
+          print("LOCALE " + sh("shell", "getprop", "persist.sys.locale").strip())
+          sh("shell", "am", "force-stop", P)
+          sh("shell", "logcat", "-c")
+          sh("shell", "am", "start", "-n", P + "/com.gipril.adhan.MainActivity")
+          time.sleep(18)
+          x = dump()
+          b = find(x, TILE) or (1192, 874, 1567, 929)
+          sh("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2))
+          time.sleep(26)
+          print("FOCUS-WINDOW " + win())
+          shot("f1-mushaf.png")
+          f = key(20, "DOWN-bar")
+          print("PASS-DOWN-ENTERS-BAR " + str(f.startswith("bar") or f in ("juz", "zoom-plus", "zoom-minus")))
+          shot("f2-bar.png")
+          seq = [f]
+          for i in range(8):
+              f = key(21, "LEFT-%d" % (i + 1))
+              seq.append(f)
+              if i < 2:
+                  shot("f3-left%d.png" % (i + 1))
+              if f == "zoom-plus":
+                  break
+          print("BAR-SEQ " + repr(seq))
+          if lastfocus() != "zoom-plus":
+              for i in range(8):
+                  f = key(22, "RIGHT-%d" % (i + 1))
+                  if f == "zoom-plus":
+                      break
+          print("AT " + lastfocus())
+          shot("f4-at-plus.png")
+          key(23, "OK-plus", 3.2)
+          shot("f5-zoom-in.png")
+          f = key(21, "LEFT-from-plus")
+          print("PASS-LEFT-FROM-PLUS-TO-MINUS " + str(f == "zoom-minus"))
+          shot("f6-at-minus.png")
+          key(23, "OK-minus", 3.2)
+          shot("f7-zoom-out.png")
+          key(19, "UP-to-page", 2.6)
+          sh("shell", "logcat", "-c")
+          sh("shell", "input", "tap", "1475", "898")
+          print("TAPPED-PLAY")
+          samples = []
+          for i in range(18):
+              time.sleep(2.0)
+              a = ayah()
+              samples.append(a)
+              print("S %02d %s" % (i, a))
+          print("SEQ " + repr(samples))
+          print("AYAH-LOG " + repr(alog()[-24:]))
+          shot("f8-playing.png")
+          print("DONE")
+          PY
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          script: |
+            set +e
+            adb root; sleep 3; adb wait-for-device
+            adb shell settings put system system_locales ar-EG
+            adb shell setprop persist.sys.locale ar-EG
+            adb shell setprop ctl.restart zygote
+            sleep 50
+            adb wait-for-device
+            adb shell settings put global heads_up_notifications_enabled 0
+            adb shell am force-stop com.google.android.googlequicksearchbox || true
+            adb shell am force-stop com.android.vending || true
+            adb shell pm disable-user --user 0 com.google.android.googlequicksearchbox || true
+            adb shell wm size 1920x1080 || true
+            adb shell wm density 240 || true
+            adb install -r adhan-tv-before.apk || true
+            adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION || true
+            adb logcat -c || true
+            python3 tv_fix.py before > probe-before.txt 2>&1 || true
+            adb uninstall com.gipril.adhan || true
+            adb install -r android/app/build/outputs/apk/tv/release/app-tv-release.apk || true
+            adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_COARSE_LOCATION || true
+            adb shell pm grant com.gipril.adhan android.permission.ACCESS_FINE_LOCATION || true
+            python3 tv_fix.py after > probe-after.txt 2>&1 || true
+            adb logcat -d > log.txt || true
+            cat probe-before.txt probe-after.txt
+            echo NAV-STEP-END
+      - name: Save results on the branch
+        run: |
+          git config user.name "ci"; git config user.email "ci@example.invalid"
+          git fetch origin emu-verify-latest
+          git checkout -f -B res-fix origin/emu-verify-latest
+          rm -rf tv-fix
+          mkdir -p tv-fix
+          cp -r shots tv-fix/ || true
+          cp probe-before.txt probe-after.txt log.txt tv-fix/ || true
+          git add -f tv-fix
+          git commit -m "tv nav walk results" || true
+          for i in 1 2 3 4 5; do
+            git fetch origin emu-verify-latest
+            git rebase origin/emu-verify-latest || git rebase --abort || true
+            git push origin HEAD:emu-verify-latest && break
+            sleep 12
+          done
