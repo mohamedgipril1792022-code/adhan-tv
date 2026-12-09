@@ -1,4 +1,4 @@
-name: adhan tv fix24
+name: adhan publish 211
 
 on:
   push:
@@ -8,23 +8,22 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
-  nav:
+  pub:
     runs-on: ubuntu-latest
-    timeout-minutes: 76
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: TV apk 210 from release latest (before)
-        run: |
-          curl -sL "https://github.com/mohamedgipril1792022-code/adhan-tv/releases/download/latest/adhan-tv.apk?x=$RANDOM" -o adhan-tv-before.apk
-          ls -l adhan-tv-before.apk
-      - name: Sources (main payload) + read screen edits
+      - name: Build the new payload from main and check the patch
         run: |
           set -e
           curl -sL "https://raw.githubusercontent.com/mohamedgipril1792022-code/adhan-tv/main/payload.b64?x=$RANDOM" -o payload.b64
-          base64 -d payload.b64 | tar xz
-          cat > edits21.py <<'PY'
+          ls -l payload.b64
+          rm -rf work && mkdir work
+          base64 -d payload.b64 | tar xz -C work
+          cat > e21.py <<'PY'
           import sys, io
           p = sys.argv[1]
           src = io.open(p, encoding='utf-8').read()
@@ -115,8 +114,7 @@ jobs:
           io.open(p, 'w', encoding='utf-8').write(src)
           print("WROTE", p, len(src))
           PY
-          python3 edits21.py android/app/src/main/java/com/gipril/adhan/MushafActivity.java
-          cat > edits22.py <<'PY'
+          cat > e22.py <<'PY'
           import sys, io
           p = sys.argv[1]
           src = io.open(p, encoding='utf-8').read()
@@ -156,8 +154,7 @@ jobs:
           io.open(p, 'w', encoding='utf-8').write(src)
           print("WROTE", p, len(src))
           PY
-          python3 edits22.py android/app/src/main/java/com/gipril/adhan/MushafActivity.java
-          cat > edits23.py <<'PY'
+          cat > e23.py <<'PY'
           import sys, io
           p = sys.argv[1]
           src = io.open(p, encoding='utf-8').read()
@@ -196,8 +193,7 @@ jobs:
           io.open(p, 'w', encoding='utf-8').write(src)
           print("WROTE", p, len(src))
           PY
-          python3 edits23.py android/app/src/main/java/com/gipril/adhan/MushafActivity.java
-          cat > edits24.py <<'PY'
+          cat > e24.py <<'PY'
           import sys, io
           p = sys.argv[1]
           src = io.open(p, encoding='utf-8').read()
@@ -238,258 +234,56 @@ jobs:
           io.open(p, 'w', encoding='utf-8').write(src)
           print("WROTE", p, len(src))
           PY
-          python3 edits24.py android/app/src/main/java/com/gipril/adhan/MushafActivity.java
-          F=android/app/src/main/java/com/gipril/adhan/MushafActivity.java
-          grep -c 'bJuz.setSingleLine(true)' $F
-          grep -c 'boolean tvRead()' $F
-          grep -c 'int pvv = tvRead() ? View.GONE : View.VISIBLE;' $F
-          grep -c 'if (tvRead()) return new View' $F
-          grep -c 'boolean audioPos = live && !tvRead();' $F
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
-      - name: Adhan audio (public domain, archive.org)
+          F=work/android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+          python3 e21.py $F
+          python3 e22.py $F
+          python3 e23.py $F
+          python3 e24.py $F
+          echo "tvRead=$(grep -c 'tvRead()' $F) sel=$(grep -c 'selS = s; selA = a' $F) single=$(grep -c 'bJuz.setSingleLine(true)' $F)"
+          grep -q 'boolean tvRead()' $F
+          grep -q 'int pvv = tvRead() ? View.GONE : View.VISIBLE;' $F
+          grep -q 'if (tvRead()) {' $F
+          grep -q 'boolean audioPos = live && !tvRead();' $F
+          ( cd work && tar czf - android | base64 -w0 > ../payload.b64 )
+          ls -l payload.b64
+      - name: Commit the new payload to main
         run: |
-          mkdir -p android/app/src/main/res/raw
-          curl -sL 'https://archive.org/download/adhan-from-egypt-abdulnasser-harak/Adhan%20from%20Egypt%20Abdulnasser%20Harak.mp3' -o android/app/src/main/res/raw/adhan.mp3
-          ls -l android/app/src/main/res/raw/adhan.mp3
-      - name: Slideshow photos (Wikimedia Commons, CC0 / CC BY / public domain)
-        run: |
-          mkdir -p android/app/src/main/res/drawable-nodpi
-          UA='adhan-app/1.0 (https://github.com/mohamedgipril1792022-code/adhan-tv)'
-          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Masjid_al-Haram%2C_Tawaf_20092012_1130PM_%288008466944%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide1.jpg
-          sleep 2
-          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Wide_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide2.jpg
-          sleep 2
-          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Medium_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide3.jpg
-          sleep 2
-          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Sultan_Hassan_Mosque%2C_Cairo%2C_Egypt_05.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide4.jpg
-          sleep 2
-          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Rifa%27i_Mosque%2C_Cairo_37.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide5.jpg
-          sleep 2
-          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Ibn_Tulun_Mosque%2C_Cairo26.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide6.jpg
-          sleep 2
-          curl -fsSL --retry 5 --retry-delay 5 -A "$UA" 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Hussein_Mosque_Cairo_%289797478445%29.jpg?width=1920' -o android/app/src/main/res/drawable-nodpi/slide7.jpg
-          sleep 2
-          ls -l android/app/src/main/res/drawable-nodpi/
-      - name: Signing key
-        env:
-          KS_B64: ${{ secrets.KS_B64 }}
-        run: echo "$KS_B64" | base64 -d > android/app/release.p12
-      - name: Version number
-        run: |
-          sed -i "s/versionCode [0-9]*/versionCode 998/" android/app/build.gradle
-          sed -i "s/versionName '[0-9.]*'/versionName '998'/" android/app/build.gradle
-      - name: Build TV APK
-        working-directory: android
-        env:
-          KS_PASS: ${{ secrets.KS_PASS }}
-        run: gradle :app:assembleTvRelease --no-daemon
-      - name: Enable KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-      - name: Write the probe
-        run: |
-          cat > probe24.py <<'PY'
-          import re, os, subprocess, time, sys, hashlib
-          PRE = sys.argv[1] if len(sys.argv) > 1 else "x"
-          P = "com.gipril.adhan"
-          MUSHAF = P + "/" + P + ".MushafActivity"
-
-          def sh(*a):
-              return subprocess.run(["adb"] + list(a), capture_output=True, text=True).stdout
-          def shell(cmd):
-              return sh("shell", cmd).strip()
-          def shot(n):
-              os.makedirs("shots", exist_ok=True)
-              with open("shots/" + PRE + "-" + n, "wb") as f:
-                  subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
-              print("SHOT " + PRE + "-" + n)
-          def awake():
-              return shell("dumpsys power | grep -m1 mWakefulness=").replace("mWakefulness=", "").strip()
-          def wakeup(tag=""):
-              for i in range(4):
-                  if awake() == "Awake":
-                      print("WAKE %s ok" % tag); return True
-                  shell("input keyevent KEYCODE_WAKEUP"); time.sleep(1.0)
-                  shell("input keyevent KEYCODE_MENU"); time.sleep(0.6)
-              print("WAKE %s state=%s" % (tag, awake())); return awake() == "Awake"
-          def logtag(tag):
-              return sh("shell", "logcat -d -s " + tag + ":V")
-          def rendercount():
-              return len([l for l in logtag("adhan-tv").splitlines() if "mushaf page rendered" in l])
-          def barlog():
-              ls = [l.split("adhan-bar: ")[-1].strip() for l in logtag("adhan-bar").splitlines() if "juz lines" in l]
-              return ls[-1][:200] if ls else "-"
-          def am(comp, extras=""):
-              out = shell("am start -n " + comp + extras)
-              print("AM[" + comp.split(".")[-1] + extras.strip() + "] " + repr(out.strip()[:90]))
-              return out
-          def wait_n(n, timeout=35):
-              t0 = time.time()
-              while time.time() - t0 < timeout:
-                  if rendercount() >= n: return True
-                  time.sleep(1.0)
-              return False
-          def ui():
-              shell("uiautomator dump /sdcard/u.xml")
-              return shell("cat /sdcard/u.xml")
-          def descs(x):
-              v = re.findall(r'content-desc="([^"]+)"', x)
-              return " | ".join(dict.fromkeys([s for s in v if s.strip()]))
-          def juznode(x):
-              m = re.search(r'text="([^"]*\u0627\u0644\u062c\u0632\u0621[^"]*)"[^>]*bounds="([^"]+)"', x)
-              return (m.group(1) + " bounds=" + m.group(2)) if m else "-"
-          def md5f(p):
-              try:
-                  return hashlib.md5(open(p, 'rb').read()).hexdigest()[:10]
-              except Exception as ex:
-                  return "?" + str(ex)[:20]
-          def hlrblog():
-              ls = [l.split("adhan-bar: ")[-1].strip() for l in logtag("adhan-bar").splitlines() if "hlrb" in l]
-              return ls[-1][:160] if ls else "-"
-          def media():
-              x = shell("dumpsys media_session | grep -E 'com.gipril.adhan|state=PlaybackState' | head -4")
-              return " | ".join(t.strip()[:40] for t in x.splitlines())[:160]
-          def taplog():
-              ls = [l.split("adhan-bar: ")[-1].strip() for l in logtag("adhan-bar").splitlines() if "tap readPos" in l]
-              return ls[-1][:120] if ls else "-"
-          def bartail():
-              ls = [l.split("adhan-bar: ")[-1].strip() for l in logtag("adhan-bar").splitlines()]
-              return " || ".join(x[:60] for x in ls[-10:])
-          def ayahl():
-              ls = [l.split("adhan-ayah: ")[-1].strip() for l in logtag("adhan-ayah").splitlines() if ("onair" in l or "ended" in l)]
-              return ls[-1][:70] if ls else "-"
-          def rows(x):
-              return len(re.findall(r'content-desc="(\u062a\u0634\u063a\u064a\u0644|\u0627\u0644\u0622\u064a\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629|\u0627\u0644\u0622\u064a\u0629 \u0627\u0644\u062a\u0627\u0644\u064a\u0629|\u0643\u0631\u0631 \u0627\u0644\u0622\u064a\u0629)"', x))
-
-          shell("settings put system screen_off_timeout 600000")
-          print("STEP read screen: opened from the read tile, no extras")
-          wakeup("read")
-          shell("am force-stop " + P); time.sleep(1)
-          b0 = rendercount()
-          am(MUSHAF)
-          ok = wait_n(b0 + 1)
-          time.sleep(2.5)
-          print("READ opened=%s" % ok)
-          print("READ barlog=" + barlog())
-          x = ui()
-          print("READ descs=" + descs(x))
-          print("READ juz=" + juznode(x))
-          print("READ player_buttons=%d" % rows(x))
-          shot("read")
-
-
-          print("STEP tap on the page: the read screen must only mark the ayah")
-          wakeup("tap")
-          print("MEDIA-read-before " + media())
-          shot("tap-before")
-          shell("input tap 960 560"); time.sleep(4)
-          print("MEDIA-read-after " + media())
-          print("TAPLOG " + taplog())
-          print("AYAHLOG " + ayahl())
-          print("BARLOG " + bartail())
-          shot("tap-after")
-          print("HLRB " + hlrblog())
-          print("MD5 read=%s tapbefore=%s tapafter=%s" % (md5f("shots/" + PRE + "-read"), md5f("shots/" + PRE + "-tap-before"), md5f("shots/" + PRE + "-tap-after")))
-          print("STEP second tap on a different ayah")
-          shell("input tap 700 350"); time.sleep(3)
-          print("HLRB2 " + hlrblog())
-          print("BARLOG2 " + bartail())
-          shot("tap2")
-          print("MD5 tap2=%s" % md5f("shots/" + PRE + "-tap2"))
-          try:
-              from PIL import Image, ImageChops
-              a = Image.open("shots/" + PRE + "-tap-before").convert("RGB")
-              b = Image.open("shots/" + PRE + "-tap-after").convert("RGB")
-              d = ImageChops.difference(a, b)
-              print("DIFF bbox=%s" % (d.getbbox(),))
-          except Exception as ex:
-              print("DIFF unavailable %s" % ex)
-
-          print("STEP listening view: opened from the listen screen with a surah")
-          shell("am force-stop " + P); time.sleep(1)
-          b1 = rendercount()
-          am(MUSHAF, " --ei surah 36 --ei ayah 1")
-          ok2 = wait_n(b1 + 1)
-          time.sleep(2.5)
-          print("LISTEN opened=%s" % ok2)
-          print("LISTEN barlog=" + barlog())
-          y = ui()
-          print("LISTEN descs=" + descs(y))
-          print("LISTEN juz=" + juznode(y))
-          print("LISTEN player_buttons=%d" % rows(y))
-          shot("listenview")
-
-          print("STEP tap on the listen view: the recitation must start there")
-          print("MEDIA-listen-before " + media())
-          shell("input tap 960 560"); time.sleep(6)
-          print("MEDIA-listen-after " + media())
-          print("TAPLOG2 " + taplog())
-          print("AYAHLOG2 " + ayahl())
-          shot("listen-tap")
-
-          print("VERDICT read_player_buttons=%d listen_player_buttons=%d" % (rows(x), rows(y)))
-          print("DONE")
-          PY
-          python3 -c "compile(open('probe24.py').read(),'p','exec')"
-      - uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 33
-          target: google_apis
-          arch: x86_64
-          script: |
-            set +e
-            adb root; sleep 3; adb wait-for-device
-            adb shell settings put system system_locales ar-EG
-            adb shell setprop persist.sys.locale ar-EG
-            adb shell setprop ctl.restart zygote
-            sleep 50
-            adb wait-for-device
-            adb shell wm size 1920x1080 || true
-            adb shell wm density 240 || true
-            adb shell settings put system screen_off_timeout 600000 || true
-            adb install -r adhan-tv-before.apk || true
-            adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
-            adb logcat -c || true
-            python3 -u probe24.py before > probe-before.txt 2>&1 || true
-            adb uninstall com.gipril.adhan || true
-            adb install -r android/app/build/outputs/apk/tv/release/app-tv-release.apk || true
-            adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
-            adb logcat -c || true
-            python3 -u probe24.py after > probe-after.txt 2>&1 || true
-            adb logcat -d > log.txt || true
-            cat probe-before.txt probe-after.txt
-            echo PROBE-END
-      - name: Publish the shots to the fix24 tag
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release view fix24 >/dev/null 2>&1 || gh release create fix24 --prerelease --title "tv fix24 probe" --notes "read screen without the player, juz on one line, tap marks only"
-          for f in shots/*; do gh release upload fix24 "$f" --clobber || true; done
-          for f in probe-before.txt probe-after.txt; do gh release upload fix24 "$f" --clobber || true; done
-      - name: Save results on the branch
-        if: always()
-        run: |
-          git config user.name "ci"; git config user.email "ci@example.invalid"
-          git fetch origin emu-verify-latest
-          git checkout -f -B res-fix24 origin/emu-verify-latest
-          rm -rf tv-fix24
-          mkdir -p tv-fix24
-          cp -r shots tv-fix24/ || true
-          cp probe-before.txt probe-after.txt log.txt tv-fix24/ || true
-          git add -f tv-fix24
-          git commit -m "tv fix24 results: touched ayah highlighted on the read screen" || true
+          set -e
+          git config user.name "adhan bot"
+          git config user.email "bot@users.noreply.github.com"
+          cp payload.b64 /tmp/new_payload.b64
+          git fetch origin main
+          git checkout -B pubmain origin/main
+          cp /tmp/new_payload.b64 payload.b64
+          git add payload.b64
+          git commit -m "reading screen without the player, juz on one line, touched ayah highlighted (fix21-24)" || echo "nothing to commit"
           for i in 1 2 3 4 5; do
-            git fetch origin emu-verify-latest
-            git rebase origin/emu-verify-latest || git rebase --abort || true
-            git push origin HEAD:emu-verify-latest && break
+            git push origin HEAD:main && break
+            git fetch origin main
+            git rebase origin/main || git rebase --abort || true
             sleep 12
           done
+          git log --oneline -2
+      - name: Trigger the main build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/build.yml/dispatches" -f ref=main
+          sleep 25
+          gh run list --workflow build.yml --limit 3 --json databaseId,status,headBranch,createdAt
+      - name: Wait for the build and report the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for i in $(seq 1 70); do
+            st=$(gh run list --workflow build.yml --limit 1 --json status -q '.[0].status')
+            echo "poll $i: $st"
+            [ "$st" = "completed" ] && break
+            sleep 20
+          done
+          id=$(gh run list --workflow build.yml --limit 1 --json databaseId -q '.[0].databaseId')
+          echo "RUN=$id"
+          gh run view "$id" --json conclusion,displayTitle -q '{conclusion:.conclusion,title:.displayTitle}'
+          gh run view "$id" --log | grep -E 'versionCode|versionName' | head -6 || true
+          gh release view latest --json name,tagName,url,assets -q '{name:.name,url:.url,assets:[.assets[]|{name,size,updated_at}]}'
