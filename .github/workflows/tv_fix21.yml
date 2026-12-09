@@ -19,10 +19,10 @@ jobs:
       - name: Build the new payload from main and check the patch
         run: |
           set -e
-          curl -sL "https://raw.githubusercontent.com/mohamedgipril1792022-code/adhan-tv/main/payload.b64?x=$RANDOM" -o payload.b64
-          ls -l payload.b64
+          curl -sL "https://raw.githubusercontent.com/mohamedgipril1792022-code/adhan-tv/main/payload.b64?x=$RANDOM" -o old.b64
+          ls -l old.b64
           rm -rf work && mkdir work
-          base64 -d payload.b64 | tar xz -C work
+          base64 -d old.b64 | tar xz -C work
           cat > e21.py <<'PY'
           import sys, io
           p = sys.argv[1]
@@ -244,26 +244,27 @@ jobs:
           grep -q 'int pvv = tvRead() ? View.GONE : View.VISIBLE;' $F
           grep -q 'if (tvRead()) {' $F
           grep -q 'boolean audioPos = live && !tvRead();' $F
-          ( cd work && tar czf - android | base64 -w0 > ../payload.b64 )
-          ls -l payload.b64
+          ( cd work && tar czf - android | base64 -w0 > ../new.b64 )
+          ls -l new.b64
       - name: Commit the new payload to main
         run: |
           set -e
           git config user.name "adhan bot"
           git config user.email "bot@users.noreply.github.com"
-          cp payload.b64 /tmp/new_payload.b64
           git fetch origin main
           git checkout -B pubmain origin/main
-          cp /tmp/new_payload.b64 payload.b64
+          cp new.b64 payload.b64
           git add payload.b64
-          git commit -m "reading screen without the player, juz on one line, touched ayah highlighted (fix21-24)" || echo "nothing to commit"
+          git commit -m "reading screen without the player, juz on one line, touched ayah highlighted (fix21-24)"
           for i in 1 2 3 4 5; do
-            git push origin HEAD:main && break
+            if git push origin HEAD:main; then echo pushed; break; fi
             git fetch origin main
             git rebase origin/main || git rebase --abort || true
             sleep 12
           done
           git log --oneline -2
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin main | cut -f1)" || { echo "PUSH DID NOT LAND"; exit 1; }
+          echo push_verified
       - name: Trigger the main build
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
