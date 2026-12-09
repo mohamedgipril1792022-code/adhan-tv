@@ -3,7 +3,7 @@ name: adhan tv fix24
 on:
   push:
     branches: [emu-verify-latest]
-    paths: [".github/workflows/tv_fix21.yml"]
+    paths: [".github/workflows/tv_fix24.yml"]
   workflow_dispatch:
 
 permissions:
@@ -241,8 +241,10 @@ jobs:
           python3 edits24.py android/app/src/main/java/com/gipril/adhan/MushafActivity.java
           F=android/app/src/main/java/com/gipril/adhan/MushafActivity.java
           grep -c 'bJuz.setSingleLine(true)' $F
-          grep -c 'readPos ? View.GONE : View.VISIBLE' $F
-          grep -c 'if (readPos) return new View\[\]{bNow' $F
+          grep -c 'boolean tvRead()' $F
+          grep -c 'int pvv = tvRead() ? View.GONE : View.VISIBLE;' $F
+          grep -c 'if (tvRead()) return new View' $F
+          grep -c 'boolean audioPos = live && !tvRead();' $F
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
