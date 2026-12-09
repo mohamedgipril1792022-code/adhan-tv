@@ -1,4 +1,4 @@
-name: adhan tv fix21
+name: adhan tv fix22
 
 on:
   push:
@@ -116,6 +116,47 @@ jobs:
           print("WROTE", p, len(src))
           PY
           python3 edits21.py android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+          cat > edits22.py <<'PY'
+          import sys, io
+          p = sys.argv[1]
+          src = io.open(p, encoding='utf-8').read()
+
+          def rep(old, new, label):
+              global src
+              n = src.count(old)
+              if n != 1:
+                  raise SystemExit("ANCHOR %s count=%d" % (label, n))
+              src = src.replace(old, new, 1)
+              print("ok", label)
+
+          # A. a touch on the reading screen paints the ayah at once, no page rebuild
+          rep("                    if (s != selS || a != selA) { selS = s; selA = a; shownS = s; shownA = a; load(); }\n"
+              "                    return;\n",
+              "                    selS = s; selA = a; shownS = s; shownA = a;\n"
+              "                    Log.i(\"adhan-bar\", \"tapsel \" + s + \",\" + a + \" shown=\" + shownS + \",\" + shownA);\n"
+              "                    applyHl(s, a);\n"
+              "                    h.postDelayed(new Runnable() { public void run() { applyHl(selS, selA); } }, 900);\n"
+              "                    return;\n", "tap-paints-now")
+
+          # B. every highlight call names itself, so the log shows what painted last
+          rep("    void applyHl(int s, int a) { try { web.evaluateJavascript(",
+              "    void applyHl(int s, int a) { Log.i(\"adhan-bar\", \"hl \" + s + \",\" + a); try { web.evaluateJavascript(",
+              "log-hl")
+
+          # C. the TV text page says which selection it was built with
+          rep("        return \"<html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1,user-scalable=no'><style>\"\n"
+              "            + \"@font-face{font-family:H;src:url(data:font/woff2;base64,\" + fontB64 + \") format('woff2')}\"\n"
+              "            + \"html,body{margin:0;background:\" + bg() + \";color:\" + ink() + \";height:100%}\"\n",
+              "        Log.i(\"adhan-bar\", \"htmlTV pg=\" + pg + \" sel=\" + selS + \",\" + selA);\n"
+              "        return \"<html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1,user-scalable=no'><style>\"\n"
+              "            + \"@font-face{font-family:H;src:url(data:font/woff2;base64,\" + fontB64 + \") format('woff2')}\"\n"
+              "            + \"html,body{margin:0;background:\" + bg() + \";color:\" + ink() + \";height:100%}\"\n",
+              "log-htmlTV")
+
+          io.open(p, 'w', encoding='utf-8').write(src)
+          print("WROTE", p, len(src))
+          PY
+          python3 edits22.py android/app/src/main/java/com/gipril/adhan/MushafActivity.java
           F=android/app/src/main/java/com/gipril/adhan/MushafActivity.java
           grep -c 'bJuz.setSingleLine(true)' $F
           grep -c 'readPos ? View.GONE : View.VISIBLE' $F
@@ -157,8 +198,8 @@ jobs:
         run: echo "$KS_B64" | base64 -d > android/app/release.p12
       - name: Version number
         run: |
-          sed -i "s/versionCode [0-9]*/versionCode 995/" android/app/build.gradle
-          sed -i "s/versionName '[0-9.]*'/versionName '995'/" android/app/build.gradle
+          sed -i "s/versionCode [0-9]*/versionCode 996/" android/app/build.gradle
+          sed -i "s/versionName '[0-9.]*'/versionName '996'/" android/app/build.gradle
       - name: Build TV APK
         working-directory: android
         env:
@@ -171,7 +212,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Write the probe
         run: |
-          cat > probe21.py <<'PY'
+          cat > probe22.py <<'PY'
           import re, os, subprocess, time, sys, hashlib
           PRE = sys.argv[1] if len(sys.argv) > 1 else "x"
           P = "com.gipril.adhan"
@@ -235,6 +276,9 @@ jobs:
           def taplog():
               ls = [l.split("adhan-bar: ")[-1].strip() for l in logtag("adhan-bar").splitlines() if "tap readPos" in l]
               return ls[-1][:120] if ls else "-"
+          def bartail():
+              ls = [l.split("adhan-bar: ")[-1].strip() for l in logtag("adhan-bar").splitlines()]
+              return " || ".join(x[:60] for x in ls[-10:])
           def ayahl():
               ls = [l.split("adhan-ayah: ")[-1].strip() for l in logtag("adhan-ayah").splitlines() if ("onair" in l or "ended" in l)]
               return ls[-1][:70] if ls else "-"
@@ -266,12 +310,14 @@ jobs:
           print("MEDIA-read-after " + media())
           print("TAPLOG " + taplog())
           print("AYAHLOG " + ayahl())
+          print("BARLOG " + bartail())
           shot("tap-after")
           print("HLRB " + hlrblog())
           print("MD5 read=%s tapbefore=%s tapafter=%s" % (md5f("shots/" + PRE + "-read"), md5f("shots/" + PRE + "-tap-before"), md5f("shots/" + PRE + "-tap-after")))
           print("STEP second tap on a different ayah")
           shell("input tap 700 350"); time.sleep(3)
           print("HLRB2 " + hlrblog())
+          print("BARLOG2 " + bartail())
           shot("tap2")
           print("MD5 tap2=%s" % md5f("shots/" + PRE + "-tap2"))
           try:
@@ -308,7 +354,7 @@ jobs:
           print("VERDICT read_player_buttons=%d listen_player_buttons=%d" % (rows(x), rows(y)))
           print("DONE")
           PY
-          python3 -c "compile(open('probe21.py').read(),'p','exec')"
+          python3 -c "compile(open('probe22.py').read(),'p','exec')"
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 33
@@ -328,35 +374,35 @@ jobs:
             adb install -r adhan-tv-before.apk || true
             adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
             adb logcat -c || true
-            python3 -u probe21.py before > probe-before.txt 2>&1 || true
+            python3 -u probe22.py before > probe-before.txt 2>&1 || true
             adb uninstall com.gipril.adhan || true
             adb install -r android/app/build/outputs/apk/tv/release/app-tv-release.apk || true
             adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
             adb logcat -c || true
-            python3 -u probe21.py after > probe-after.txt 2>&1 || true
+            python3 -u probe22.py after > probe-after.txt 2>&1 || true
             adb logcat -d > log.txt || true
             cat probe-before.txt probe-after.txt
             echo PROBE-END
-      - name: Publish the shots to the fix21 tag
+      - name: Publish the shots to the fix22 tag
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view fix21 >/dev/null 2>&1 || gh release create fix21 --prerelease --title "tv fix21 probe" --notes "read screen without the player, juz on one line, tap marks only"
-          for f in shots/*; do gh release upload fix21 "$f" --clobber || true; done
-          for f in probe-before.txt probe-after.txt; do gh release upload fix21 "$f" --clobber || true; done
+          gh release view fix22 >/dev/null 2>&1 || gh release create fix22 --prerelease --title "tv fix22 probe" --notes "read screen without the player, juz on one line, tap marks only"
+          for f in shots/*; do gh release upload fix22 "$f" --clobber || true; done
+          for f in probe-before.txt probe-after.txt; do gh release upload fix22 "$f" --clobber || true; done
       - name: Save results on the branch
         if: always()
         run: |
           git config user.name "ci"; git config user.email "ci@example.invalid"
           git fetch origin emu-verify-latest
-          git checkout -f -B res-fix21 origin/emu-verify-latest
-          rm -rf tv-fix21
-          mkdir -p tv-fix21
-          cp -r shots tv-fix21/ || true
-          cp probe-before.txt probe-after.txt log.txt tv-fix21/ || true
-          git add -f tv-fix21
-          git commit -m "tv fix21 results: touched ayah highlighted on the read screen" || true
+          git checkout -f -B res-fix22 origin/emu-verify-latest
+          rm -rf tv-fix22
+          mkdir -p tv-fix22
+          cp -r shots tv-fix22/ || true
+          cp probe-before.txt probe-after.txt log.txt tv-fix22/ || true
+          git add -f tv-fix22
+          git commit -m "tv fix22 results: touched ayah highlighted on the read screen" || true
           for i in 1 2 3 4 5; do
             git fetch origin emu-verify-latest
             git rebase origin/emu-verify-latest || git rebase --abort || true
