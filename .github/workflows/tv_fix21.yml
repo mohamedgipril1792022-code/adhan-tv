@@ -3,7 +3,7 @@ name: adhan tv fix24
 on:
   push:
     branches: [emu-verify-latest]
-    paths: [".github/workflows/tv_fix24.yml"]
+    paths: [".github/workflows/tv_fix21.yml"]
   workflow_dispatch:
 
 permissions:
