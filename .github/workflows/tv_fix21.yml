@@ -1,4 +1,4 @@
-name: adhan tv fix22
+name: adhan tv fix23
 
 on:
   push:
@@ -157,6 +157,46 @@ jobs:
           print("WROTE", p, len(src))
           PY
           python3 edits22.py android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+          cat > edits23.py <<'PY'
+          import sys, io
+          p = sys.argv[1]
+          src = io.open(p, encoding='utf-8').read()
+
+          def rep(old, new, label):
+              global src
+              n = src.count(old)
+              if n != 1:
+                  raise SystemExit("ANCHOR %s count=%d" % (label, n))
+              src = src.replace(old, new, 1)
+              print("ok", label)
+
+          # A. on the reading screen the bar shows the ayah the reader touched, not the audio cursor
+          rep("        int s = live ? AyahAudio.surah : shownS, a = live ? AyahAudio.ayah : shownA;\n",
+              "        boolean audioPos = live && !readPos;\n"
+              "        int s = audioPos ? AyahAudio.surah : shownS, a = audioPos ? AyahAudio.ayah : shownA;\n",
+              "bar-follows-touch")
+
+          # B. the audio cursor must not repaint the page the reader is reading
+          rep("        if (live && (s != shownS || a != shownA)) { shownS = s; shownA = a; follow(s, a); }\n"
+              "        else if (!live && shownS == 0) { shownS = s; shownA = a; }\n",
+              "        if (!readPos) {\n"
+              "            if (live && (s != shownS || a != shownA)) { shownS = s; shownA = a; follow(s, a); }\n"
+              "            else if (!live && shownS == 0) { shownS = s; shownA = a; }\n"
+              "        }\n",
+              "read-screen-not-driven-by-audio")
+
+          # C. the touch repaints the bar too
+          rep("                    applyHl(s, a);\n"
+              "                    h.postDelayed(new Runnable() { public void run() { applyHl(selS, selA); } }, 900);\n",
+              "                    applyHl(s, a);\n"
+              "                    syncPlayer();\n"
+              "                    h.postDelayed(new Runnable() { public void run() { applyHl(selS, selA); syncPlayer(); } }, 900);\n",
+              "tap-updates-bar")
+
+          io.open(p, 'w', encoding='utf-8').write(src)
+          print("WROTE", p, len(src))
+          PY
+          python3 edits23.py android/app/src/main/java/com/gipril/adhan/MushafActivity.java
           F=android/app/src/main/java/com/gipril/adhan/MushafActivity.java
           grep -c 'bJuz.setSingleLine(true)' $F
           grep -c 'readPos ? View.GONE : View.VISIBLE' $F
@@ -198,8 +238,8 @@ jobs:
         run: echo "$KS_B64" | base64 -d > android/app/release.p12
       - name: Version number
         run: |
-          sed -i "s/versionCode [0-9]*/versionCode 996/" android/app/build.gradle
-          sed -i "s/versionName '[0-9.]*'/versionName '996'/" android/app/build.gradle
+          sed -i "s/versionCode [0-9]*/versionCode 997/" android/app/build.gradle
+          sed -i "s/versionName '[0-9.]*'/versionName '997'/" android/app/build.gradle
       - name: Build TV APK
         working-directory: android
         env:
@@ -212,7 +252,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Write the probe
         run: |
-          cat > probe22.py <<'PY'
+          cat > probe23.py <<'PY'
           import re, os, subprocess, time, sys, hashlib
           PRE = sys.argv[1] if len(sys.argv) > 1 else "x"
           P = "com.gipril.adhan"
@@ -354,7 +394,7 @@ jobs:
           print("VERDICT read_player_buttons=%d listen_player_buttons=%d" % (rows(x), rows(y)))
           print("DONE")
           PY
-          python3 -c "compile(open('probe22.py').read(),'p','exec')"
+          python3 -c "compile(open('probe23.py').read(),'p','exec')"
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 33
@@ -374,35 +414,35 @@ jobs:
             adb install -r adhan-tv-before.apk || true
             adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
             adb logcat -c || true
-            python3 -u probe22.py before > probe-before.txt 2>&1 || true
+            python3 -u probe23.py before > probe-before.txt 2>&1 || true
             adb uninstall com.gipril.adhan || true
             adb install -r android/app/build/outputs/apk/tv/release/app-tv-release.apk || true
             adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
             adb logcat -c || true
-            python3 -u probe22.py after > probe-after.txt 2>&1 || true
+            python3 -u probe23.py after > probe-after.txt 2>&1 || true
             adb logcat -d > log.txt || true
             cat probe-before.txt probe-after.txt
             echo PROBE-END
-      - name: Publish the shots to the fix22 tag
+      - name: Publish the shots to the fix23 tag
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view fix22 >/dev/null 2>&1 || gh release create fix22 --prerelease --title "tv fix22 probe" --notes "read screen without the player, juz on one line, tap marks only"
-          for f in shots/*; do gh release upload fix22 "$f" --clobber || true; done
-          for f in probe-before.txt probe-after.txt; do gh release upload fix22 "$f" --clobber || true; done
+          gh release view fix23 >/dev/null 2>&1 || gh release create fix23 --prerelease --title "tv fix23 probe" --notes "read screen without the player, juz on one line, tap marks only"
+          for f in shots/*; do gh release upload fix23 "$f" --clobber || true; done
+          for f in probe-before.txt probe-after.txt; do gh release upload fix23 "$f" --clobber || true; done
       - name: Save results on the branch
         if: always()
         run: |
           git config user.name "ci"; git config user.email "ci@example.invalid"
           git fetch origin emu-verify-latest
-          git checkout -f -B res-fix22 origin/emu-verify-latest
-          rm -rf tv-fix22
-          mkdir -p tv-fix22
-          cp -r shots tv-fix22/ || true
-          cp probe-before.txt probe-after.txt log.txt tv-fix22/ || true
-          git add -f tv-fix22
-          git commit -m "tv fix22 results: touched ayah highlighted on the read screen" || true
+          git checkout -f -B res-fix23 origin/emu-verify-latest
+          rm -rf tv-fix23
+          mkdir -p tv-fix23
+          cp -r shots tv-fix23/ || true
+          cp probe-before.txt probe-after.txt log.txt tv-fix23/ || true
+          git add -f tv-fix23
+          git commit -m "tv fix23 results: touched ayah highlighted on the read screen" || true
           for i in 1 2 3 4 5; do
             git fetch origin emu-verify-latest
             git rebase origin/emu-verify-latest || git rebase --abort || true
