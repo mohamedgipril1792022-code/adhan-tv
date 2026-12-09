@@ -1,0 +1,19 @@
+STEP read screen: opened from the read tile, no extras
+WAKE read ok
+AM[MushafActivity] 'Starting: Intent { cmp=com.gipril.adhan/.MushafActivity }'
+READ opened=True
+READ barlog=juz lines=1 w=131 h=72 readPos=true playVis=8 orderN=6 first=bar-reciter
+READ descs=القارئ | السورة | الجزء
+READ juz=الجزء الأول bounds=[602,865][733,937]
+READ player_buttons=0
+SHOT after-read
+STEP listening view: opened from the listen screen with a surah
+AM[MushafActivity--ei surah 36 --ei ayah 1] 'Starting: Intent { cmp=com.gipril.adhan/.MushafActivity (has extras) }'
+LISTEN opened=True
+LISTEN barlog=juz lines=1 w=225 h=72 readPos=false playVis=0 orderN=10 first=bar-prev
+LISTEN descs=القارئ | السورة | الجزء
+LISTEN juz=الجزء الأول bounds=[602,865][733,937]
+LISTEN player_buttons=0
+SHOT after-listenview
+VERDICT read_player_buttons=0 listen_player_buttons=0
+DONE
