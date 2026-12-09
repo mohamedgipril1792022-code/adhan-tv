@@ -1,0 +1,54 @@
+name: adhan publish 210 payload
+
+on:
+  push:
+    branches: [emu-verify-latest]
+    paths: [".github/workflows/pub210.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  pub:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Payload from main + the verified patch
+        run: |
+          set -e
+          curl -sL "https://raw.githubusercontent.com/mohamedgipril1792022-code/adhan-tv/main/payload.b64?x=$RANDOM" -o old.b64
+          ls -l old.b64
+          mkdir -p src && cd src
+          base64 -d ../old.b64 | tar xz
+          echo 'ZGlmZiAtcnVOIGJhc2UvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL011c2hhZkFjdGl2aXR5LmphdmEgcTE3L2FuZHJvaWQvYXBwL3NyYy9tYWluL2phdmEvY29tL2dpcHJpbC9hZGhhbi9NdXNoYWZBY3Rpdml0eS5qYXZhCi0tLSBiYXNlL2FuZHJvaWQvYXBwL3NyYy9tYWluL2phdmEvY29tL2dpcHJpbC9hZGhhbi9NdXNoYWZBY3Rpdml0eS5qYXZhCTIwMjYtMTItMDggMjM6MDI6MTMuMDAwMDAwMDAwICswMjAwCisrKyBxMTcvYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9jb20vZ2lwcmlsL2FkaGFuL011c2hhZkFjdGl2aXR5LmphdmEJMjAyNi0xMi0wOCAyMzoyMjoxMS4wMjM3Mjk1OTQgKzAyMDAKQEAgLTczNiw5ICs3MzYsMTAgQEAKICAgICAgICAgfQogICAgIH0KIAotICAgIC8qKiBPbmx5IGEgcmVhZGluZyB2aXNpdCBtb3ZlcyB0aGUgcmVhZGluZyBwYWdlOyBhIGxvb2sgZnJvbSDCq9in2LPZhdi5INin2YTZhdi12K3ZgcK7IGxlYXZlcyBpdCB3aGVyZSBpdCB3YXMuICovCisgICAgLyoqIE9ubHkgYSByZWFkaW5nIHZpc2l0IG1vdmVzIHRoZSByZWFkaW5nIHBhZ2U7IGEgbG9vayBmcm9tIMKr2KfYs9mF2Lkg2KfZhNmF2LXYrdmBwrsgbGVhdmVzIGl0IHdoZXJlIGl0IHdhcywKKyAgICAgKiAgYW5kIHNvIGRvZXMgdGhlIHBhZ2UgbW92aW5nIGJlY2F1c2UgdGhlIHJlY2l0YXRpb24gbW92ZWQgdG8gdGhlIG5leHQgcGFnZS4gKi8KICAgICB2b2lkIHNhdmVSZWFkUGFnZSgpIHsKLSAgICAgICAgaWYgKCFyZWFkUG9zKSByZXR1cm47CisgICAgICAgIGlmICghcmVhZFBvcyB8fCBmb2xsb3dKdW1wKSByZXR1cm47CiAgICAgICAgIHNwLmVkaXQoKS5wdXRJbnQoIm1wYWdlX3JlYWQiLCBwYWdlKS5hcHBseSgpOwogICAgIH0KIApAQCAtNzc4LDExICs3NzksMTUgQEAKICAgICB9CiAKICAgICAvKiogVHVybnMgdG8gdGhlIHBhZ2UgdGhlIHJlY2l0ZWQgYXlhaCBpcyBwcmludGVkIG9uLCB0aGVuIGhpZ2hsaWdodHMgaXQgdGhlcmUuICovCisgICAgYm9vbGVhbiBmb2xsb3dKdW1wID0gZmFsc2U7ICAgLy8gdGhlIHBhZ2UgbW92ZWQgYmVjYXVzZSB0aGUgcmVjaXRhdGlvbiBtb3ZlZCwgbm90IGJlY2F1c2UgdGhlIHJlYWRlciB0dXJuZWQgaXQKKwogICAgIHZvaWQgZm9sbG93KGludCBzLCBpbnQgYSkgewogICAgICAgICBpbnQgcGcgPSBRdXJhblBhZ2VzLnBhZ2VPZihzLCBhKTsKICAgICAgICAgaWYgKHBnICE9IHBhZ2UpIHsKKyAgICAgICAgICAgIGZvbGxvd0p1bXAgPSB0cnVlOwogICAgICAgICAgICAgcGFnZSA9IHBnOwogICAgICAgICAgICAgbG9hZCgpOworICAgICAgICAgICAgZm9sbG93SnVtcCA9IGZhbHNlOwogICAgICAgICAgICAgaC5wb3N0RGVsYXllZChuZXcgUnVubmFibGUoKSB7IHB1YmxpYyB2b2lkIHJ1bigpIHsgYXBwbHlIbChzaG93blMsIHNob3duQSk7IH0gfSwgMTgwMCk7CiAgICAgICAgICAgICByZXR1cm47CiAgICAgICAgIH0K' | base64 -d > ../tvfix12.patch
+          patch -p1 < ../tvfix12.patch
+          echo "markers:"
+          grep -c "followJump" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+          grep -c "readPos || followJump" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+          grep -c "mpage_read" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+          grep -c "walkBar" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+          grep -c "adhan-nav" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+          grep -c "skip focus=" android/app/src/main/java/com/gipril/adhan/AdhanActivity.java
+          tar czf - android | base64 -w0 > ../new.b64
+          ls -l ../new.b64
+      - name: Push the payload to main
+        run: |
+          set -e
+          git config user.name "ci"; git config user.email "ci@example.invalid"
+          git fetch origin main
+          git checkout -B pubmain origin/main
+          cp new.b64 payload.b64
+          git add payload.b64
+          git commit -m "Mushaf: the reading page is saved only when the reader turns it, not when the recitation moves on (so the read tile no longer opens at the listening page)"
+          git push origin HEAD:main
+          git log --oneline -1
+      - name: Dispatch the build on main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 5
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/build.yml/dispatches" -f ref=main
+          echo dispatched
