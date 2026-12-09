@@ -1,0 +1,34 @@
+STEP read screen: opened from the read tile, no extras
+WAKE read ok
+AM[MushafActivity] 'Starting: Intent { cmp=com.gipril.adhan/.MushafActivity }'
+READ opened=True
+READ barlog=juz lines=1 w=131 h=72 readPos=true playVis=8 orderN=6 first=bar-reciter
+READ descs=القارئ | السورة | الجزء
+READ juz=الجزء الأول bounds=[602,865][733,937]
+READ player_buttons=0
+SHOT after-read
+STEP tap on the page: the read screen must only mark the ayah
+WAKE tap ok
+MEDIA-read-before state=PlaybackState {state=7, position=0 | state=PlaybackState {state=7, position=0 | state=PlaybackState {state=0, position=0 | state=PlaybackState {state=0, p
+SHOT after-tap-before
+MEDIA-read-after state=PlaybackState {state=7, position=0 | state=PlaybackState {state=7, position=0 | state=PlaybackState {state=0, position=0 | state=PlaybackState {state=0, p
+TAPLOG tap readPos=true s=1 a=7 playing=false
+AYAHLOG -
+SHOT after-tap-after
+DIFF unavailable No module named 'PIL'
+STEP listening view: opened from the listen screen with a surah
+AM[MushafActivity--ei surah 36 --ei ayah 1] 'Starting: Intent { cmp=com.gipril.adhan/.MushafActivity (has extras) }'
+LISTEN opened=True
+LISTEN barlog=juz lines=1 w=225 h=72 readPos=false playVis=0 orderN=10 first=bar-prev
+LISTEN descs=القارئ | السورة | الجزء
+LISTEN juz=الجزء الأول bounds=[602,865][733,937]
+LISTEN player_buttons=0
+SHOT after-listenview
+STEP tap on the listen view: the recitation must start there
+MEDIA-listen-before state=PlaybackState {state=7, position=0 | state=PlaybackState {state=7, position=0 | state=PlaybackState {state=0, position=0 | state=PlaybackState {state=0, p
+MEDIA-listen-after Media button session is com.gipril.adhan | ayah com.gipril.adhan/ayah (userId=0) | package=com.gipril.adhan | state=PlaybackState {state=3, position=0
+TAPLOG2 tap readPos=false s=36 a=12 playing=false
+AYAHLOG2 onair 36:12
+SHOT after-listen-tap
+VERDICT read_player_buttons=0 listen_player_buttons=0
+DONE
