@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack sources
         run: base64 -d payload.b64 | tar xz
-      - name: "Mushaf: the bottom bar in two lines that always fit, and the basmala before every surah"
+      - name: "Mushaf bar: two fixed lines, icon-only transport, smaller text, middle-ellipsised reciter - never scrolled, never cut"
         continue-on-error: true
         run: |
           python3 - <<'PYEOF'
@@ -80,10 +80,10 @@ jobs:
            ("bar-gaps-3", 'bl.leftMargin = (int) (10 * dn);', 'bl.leftMargin = (int) (8 * dn);'),
            ("bar-gaps-4", 'jl2.leftMargin = (int) (10 * dn);', 'jl2.leftMargin = (int) (8 * dn);'),
            ("bar-gaps-5", 'zl2.leftMargin = (int) (14 * dn);', 'zl2.leftMargin = (int) (10 * dn);'),
-           ("bar-size-now", '        bNow.setTextSize(tv0 ? 19 : 12);', '        bNow.setTextSize(tv0 ? 17 : 12);'),
-           ("bar-size-sura", '        bSura.setTextSize(19);', '        bSura.setTextSize(17);'),
-           ("bar-size-juz", '        bJuz.setTextSize(16);', '        bJuz.setTextSize(15);'),
-           ("bar-size-page", '        bPage.setTextSize(14);', '        bPage.setTextSize(13);'),
+           ("bar-size-now", '        bNow.setTextSize(tv0 ? 19 : 12);', '        bNow.setTextSize(tv0 ? 15 : 12);'),
+           ("bar-size-sura", '        bSura.setTextSize(19);', '        bSura.setTextSize(15);'),
+           ("bar-size-juz", '        bJuz.setTextSize(16);', '        bJuz.setTextSize(13);'),
+           ("bar-size-page", '        bPage.setTextSize(14);', '        bPage.setTextSize(12);'),
            ("bar-pad-sura", '        bSura.setPadding((int) (16 * dn), (int) (8 * dn), (int) (16 * dn), (int) (8 * dn));',
             '        bSura.setPadding((int) (14 * dn), (int) (5 * dn), (int) (14 * dn), (int) (5 * dn));'),
            ("bar-pad-juz", '            bJuz.setPadding((int) (14 * dn), (int) (9 * dn), (int) (14 * dn), (int) (9 * dn));',
@@ -92,7 +92,12 @@ jobs:
             '        if (tv0) bPage.setPadding((int) (16 * dn), (int) (5 * dn), (int) (16 * dn), (int) (5 * dn));'),
            ("bar-margin", '        abl.bottomMargin = (int) ((tv0 ? 14 : 6) * dn);', '        abl.bottomMargin = (int) ((tv0 ? 8 : 6) * dn);'),
            ("bar-size-transport", 'new LinearLayout.LayoutParams((int) ((tv0 ? 62 : 46) * dn), (int) ((tv0 ? 52 : 40) * dn));',
-            'new LinearLayout.LayoutParams((int) ((tv0 ? 56 : 46) * dn), (int) ((tv0 ? 48 : 40) * dn));'),
+            'new LinearLayout.LayoutParams((int) ((tv0 ? 46 : 46) * dn), (int) ((tv0 ? 42 : 40) * dn));'),
+           ("bar-size-transport-glyph", '            x.setTextSize(tv0 ? 20 : 19);', '            x.setTextSize(tv0 ? 18 : 19);'),
+           ("bar-ellipsize-name", '        bNow.setGravity(Gravity.CENTER);',
+            '        bNow.setGravity(Gravity.CENTER);\n'
+            '        /* sajo-adhan-bar: اسم الشيخ الطويل بيتقصّر بنقط في النص (نسبة من عرض الشاشة)، مش بيتقطع من الحافة */\n'
+            '        if (tv0) { bNow.setSingleLine(true); bNow.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE); bNow.setMaxWidth((int) (getResources().getDisplayMetrics().widthPixels * 0.34)); }'),
           ]
           patch("MushafActivity.java", BAR, "sajo-adhan-bar")
 
