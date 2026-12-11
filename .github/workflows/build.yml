@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack sources
         run: base64 -d payload.b64 | tar xz
-      - name: "Mushaf bar: two fixed lines, icon-only transport, smaller text, middle-ellipsised reciter - never scrolled, never cut"
+      - name: "Mushaf: the page never moves while reciting (no auto-scroll), the bar in two fixed lines, the basmala"
         continue-on-error: true
         run: |
           python3 - <<'PYEOF'
@@ -100,6 +100,17 @@ jobs:
             '        if (tv0) { bNow.setSingleLine(true); bNow.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE); bNow.setMaxWidth((int) (getResources().getDisplayMetrics().widthPixels * 0.34)); }'),
           ]
           patch("MushafActivity.java", BAR, "sajo-adhan-bar")
+
+          # ---------------- 3) the page never moves by itself while reciting ----------------
+          NOMOVE = [
+           ("noscroll-tv",
+            "if(c){var w=document.getElementById('w');if(w&&w.scrollHeight>w.clientHeight){w.scrollTop=Math.max(0,d.offsetTop-w.clientHeight/2);}}}};",
+            "}}};"),
+           ("noscroll-pg",
+            "if(c){var w=document.getElementById('w');if(w&&w.scrollHeight>w.clientHeight){w.scrollTop=Math.max(0,d.offsetTop-w.clientHeight/2);}else if(d.scrollIntoView){d.scrollIntoView({block:'center'});}}}};",
+            "}}};"),
+          ]
+          patch("MushafActivity.java", NOMOVE, "sajo-adhan-nomove")
 
           BAS = [
            ("bas-fields",
