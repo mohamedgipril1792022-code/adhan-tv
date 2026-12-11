@@ -15,6 +15,114 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack sources
         run: base64 -d payload.b64 | tar xz
+      - name: "Mushaf: the bottom bar fits the screen, and the basmala before every surah"
+        continue-on-error: true
+        run: |
+          python3 - <<'PYEOF'
+          # adhan-tv: (1) the bottom bar of the mushaf screen must never be wider than the screen,
+          #           (2) the basmala before a surah.
+          import io, os, sys
+          base = "android/app/src/main/java/com/gipril/adhan/"
+          done = []
+          def patch(fn, pairs, tag):
+              p = base + fn
+              s = io.open(p, encoding="utf-8").read()
+              if tag in s:
+                  print("SKIP " + tag + " (already)"); return
+              for name, old, new in pairs:
+                  if s.count(old) != 1:
+                      print("SKIP " + name + " (anchor " + str(s.count(old)) + "x)"); return
+              for name, old, new in pairs:
+                  s = s.replace(old, new, 1)
+              io.open(p, "w", encoding="utf-8").write(s)
+              done.append(tag)
+
+          # ---------------- 1) the bar fits the screen ----------------
+          BAR = [
+           ("bar-scroll",
+            '        android.widget.FrameLayout.LayoutParams abl = new android.widget.FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);\n'
+            '        abl.bottomMargin = (int) ((tv0 ? 14 : 6) * dn);\n'
+            '        root.addView(abar, abl);',
+            '        /* sajo-adhan-bar: the bar can never be wider than the screen. On the TV it scrolls sideways instead of\n'
+            '           losing the ends of the buttons, and every button keeps its full text. */\n'
+            '        if (tv0) {\n'
+            '            android.widget.HorizontalScrollView hsv = new android.widget.HorizontalScrollView(this);\n'
+            '            hsv.setHorizontalScrollBarEnabled(false);\n'
+            '            hsv.setFillViewport(true);\n'
+            '            hsv.setClipToPadding(false);\n'
+            '            int hpad = (int) (14 * dn);\n'
+            '            hsv.setPadding(hpad, 0, hpad, 0);\n'
+            '            abar.setPadding(hpad, 0, hpad, 0);\n'
+            '            hsv.addView(abar, new android.widget.FrameLayout.LayoutParams(-2, -2));\n'
+            '            android.widget.FrameLayout.LayoutParams abl = new android.widget.FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);\n'
+            '            abl.bottomMargin = (int) (14 * dn);\n'
+            '            root.addView(hsv, abl);\n'
+            '        } else {\n'
+            '            android.widget.FrameLayout.LayoutParams abl = new android.widget.FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);\n'
+            '            abl.bottomMargin = (int) (6 * dn);\n'
+            '            root.addView(abar, abl);\n'
+            '        }'),
+           ("bar-gaps-1", 'nl.leftMargin = nl.rightMargin = (int) (26 * dn);', 'nl.leftMargin = nl.rightMargin = (int) (12 * dn);'),
+           ("bar-gaps-2", 'sl2.leftMargin = (int) (10 * dn);', 'sl2.leftMargin = (int) (8 * dn);'),
+           ("bar-gaps-3", 'bl.leftMargin = (int) (10 * dn);', 'bl.leftMargin = (int) (8 * dn);'),
+           ("bar-gaps-4", 'jl2.leftMargin = (int) (10 * dn);', 'jl2.leftMargin = (int) (8 * dn);'),
+           ("bar-gaps-5", 'zl2.leftMargin = (int) (14 * dn);', 'zl2.leftMargin = (int) (10 * dn);'),
+          ]
+          patch("MushafActivity.java", BAR, "sajo-adhan-bar")
+
+          # ---------------- 2) the basmala before a surah ----------------
+          BAS = [
+           ("bas-fields",
+            '    void play(int s, int a) {',
+            '    /* sajo-adhan-basmala: البسملة قبل السورة — أول آية من الفاتحة بصوت نفس الشيخ هي «بسم الله الرحمن الرحيم».\n'
+            '       التوبة من غير بسملة، والبداية من نص السورة (آية أكبر من ١) من غير بسملة كمان. */\n'
+            '    int lastSurahPlayed = 0;\n'
+            '    static volatile boolean basmalaOnAir = false;\n'
+            '    void playBasmala(final int s) {\n'
+            '        lastSurahPlayed = s; basmalaOnAir = true; surah = s; ayah = 1;\n'
+            '        gen++; curTag = "b:" + s; errCount = 0;\n'
+            '        try {\n'
+            '            releaseCur();\n'
+            '            mp = new MediaPlayer();\n'
+            '            mp.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());\n'
+            '            mp.setWakeMode(this, android.os.PowerManager.PARTIAL_WAKE_LOCK);\n'
+            '            mp.setDataSource(url(pack, 1, 1));\n'
+            '            mpReady = false;\n'
+            '            mp.setOnPreparedListener(new MediaPlayer.OnPreparedListener() { @Override public void onPrepared(MediaPlayer m) {\n'
+            '                mpReady = true;\n'
+            '                try { am.requestAudioFocus(focus, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN); } catch (Throwable t) { }\n'
+            '                try { m.start(); } catch (Throwable t) { basmalaOnAir = false; play(s, 1); return; }\n'
+            '                playing = true; startedAt = android.os.SystemClock.elapsedRealtime(); refreshUi();\n'
+            '                android.util.Log.i("adhan-ayah", "basmala onair before " + s);\n'
+            '                h.post(new Runnable() { public void run() { try { android.widget.Toast.makeText(AyahAudio.this, "بسم الله الرحمن الرحيم", android.widget.Toast.LENGTH_SHORT).show(); } catch (Throwable t) { } } });\n'
+            '            } });\n'
+            '            mp.setOnCompletionListener(new MediaPlayer.OnCompletionListener() { @Override public void onCompletion(MediaPlayer m) {\n'
+            '                basmalaOnAir = false;\n'
+            '                h.post(new Runnable() { public void run() { play(s, 1); } });\n'
+            '            } });\n'
+            '            mp.setOnErrorListener(new MediaPlayer.OnErrorListener() { @Override public boolean onError(MediaPlayer m, int w, int e) {\n'
+            '                android.util.Log.e("adhan-ayah", "basmala error " + w + "/" + e + " -> surah " + s);\n'
+            '                basmalaOnAir = false;\n'
+            '                h.post(new Runnable() { public void run() { play(s, 1); } });\n'
+            '                return true; } });\n'
+            '            playing = false; refreshUi();\n'
+            '            mp.prepareAsync();\n'
+            '        } catch (Throwable t) { basmalaOnAir = false; play(s, 1); }\n'
+            '    }\n'
+            '    void play(int s, int a) {\n'
+            '        if (a == 1 && s > 1 && s != 9 && s != lastSurahPlayed) { playBasmala(s); return; }   /* الفاتحة بسملتها جوّاها، والتوبة ملهاش */'),
+           ("bas-start",
+            '        surah = s; ayah = a;\n        android.util.Log.i("adhan-ayah", "onair " + s + ":" + a);',
+            '        surah = s; ayah = a; lastSurahPlayed = s; basmalaOnAir = false;\n        android.util.Log.i("adhan-ayah", "onair " + s + ":" + a);'),
+           ("bas-label",
+            '    static String sub() { return label(pack) + " · آية " + ayah; }',
+            '    static String sub() { return label(pack) + (basmalaOnAir ? " · البسملة" : " · آية " + ayah); }'),
+          ]
+          patch("AyahAudio.java", BAS, "sajo-adhan-basmala")
+
+          print("adhan patch: " + (", ".join(done) if done else "nothing"))
+          PYEOF
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
