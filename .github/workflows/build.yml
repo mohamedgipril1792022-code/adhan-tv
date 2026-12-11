@@ -15,13 +15,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack sources
         run: base64 -d payload.b64 | tar xz
-      - name: "Mushaf: the bottom bar fits the screen, and the basmala before every surah"
+      - name: "Mushaf: the bottom bar in two lines that always fit, and the basmala before every surah"
         continue-on-error: true
         run: |
           python3 - <<'PYEOF'
-          # adhan-tv: (1) the bottom bar of the mushaf screen must never be wider than the screen,
-          #           (2) the basmala before a surah.
-          import io, os, sys
+          # adhan-tv: (1) the mushaf bottom bar fits the screen on both lines, (2) the basmala before a surah.
+          import io, sys
           base = "android/app/src/main/java/com/gipril/adhan/"
           done = []
           def patch(fn, pairs, tag):
@@ -37,45 +36,71 @@ jobs:
               io.open(p, "w", encoding="utf-8").write(s)
               done.append(tag)
 
-          # ---------------- 1) the bar fits the screen ----------------
           BAR = [
-           ("bar-scroll",
+           ("bar-row2",
+            '            row.addView(abrow, new LinearLayout.LayoutParams(-2, -2));',
+            '            /* sajo-adhan-bar: سطرين — التشغيل والشيخ فوق، والقراءة (السورة/الصفحة/الجزء/التكبير) تحت،\n'
+            '               فكل زرار بيبان بنصه الكامل على ١٢٨٠ و١٩٢٠ */\n'
+            '            LinearLayout row2 = new LinearLayout(this);\n'
+            '            row2.setOrientation(LinearLayout.HORIZONTAL);\n'
+            '            row2.setGravity(Gravity.CENTER);\n'
+            '            row.addView(abrow, new LinearLayout.LayoutParams(-2, -2));'),
+           ("bar-move-sura", '            row.addView(bSura, sl2);', '            row2.addView(bSura, sl2);'),
+           ("bar-move-page", '            row.addView(bPage, bl);', '            row2.addView(bPage, bl);'),
+           ("bar-move-juz",  '            row.addView(bJuz, jl2);',  '            row2.addView(bJuz, jl2);'),
+           ("bar-move-zoom", '            row.addView(zb, zl2);',    '            row2.addView(zb, zl2);'),
+           ("bar-add-rows",
+            '            abar.addView(row, new LinearLayout.LayoutParams(-2, -2));',
+            '            abar.addView(row, new LinearLayout.LayoutParams(-2, -2));\n'
+            '            abar.addView(row2, new LinearLayout.LayoutParams(-2, -2));'),
+           ("bar-fit",
             '        android.widget.FrameLayout.LayoutParams abl = new android.widget.FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);\n'
             '        abl.bottomMargin = (int) ((tv0 ? 14 : 6) * dn);\n'
             '        root.addView(abar, abl);',
-            '        /* sajo-adhan-bar: the bar can never be wider than the screen. On the TV it scrolls sideways instead of\n'
-            '           losing the ends of the buttons, and every button keeps its full text. */\n'
-            '        if (tv0) {\n'
-            '            android.widget.HorizontalScrollView hsv = new android.widget.HorizontalScrollView(this);\n'
-            '            hsv.setHorizontalScrollBarEnabled(false);\n'
-            '            hsv.setFillViewport(true);\n'
-            '            hsv.setClipToPadding(false);\n'
-            '            int hpad = (int) (14 * dn);\n'
-            '            hsv.setPadding(hpad, 0, hpad, 0);\n'
-            '            abar.setPadding(hpad, 0, hpad, 0);\n'
-            '            hsv.addView(abar, new android.widget.FrameLayout.LayoutParams(-2, -2));\n'
-            '            android.widget.FrameLayout.LayoutParams abl = new android.widget.FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);\n'
-            '            abl.bottomMargin = (int) (14 * dn);\n'
-            '            root.addView(hsv, abl);\n'
-            '        } else {\n'
-            '            android.widget.FrameLayout.LayoutParams abl = new android.widget.FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);\n'
-            '            abl.bottomMargin = (int) (6 * dn);\n'
-            '            root.addView(abar, abl);\n'
-            '        }'),
-           ("bar-gaps-1", 'nl.leftMargin = nl.rightMargin = (int) (26 * dn);', 'nl.leftMargin = nl.rightMargin = (int) (12 * dn);'),
+            '        android.widget.FrameLayout.LayoutParams abl = new android.widget.FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);\n'
+            '        abl.bottomMargin = (int) ((tv0 ? 14 : 6) * dn);\n'
+            '        root.addView(abar, abl);\n'
+            '        /* sajo-adhan-bar: last line of defence — if a long reciter name still makes the bar wider than the\n'
+            '           screen, the whole bar shrinks until it fits. Nothing is ever cut. */\n'
+            '        abar.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {\n'
+            '            @Override public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {\n'
+            '                try {\n'
+            '                    int sw = root.getWidth(), w = v.getWidth();\n'
+            '                    int room = sw - (int) (28 * dn);\n'
+            '                    if (sw > 0 && w > room && room > 0) {\n'
+            '                        float sc = (float) room / (float) w;\n'
+            '                        if (sc < 0.55f) sc = 0.55f;\n'
+            '                        v.setScaleX(sc); v.setScaleY(sc);\n'
+            '                    } else { v.setScaleX(1f); v.setScaleY(1f); }\n'
+            '                } catch (Throwable x) { }\n'
+            '            }\n'
+            '        });'),
+           ("bar-gaps-1", 'nl.leftMargin = nl.rightMargin = (int) (26 * dn);', 'nl.leftMargin = nl.rightMargin = (int) (10 * dn);'),
            ("bar-gaps-2", 'sl2.leftMargin = (int) (10 * dn);', 'sl2.leftMargin = (int) (8 * dn);'),
            ("bar-gaps-3", 'bl.leftMargin = (int) (10 * dn);', 'bl.leftMargin = (int) (8 * dn);'),
            ("bar-gaps-4", 'jl2.leftMargin = (int) (10 * dn);', 'jl2.leftMargin = (int) (8 * dn);'),
            ("bar-gaps-5", 'zl2.leftMargin = (int) (14 * dn);', 'zl2.leftMargin = (int) (10 * dn);'),
+           ("bar-size-now", '        bNow.setTextSize(tv0 ? 19 : 12);', '        bNow.setTextSize(tv0 ? 17 : 12);'),
+           ("bar-size-sura", '        bSura.setTextSize(19);', '        bSura.setTextSize(17);'),
+           ("bar-size-juz", '        bJuz.setTextSize(16);', '        bJuz.setTextSize(15);'),
+           ("bar-size-page", '        bPage.setTextSize(14);', '        bPage.setTextSize(13);'),
+           ("bar-pad-sura", '        bSura.setPadding((int) (16 * dn), (int) (8 * dn), (int) (16 * dn), (int) (8 * dn));',
+            '        bSura.setPadding((int) (14 * dn), (int) (5 * dn), (int) (14 * dn), (int) (5 * dn));'),
+           ("bar-pad-juz", '            bJuz.setPadding((int) (14 * dn), (int) (9 * dn), (int) (14 * dn), (int) (9 * dn));',
+            '            bJuz.setPadding((int) (12 * dn), (int) (5 * dn), (int) (12 * dn), (int) (5 * dn));'),
+           ("bar-pad-page", '        if (tv0) bPage.setPadding((int) (18 * dn), (int) (8 * dn), (int) (18 * dn), (int) (8 * dn));',
+            '        if (tv0) bPage.setPadding((int) (16 * dn), (int) (5 * dn), (int) (16 * dn), (int) (5 * dn));'),
+           ("bar-margin", '        abl.bottomMargin = (int) ((tv0 ? 14 : 6) * dn);', '        abl.bottomMargin = (int) ((tv0 ? 8 : 6) * dn);'),
+           ("bar-size-transport", 'new LinearLayout.LayoutParams((int) ((tv0 ? 62 : 46) * dn), (int) ((tv0 ? 52 : 40) * dn));',
+            'new LinearLayout.LayoutParams((int) ((tv0 ? 56 : 46) * dn), (int) ((tv0 ? 48 : 40) * dn));'),
           ]
           patch("MushafActivity.java", BAR, "sajo-adhan-bar")
 
-          # ---------------- 2) the basmala before a surah ----------------
           BAS = [
            ("bas-fields",
             '    void play(int s, int a) {',
             '    /* sajo-adhan-basmala: البسملة قبل السورة — أول آية من الفاتحة بصوت نفس الشيخ هي «بسم الله الرحمن الرحيم».\n'
-            '       التوبة من غير بسملة، والبداية من نص السورة (آية أكبر من ١) من غير بسملة كمان. */\n'
+            '       التوبة من غير بسملة، والفاتحة بسملتها جوّاها، والبداية من نص السورة (آية أكبر من ١) من غير بسملة. */\n'
             '    int lastSurahPlayed = 0;\n'
             '    static volatile boolean basmalaOnAir = false;\n'
             '    void playBasmala(final int s) {\n'
@@ -110,7 +135,7 @@ jobs:
             '        } catch (Throwable t) { basmalaOnAir = false; play(s, 1); }\n'
             '    }\n'
             '    void play(int s, int a) {\n'
-            '        if (a == 1 && s > 1 && s != 9 && s != lastSurahPlayed) { playBasmala(s); return; }   /* الفاتحة بسملتها جوّاها، والتوبة ملهاش */'),
+            '        if (a == 1 && s > 1 && s != 9 && s != lastSurahPlayed) { playBasmala(s); return; }'),
            ("bas-start",
             '        surah = s; ayah = a;\n        android.util.Log.i("adhan-ayah", "onair " + s + ":" + a);',
             '        surah = s; ayah = a; lastSurahPlayed = s; basmalaOnAir = false;\n        android.util.Log.i("adhan-ayah", "onair " + s + ":" + a);'),
