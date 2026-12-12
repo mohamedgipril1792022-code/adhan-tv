@@ -42,7 +42,7 @@ jobs:
       - name: Write the check
         run: |
           cat > late_check.py <<'PY'
-          import subprocess, sys, time
+          import subprocess, sys, time, calendar
           NAMES = ["\u0627\u0644\u0641\u062c\u0631", "\u0627\u0644\u0638\u0647\u0631", "\u0627\u0644\u0639\u0635\u0631", "\u0627\u0644\u0645\u063a\u0631\u0628", "\u0627\u0644\u0639\u0634\u0627\u0621"]
           def adb(*a): return subprocess.check_output(["adb"] + list(a), text=True, errors="replace").strip()
           def logs(): return adb("logcat", "-d", "-s", "adhan-late:I")
@@ -51,7 +51,7 @@ jobs:
           adb("install", "-r", "android/app/build/outputs/apk/tv/debug/app-tv-debug.apk")
           adb("shell", "pm", "grant", "com.gipril.adhan", "android.permission.POST_NOTIFICATIONS")
           adb("shell", "settings", "put", "global", "auto_time", "0")
-          adb("shell", "date", "121223102026.00")
+          adb("shell", "date", "@%d" % calendar.timegm((2026,12,12,21,10,0)))
           time.sleep(2); adb("logcat", "-c")
           for n in NAMES:
               broadcast(n); time.sleep(1)
@@ -63,7 +63,7 @@ jobs:
           assert skipped >= 5, "a late adhan was not skipped (%d)" % skipped
           services = adb("shell", "dumpsys", "activity", "services", "com.gipril.adhan")
           assert "AdhanService" not in services, "the adhan service started for a late prayer"
-          adb("shell", "date", "121300202026.00")
+          adb("shell", "date", "@%d" % calendar.timegm((2026,12,13,9,0,0)))
           time.sleep(2); adb("logcat", "-c")
           broadcast(NAMES[1]); time.sleep(3)
           fut = logs()
