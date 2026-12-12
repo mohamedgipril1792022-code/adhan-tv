@@ -256,6 +256,30 @@ jobs:
           ]
           patch("AyahAudio.java", BAS, "sajo-adhan-basmala")
 
+
+          FONTFIT = [
+           ('pad',
+            '            + "#w{flex:1;overflow:hidden;padding:2px 4% 76px}"',
+            '            + "#w{flex:1;overflow:hidden;padding:2px 4% " + (Ui.phone(this) ? 76 : 10) + "px}"'),
+           ('refit',
+          '''            + "el.style.fontSize=z+'px';"
+                      + "while(w.scrollHeight>w.clientHeight&&z>12&&g++<40){z-=2;el.style.fontSize=z+'px';}"
+                      + "while(w.scrollHeight<=w.clientHeight&&z<80&&g++<90){z+=1;el.style.fontSize=z+'px';if(w.scrollHeight>w.clientHeight){z-=1;el.style.fontSize=z+'px';break;}}"
+                      + "window.Z0=z;window.setZoom=function(p){p=Math.max(60,Math.min(200,p));el.style.fontSize=Math.max(12,Math.round(Z0*p/100))+'px';w.style.overflowY=(p>100?'auto':'hidden');};"''',
+          '''            + "/*sajo-adhan-fontfit: الخط بيتحمل بعد الرسم، فالفيت بيتعاد كل مرة الخط يخلص*/"
+                      + "function refit(){z=52;g=0;el.style.fontSize=z+'px';"
+                      + "while(w.scrollHeight>w.clientHeight&&z>12&&g++<40){z-=2;el.style.fontSize=z+'px';}"
+                      + "while(w.scrollHeight<=w.clientHeight&&z<80&&g++<90){z+=1;el.style.fontSize=z+'px';if(w.scrollHeight>w.clientHeight){z-=1;el.style.fontSize=z+'px';break;}}"
+                      + "window.Z0=z;}"
+                      + "refit();"
+                      + "window.setZoom=function(p){p=Math.max(60,Math.min(200,p));el.style.fontSize=Math.max(12,Math.round(window.Z0*p/100))+'px';w.style.overflowY=(p>100?'auto':'hidden');};"
+                      + "window.MZ=" + sp.getInt("mzT", 100) + ";"
+                      + "function reflow(){refit();setZoom(window.MZ);if(w.scrollHeight>w.clientHeight){w.style.overflowY='auto';}}"
+                      + "if(document.fonts&&document.fonts.ready){document.fonts.ready.then(reflow);}"
+                      + "window.addEventListener('load',reflow);"
+                      + "setTimeout(reflow,300);setTimeout(reflow,1200);setTimeout(reflow,2500);"'''),
+          ]
+          patch("MushafActivity.java", FONTFIT, "sajo-adhan-fontfit")
           print("adhan patch: " + (", ".join(done) if done else "nothing"))
           if failed:
               print("::error::these patches found no place in the code and were NOT applied: " + ", ".join(failed))
