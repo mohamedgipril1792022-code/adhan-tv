@@ -175,13 +175,18 @@ jobs:
           open("t2-render.txt", "w").write(adb("logcat", "-d", "-s", "adhan-bar:I", "adhan-mushaf:I"))
 
           # 3) turn one page with the remote, close, reopen: it comes back on that page and surah
-          sh("input", "keyevent", "21")
-          time.sleep(6)
+          sh("input", "keyevent", "19")   # DPAD_UP: from the bar back to the page
+          time.sleep(1)
+          sh("input", "keyevent", "21")   # DPAD_LEFT: next page
+          time.sleep(7)
+          turn = adb("logcat", "-d", "-s", "adhan-tv:I")
+          open("t3-turn.txt", "w").write(turn)
+          print("== t3-turn\n" + turn, flush=True)
           shot("page-306.png")
           open("t3-render.txt", "w").write(adb("logcat", "-d", "-s", "adhan-bar:I"))
           stop()
           o = start("t3-after-turn")
-          assert "open page=306 saved=306" in o, "the turned page did not become the place it reopens on"
+          assert "open page=306 saved=306" in o, "the turned page did not become the place it reopens on: " + o[-200:]
           assert "playing=false" in o, "playback started by itself after the turn"
 
           # 4) the state the old builds left behind (saved page == the mark): fall back to page 1
@@ -225,6 +230,7 @@ jobs:
             t2-render.txt
             t3-after-turn.txt
             t3-render.txt
+            t3-turn.txt
             t4-clobbered.txt
             t5-late.txt
             page-305.png
