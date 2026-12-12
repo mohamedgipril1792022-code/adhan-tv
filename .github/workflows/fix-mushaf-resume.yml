@@ -94,6 +94,7 @@ jobs:
       - name: Build the TV app from source
         env:
           KS_B64: ${{ secrets.KS_B64 }}
+          KS_PASS: ${{ secrets.KS_PASS }}
         run: |
           printf '%s' "$KS_B64" | base64 -d > android/app/release.p12
           mkdir -p android/app/src/main/res/drawable-nodpi
@@ -152,9 +153,9 @@ jobs:
 
           adb("root"); time.sleep(3); adb("wait-for-device")
           adb("install", "-r", "android/app/build/outputs/apk/tv/debug/app-tv-debug.apk")
-          sh("pm", "grant", PKG, "android.permission.POST_NOTIFICATIONS")
           sh("wm", "size", "1280x720"); sh("wm", "density", "213")
           sh("pm", "clear", PKG); time.sleep(2)
+          sh("pm", "grant", PKG, "android.permission.POST_NOTIFICATIONS")
 
           # 1) nothing saved: the mushaf opens on \u0627\u0644\u0641\u0627\u062a\u062d\u0629 (page 1) and nothing starts playing
           o = start("t1-fresh")
