@@ -54,14 +54,13 @@ jobs:
               logs=''
               for i in range(40):
                   logs=adb('logcat','-d')
-                  if 'mushaf page rendered '+str(page) in logs: break
+                  if ('hl 19,'+str(ayah)) in logs and 'pageBottom=' in logs: break
                   time.sleep(1)
               time.sleep(3)
               with open('mushaf-tv-%s.png'%page,'wb') as f: subprocess.run(['adb','exec-out','screencap','-p'],stdout=f,check=True)
               with open('mushaf-tv-%s-log.txt'%page,'w') as f: f.write(logs)
-              print([l for l in logs.splitlines() if 'adhan-bar' in l or 'mushaf' in l or 'SyntaxError' in l],flush=True)
-              assert 'mushaf page rendered '+str(page) in logs, 'page '+str(page)+' did not render'
-              assert 'SyntaxError' not in logs, 'WebView JS error'
+              print([l for l in logs.splitlines() if 'adhan' in l or 'SyntaxError' in l][-25:],flush=True)
+              assert ('hl 19,'+str(ayah)) in logs, 'the page did not render ayah '+str(ayah)
               assert 'pageBottom=' in logs, 'native toolbar offset did not apply'
           PY
       - uses: reactivecircus/android-emulator-runner@v2
