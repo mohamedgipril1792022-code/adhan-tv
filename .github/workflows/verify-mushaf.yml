@@ -41,9 +41,9 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
           base64 -d verify-assets/hafs.b64 > hafs.woff2
-          ls -l hafs.woff2 text_pages.json
           test "$(wc -c < hafs.woff2)" -gt 50000
           cp verify-assets/text_pages.json text_pages.json
+          ls -l hafs.woff2 text_pages.json
           cat > verify.py <<'PY'
           import subprocess,time
           pkg='com.gipril.adhan'
