@@ -40,7 +40,9 @@ jobs:
           sudo sh -c 'echo '\''KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"'\'' > /etc/udev/rules.d/99-kvm4all.rules'
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-          curl -fsSL 'https://verses.quran.foundation/fonts/quran/hafs/uthmanic_hafs/UthmanicHafs1Ver18.woff2' -o hafs.woff2
+          for i in 1 2 3; do curl -fSL -A 'Mozilla/5.0' --retry 3 'https://verses.quran.foundation/fonts/quran/hafs/uthmanic_hafs/UthmanicHafs1Ver18.woff2' -o hafs.woff2 && [ "$(wc -c < hafs.woff2)" -gt 50000 ] && break; sleep 3; done
+          ls -l hafs.woff2 text_pages.json
+          test "$(wc -c < hafs.woff2)" -gt 50000
           for p in 305 306; do curl -fsSL "https://api.quran.com/api/v4/verses/by_page/$p?per_page=50&fields=text_qpc_hafs,page_number,verse_key&words=false" -o "$p.json"; done
           jq -s 'map({key:(.verses[0].page_number|tostring),value:[.verses[] | [19,.verse_number,.text_qpc_hafs]]}) | from_entries' 305.json 306.json > text_pages.json
           cat > verify.py <<'PY'
@@ -62,6 +64,7 @@ jobs:
               print([l for l in logs.splitlines() if 'adhan' in l or 'SyntaxError' in l][-25:],flush=True)
               assert ('hl 19,'+str(ayah)) in logs, 'the page did not render ayah '+str(ayah)
               assert 'pageBottom=' in logs, 'native toolbar offset did not apply'
+              assert '\u0645\u062d\u062a\u0627\u062c \u0646\u062a' not in logs, 'the app could not load the text or the font'
           PY
       - uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -76,7 +79,9 @@ jobs:
             adb shell wm size 1280x720
             adb shell wm density 213
             adb shell mkdir -p /sdcard/Android/data/com.gipril.adhan/files/mushaf
-            adb push hafs.woff2 text_pages.json /sdcard/Android/data/com.gipril.adhan/files/mushaf/
+            adb push hafs.woff2 /sdcard/Android/data/com.gipril.adhan/files/mushaf/hafs.woff2
+            adb push text_pages.json /sdcard/Android/data/com.gipril.adhan/files/mushaf/text_pages.json
+            adb shell ls -l /sdcard/Android/data/com.gipril.adhan/files/mushaf/
             python3 verify.py
       - uses: actions/upload-artifact@v4
         if: always()
