@@ -1,0 +1,92 @@
+name: Verify late adhan is skipped
+on:
+  push:
+    branches: [fix-late-adhan]
+permissions:
+  contents: write
+jobs:
+  tv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Build the TV app from source
+        env:
+          KS_B64: ${{ secrets.KS_B64 }}
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: |
+          base64 -d payload.b64 | tar xz
+          printf '%s' "$KS_B64" | base64 -d > android/app/release.p12
+          grep -q "stillDue" android/app/src/main/java/com/gipril/adhan/Scheduler.java
+          grep -q "adhan-late" android/app/src/main/java/com/gipril/adhan/AlarmReceiver.java
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          python3 - <<'PY'
+          import base64,pathlib
+          p=pathlib.Path('android/app/src/main/res/drawable-nodpi')
+          thumb=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jK1sAAAAASUVORK5CYII=')
+          for i in range(1,8): (p/('slide%d.png'%i)).write_bytes(thumb)
+          PY
+          cd android
+          gradle :app:assembleTvDebug --no-daemon
+      - name: Prepare the emulator
+        run: |
+          printf '%s\n' 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Write the check
+        run: |
+          cat > late_check.py <<'PY'
+          import subprocess, sys, time, calendar
+          NAMES = ["\u0627\u0644\u0641\u062c\u0631", "\u0627\u0644\u0638\u0647\u0631", "\u0627\u0644\u0639\u0635\u0631", "\u0627\u0644\u0645\u063a\u0631\u0628", "\u0627\u0644\u0639\u0634\u0627\u0621"]
+          def adb(*a): return subprocess.check_output(["adb"] + list(a), text=True, errors="replace").strip()
+          def logs(): return adb("logcat", "-d", "-s", "adhan-late:I")
+          def broadcast(name): adb("shell", "am", "broadcast", "-n", "com.gipril.adhan/.AlarmReceiver", "-a", "com.gipril.adhan.ALARM", "--es", "name", name)
+          adb("root"); time.sleep(2)
+          adb("install", "-r", "android/app/build/outputs/apk/tv/debug/app-tv-debug.apk")
+          adb("shell", "pm", "grant", "com.gipril.adhan", "android.permission.POST_NOTIFICATIONS")
+          adb("shell", "settings", "put", "global", "auto_time", "0")
+          adb("shell", "date", "@%d" % calendar.timegm((2026,12,12,21,10,0)))
+          time.sleep(2); adb("logcat", "-c")
+          for n in NAMES:
+              broadcast(n); time.sleep(1)
+          time.sleep(2)
+          past = logs()
+          open("late-past.txt", "w").write(past)
+          print(past, flush=True)
+          skipped = past.count("skipped")
+          assert skipped >= 5, "a late adhan was not skipped (%d)" % skipped
+          services = adb("shell", "dumpsys", "activity", "services", "com.gipril.adhan")
+          assert "AdhanService" not in services, "the adhan service started for a late prayer"
+          adb("shell", "date", "@%d" % calendar.timegm((2026,12,13,9,0,0)))
+          time.sleep(2); adb("logcat", "-c")
+          broadcast(NAMES[1]); time.sleep(3)
+          fut = logs()
+          open("late-future.txt", "w").write(fut)
+          print(fut, flush=True)
+          assert "late=-" in fut, "an early firing was not recognised as ahead of time"
+          assert (NAMES[1] + " skipped") not in fut, "an early firing was skipped"
+          print("PASS: late firings are dropped, an early one is still accepted", flush=True)
+          PY
+          printf '%s\n' 'python3 late_check.py > out.txt 2>&1' 'rc=$?' 'echo "::warning::$(tr "\n" "|" < out.txt | tail -c 1800)"' 'exit $rc' > run.sh
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          script: |
+            adb wait-for-device
+            sh run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: late-adhan-proof
+          path: |
+            late-past.txt
+            late-future.txt
+            out.txt
