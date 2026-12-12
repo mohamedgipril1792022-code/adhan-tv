@@ -44,28 +44,25 @@ jobs:
           for p in 305 306; do curl -fsSL "https://api.quran.com/api/v4/verses/by_page/$p?per_page=50&fields=text_qpc_hafs,page_number,verse_key&words=false" -o "$p.json"; done
           jq -s 'map({key:(.verses[0].page_number|tostring),value:[.verses[] | [19,.verse_number,.text_qpc_hafs]]}) | from_entries' 305.json 306.json > text_pages.json
           cat > verify.py <<'PY'
-          import subprocess,time,xml.etree.ElementTree as ET, re
+          import subprocess,time
           pkg='com.gipril.adhan'
           def adb(*a): return subprocess.check_output(['adb',*a],text=True).strip()
-          for page,ayah,last,ending in [(305,1,11,'وَعَشِيّ'),(306,12,25,'جَنِيّ')]:
+          for page,ayah in [(305,1),(306,12)]:
               adb('shell','am','force-stop',pkg)
               adb('logcat','-c')
               print(adb('shell','am','start','-W','-n',pkg+'/.MushafActivity','--ei','surah','19','--ei','ayah',str(ayah)),flush=True)
-              for i in range(30):
-                  logs=adb('logcat','-d','-s','adhan-tv:I','adhan-bar:I','chromium:E','AndroidRuntime:E')
-                  if 'htmlTV pg='+str(page) in logs: break
+              logs=''
+              for i in range(40):
+                  logs=adb('logcat','-d')
+                  if 'mushaf page rendered '+str(page) in logs: break
                   time.sleep(1)
               time.sleep(3)
               with open('mushaf-tv-%s.png'%page,'wb') as f: subprocess.run(['adb','exec-out','screencap','-p'],stdout=f,check=True)
-              print(logs,flush=True)
-              assert 'htmlTV pg='+str(page) in logs, 'wrong page or page did not load'
-              assert 'pageBottom=' in logs, 'native toolbar offset did not apply'
+              with open('mushaf-tv-%s-log.txt'%page,'w') as f: f.write(logs)
+              print([l for l in logs.splitlines() if 'adhan-bar' in l or 'mushaf' in l or 'SyntaxError' in l],flush=True)
+              assert 'mushaf page rendered '+str(page) in logs, 'page '+str(page)+' did not render'
               assert 'SyntaxError' not in logs, 'WebView JS error'
-              try:
-                  adb('shell','uiautomator','dump','/sdcard/mushaf.xml')
-                  xml=adb('shell','cat','/sdcard/mushaf.xml')
-                  with open('mushaf-tv-%s.xml'%page,'w') as f: f.write(xml)
-              except Exception as e: print('UI dump unavailable',e,flush=True)
+              assert 'pageBottom=' in logs, 'native toolbar offset did not apply'
           PY
       - uses: reactivecircus/android-emulator-runner@v2
         with:
