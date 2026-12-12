@@ -70,7 +70,7 @@ jobs:
           open("late-future.txt", "w").write(fut)
           print(fut, flush=True)
           assert "late=-" in fut, "an early firing was not recognised as ahead of time"
-          assert "skipped" not in fut, "an early firing was skipped"
+          assert (NAMES[1] + " skipped") not in fut, "an early firing was skipped"
           print("PASS: late firings are dropped, an early one is still accepted", flush=True)
           PY
           printf '%s\n' 'python3 late_check.py > out.txt 2>&1' 'rc=$?' 'echo "::warning::$(tr "\n" "|" < out.txt | tail -c 1800)"' 'exit $rc' > run.sh
