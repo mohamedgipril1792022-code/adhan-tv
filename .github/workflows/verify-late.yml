@@ -73,6 +73,7 @@ jobs:
           assert "skipped" not in fut, "an early firing was skipped"
           print("PASS: late firings are dropped, an early one is still accepted", flush=True)
           PY
+          printf '%s\n' 'python3 late_check.py > out.txt 2>&1' 'rc=$?' 'echo "::warning::$(tr "\n" "|" < out.txt | tail -c 1800)"' 'exit $rc' > run.sh
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 33
@@ -80,7 +81,7 @@ jobs:
           arch: x86_64
           script: |
             adb wait-for-device
-            python3 late_check.py
+            sh run.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -88,3 +89,4 @@ jobs:
           path: |
             late-past.txt
             late-future.txt
+            out.txt
