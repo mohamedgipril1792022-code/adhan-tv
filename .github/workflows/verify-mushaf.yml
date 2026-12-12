@@ -3,7 +3,7 @@ on:
   push:
     branches: [verify-mushaf-layout]
 permissions:
-  contents: read
+  contents: write
 jobs:
   tv:
     runs-on: ubuntu-latest
@@ -83,3 +83,13 @@ jobs:
         with:
           name: verified-mushaf-tv-pages
           path: mushaf-tv-*
+      - uses: softprops/action-gh-release@v2
+        if: always()
+        with:
+          tag_name: shots
+          name: emulator shots
+          make_latest: false
+          prerelease: true
+          files: |
+            mushaf-tv-305.png
+            mushaf-tv-306.png
