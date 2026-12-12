@@ -19,9 +19,15 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Download APKs
+        env:
+          SRC_BRANCH: ${{ github.event.workflow_run.head_branch || github.ref_name }}
         run: |
-          curl -sL https://github.com/${{ github.repository }}/releases/download/latest/adhan-phone.apk -o phone.apk
-          curl -sL https://github.com/${{ github.repository }}/releases/download/latest/adhan-tv.apk -o tv.apk
+          # بنختبر نفس البناء اللي شغّل الاختبار: main في latest، وأي فرع تاني في preview
+          if [ "$SRC_BRANCH" = "main" ]; then TAG=latest; else TAG=preview; fi
+          echo "testing release $TAG (branch $SRC_BRANCH)"
+          echo "APK_TAG=$TAG" >> "$GITHUB_ENV"
+          curl -sfL https://github.com/${{ github.repository }}/releases/download/$TAG/adhan-phone.apk -o phone.apk
+          curl -sfL https://github.com/${{ github.repository }}/releases/download/$TAG/adhan-tv.apk -o tv.apk
           # نسخة البناء اللي فات: بندخلها الأول عشان نشوف التحديث الذاتي شغال بجد
           curl -sfL https://github.com/${{ github.repository }}/releases/download/shots/updtest.apk -o old.apk || true
           ls -l *.apk || true
@@ -51,6 +57,28 @@ jobs:
                   subprocess.run(["adb","shell","input","tap",str((a[0]+a[2])//2),str((a[1]+a[3])//2)]); print("tapped",m.group(1)); break
           else: print("notfound")
           PY
+      - name: Self-update test script
+        run: |
+          cat > upd.sh <<'SH'
+          if [ -s old.apk ]; then
+          adb shell am force-stop com.gipril.adhan || true
+          adb uninstall com.gipril.adhan || true
+          adb install -r old.apk || true
+          adb shell appops set com.gipril.adhan REQUEST_INSTALL_PACKAGES allow || true
+          adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
+          adb logcat -c
+          adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
+          sleep 30
+          adb shell cmd statusbar expand-notifications || true
+          sleep 3
+          adb exec-out screencap -p > shot-upd1.png
+          python3 tap.py "التحديث جاهز" || true
+          sleep 8
+          adb exec-out screencap -p > shot-upd2.png
+          adb logcat -d > log-upd.txt || true
+          fi
+          SH
+          sh -n upd.sh && echo "upd.sh syntax ok"
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 33
@@ -78,6 +106,13 @@ jobs:
             adb shell input swipe 160 560 160 100
             sleep 1
             adb exec-out screencap -p > shot-phone3.png
+            adb shell input swipe 160 560 160 100
+            sleep 1
+            python3 tapd.py "رقم النسخة"
+            sleep 2
+            adb exec-out screencap -p > shot-ver.png
+            python3 tap.py "تمام"
+            sleep 1
             adb shell input keyevent 4
             sleep 1
             python3 tap.py "تعديل الأوقات"
@@ -126,6 +161,16 @@ jobs:
             sleep 9
             adb exec-out screencap -p > shot-tv-mushaf.png
             adb shell input keyevent 4
+            sleep 2
+            adb shell wm density 320
+            sleep 2
+            adb shell am start -n com.gipril.adhan/.MushafActivity
+            sleep 9
+            adb exec-out screencap -p > shot-tv-mushaf-320.png
+            adb shell input keyevent 4
+            sleep 2
+            adb shell wm density 240
+            sleep 2
             sleep 3
             adb shell am start -n com.gipril.adhan/.QuranActivity
             sleep 9
@@ -179,23 +224,7 @@ jobs:
             sleep 1
             adb exec-out screencap -p > shot-offset-tv.png
             # ---- اختبار التحديث الذاتي: نثبّت نسخة أقدم ونشوف هل بيحدّث نفسه ----
-            if [ -s old.apk ]; then
-              adb shell am force-stop com.gipril.adhan || true
-              adb uninstall com.gipril.adhan || true
-              adb install -r old.apk || true
-              adb shell appops set com.gipril.adhan REQUEST_INSTALL_PACKAGES allow || true
-              adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
-              adb logcat -c
-              adb shell monkey -p com.gipril.adhan -c android.intent.category.LAUNCHER 1
-              sleep 30
-              adb shell cmd statusbar expand-notifications || true
-              sleep 3
-              adb exec-out screencap -p > shot-upd1.png
-              python3 tap.py "التحديث جاهز" || true
-              sleep 8
-              adb exec-out screencap -p > shot-upd2.png
-              adb logcat -d > log-upd.txt || true
-            fi
+            sh upd.sh
             # ---- صف «فحص التحديث» وهو بيعرض سبب فشل حقيقي (شبكة مقطوعة) ----
             adb shell cmd statusbar collapse || true
             adb shell svc wifi disable || true
@@ -211,6 +240,7 @@ jobs:
             adb logcat -d > log-tv.txt
             ls -l
       - name: Keep this build for the next update test
+        if: env.APK_TAG == 'latest'
         run: cp -f tv.apk updtest.apk && ls -l updtest.apk
       - uses: softprops/action-gh-release@v2
         if: always()
@@ -227,6 +257,8 @@ jobs:
             shot-notif.png
             shot-adhkar.png
             shot-tv-mushaf.png
+            shot-tv-mushaf-320.png
+            shot-ver.png
             shot-tv-quran.png
             shot-adhan.png
             shot-tv.png
