@@ -40,7 +40,7 @@ jobs:
           sudo sh -c 'echo '\''KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"'\'' > /etc/udev/rules.d/99-kvm4all.rules'
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-          for i in 1 2 3; do curl -fSL -A 'Mozilla/5.0' --retry 3 'https://verses.quran.foundation/fonts/quran/hafs/uthmanic_hafs/UthmanicHafs1Ver18.woff2' -o hafs.woff2 && [ "$(wc -c < hafs.woff2)" -gt 50000 ] && break; sleep 3; done
+          base64 -d verify-assets/hafs.b64 > hafs.woff2
           ls -l hafs.woff2 text_pages.json
           test "$(wc -c < hafs.woff2)" -gt 50000
           for p in 305 306; do curl -fsSL "https://api.quran.com/api/v4/verses/by_page/$p?per_page=50&fields=text_qpc_hafs,page_number,verse_key&words=false" -o "$p.json"; done
