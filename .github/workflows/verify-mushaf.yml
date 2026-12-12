@@ -43,8 +43,7 @@ jobs:
           base64 -d verify-assets/hafs.b64 > hafs.woff2
           ls -l hafs.woff2 text_pages.json
           test "$(wc -c < hafs.woff2)" -gt 50000
-          for p in 305 306; do curl -fsSL "https://api.quran.com/api/v4/verses/by_page/$p?per_page=50&fields=text_qpc_hafs,page_number,verse_key&words=false" -o "$p.json"; done
-          jq -s 'map({key:(.verses[0].page_number|tostring),value:[.verses[] | [19,.verse_number,.text_qpc_hafs]]}) | from_entries' 305.json 306.json > text_pages.json
+          cp verify-assets/text_pages.json text_pages.json
           cat > verify.py <<'PY'
           import subprocess,time
           pkg='com.gipril.adhan'
