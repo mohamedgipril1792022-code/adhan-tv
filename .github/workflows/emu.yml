@@ -106,13 +106,6 @@ jobs:
             adb shell input swipe 160 560 160 100
             sleep 1
             adb exec-out screencap -p > shot-phone3.png
-            adb shell input swipe 160 560 160 100
-            sleep 1
-            python3 tapd.py "رقم النسخة"
-            sleep 2
-            adb exec-out screencap -p > shot-ver.png
-            python3 tap.py "تمام"
-            sleep 1
             adb shell input keyevent 4
             sleep 1
             python3 tap.py "تعديل الأوقات"
@@ -144,6 +137,21 @@ jobs:
             sleep 2
             adb exec-out screencap -p > shot-adhkar.png
             adb shell dumpsys notification --noredact > notif.txt
+            # رقم النسخة في آخر الإعدادات: الضغط عليه بيعرض تاريخ النسخة
+            adb shell cmd statusbar collapse
+            adb shell monkey -p com.gipril.adhan.phone -c android.intent.category.LAUNCHER 1
+            sleep 4
+            python3 tap.py "الإعدادات"
+            sleep 2
+            adb shell input swipe 160 560 160 100
+            sleep 1
+            adb shell input swipe 160 560 160 100
+            sleep 1
+            python3 tapd.py "رقم النسخة"
+            sleep 2
+            adb exec-out screencap -p > shot-ver.png
+            python3 tap.py "تمام"
+            sleep 1
             adb logcat -d > log-phone.txt
             adb shell cmd statusbar collapse
             adb shell input keyevent 3
@@ -167,6 +175,11 @@ jobs:
             adb shell am start -n com.gipril.adhan/.MushafActivity
             sleep 9
             adb exec-out screencap -p > shot-tv-mushaf-320.png
+            adb shell input keyevent 4
+            sleep 2
+            adb shell am start -n com.gipril.adhan/.MushafActivity --ei surah 17 --ei ayah 105
+            sleep 10
+            adb exec-out screencap -p > shot-tv-mushaf-listen.png
             adb shell input keyevent 4
             sleep 2
             adb shell wm density 240
@@ -258,6 +271,7 @@ jobs:
             shot-adhkar.png
             shot-tv-mushaf.png
             shot-tv-mushaf-320.png
+            shot-tv-mushaf-listen.png
             shot-ver.png
             shot-tv-quran.png
             shot-adhan.png
