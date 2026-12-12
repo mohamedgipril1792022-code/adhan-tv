@@ -53,11 +53,11 @@ jobs:
               adb('logcat','-c')
               print(adb('shell','am','start','-W','-n',pkg+'/.MushafActivity','--ei','surah','19','--ei','ayah',str(ayah)),flush=True)
               logs=''
-              for i in range(150):
+              for i in range(300):
                   logs=adb('logcat','-d')
                   if ('hl 19,'+str(ayah)) in logs and 'pageBottom=' in logs: break
                   time.sleep(1)
-              time.sleep(3)
+              time.sleep(25)
               with open('mushaf-tv-%s.png'%page,'wb') as f: subprocess.run(['adb','exec-out','screencap','-p'],stdout=f,check=True)
               with open('mushaf-tv-%s-log.txt'%page,'w') as f: f.write(logs)
               print([l for l in logs.splitlines() if 'adhan' in l or 'SyntaxError' in l][-25:],flush=True)
