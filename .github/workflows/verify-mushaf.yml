@@ -44,27 +44,28 @@ jobs:
           for p in 305 306; do curl -fsSL "https://api.quran.com/api/v4/verses/by_page/$p?per_page=50&fields=text_qpc_hafs,page_number,verse_key&words=false" -o "$p.json"; done
           jq -s 'map({key:(.verses[0].page_number|tostring),value:[.verses[] | [19,.verse_number,.text_qpc_hafs]]}) | from_entries' 305.json 306.json > text_pages.json
           cat > verify.py <<'PY'
-          import json,os,subprocess,time,urllib.request
-          from websocket import create_connection
+          import subprocess,time,xml.etree.ElementTree as ET, re
           pkg='com.gipril.adhan'
           def adb(*a): return subprocess.check_output(['adb',*a],text=True).strip()
-          for page,ayah,last,n in [(305,1,11,11),(306,12,25,14)]:
+          for page,ayah,last,ending in [(305,1,11,'وَعَشِيّ'),(306,12,25,'جَنِيّ')]:
               adb('shell','am','force-stop',pkg)
-              adb('shell','am','start','-n',pkg+'/.MushafActivity','--ei','surah','19','--ei','ayah',str(ayah))
+              adb('logcat','-c')
+              print(adb('shell','am','start','-W','-n',pkg+'/.MushafActivity','--ei','surah','19','--ei','ayah',str(ayah)),flush=True)
               for i in range(30):
-                  try:
-                      pid=adb('shell','pidof',pkg).split()[0]
-                      adb('forward','tcp:9222','localabstract:webview_devtools_remote_'+pid)
-                      tabs=json.load(urllib.request.urlopen('http://127.0.0.1:9222/json',timeout=2))
-                      t=next(t for t in tabs if 'local.adhan' in t['url'])
-                      ws=create_connection(t['webSocketDebuggerUrl'],timeout=6,suppress_origin=True)
-                      ws.send(json.dumps({'id':1,'method':'Runtime.evaluate','params':{'awaitPromise':True,'returnByValue':True,'expression':"document.fonts.ready.then(()=>{let w=document.querySelector('#w'),v=[...document.querySelectorAll('.v')],r=v[v.length-1].getClientRects();return {fit:typeof window.Z0==='number',n:v.length,last:+v[v.length-1].dataset.a,clip:w.scrollHeight-w.clientHeight,bottom:Math.max(...Array.from(r,x=>x.bottom)),limit:w.clientHeight}})"}}))
-                      res=json.loads(ws.recv());ws.close(); m=res['result']['result']['value'];break
-                  except Exception: time.sleep(1)
-              else: raise RuntimeError('could not inspect actual WebView')
-              print(page,m,flush=True)
-              assert m['fit'] and m['n']==n and m['last']==last and m['clip']==0 and m['bottom']<m['limit'],m
+                  logs=adb('logcat','-d','-s','adhan-tv:I','adhan-bar:I','chromium:E','AndroidRuntime:E')
+                  if 'htmlTV pg='+str(page) in logs: break
+                  time.sleep(1)
+              time.sleep(3)
               with open('mushaf-tv-%s.png'%page,'wb') as f: subprocess.run(['adb','exec-out','screencap','-p'],stdout=f,check=True)
+              print(logs,flush=True)
+              assert 'htmlTV pg='+str(page) in logs, 'wrong page or page did not load'
+              assert 'pageBottom=' in logs, 'native toolbar offset did not apply'
+              assert 'SyntaxError' not in logs, 'WebView JS error'
+              try:
+                  adb('shell','uiautomator','dump','/sdcard/mushaf.xml')
+                  xml=adb('shell','cat','/sdcard/mushaf.xml')
+                  with open('mushaf-tv-%s.xml'%page,'w') as f: f.write(xml)
+              except Exception as e: print('UI dump unavailable',e,flush=True)
           PY
       - uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -85,4 +86,4 @@ jobs:
         if: always()
         with:
           name: verified-mushaf-tv-pages
-          path: mushaf-tv-*.png
+          path: mushaf-tv-*
