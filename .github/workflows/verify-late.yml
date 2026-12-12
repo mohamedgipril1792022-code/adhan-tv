@@ -39,42 +39,48 @@ jobs:
           printf '%s\n' 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+      - name: Write the check
+        run: |
+          cat > late_check.py <<'PY'
+          import subprocess, sys, time
+          NAMES = ["\u0627\u0644\u0641\u062c\u0631", "\u0627\u0644\u0638\u0647\u0631", "\u0627\u0644\u0639\u0635\u0631", "\u0627\u0644\u0645\u063a\u0631\u0628", "\u0627\u0644\u0639\u0634\u0627\u0621"]
+          def adb(*a): return subprocess.check_output(["adb"] + list(a), text=True, errors="replace").strip()
+          def logs(): return adb("logcat", "-d", "-s", "adhan-late:I")
+          def broadcast(name): adb("shell", "am", "broadcast", "-a", "com.gipril.adhan.ALARM", "--es", "name", name)
+          adb("root"); time.sleep(2)
+          adb("install", "-r", "android/app/build/outputs/apk/tv/debug/app-tv-debug.apk")
+          adb("shell", "pm", "grant", "com.gipril.adhan", "android.permission.POST_NOTIFICATIONS")
+          adb("shell", "settings", "put", "global", "auto_time", "0")
+          adb("shell", "date", "121223102026.00")
+          time.sleep(2); adb("logcat", "-c")
+          for n in NAMES:
+              broadcast(n); time.sleep(1)
+          time.sleep(2)
+          past = logs()
+          open("late-past.txt", "w").write(past)
+          print(past, flush=True)
+          skipped = past.count("skipped")
+          assert skipped >= 5, "a late adhan was not skipped (%d)" % skipped
+          services = adb("shell", "dumpsys", "activity", "services", "com.gipril.adhan")
+          assert "AdhanService" not in services, "the adhan service started for a late prayer"
+          adb("shell", "date", "121300202026.00")
+          time.sleep(2); adb("logcat", "-c")
+          broadcast(NAMES[1]); time.sleep(3)
+          fut = logs()
+          open("late-future.txt", "w").write(fut)
+          print(fut, flush=True)
+          assert "late=-" in fut, "an early firing was not recognised as ahead of time"
+          assert "skipped" not in fut, "an early firing was skipped"
+          print("PASS: late firings are dropped, an early one is still accepted", flush=True)
+          PY
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 33
           target: google_apis
           arch: x86_64
           script: |
-            adb root
             adb wait-for-device
-            adb install -r android/app/build/outputs/apk/tv/debug/app-tv-debug.apk
-            adb shell pm grant com.gipril.adhan android.permission.POST_NOTIFICATIONS || true
-            adb shell settings put global auto_time 0
-            # 23:10 local: every prayer of the day is long past, so a firing now is a late one
-            adb shell date 121223102026.00
-            sleep 2
-            adb logcat -c
-            for p in "الفجر" "الظهر" "العصر" "المغرب" "العشاء"; do
-              adb shell am broadcast -a com.gipril.adhan.ALARM --es name "$p" >/dev/null
-              sleep 1
-            done
-            sleep 2
-            adb logcat -d -s adhan-late:I > late-past.txt
-            cat late-past.txt
-            grep -c "skipped" late-past.txt
-            test "$(grep -c 'skipped' late-past.txt)" -ge 5
-            test -z "$(adb shell dumpsys activity services com.gipril.adhan | grep -i AdhanService)"
-            # 00:20 local: the next prayer is still ahead, so an early firing must not be skipped
-            adb shell date 121300202026.00
-            sleep 2
-            adb logcat -c
-            adb shell am broadcast -a com.gipril.adhan.ALARM --es name "الظهر" >/dev/null
-            sleep 3
-            adb logcat -d -s adhan-late:I > late-future.txt
-            cat late-future.txt
-            grep -q "late=-" late-future.txt
-            test "$(grep -c 'skipped' late-future.txt)" -eq 0
-            adb shell am force-stop com.gipril.adhan
+            python3 late_check.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
