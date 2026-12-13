@@ -1,0 +1,75 @@
+name: Adhan mushaf - the last line fits above the bar
+on:
+  push:
+    branches: [adhan-fit]
+    paths:
+      - .github/workflows/adhan-fit.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Re-render the page once the bar height is known
+        run: |
+          base64 -d payload.b64 | tar xz
+          python3 - <<'PY'
+          import io
+          NL = "\n"
+          p = "android/app/src/main/java/com/gipril/adhan/MushafActivity.java"
+          s = io.open(p, encoding="utf-8").read()
+          if "sajo-mushaf-fit" in s:
+              print("already patched"); raise SystemExit(0)
+          a1 = "    void pageAbove(int want) {"
+          ins = NL.join([
+              "    /* sajo-mushaf-fit: the page is laid out against the view height. When the bar turned out taller than",
+              "       the first layout assumed, the last line ended up under the bar. Re-render once the new height is in. */",
+              "    int fitRendered = -1;",
+          ])
+          if s.count(a1) != 1:
+              raise SystemExit("a1 %d" % s.count(a1))
+          s = s.replace(a1, ins + NL + a1, 1)
+
+          a2 = "        if (sl.bottomMargin != want) { sl.bottomMargin = want; stage.setLayoutParams(sl); }"
+          ins2 = NL.join([
+              "        if (sl.bottomMargin != want) {",
+              "            sl.bottomMargin = want; stage.setLayoutParams(sl);",
+              "            if (fitRendered != want && mode == 0 && !Ui.phone(this)) {",
+              "                fitRendered = want;",
+              "                final int tok = token;",
+              "                h.postDelayed(new Runnable() { public void run() {",
+              "                    if (tok == token && mode == 0) { Log.i(\"adhan-bar\", \"re-render for pageBottom=\" + want); loadTV(tok); }",
+              "                } }, 220);",
+              "            }",
+              "        }",
+          ])
+          if s.count(a2) != 1:
+              raise SystemExit("a2 %d" % s.count(a2))
+          s = s.replace(a2, ins2, 1)
+
+          a3 = "            int want = al.bottomMargin + Math.round(nh * sc) + (int) (8 * dn);"
+          a3b = "            int want = al.bottomMargin + Math.round(nh * sc) + (int) (14 * dn);   /* sajo-mushaf-fit: a little air above the bar */"
+          if s.count(a3) != 1:
+              raise SystemExit("a3 %d" % s.count(a3))
+          s = s.replace(a3, a3b, 1)
+          io.open(p, "w", encoding="utf-8").write(s)
+          print("patched")
+          PY
+          grep -c "sajo-mushaf-fit" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+          python3 - <<'PY2'
+          import base64, subprocess
+          subprocess.check_call("tar czf /tmp/new.tar.gz android", shell=True)
+          open("payload.b64", "w").write(base64.b64encode(open("/tmp/new.tar.gz", "rb").read()).decode())
+          print("payload written")
+          PY2
+          sha256sum payload.b64
+          git config user.name "adhan-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add payload.b64
+          if git diff --cached --quiet; then echo "already on main"; else git commit -m "The mushaf page is re-rendered for the real bar height, so the last line is not cut (sajo-mushaf-fit)"; git push origin HEAD:main; fi
+          git log --oneline -1
