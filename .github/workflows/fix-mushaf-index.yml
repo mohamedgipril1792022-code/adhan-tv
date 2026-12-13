@@ -108,20 +108,34 @@ jobs:
       - name: Write the check
         run: |
           cat > index_check.py <<'PY'
-          import subprocess, time
+          import subprocess, time, re
+          import xml.etree.ElementTree as ET
           PKG = "com.gipril.adhan"
           ACT = PKG + "/.MushafActivity"
           def adb(*a): return subprocess.check_output(["adb"] + list(a), text=True, errors="replace")
           def sh(*a): return adb("shell", *a)
           def key(k):
-              sh("input", "keyevent", str(k)); time.sleep(0.7)
+              sh("input", "keyevent", str(k)); time.sleep(0.8)
           def shot(name):
               with open(name, "wb") as f: subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f, check=True)
           def logs(tag): return adb("logcat", "-d", "-s", tag + ":I")
-          def focus_now():
-              out = logs("adhan-nav")
-              vals = [l.split("focus=")[1].split()[0] for l in out.splitlines() if "focus=" in l]
-              return vals[-1] if vals else "none"
+          def dump():
+              for i in range(5):
+                  subprocess.run(["adb", "shell", "uiautomator", "dump", "/sdcard/ui.xml"], capture_output=True)
+                  x = adb("shell", "cat", "/sdcard/ui.xml")
+                  if "<?xml" in x: return x
+                  time.sleep(1.5)
+              return ""
+          def nodes(x):
+              try: return list(ET.fromstring(x).iter("node"))
+              except Exception: return []
+          def focused(x):
+              for n in nodes(x):
+                  if n.get("focused") == "true":
+                      return ((n.get("text") or "") + "|" + (n.get("content-desc") or "")).strip()
+              return ""
+          def screen(x):
+              return " ".join(((n.get("text") or "") + " " + (n.get("content-desc") or "")) for n in nodes(x))
           def stop(): sh("am", "force-stop", PKG); time.sleep(1)
 
           adb("root"); time.sleep(3); adb("wait-for-device")
@@ -129,55 +143,61 @@ jobs:
           sh("wm", "size", "1280x720"); sh("wm", "density", "213")
           sh("pm", "clear", PKG); time.sleep(2)
 
-          def open_kahf(tag):
-              sh("am", "start", "-W", "-n", ACT, "--ei", "surah", "18", "--ei", "ayah", "1")
-              for i in range(30):
-                  time.sleep(1)
-                  if "open page=" in logs("adhan-mushaf"): break
-              time.sleep(6)
-              open(tag + ".txt", "w").write(logs("adhan-mushaf") + "\n---\n" + logs("adhan-idx") + "\n---\n" + logs("adhan-nav"))
-
-          def open_index():
-              # OK on the page opens the surah list; the focus is on the page right after the launch
-              key(23)
-              time.sleep(3)
-              return True
-
-          def pick_yusuf():
-              for i in range(40): key(19)              # UP to the top of the list
+          sh("am", "start", "-W", "-n", ACT, "--ei", "surah", "18", "--ei", "ayah", "1")
+          for i in range(30):
               time.sleep(1)
-              for i in range(11): key(20)              # DOWN to item 12 = \u064a\u0648\u0633\u0641
-              time.sleep(1)
-              shot("idx-2-yusuf-selected.png")
-              key(23)                                  # OK: pick it
-              time.sleep(10)
-
-          # 1) open \u0627\u0644\u0643\u0647\u0641, then pick \u064a\u0648\u0633\u0641 from the index
-          open_kahf("t0-open")
+              if "open page=" in logs("adhan-mushaf"): break
+          time.sleep(7)
+          x0 = dump(); open("t0-open.txt", "w").write(logs("adhan-mushaf") + "\n---\n" + screen(x0))
           shot("idx-0-kahf.png")
-          ok = open_index()
+          print("== start screen: " + screen(x0)[-260:], flush=True)
+          assert "الكهف" in screen(x0), "the mushaf did not open on الكهف"
+
+          # reach the surah box in the bar with the remote
+          key(20)                                     # DOWN: to the bar
+          hit = False
+          for i in range(16):
+              if "السورة" in focused(dump()):
+                  hit = True; break
+              key(22)                                 # RIGHT along the bar
+          if not hit:
+              for i in range(24):
+                  if "السورة" in focused(dump()):
+                      hit = True; break
+                  key(21)                             # LEFT the other way
+          print("focus now: " + focused(dump()), flush=True)
+          key(23)                                     # OK on the surah box
+          time.sleep(3)
+          x1 = dump(); open("t1-index.txt", "w").write(screen(x1) + "\n---\n" + logs("adhan-idx"))
           shot("idx-1-list.png")
-          opened = logs("adhan-idx")
-          open("t1-index.txt", "w").write(opened + "\n---\n" + logs("adhan-nav"))
-          print("== index open\n" + opened, flush=True)
-          assert "index open tab=0" in opened, "OK on the page did not open the index: " + opened[-300:]
-          pick_yusuf()
-          idx = logs("adhan-idx")
-          open("t2-pick.txt", "w").write(idx + "\n---\n" + logs("adhan-mushaf") + "\n---\n" + logs("adhan-bar"))
-          print("== pick\n" + idx, flush=True)
+          print("== index: " + screen(x1)[-300:], flush=True)
+          assert "فهرس السور" in screen(x1), "the surah list did not open: " + screen(x1)[-200:]
+
+          for i in range(45): key(19)                 # UP to the top of the list
+          time.sleep(1)
+          for i in range(11): key(20)                 # DOWN to ١٢. يوسف
+          time.sleep(1)
+          x2 = dump(); open("t2-select.txt", "w").write(focused(x2) + "\n---\n" + screen(x2))
+          shot("idx-2-yusuf-selected.png")
+          print("== selected row: " + focused(x2), flush=True)
+          assert "يوسف" in focused(x2), "the focused row is not يوسف: " + focused(x2)
+
+          key(23)                                     # OK: pick it
+          time.sleep(10)
+          x3 = dump(); open("t3-pick.txt", "w").write(screen(x3) + "\n---\n" + logs("adhan-idx"))
           shot("idx-3-yusuf-page.png")
-          assert "target=235" in idx, "the pick did not map to page 235: " + idx[-400:]
-          assert "after pick page=235" in idx, "the page did not move to 235: " + idx[-400:]
-          assert "bar=\u064a\u0648\u0633\u0641" in idx, "the bar did not show \u064a\u0648\u0633\u0641: " + idx[-400:]
+          print("== after pick: " + screen(x3)[-300:], flush=True)
+          assert "يوسف" in screen(x3), "the bar does not show يوسف after the pick: " + screen(x3)[-200:]
+          assert "٢٣٥" in screen(x3), "the page pill is not ٢٣٥ after the pick: " + screen(x3)[-200:]
 
-          # 2) it must stay on \u064a\u0648\u0633\u0641 a few seconds later (the old build snapped back to \u0627\u0644\u0643\u0647\u0641)
-          time.sleep(9)
-          after = logs("adhan-idx")
-          open("t3-after.txt", "w").write(after + "\n---\n" + logs("adhan-mushaf") + "\n---\n" + logs("adhan-bar"))
+          time.sleep(10)
+          x4 = dump(); open("t4-after.txt", "w").write(screen(x4) + "\n---\n" + logs("adhan-idx"))
           shot("idx-4-yusuf-after.png")
-          assert "follow" not in after and "open page=" not in after, "the page moved again after the pick: " + after[-400:]
+          print("== 10s later: " + screen(x4)[-300:], flush=True)
+          assert "يوسف" in screen(x4), "the page went back after a few seconds: " + screen(x4)[-200:]
+          assert "٢٣٥" in screen(x4), "the page number changed after a few seconds: " + screen(x4)[-200:]
 
-          print("PASS: picking \u064a\u0648\u0633\u0641 lands on page 235 and stays there", flush=True)
+          print("PASS: picking يوسف lands on page 235 and stays there", flush=True)
           PY
           printf '%s\n' 'python3 index_check.py > out.txt 2>&1' 'rc=$?' 'echo "::warning::$(tr "\n" "|" < out.txt | tail -c 1800)"' 'exit $rc' > run.sh
       - uses: reactivecircus/android-emulator-runner@v2
@@ -218,8 +238,9 @@ jobs:
             idx-4-yusuf-after.png
             t0-open.txt
             t1-index.txt
-            t2-pick.txt
-            t3-after.txt
+            t2-select.txt
+            t3-pick.txt
+            t4-after.txt
             out.txt
       - name: Commit the tested payload
         if: success()
