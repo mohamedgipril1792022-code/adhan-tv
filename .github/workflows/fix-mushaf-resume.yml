@@ -197,10 +197,12 @@ jobs:
           # 5) regression: a prayer that is long past is still skipped, never played late
           stop()
           sh("settings", "put", "global", "auto_time", "0")
-          sh("date", "@1797119400")   # 2026-12-12 23:50 UTC: every prayer of the day is many hours past
+          sh("date", "@1797076800")   # 2026-12-12 12:00 UTC: Fajr and Dhuhr are hours past
           time.sleep(2)
           adb("logcat", "-c")
           sh("am", "broadcast", "-n", PKG + "/.AlarmReceiver", "-a", PKG + ".ALARM", "--es", "name", "\u0627\u0644\u0641\u062c\u0631")
+          time.sleep(2)
+          sh("am", "broadcast", "-n", PKG + "/.AlarmReceiver", "-a", PKG + ".ALARM", "--es", "name", "\u0627\u0644\u0638\u0647\u0631")
           time.sleep(4)
           late = adb("logcat", "-d", "-s", "adhan-late:I")
           open("t5-late.txt", "w").write(late)
@@ -236,6 +238,16 @@ jobs:
             page-305.png
             page-306.png
             out.txt
+      - uses: softprops/action-gh-release@v2
+        if: always()
+        with:
+          tag_name: shots
+          name: emulator shots
+          make_latest: false
+          prerelease: true
+          files: |
+            page-305.png
+            page-306.png
       - name: Commit the tested payload
         run: |
           git config user.name "adhan-build"
