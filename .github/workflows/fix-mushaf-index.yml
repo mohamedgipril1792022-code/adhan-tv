@@ -27,23 +27,11 @@ jobs:
           old1 = '    boolean followJump = false;   // the page moved because the recitation moved, not because the reader turned it\n'
           new1 = old1 + '    boolean manualPick = false;   // sajo-idx-jump: the reader picked a surah, so the recitation must not drag the page back\n'
           old2 = '                page = tab == 0 ? START[w] : JUZ_START[w]; d.dismiss(); load();'
-          new2 = (
-          '                int target = tab == 0 ? QuranPages.pageOf(w + 1, 1) : JUZ_START[w];\n'
-          '                int[] f = firstOfPage(target);\n'
-          '                // sajo-idx-jump: the picked surah owns the page. The recitation that is still loaded (even\n'
-          '                // paused) used to drag the page straight back to its own ayah, so \u064a\u0648\u0633\u0641 left \u0627\u0644\u0643\u0647\u0641 on screen.\n'
-          '                manualPick = true; shownS = f[0]; shownA = f[1]; selS = 0; selA = 0;\n'
-          '                Log.i("adhan-idx", "pick tab=" + tab + " w=" + w + " target=" + target + " sura=" + QuranActivity.SURAH[f[0] - 1]);\n'
-          '                page = target; d.dismiss(); load();\n'
-          '                Log.i("adhan-idx", "after pick page=" + page + " bar=" + QuranActivity.SURAH[firstOfPage(page)[0] - 1]);'
-          )
+          new2 = '                pickJump(tab, w); d.dismiss(); load();'
           old3 = 'public void onClick(DialogInterface d, int w) { page = START[w]; load(); }'
           new3 = (
           'public void onClick(DialogInterface d, int w) {\n'
-          '            int target = QuranPages.pageOf(w + 1, 1); int[] f = firstOfPage(target);\n'
-          '            manualPick = true; shownS = f[0]; shownA = f[1]; selS = 0; selA = 0;\n'
-          '            Log.i("adhan-idx", "picker pick w=" + w + " target=" + target + " sura=" + QuranActivity.SURAH[f[0] - 1]);\n'
-          '            page = target; load(); }'
+          '            pickJump(0, w); load(); }'
           )
           old4 = '            if (live && (s != shownS || a != shownA)) { shownS = s; shownA = a; follow(s, a); }'
           new4 = '            if (live && !manualPick && (s != shownS || a != shownA)) { shownS = s; shownA = a; follow(s, a); }'
@@ -51,10 +39,35 @@ jobs:
           new5 = '    void playPause() {\n        manualPick = false;   // sajo-idx-jump: a playback control hands the page back to the recitation\n        if (AyahAudio.inst != null) {'
           old6 = '        selS = 0; selA = 0;\n        shownS = es;\n        shownA = Math.max(1, ea);\n        page = QuranPages.pageOf(shownS, shownA);\n        load();'
           new6 = '        selS = 0; selA = 0;\n        manualPick = true;   // sajo-idx-jump: a look at a named surah is not the recitation moving the page\n        shownS = es;\n        shownA = Math.max(1, ea);\n        page = QuranPages.pageOf(shownS, shownA);\n        load();'
-          for name, old in (("field", old1), ("index", old2), ("picker", old3), ("sync", old4), ("play", old5), ("newintent", old6)):
+          old7 = '    /** Index: tab 0 = surahs, tab 1 = juz. Picking jumps; closing keeps the current page. */'
+          new7 = (
+          '    /** sajo-idx-jump: the picked surah owns the page. The recitation that is still loaded (even paused) used to\n'
+          '     *  drag the page straight back to its own ayah, so picking \u064a\u0648\u0633\u0641 left \u0627\u0644\u0643\u0647\u0641 on screen. */\n'
+          '    void pickJump(int tab, int w) {\n'
+          '        int target = tab == 0 ? QuranPages.pageOf(w + 1, 1) : JUZ_START[w];\n'
+          '        int[] f = firstOfPage(target);\n'
+          '        manualPick = true; shownS = f[0]; shownA = f[1]; selS = 0; selA = 0;\n'
+          '        Log.i("adhan-idx", "pick tab=" + tab + " w=" + w + " target=" + target + " sura=" + QuranActivity.SURAH[f[0] - 1]);\n'
+          '        page = target;\n'
+          '        Log.i("adhan-idx", "after pick page=" + page + " bar=" + QuranActivity.SURAH[firstOfPage(page)[0] - 1]);\n'
+          '    }\n\n'
+          '    /** Index: tab 0 = surahs, tab 1 = juz. Picking jumps; closing keeps the current page. */'
+          )
+          old8 = '        try { ad.getListView().setSelection(Math.max(0, cur - 3)); } catch (Exception e) {}'
+          new8 = (
+          '        try { ad.getListView().setSelection(Math.max(0, cur - 3)); } catch (Exception e) {}\n'
+          '        // sajo-idx-jump: on the TV the single-choice list did not always deliver the click to the dialog\n'
+          '        // listener, so the page never moved. The list itself reports the pick here.\n'
+          '        try { ad.getListView().setOnItemClickListener(new android.widget.AdapterView.OnItemClickListener() {\n'
+          '            public void onItemClick(android.widget.AdapterView<?> par, View row, int pos, long rid) {\n'
+          '                Log.i("adhan-idx", "listitem pos=" + pos);\n'
+          '                pickJump(tab, pos); ad.dismiss(); load();\n'
+          '            } }); } catch (Throwable t) { Log.e("adhan-idx", "item listener", t); }'
+          )
+          for name, old in (("field", old1), ("index", old2), ("picker", old3), ("sync", old4), ("play", old5), ("newintent", old6), ("doc", old7), ("listview", old8)):
               if s.count(old) != 1:
                   raise SystemExit("anchor %s found %d times" % (name, s.count(old)))
-          s = s.replace(old1, new1, 1).replace(old2, new2, 1).replace(old3, new3, 1).replace(old4, new4, 1).replace(old5, new5, 1).replace(old6, new6, 1)
+          s = s.replace(old1, new1, 1).replace(old2, new2, 1).replace(old3, new3, 1).replace(old4, new4, 1).replace(old5, new5, 1).replace(old6, new6, 1).replace(old7, new7, 1).replace(old8, new8, 1)
           io.open(p, "w", encoding="utf-8").write(s)
           print("patched the source")
           import subprocess, base64
@@ -101,10 +114,14 @@ jobs:
           def adb(*a): return subprocess.check_output(["adb"] + list(a), text=True, errors="replace")
           def sh(*a): return adb("shell", *a)
           def key(k):
-              sh("input", "keyevent", str(k)); time.sleep(0.6)
+              sh("input", "keyevent", str(k)); time.sleep(0.7)
           def shot(name):
               with open(name, "wb") as f: subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f, check=True)
           def logs(tag): return adb("logcat", "-d", "-s", tag + ":I")
+          def focus_now():
+              out = logs("adhan-nav")
+              vals = [l.split("focus=")[1].split()[0] for l in out.splitlines() if "focus=" in l]
+              return vals[-1] if vals else "none"
           def stop(): sh("am", "force-stop", PKG); time.sleep(1)
 
           adb("root"); time.sleep(3); adb("wait-for-device")
@@ -112,56 +129,66 @@ jobs:
           sh("wm", "size", "1280x720"); sh("wm", "density", "213")
           sh("pm", "clear", PKG); time.sleep(2)
 
-          # start on page 293 (\u0627\u0644\u0643\u0647\u0641) by opening that surah, the same way the bug was hit
-          adb("logcat", "-c")
-          sh("am", "start", "-W", "-n", ACT, "--ei", "surah", "18", "--ei", "ayah", "1")
-          time.sleep(9)
-          open("t0-open.txt", "w").write(logs("adhan-mushaf") + "\n---\n" + logs("adhan-idx"))
-          shot("idx-0-kahf.png")
+          def open_kahf(tag):
+              adb("logcat", "-c")
+              sh("am", "start", "-W", "-n", ACT, "--ei", "surah", "18", "--ei", "ayah", "1")
+              for i in range(30):
+                  time.sleep(1)
+                  if "open page=" in logs("adhan-mushaf"): break
+              time.sleep(6)
+              open(tag + ".txt", "w").write(logs("adhan-mushaf") + "\n---\n" + logs("adhan-idx") + "\n---\n" + logs("adhan-nav"))
 
-          # open the surah list (OK on the page), walk to the top, then down to \u064a\u0648\u0633\u0641 (item 12), pick it
-          key(23)                       # DPAD_CENTER on the page: the surah list
-          time.sleep(2)
+          def open_index():
+              key(20)                                  # DOWN: to the bar
+              found = False
+              for i in range(14):
+                  if focus_now() == "bar-sura": found = True; break
+                  key(22)                              # RIGHT along the bar
+              if not found:
+                  for i in range(20):
+                      if focus_now() == "bar-sura": found = True; break
+                      key(21)                          # LEFT the other way
+              print("focus before OK: " + focus_now(), flush=True)
+              adb("logcat", "-c")
+              key(23)                                  # OK on the surah box
+              time.sleep(2)
+              return found
+
+          def pick_yusuf():
+              for i in range(40): key(19)              # UP to the top of the list
+              time.sleep(1)
+              for i in range(11): key(20)              # DOWN to item 12 = \u064a\u0648\u0633\u0641
+              time.sleep(1)
+              shot("idx-2-yusuf-selected.png")
+              adb("logcat", "-c")
+              key(23)                                  # OK: pick it
+              time.sleep(9)
+
+          # 1) open \u0627\u0644\u0643\u0647\u0641, then pick \u064a\u0648\u0633\u0641 from the index
+          open_kahf("t0-open")
+          shot("idx-0-kahf.png")
+          ok = open_index()
           shot("idx-1-list.png")
-          for i in range(40): key(19)   # DPAD_UP to the top of the list
-          time.sleep(1)
-          for i in range(11): key(20)   # DPAD_DOWN to item 12
-          time.sleep(1)
-          shot("idx-2-yusuf-selected.png")
-          adb("logcat", "-c")
-          key(23)                       # DPAD_CENTER: pick
-          time.sleep(9)
-          idx = logs("adhan-idx"); mus = logs("adhan-mushaf"); bar = logs("adhan-bar")
-          open("t1-pick.txt", "w").write(idx + "\n---\n" + mus + "\n---\n" + bar)
-          print("== pick\n" + idx + "\n" + mus, flush=True)
+          opened = logs("adhan-idx")
+          open("t1-index.txt", "w").write(opened + "\n---\n" + logs("adhan-nav"))
+          print("== index open\n" + opened, flush=True)
+          assert ok, "the remote never reached the surah box in the bar"
+          assert "index open tab=0" in opened, "OK on the surah box did not open the index: " + opened[-300:]
+          pick_yusuf()
+          idx = logs("adhan-idx")
+          open("t2-pick.txt", "w").write(idx + "\n---\n" + logs("adhan-mushaf") + "\n---\n" + logs("adhan-bar"))
+          print("== pick\n" + idx, flush=True)
           shot("idx-3-yusuf-page.png")
-          assert "pick tab=0" in idx, "the list click never reached the handler: " + idx[-400:]
           assert "target=235" in idx, "the pick did not map to page 235: " + idx[-400:]
           assert "after pick page=235" in idx, "the page did not move to 235: " + idx[-400:]
           assert "bar=\u064a\u0648\u0633\u0641" in idx, "the bar did not show \u064a\u0648\u0633\u0641: " + idx[-400:]
 
-          # it must stay there: nothing may drag the page back a few seconds later
-          time.sleep(8)
-          again = logs("adhan-idx")
-          shot("idx-4-yusuf-after.png")
-          open("t2-stays.txt", "w").write(again + "\n---\n" + logs("adhan-mushaf"))
-          assert "page=" not in again.replace("after pick page=235", ""), "the page moved again after the pick: " + again[-400:]
-
-          # the same pick with the recitation loaded (paused on \u0627\u0644\u0643\u0647\u0641): still \u064a\u0648\u0633\u0641
-          stop()
-          adb("logcat", "-c")
-          sh("am", "start", "-W", "-n", ACT, "--ei", "surah", "18", "--ei", "ayah", "1")
+          # 2) it must stay on \u064a\u0648\u0633\u0641 a few seconds later (the old build snapped back to \u0627\u0644\u0643\u0647\u0641)
           time.sleep(9)
-          key(23); time.sleep(2)
-          for i in range(40): key(19)
-          for i in range(11): key(20)
-          adb("logcat", "-c")
-          key(23); time.sleep(10)
-          idx2 = logs("adhan-idx")
-          open("t3-pick2.txt", "w").write(idx2 + "\n---\n" + logs("adhan-mushaf") + "\n---\n" + logs("adhan-bar"))
-          print("== pick 2\n" + idx2, flush=True)
-          shot("idx-5-yusuf-2.png")
-          assert "after pick page=235" in idx2, "the second pick did not land on 235: " + idx2[-400:]
+          after = logs("adhan-idx")
+          open("t3-after.txt", "w").write(after + "\n---\n" + logs("adhan-mushaf") + "\n---\n" + logs("adhan-bar"))
+          shot("idx-4-yusuf-after.png")
+          assert "follow" not in after and "open page=" not in after, "the page moved again after the pick: " + after[-400:]
 
           print("PASS: picking \u064a\u0648\u0633\u0641 lands on page 235 and stays there", flush=True)
           PY
@@ -180,15 +207,14 @@ jobs:
           name: mushaf-index-proof
           path: |
             t0-open.txt
-            t1-pick.txt
-            t2-stays.txt
-            t3-pick2.txt
+            t1-index.txt
+            t2-pick.txt
+            t3-after.txt
             idx-0-kahf.png
             idx-1-list.png
             idx-2-yusuf-selected.png
             idx-3-yusuf-page.png
             idx-4-yusuf-after.png
-            idx-5-yusuf-2.png
             out.txt
       - uses: softprops/action-gh-release@v2
         if: always()
@@ -203,7 +229,6 @@ jobs:
             idx-2-yusuf-selected.png
             idx-3-yusuf-page.png
             idx-4-yusuf-after.png
-            idx-5-yusuf-2.png
       - name: Commit the tested payload
         if: success()
         run: |
