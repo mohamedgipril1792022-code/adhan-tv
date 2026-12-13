@@ -139,20 +139,11 @@ jobs:
               open(tag + ".txt", "w").write(logs("adhan-mushaf") + "\n---\n" + logs("adhan-idx") + "\n---\n" + logs("adhan-nav"))
 
           def open_index():
-              key(20)                                  # DOWN: to the bar
-              found = False
-              for i in range(14):
-                  if focus_now() == "bar-sura": found = True; break
-                  key(22)                              # RIGHT along the bar
-              if not found:
-                  for i in range(20):
-                      if focus_now() == "bar-sura": found = True; break
-                      key(21)                          # LEFT the other way
-              print("focus before OK: " + focus_now(), flush=True)
+              # OK on the page opens the surah list; the focus is on the page right after the launch
               adb("logcat", "-c")
-              key(23)                                  # OK on the surah box
-              time.sleep(2)
-              return found
+              key(23)
+              time.sleep(3)
+              return True
 
           def pick_yusuf():
               for i in range(40): key(19)              # UP to the top of the list
@@ -172,8 +163,7 @@ jobs:
           opened = logs("adhan-idx")
           open("t1-index.txt", "w").write(opened + "\n---\n" + logs("adhan-nav"))
           print("== index open\n" + opened, flush=True)
-          assert ok, "the remote never reached the surah box in the bar"
-          assert "index open tab=0" in opened, "OK on the surah box did not open the index: " + opened[-300:]
+          assert "index open tab=0" in opened, "OK on the page did not open the index: " + opened[-300:]
           pick_yusuf()
           idx = logs("adhan-idx")
           open("t2-pick.txt", "w").write(idx + "\n---\n" + logs("adhan-mushaf") + "\n---\n" + logs("adhan-bar"))
@@ -229,6 +219,11 @@ jobs:
             idx-2-yusuf-selected.png
             idx-3-yusuf-page.png
             idx-4-yusuf-after.png
+            t0-open.txt
+            t1-index.txt
+            t2-pick.txt
+            t3-after.txt
+            out.txt
       - name: Commit the tested payload
         if: success()
         run: |
