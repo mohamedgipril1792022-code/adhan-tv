@@ -1,0 +1,93 @@
+name: Apply the mushaf index fix to main
+on:
+  push:
+    branches: [fix-idx-main]
+    paths:
+      - .github/workflows/apply-idx-main.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Patch the payload and push it to main
+        run: |
+          base64 -d payload.b64 | tar xz
+          ls -l android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+          python3 - <<'PY'
+          import io, sys
+          p = "android/app/src/main/java/com/gipril/adhan/MushafActivity.java"
+          s = io.open(p, encoding="utf-8").read()
+          if "sajo-idx-jump" in s:
+              print("already patched")
+              sys.exit(0)
+          old1 = '    boolean followJump = false;   // the page moved because the recitation moved, not because the reader turned it\n'
+          new1 = old1 + '    boolean manualPick = false;   // sajo-idx-jump: the reader picked a surah, so the recitation must not drag the page back\n'
+          old2 = '                page = tab == 0 ? START[w] : JUZ_START[w]; d.dismiss(); load();'
+          new2 = '                pickJump(tab, w); d.dismiss(); load();'
+          old3 = 'public void onClick(DialogInterface d, int w) { page = START[w]; load(); }'
+          new3 = (
+          'public void onClick(DialogInterface d, int w) {\n'
+          '            pickJump(0, w); load(); }'
+          )
+          old4 = '            if (live && (s != shownS || a != shownA)) { shownS = s; shownA = a; follow(s, a); }'
+          new4 = '            if (live && !manualPick && (s != shownS || a != shownA)) { shownS = s; shownA = a; follow(s, a); }'
+          old5 = '    void playPause() {\n        if (AyahAudio.inst != null) {'
+          new5 = '    void playPause() {\n        manualPick = false;   // sajo-idx-jump: a playback control hands the page back to the recitation\n        if (AyahAudio.inst != null) {'
+          old6 = '        selS = 0; selA = 0;\n        shownS = es;\n        shownA = Math.max(1, ea);\n        page = QuranPages.pageOf(shownS, shownA);\n        load();'
+          new6 = '        selS = 0; selA = 0;\n        manualPick = true;   // sajo-idx-jump: a look at a named surah is not the recitation moving the page\n        shownS = es;\n        shownA = Math.max(1, ea);\n        page = QuranPages.pageOf(shownS, shownA);\n        load();'
+          old7 = '    /** Index: tab 0 = surahs, tab 1 = juz. Picking jumps; closing keeps the current page. */'
+          new7 = (
+          '    /** sajo-idx-jump: the picked surah owns the page. The recitation that is still loaded (even paused) used to\n'
+          '     *  drag the page straight back to its own ayah, so picking \u064a\u0648\u0633\u0641 left \u0627\u0644\u0643\u0647\u0641 on screen. */\n'
+          '    void pickJump(int tab, int w) {\n'
+          '        int target = tab == 0 ? QuranPages.pageOf(w + 1, 1) : JUZ_START[w];\n'
+          '        int[] f = firstOfPage(target);\n'
+          '        manualPick = true; shownS = f[0]; shownA = f[1]; selS = 0; selA = 0;\n'
+          '        Log.i("adhan-idx", "pick tab=" + tab + " w=" + w + " target=" + target + " sura=" + QuranActivity.SURAH[f[0] - 1]);\n'
+          '        page = target;\n'
+          '        Log.i("adhan-idx", "after pick page=" + page + " bar=" + QuranActivity.SURAH[firstOfPage(page)[0] - 1]);\n'
+          '    }\n\n'
+          '    /** Index: tab 0 = surahs, tab 1 = juz. Picking jumps; closing keeps the current page. */'
+          )
+          old8 = '        try { ad.getListView().setSelection(Math.max(0, cur - 3)); } catch (Exception e) {}'
+          new8 = (
+          '        try { ad.getListView().setSelection(Math.max(0, cur - 3)); } catch (Exception e) {}\n'
+          '        // sajo-idx-jump: on the TV the single-choice list did not always deliver the click to the dialog\n'
+          '        // listener, so the page never moved. The list itself reports the pick here.\n'
+          '        try { ad.getListView().setOnItemClickListener(new android.widget.AdapterView.OnItemClickListener() {\n'
+          '            public void onItemClick(android.widget.AdapterView<?> par, View row, int pos, long rid) {\n'
+          '                Log.i("adhan-idx", "listitem pos=" + pos);\n'
+          '                pickJump(tab, pos); ad.dismiss(); load();\n'
+          '            } }); } catch (Throwable t) { Log.e("adhan-idx", "item listener", t); }'
+          )
+          for name, old in (("field", old1), ("index", old2), ("picker", old3), ("sync", old4), ("play", old5), ("newintent", old6), ("doc", old7), ("listview", old8)):
+              if s.count(old) != 1:
+                  raise SystemExit("anchor %s found %d times" % (name, s.count(old)))
+          s = s.replace(old1, new1, 1).replace(old2, new2, 1).replace(old3, new3, 1).replace(old4, new4, 1).replace(old5, new5, 1).replace(old6, new6, 1).replace(old7, new7, 1).replace(old8, new8, 1)
+          io.open(p, "w", encoding="utf-8").write(s)
+          print("patched the source")
+          import subprocess, base64
+          subprocess.check_call("tar czf /tmp/new.tar.gz android", shell=True)
+          b64 = base64.b64encode(open("/tmp/new.tar.gz", "rb").read()).decode()
+          open("payload.b64", "w").write(b64)
+          print("payload.b64 bytes:", len(b64))
+          PY
+          grep -c "sajo-idx-jump" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+          python3 - <<'PY2'
+          import base64, subprocess
+          subprocess.check_call("tar czf /tmp/new.tar.gz android", shell=True)
+          open("payload.b64", "w").write(base64.b64encode(open("/tmp/new.tar.gz", "rb").read()).decode())
+          print("payload written")
+          PY2
+          sha256sum payload.b64
+          git config user.name "adhan-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add payload.b64
+          if git diff --cached --quiet; then echo "payload already on main"; else git commit -m "Mushaf: picking a surah lands on its page and stays there (sajo-idx-jump)"; git push origin HEAD:main; fi
+          git log --oneline -1
