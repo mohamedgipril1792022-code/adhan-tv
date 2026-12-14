@@ -1,0 +1,62 @@
+name: Adhan - the mushaf page fits its frame, with a down arrow
+on:
+  push:
+    branches: [mushaf-frame]
+    paths:
+      - .github/workflows/mushaf-frame.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Unpack the payload, patch, repack
+        run: |
+          base64 -d payload.b64 | tar xz
+          python3 - <<'PY'
+          import io
+          p = "android/app/src/main/java/com/gipril/adhan/MushafActivity.java"
+          s = io.open(p, encoding="utf-8").read()
+          if "sajo-mushaf-frame" in s:
+              print("already patched"); raise SystemExit(0)
+
+          old_html = '+ "<div id=\'w\'><div id=\'t\'>" + sb + "</div></div>"'
+          new_html = ('+ "<div id=\'w\'><div id=\'t\'>" + sb + "</div></div>'
+                      '<div id=\'dn\' style=\'display:none;position:fixed;left:50%;bottom:2px;transform:translateX(-50%);'
+                      'font-size:26px;line-height:1;color:#caa64b;z-index:5\'>\u25bc</div>"')
+          if s.count(old_html) != 1:
+              raise SystemExit("html anchor %d" % s.count(old_html))
+          s = s.replace(old_html, new_html, 1)
+
+          old_js = '+ "window.addEventListener(\'resize\',reflow);"'
+          new_js = ('+ "window.addEventListener(\'resize\',reflow);"\n'
+                    '            + "/* sajo-mushaf-frame: الصفحة تتصغّر لتناسب الإطار، ولو فضل محتوى مخفي يبقى فيه تمرير وسهم لتحت */"\n'
+                    '            + "var AR=document.getElementById(\'dn\');"\n'
+                    '            + "function arrow(){if(!AR)return;var m=w.scrollHeight-w.clientHeight;"\n'
+                    '            + "if(m>2){w.style.overflowY=\'auto\';AR.style.display=(w.scrollTop<m-2)?\'block\':\'none\';}else{AR.style.display=\'none\';}}"\n'
+                    '            + "w.addEventListener(\'scroll\',arrow);"\n'
+                    '            + "var PT=0;function poll(){try{refit();setZoom(window.MZ||100);arrow();}catch(e){}"\n'
+                    '            + "if(++PT<16)setTimeout(poll,300);}"\n'
+                    '            + "poll();"')
+          if s.count(old_js) != 1:
+              raise SystemExit("js anchor %d" % s.count(old_js))
+          s = s.replace(old_js, new_js, 1)
+
+          io.open(p, "w", encoding="utf-8").write(s)
+          print("patched mushaf")
+          PY
+          grep -c "sajo-mushaf-frame" android/app/src/main/java/com/gipril/adhan/MushafActivity.java
+          tar czf payload.tgz android
+          base64 -w0 payload.tgz > payload.b64
+          rm -f payload.tgz
+          ls -l payload.b64
+          git config user.name "adhan-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add payload.b64
+          if git diff --cached --quiet; then echo "already on main"; else git commit -m "Mushaf: fit the page to its frame after the font loads, scroll and a down arrow when something is still hidden (sajo-mushaf-frame)"; git push origin HEAD:main; fi
+          git log --oneline -1
