@@ -1,0 +1,182 @@
+name: Mushaf margins - patch the payload and commit
+on:
+  push:
+    branches: [fix-mushaf-margins]
+    paths:
+      - .github/workflows/fix-mushaf-margins.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch the printed page in the payload
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/mohamedgipril1792022-code/adhan-tv/main/payload.b64 -o payload.b64
+          ls -l payload.b64
+          base64 -d payload.b64 | tar xz
+          python3 - <<'PYEOF'
+          import io, os, re
+
+          P = 'android/app/src/main/java/com/gipril/adhan/MushafActivity.java'
+          s = io.open(P, encoding='utf-8').read()
+
+          if 'sajo-mushaf-crop' in s:
+              print('already patched'); raise SystemExit
+
+          # ---------- 1) htmlA: crop the page's white margins and fill the frame ----------
+          old_vb = '''        double vby = 0, vbh = 550;
+                  java.util.regex.Matcher vm = java.util.regex.Pattern.compile("viewBox=\\"([-\\\\d.]+) ([-\\\\d.]+) ([\\\\d.]+) ([\\\\d.]+)\\"").matcher(svg);
+                  if (vm.find()) { vby = Double.parseDouble(vm.group(2)); vbh = Double.parseDouble(vm.group(4)); }'''
+          new_vb = '''        double vbx = 0, vby = 0, vbw = 400, vbh = 550;
+                  java.util.regex.Matcher vm = java.util.regex.Pattern.compile("viewBox=\\"([-\\\\d.]+) ([-\\\\d.]+) ([\\\\d.]+) ([\\\\d.]+)\\"").matcher(svg);
+                  if (vm.find()) { vbx = Double.parseDouble(vm.group(1)); vby = Double.parseDouble(vm.group(2)); vbw = Double.parseDouble(vm.group(3)); vbh = Double.parseDouble(vm.group(4)); }'''
+          assert s.count(old_vb) == 1, ('viewBox parse', s.count(old_vb))
+          s = s.replace(old_vb, new_vb, 1)
+
+          old_bb = '''            double minY = 1e9, maxY = -1e9;'''
+          new_bb = '''            double minY = 1e9, maxY = -1e9, minX = 1e9, maxX = -1e9;'''
+          assert s.count(old_bb) == 1, ('bbox decl', s.count(old_bb))
+          s = s.replace(old_bb, new_bb, 1)
+
+          old_loop = '''                java.util.regex.Matcher nm = NUM.matcher(pj.getString("polygon"));
+                          double mn = 1e9, mx = -1e9; int k = 0;
+                          while (nm.find()) { double v = Double.parseDouble(nm.group()); if (k % 2 == 1) { if (v < mn) mn = v; if (v > mx) mx = v; } k++; }
+                          if (mn < minY) minY = mn;
+                          if (mx > maxY) maxY = mx;'''
+          new_loop = '''                java.util.regex.Matcher nm = NUM.matcher(pj.getString("polygon"));
+                          double mn = 1e9, mx = -1e9, xmn = 1e9, xmx = -1e9; int k = 0;
+                          while (nm.find()) { double v = Double.parseDouble(nm.group()); if (k % 2 == 1) { if (v < mn) mn = v; if (v > mx) mx = v; } else { if (v < xmn) xmn = v; if (v > xmx) xmx = v; } k++; }
+                          if (mn < minY) minY = mn;
+                          if (mx > maxY) maxY = mx;
+                          if (xmn < minX) minX = xmn;
+                          if (xmx > maxX) maxX = xmx;'''
+          assert s.count(old_loop) == 1, ('polygon loop', s.count(old_loop))
+          s = s.replace(old_loop, new_loop, 1)
+
+          # crop box + banners measured against the crop
+          old_ban = '''            double pitch = vbh / 15.0;
+                      boolean sparse = (maxY - minY) < (vbh * 0.72);
+                      for (double[] o : ones) {
+                          int sn = (int) o[0]; double y1 = o[1];
+                          boolean noBesm = (sn == 1 || sn == 9);
+                          double f = sparse ? (noBesm ? 2.15 : 3.25) : (noBesm ? 1.05 : 2.05);
+                          double top = (y1 - pitch * f - vby) / vbh * 100.0;
+                          double hgt = pitch * 1.15 / vbh * 100.0;
+                          banner += "<div class='banner' style='top:" + (Math.round(top * 100) / 100.0) + "%;height:" + (Math.round(hgt * 100) / 100.0) + "%'>سورة " + QuranActivity.SURAH[sn - 1] + "</div>";
+                      }'''
+          new_ban = '''            double pitch = vbh / 15.0;
+                      boolean sparse = (maxY - minY) < (vbh * 0.72);
+                      /* sajo-mushaf-crop: the printed page carries white margins around the text. The box the text
+                         really lives in is taken from the ayah polygons, and the page is drawn against that box, so
+                         the page fills the frame up to the bar instead of ending in a white band. */
+                      double pad = Math.max(1.0, (maxY - minY) * 0.012);
+                      double cx0 = Math.max(vbx, minX - pad), cy0 = Math.max(vby, minY - pad);
+                      double cx1 = Math.min(vbx + vbw, maxX + pad), cy1 = Math.min(vby + vbh, maxY + pad);
+                      if (!(cx1 - cx0 > 10) || !(cy1 - cy0 > 10)) { cx0 = vbx; cy0 = vby; cx1 = vbx + vbw; cy1 = vby + vbh; }
+                      double cw = cx1 - cx0, ch = cy1 - cy0;
+                      svg = svg.replaceFirst("viewBox=\\"[^\\"]*\\"", "viewBox=\\"" + fmt4(cx0) + " " + fmt4(cy0) + " " + fmt4(cw) + " " + fmt4(ch) + "\\"");
+                      Log.i("adhan-mushaf", "crop page=" + pg + " vb=" + vbx + "," + vby + "," + vbw + "," + vbh + " box=" + cx0 + "," + cy0 + "," + cw + "," + ch + " text=" + minX + "," + minY + "," + maxX + "," + maxY);
+                      for (double[] o : ones) {
+                          int sn = (int) o[0]; double y1 = o[1];
+                          boolean noBesm = (sn == 1 || sn == 9);
+                          double f = sparse ? (noBesm ? 2.15 : 3.25) : (noBesm ? 1.05 : 2.05);
+                          double top = (y1 - pitch * f - cy0) / ch * 100.0;
+                          double hgt = pitch * 1.15 / ch * 100.0;
+                          banner += "<div class='banner' style='top:" + (Math.round(top * 100) / 100.0) + "%;height:" + (Math.round(hgt * 100) / 100.0) + "%'>سورة " + QuranActivity.SURAH[sn - 1] + "</div>";
+                      }'''
+          assert s.count(old_ban) == 1, ('banner block', s.count(old_ban))
+          s = s.replace(old_ban, new_ban, 1)
+
+          # ---------- 2) mode A: a scrollable page with a clear "more below" arrow ----------
+          old_css = '''            + "#w{flex:1;position:relative;overflow:hidden;padding:10px 8px;box-sizing:border-box}"
+                      + "#w svg{width:100%!important;height:100%!important;display:block}"'''
+          new_css = '''            + "#w{flex:1;position:relative;overflow-y:auto;overflow-x:hidden;padding:6px 6px 4px;box-sizing:border-box}"
+                      + "#w svg{width:100%!important;height:100%!important;display:block}"
+                      + "#dn{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:28px;line-height:1;color:#caa64b;z-index:6;display:none;text-shadow:0 0 6px #000}"'''
+          assert s.count(old_css) == 1, ('modeA css', s.count(old_css))
+          s = s.replace(old_css, new_css, 1)
+
+          old_body = '''            + "<div id='w'>" + svg + banner + "</div>"'''
+          new_body = '''            + "<div id='w'>" + svg + banner + "<div id='dn'>▼</div></div>"'''
+          assert s.count(old_body) == 1, ('modeA body', s.count(old_body))
+          s = s.replace(old_body, new_body, 1)
+
+          old_js = '''            + "E.push({e:e,s:p.surahNumber,a:p.ayahNumber});S.appendChild(e);});</script></body></html>";'''
+          new_js = '''            + "E.push({e:e,s:p.surahNumber,a:p.ayahNumber});S.appendChild(e);});"
+                      /* sajo-mushaf-crop: when the page is taller than the frame the remote scrolls it, and a gold
+                         arrow says there is more below. The app is told where the page is so the down key can decide. */
+                      + "var W=document.getElementById('w'),AR=document.getElementById('dn');"
+                      + "function arrow(){var m=W.scrollHeight-W.clientHeight;if(AR){AR.style.display=(m>2&&W.scrollTop<m-2)?'block':'none';}try{App.scroll(Math.round(W.scrollTop),Math.round(Math.max(0,m)));}catch(e){}}"
+                      + "W.addEventListener('scroll',arrow);"
+                      + "window.scrollStep=function(d){var m=W.scrollHeight-W.clientHeight;if(m<=0)return 0;W.scrollTop=Math.max(0,Math.min(m,W.scrollTop+d));arrow();return Math.round(W.scrollTop);};"
+                      + "arrow();setTimeout(arrow,300);setTimeout(arrow,1200);"
+                      + "</script></body></html>";'''
+          assert s.count(old_js) == 1, ('modeA js', s.count(old_js))
+          s = s.replace(old_js, new_js, 1)
+
+          # ---------- 3) the bridge tells the app how much page is below ----------
+          old_br = '''    class Bridge {'''
+          new_br = '''    volatile int scrollTop = 0, scrollMax = 0;
+
+              class Bridge {
+                  @JavascriptInterface public void scroll(int top, int max) { scrollTop = top; scrollMax = max; }'''
+          assert s.count(old_br) == 1, ('bridge', s.count(old_br))
+          s = s.replace(old_br, new_br, 1)
+
+          # ---------- 4) down/up scroll the page first, then move on ----------
+          old_down = '''            if (k == KeyEvent.KEYCODE_DPAD_DOWN && !onBar) {
+                          if (e.getAction() == KeyEvent.ACTION_DOWN) focusV(barFirst());
+                          return true;
+                      }
+                      if (k == KeyEvent.KEYCODE_DPAD_UP && onBar) {
+                          if (e.getAction() == KeyEvent.ACTION_DOWN) focusV(web);
+                          return true;
+                      }'''
+          new_down = '''            if (k == KeyEvent.KEYCODE_DPAD_DOWN && !onBar) {
+                          /* sajo-mushaf-crop: there is more page below the frame - scroll it before leaving the page */
+                          if (e.getAction() == KeyEvent.ACTION_DOWN) {
+                              if (mode == 0 && scrollMax > scrollTop + 4) { scrollPage(1); return true; }
+                              focusV(barFirst());
+                          }
+                          return true;
+                      }
+                      if (k == KeyEvent.KEYCODE_DPAD_UP && onBar) {
+                          if (e.getAction() == KeyEvent.ACTION_DOWN) focusV(web);
+                          return true;
+                      }
+                      if (k == KeyEvent.KEYCODE_DPAD_UP && !onBar && mode == 0 && scrollTop > 4) {
+                          if (e.getAction() == KeyEvent.ACTION_DOWN) { scrollPage(-1); return true; }
+                      }'''
+          assert s.count(old_down) == 1, ('down/up block', s.count(old_down))
+          s = s.replace(old_down, new_down, 1)
+
+          # ---------- 5) a small number formatter for the viewBox ----------
+          old_fmt_anchor = '''    String htmlA(int pg, String svg, String json) {'''
+          new_fmt_anchor = '''    static String fmt4(double v) {
+                  java.math.BigDecimal b = new java.math.BigDecimal(v).setScale(3, java.math.RoundingMode.HALF_UP).stripTrailingZeros();
+                  return b.toPlainString();
+              }
+
+              String htmlA(int pg, String svg, String json) {'''
+          assert s.count(old_fmt_anchor) == 1, ('htmlA anchor', s.count(old_fmt_anchor))
+          s = s.replace(old_fmt_anchor, new_fmt_anchor, 1)
+
+          io.open(P, 'w', encoding='utf-8', newline='\n').write(s)
+          print('patched', len(s))
+
+          PYEOF
+      - name: Repack the payload
+        run: |
+          tar czf payload.tar.gz android
+          base64 -w0 payload.tar.gz > payload.b64
+          ls -l payload.b64
+      - name: Commit the patched payload
+        run: |
+          git config user.name "adhan-build"
+          git config user.email "actions@users.noreply.github.com"
+          git add payload.b64
+          if git diff --cached --quiet; then echo "payload already committed"; else git commit -m "Mushaf page: crop the white margins so the page fills the frame, and scroll with the remote when it does not (sajo-mushaf-crop)"; git push; fi
+          git log --oneline -1
