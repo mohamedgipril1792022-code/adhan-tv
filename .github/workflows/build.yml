@@ -280,6 +280,85 @@ jobs:
                       + "setTimeout(reflow,300);setTimeout(reflow,1200);setTimeout(reflow,2500);"'''),
           ]
           patch("MushafActivity.java", FONTFIT, "sajo-adhan-fontfit")
+          # ---------------- phone home: one line per row on every phone ----------------
+          PHFIT = [
+           ("row-lists",
+            '        LinearLayout list = new LinearLayout(this);\n        list.setOrientation(LinearLayout.VERTICAL);\n        for (int i = 0; i < 6; i++) {\n            if (i == 1) continue;',
+            '        final java.util.ArrayList<TextView[]> fitRows = new java.util.ArrayList<TextView[]>();\n'
+            '        LinearLayout list = new LinearLayout(this);\n        list.setOrientation(LinearLayout.VERTICAL);\n        for (int i = 0; i < 6; i++) {\n            if (i == 1) continue;'),
+           ("row-collect",
+            '            r.addView(pen, penlp);\n            LinearLayout.LayoutParams rlp =',
+            '            r.addView(pen, penlp);\n            fitRows.add(new TextView[]{n, tm, vol, pen});\n            LinearLayout.LayoutParams rlp ='),
+           ("tile-pad",
+            '            tl.setMaxLines(1);\n',
+            '            tl.setMaxLines(1);\n            tl.setPadding(dp(8), dp(4), dp(8), dp(4));\n'),
+           ("tile-min",
+            'tl.setAutoSizeTextTypeUniformWithConfiguration(8, ',
+            'tl.setAutoSizeTextTypeUniformWithConfiguration(5, '),
+           ("hook",
+            '        box.addView(quranTilesPhone(k), stretch(1.05f, 6));\n',
+            '        box.addView(quranTilesPhone(k), stretch(1.05f, 6));\n        phoneFit(head, nm, big, new Button[]{qb, mb}, fitRows);\n'),
+           ("fit-method",
+            '    void buildMainPhone() {\n',
+          '''    /* sajo-adhan-phonefit: خط الموبايل الكبير (من إعدادات الموبايل) كان بيقص أسماء الصلوات وينزّل «ص/م» سطر تاني.
+                 كل صف سطر واحد، ولو أعرض أو أطول من مكانه خط الصفوف كلها بيصغر مع بعض لحد ما يكفي. */
+              static float textW(TextView t, String s) { return t.getPaint().measureText(s); }
+              static void shrink(TextView t, float s) { if (s < 1f) t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, t.getTextSize() * s); }
+              static float lineH(TextView t) { return t.getPaint().getFontMetrics().bottom - t.getPaint().getFontMetrics().top; }
+
+              void phoneFit(final LinearLayout head, final TextView nm, final TextView big, final Button[] btns, final java.util.ArrayList<TextView[]> rows) {
+                  nm.setSingleLine(true); big.setSingleLine(true);
+                  for (Button b : btns) b.setSingleLine(true);
+                  for (TextView[] r : rows) for (TextView x : r) x.setSingleLine(true);
+                  final LinearLayout bx = box;
+                  bx.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
+                      @Override public boolean onPreDraw() {
+                          if (head.getWidth() <= 0) return true;
+                          bx.getViewTreeObserver().removeOnPreDrawListener(this);
+                          try {
+                              float hs = (head.getWidth() - dp(12)) / (textW(nm, nm.getText().toString()) + textW(big, big.getText().toString()) + 1f);
+                              shrink(nm, hs); shrink(big, hs);
+                              for (Button b : btns) {
+                                  float w = (b.getWidth() - dp(20)) / (textW(b, b.getText().toString()) + 1f);
+                                  shrink(b, Math.min(w, b.getHeight() / lineH(b)));
+                              }
+                              float wn = 0, wt = 0, wv = 0, wp = 0, s = 1f;
+                              for (TextView[] r : rows) {
+                                  wn = Math.max(wn, textW(r[0], r[0].getText().toString()));
+                                  wt = Math.max(wt, textW(r[1], r[1].getText().toString()));
+                                  for (int v = 0; v < 3; v++) wv = Math.max(wv, textW(r[2], vlabel(v)));
+                                  wp = Math.max(wp, textW(r[3], r[3].getText().toString()));
+                              }
+                              View row0 = (View) rows.get(0)[0].getParent();
+                              float fixed = dp(28) + dp(18) + dp(14) + dp(8) + dp(16);   // row, volume and pen padding + gaps
+                              s = Math.min(s, (row0.getWidth() - fixed) / (wn + wt + wv + wp + 1f));
+                              if (expanded == -2) for (TextView[] r : rows) {
+                                  float rh = ((View) r[0].getParent()).getHeight();
+                                  s = Math.min(s, Math.min(rh / lineH(r[0]), (rh - dp(8)) / lineH(r[2])));
+                              }
+                              if (s < 0.4f) s = 0.4f;
+                              // the name and the time share what is left equally; only when one half is too small, by their real widths
+                              float half = (row0.getWidth() - dp(28) - dp(18) - dp(14) - dp(8) - (wv + wp) * s) / 2f;
+                              boolean tight = Math.max(wn, wt) * s + dp(4) > half;
+                              for (TextView[] r : rows) {
+                                  for (TextView x : r) shrink(x, s);
+                                  if (tight) {
+                                      ((LinearLayout.LayoutParams) r[0].getLayoutParams()).weight = wn * s + dp(4);
+                                      ((LinearLayout.LayoutParams) r[1].getLayoutParams()).weight = wt * s + dp(4);
+                                      r[0].requestLayout();
+                                  }
+                              }
+                              Log.i("adhan-ui", "phonefit rows=" + s + " head=" + hs + " tight=" + tight);
+                          } catch (Throwable t) { Log.e("adhan-ui", "phonefit", t); }
+                          return false;
+                      }
+                  });
+              }
+
+              void buildMainPhone() {
+          '''),
+          ]
+          patch("MainActivity.java", PHFIT, "sajo-adhan-phonefit")
           print("adhan patch: " + (", ".join(done) if done else "nothing"))
           if failed:
               print("::error::these patches found no place in the code and were NOT applied: " + ", ".join(failed))
