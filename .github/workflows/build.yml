@@ -359,6 +359,103 @@ jobs:
           '''),
           ]
           patch("MainActivity.java", PHFIT, "sajo-adhan-phonefit")
+          # ---------------- phone: the adhan plays on the alarm volume, and phones that kill apps get a guide to the right settings ----------------
+          ALARM = [
+           ("stream",
+            '                    .setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());\n            Voices.setSource',
+            '                    /* sajo-adhan-alarmvol: على الموبايل الأذان بصوت المنبه، فصوت الوسائط الواطي ما يكتمهوش. التلفزيون زي ما هو */\n'
+            '                    .setUsage(Ui.phone(this) ? AudioAttributes.USAGE_ALARM : AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());\n            Voices.setSource'),
+           ("focus",
+            'am.requestAudioFocus(null, AudioManager.STREAM_MUSIC,',
+            'am.requestAudioFocus(null, Ui.phone(this) ? AudioManager.STREAM_ALARM : AudioManager.STREAM_MUSIC,'),
+          ]
+          patch("AdhanService.java", ALARM, "sajo-adhan-alarmvol")
+          KEYS = [
+           ("keys",
+            '        super.onCreate(b);\n',
+            '        super.onCreate(b);\n'
+            '        if (Ui.phone(this)) setVolumeControlStream(android.media.AudioManager.STREAM_ALARM);   // sajo-adhan-alarmkeys\n'),
+          ]
+          patch("AdhanActivity.java", KEYS, "sajo-adhan-alarmkeys")
+          OEM = [
+           ("methods",
+            '    void open(Intent i) {\n',
+          '''    /* sajo-adhan-oem: vivo وشاومي وأوبو وهواوي وإنفينكس وأخواتهم بيقفلوا التطبيق في الخلفية فمنبه الأذان بيتلغي.
+                 مفيش طريقة نعرف بيها الإذن مفتوح ولا لأ، فبنوصّل المستخدم للصفحة وهو يفعّلها. */
+              static final String[] OEMS = {"vivo", "iqoo", "xiaomi", "redmi", "poco", "oppo", "realme", "oneplus", "huawei", "honor", "infinix", "tecno", "itel"};
+              static final String[][] AUTOSTART = {
+                  {"com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity"},
+                  {"com.iqoo.secure", "com.iqoo.secure.ui.phoneoptimize.BgStartUpManager"},
+                  {"com.iqoo.secure", "com.iqoo.secure.ui.phoneoptimize.AddWhiteListActivity"},
+                  {"com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"},
+                  {"com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity"},
+                  {"com.coloros.safecenter", "com.coloros.safecenter.startupapp.StartupAppListActivity"},
+                  {"com.oppo.safe", "com.oppo.safe.permission.startup.StartupAppListActivity"},
+                  {"com.huawei.systemmanager", "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity"},
+                  {"com.huawei.systemmanager", "com.huawei.systemmanager.optimize.process.ProtectActivity"},
+                  {"com.transsion.phonemaster", "com.cyin.himgr.autostart.AutoStartActivity"}};
+              static final String[][] BGPOWER = {
+                  {"com.vivo.abe", "com.vivo.applicationbehaviorengine.ui.ExcessivePowerManagerActivity"}};
+              boolean oemAgain = false;
+              AlertDialog oemDlg;
+
+              boolean oemPhone() {
+                  if (!Ui.phone(this)) return false;
+                  if (getIntent() != null && getIntent().getBooleanExtra("demo_oem", false)) return true;
+                  String m = (Build.MANUFACTURER + " " + Build.BRAND).toLowerCase(Locale.ROOT);
+                  for (String o : OEMS) if (m.contains(o)) return true;
+                  return false;
+              }
+              boolean openFirst(String[][] pages) {
+                  for (String[] p : pages) {
+                      try {
+                          startActivity(new Intent().setClassName(p[0], p[1]).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                          Log.i("adhan-oem", "opened " + p[1]);
+                          return true;
+                      } catch (Throwable t) { }
+                  }
+                  return false;
+              }
+              void openAutostart() {
+                  if (openFirst(AUTOSTART)) return;
+                  Log.i("adhan-oem", "no autostart page, app details instead");
+                  Toast.makeText(this, "دوّر هنا أو في إعدادات التليفون على «التشغيل التلقائي» أو Autostart", Toast.LENGTH_LONG).show();
+                  open(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
+              }
+              void openBattery() {
+                  if (!batteryOk()) { open(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName()))); return; }
+                  if (openFirst(BGPOWER)) return;
+                  open(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
+              }
+              void oemGuide(boolean asked) {
+                  if (!oemPhone() || (oemDlg != null && oemDlg.isShowing())) return;
+                  if (!asked && !oemAgain && Scheduler.prefs(this).getBoolean("oemDone", false)) return;
+                  oemAgain = false;
+                  oemDlg = new AlertDialog.Builder(this).setTitle("عشان الأذان ما يتوقفش")
+                      .setMessage("تليفونك بيقفل التطبيقات في الخلفية، وده ممكن يمنع الأذان.\\n\\n"
+                          + "١. التشغيل التلقائي: شغّله لتطبيق الأذان.\\n"
+                          + "٢. البطارية: " + (batteryOk() ? "✓ مش مقيّدة، ولو فيه «استهلاك عالي في الخلفية» فعّله." : "اسمح للتطبيق يشتغل من غير تقييد.") + "\\n\\n"
+                          + "الأذان بيطلع على صوت المنبه، فاتأكد إنه عالي.")
+                      .setPositiveButton("التشغيل التلقائي", new DialogInterface.OnClickListener() { @Override public void onClick(DialogInterface d, int w) { oemAgain = true; openAutostart(); } })
+                      .setNegativeButton("البطارية", new DialogInterface.OnClickListener() { @Override public void onClick(DialogInterface d, int w) { oemAgain = true; openBattery(); } })
+                      .setNeutralButton("خلصت", new DialogInterface.OnClickListener() { @Override public void onClick(DialogInterface d, int w) {
+                          Scheduler.prefs(MainActivity.this).edit().putBoolean("oemDone", true).apply(); } })
+                      .show();
+                  Log.i("adhan-oem", "guide shown");
+              }
+
+              void open(Intent i) {
+          '''),
+           ("hook",
+            '        safe("update-check", new Runnable() {',
+            '        safe("oem", new Runnable() { @Override public void run() { oemGuide(false); } });\n        safe("update-check", new Runnable() {'),
+           ("row",
+            '        row("أذونات التطبيق", "›", new View.OnClickListener() {',
+            '        if (oemPhone()) row("الأذان مش شغال؟", "›", new View.OnClickListener() {\n'
+            '            @Override public void onClick(View v) { oemGuide(true); }\n'
+            '        });\n        row("أذونات التطبيق", "›", new View.OnClickListener() {'),
+          ]
+          patch("MainActivity.java", OEM, "sajo-adhan-oem")
           print("adhan patch: " + (", ".join(done) if done else "nothing"))
           if failed:
               print("::error::these patches found no place in the code and were NOT applied: " + ", ".join(failed))
