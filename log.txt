@@ -1,0 +1,19 @@
+--------- beginning of main
+--------- beginning of system
+12-24 20:37:22.974  4688  4688 I adhan-ui: phonefit rows=1.0 head=2.0576923 tight=false
+12-24 20:37:23.687  4688  4688 I adhan-ui: phonefit rows=1.0 head=2.0576923 tight=false
+12-24 20:37:34.003  4940  4940 I adhan-oem: guide shown
+12-24 20:37:34.175  4940  4940 I adhan-ui: phonefit rows=1.0 head=2.0576923 tight=false
+12-24 20:37:34.556  4940  4940 I adhan-ui: phonefit rows=1.0 head=2.0576923 tight=false
+12-24 20:37:43.305  4940  4940 I adhan-oem: no autostart page, app details instead
+12-24 20:37:49.455  4940  4940 I adhan-oem: guide shown
+12-24 20:37:49.464  4940  4940 I adhan-ui: phonefit rows=1.0 head=2.0576923 tight=false
+12-24 20:37:49.520  4940  4940 I adhan-ui: phonefit rows=1.0 head=2.0576923 tight=false
+12-24 20:37:59.501  4940  4940 I adhan-oem: guide shown
+12-24 20:37:59.511  4940  4940 I adhan-ui: phonefit rows=1.0 head=2.0576923 tight=false
+12-24 20:37:59.666  4940  4940 I adhan-ui: phonefit rows=1.0 head=2.0576923 tight=false
+12-24 20:38:07.182  4940  4940 I adhan-ui: phonefit rows=1.0 head=2.0576923 tight=false
+12-24 20:38:07.197  4940  4940 I adhan-ui: phonefit rows=1.0 head=2.0576923 tight=false
+12-24 20:38:13.816  5545  5545 I adhan-ui: phonefit rows=1.0 head=2.1689188 tight=false
+12-24 20:38:24.400  5631  5631 I adhan-ui: phonefit rows=1.0 head=1.7509091 tight=true
+12-24 20:40:12.021  5631  5631 I adhan-late: العشاء late=21ms grace=180000
