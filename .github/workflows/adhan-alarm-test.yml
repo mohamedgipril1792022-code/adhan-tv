@@ -544,13 +544,13 @@ jobs:
               open('p.xml','w').write(x); S.run(['adb','push','p.xml','/data/local/tmp/p.xml'],capture_output=True)
               sh(f'cat /data/local/tmp/p.xml > {F}')
               sh(f'am start -n {P}/com.gipril.adhan.MainActivity'); time.sleep(8); sh('input keyevent 3'); time.sleep(1)
-              d=sh('dumpsys alarm'); n=sh('date "+%Y-%m-%d %H:%M:%S"').strip()
+              d=sh('dumpsys alarm'); n=sh('TZ=UTC date "+%Y-%m-%d %H:%M:%S"').strip()
               ts=[t for t in sorted(set(re.findall(r'triggerTime=(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)',d))) if t>n]
               print('off',sec,'now',n,'alarms',ts); return n,ts
           D=lambda t: datetime.datetime.strptime(t,'%Y-%m-%d %H:%M:%S')
           n,ts=offs(4*3600-3600)
           T=D(ts[1])   # reminder first, the adhan 10 minutes after it
-          n=sh('date "+%Y-%m-%d %H:%M:%S"').strip()
+          n=sh('TZ=UTC date "+%Y-%m-%d %H:%M:%S"').strip()
           sec=int(3*3600+(D(n)+datetime.timedelta(seconds=110)-T).total_seconds())
           n,ts=offs(sec)
           sh('input keyevent 223'); print('screen',sh('dumpsys power | grep mWakefulness='))
