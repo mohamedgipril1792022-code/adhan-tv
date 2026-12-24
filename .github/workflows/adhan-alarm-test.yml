@@ -518,7 +518,7 @@ jobs:
           def tap(txt):
               sh('uiautomator dump /sdcard/u.xml'); x=sh('cat /sdcard/u.xml')
               for m in re.finditer(r'text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
-                  if txt in m.group(1):
+                  if txt==m.group(1):
                       a=list(map(int,m.groups()[1:])); sh(f'input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}'); print('tapped',txt); return True
               print('NOTFOUND',txt); return False
           S.run(['adb','root']); time.sleep(4); S.run(['adb','wait-for-device'])
@@ -536,22 +536,29 @@ jobs:
           sh('input keyevent 3'); time.sleep(1); sh(f'am start -n {P}/com.gipril.adhan.MainActivity'); time.sleep(4); shot('7-reopen')
           # 3) the real alarm: media volume 0, screen off, app in background
           sh('input keyevent 3'); sh('media volume --stream 3 --set 0'); print('media',sh('media volume --stream 3 --get')); print('alarmvol',sh('media volume --stream 4 --get'))
-          ok=False; prev=None
-          for k in range(6):
-              d=sh('dumpsys alarm'); ts=sorted(set(re.findall(r'triggerTime=(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)',d)))
-              now=sh('date "+%Y-%m-%d %H:%M:%S"').strip(); nx=[t for t in ts if t>now]
-              print('now',now,'next',ts)
-              if not nx:
-                  open('out/alarm.txt','w').write(d); break
-              t=datetime.datetime.strptime(nx[0],'%Y-%m-%d %H:%M:%S')-datetime.timedelta(seconds=25)
-              if t.strftime('%Y-%m-%d %H:%M:%S')>now: sh('date '+t.strftime('%m%d%H%M%Y.%S'))
-              sh('input keyevent 223'); 
-              for j in range(30):
-                  time.sleep(2); a=sh('dumpsys audio')
-                  l=[x for x in a.splitlines() if 'AudioPlaybackConfiguration' in x and 'state:started' in x]
-                  if 'AdhanService' in sh(f'dumpsys activity services {P}') and l:
-                      print('PLAYING after alarm',nx[0],sh('date'),l); ok=True; break
-              if ok: break
+          ok=False; F=f'/data/data/{P}/shared_prefs/adhan.xml'
+          def offs(sec):   # like the user moving Isha by hand in the app; the clock is never touched
+              sh(f'am force-stop {P}'); time.sleep(1); x=sh(f'cat {F}')
+              x=re.sub(r'\s*<(int|boolean) name="(off5|auto|city)"[^>]*/>','',x)
+              x=x.replace('</map>',f'<boolean name="auto" value="false" /><int name="city" value="0" /><int name="off5" value="{sec}" /></map>')
+              open('p.xml','w').write(x); S.run(['adb','push','p.xml','/data/local/tmp/p.xml'],capture_output=True)
+              sh(f'cat /data/local/tmp/p.xml > {F}')
+              sh(f'am start -n {P}/com.gipril.adhan.MainActivity'); time.sleep(8); sh('input keyevent 3'); time.sleep(1)
+              d=sh('dumpsys alarm'); n=sh('date "+%Y-%m-%d %H:%M:%S"').strip()
+              ts=[t for t in sorted(set(re.findall(r'triggerTime=(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)',d))) if t>n]
+              print('off',sec,'now',n,'alarms',ts); return n,ts
+          D=lambda t: datetime.datetime.strptime(t,'%Y-%m-%d %H:%M:%S')
+          n,ts=offs(4*3600-3600)
+          T=D(ts[1])   # reminder first, the adhan 10 minutes after it
+          n=sh('date "+%Y-%m-%d %H:%M:%S"').strip()
+          sec=int(3*3600+(D(n)+datetime.timedelta(seconds=110)-T).total_seconds())
+          n,ts=offs(sec)
+          sh('input keyevent 223'); print('screen',sh('dumpsys power | grep mWakefulness='))
+          for j in range(110):
+              time.sleep(2)
+              if 'AdhanService' not in sh(f'dumpsys activity services {P}'): continue
+              l=[x for x in sh('dumpsys audio').splitlines() if 'AudioPlaybackConfiguration' in x and 'state:started' in x]
+              if l: print('PLAYING',sh('date'),l); ok=True; break
           time.sleep(3); shot('8-adhan'); print('RESULT adhan heard:',ok)
           # 4) volume keys move the alarm volume while the adhan screen is up
           sh('input keyevent 25'); time.sleep(1); sh('input keyevent 25'); time.sleep(2); print('alarmvol after keys',sh('media volume --stream 4 --get'))
