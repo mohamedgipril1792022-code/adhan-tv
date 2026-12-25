@@ -618,6 +618,10 @@ jobs:
            ("extra",
             '.setAction(ACTION).putExtra("name", name);',
             '.setAction(ACTION).putExtra("name", name).putExtra("at", KeepService.st(c).getLong("at", 0));'),
+           ("nearest-1", '            for (int i = 0; i < 6; i++) {\n                if (i == 1) continue;\n                if (t[i] > now + 1000) return new long[]{t[i], i};\n            }\n',
+            '            int k = -1;   // the nearest one by time, also when a prayer was moved by hand before another\n'
+            '            for (int i = 0; i < 6; i++) if (i != 1 && t[i] > now + 1000 && (k < 0 || t[i] < t[k])) k = i;\n'
+            '            if (k >= 0) return new long[]{t[k], k};\n'),
            ("plan", '        setAt(c, n[0], name);\n', '        KeepService.planned(c, n[0], name);\n        setAt(c, n[0], name);\n'),
           ], "sajo-adhan-keep")
           patch("AlarmReceiver.java", [
