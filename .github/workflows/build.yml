@@ -456,6 +456,237 @@ jobs:
             '        });\n        row("أذونات التطبيق", "›", new View.OnClickListener() {'),
           ]
           patch("MainActivity.java", OEM, "sajo-adhan-oem")
+          # ---------------- phones that kill apps (vivo and the like): a guard service keeps the alarm alive, and a log says what happened to every adhan ----------------
+          KEEPSRC = r'''package com.gipril.adhan;
+
+          import android.app.Notification;
+          import android.app.NotificationChannel;
+          import android.app.NotificationManager;
+          import android.app.PendingIntent;
+          import android.app.Service;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.SharedPreferences;
+          import android.os.Build;
+          import android.os.Handler;
+          import android.os.IBinder;
+          import android.os.Looper;
+          import java.text.SimpleDateFormat;
+          import java.util.Date;
+          import java.util.Locale;
+
+          /** sajo-adhan-keep: a quiet foreground service. While it runs the phone does not treat the app as closed, so the alarm is not dropped. */
+          public class KeepService extends Service {
+              static final int ID = 82;
+              static final String[] OEMS = {"vivo", "iqoo", "xiaomi", "redmi", "poco", "oppo", "realme", "oneplus", "huawei", "honor", "infinix", "tecno", "itel"};
+              static volatile KeepService inst;
+              final Handler h = new Handler(Looper.getMainLooper());
+              /* second line of defence: the phone is awake but the alarm never came */
+              final Runnable late = new Runnable() { @Override public void run() { catchUp(KeepService.this); } };
+
+              static boolean killer() {
+                  String m = (Build.MANUFACTURER + " " + Build.BRAND).toLowerCase(Locale.ROOT);
+                  for (String o : OEMS) if (m.contains(o)) return true;
+                  return false;
+              }
+              static boolean on(Context c) { return Ui.phone(c) && Scheduler.prefs(c).getBoolean("keep", killer()); }
+              static SharedPreferences st(Context c) { return c.getSharedPreferences("adhan_log", Context.MODE_PRIVATE); }
+              static PendingIntent openApp(Context c) {
+                  return PendingIntent.getActivity(c, 13, new Intent(c, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | Scheduler.immutable());
+              }
+
+              // ---- the log ----
+              static String hm(long t) {
+                  SimpleDateFormat f = new SimpleDateFormat("d/M h:mm", Locale.US); f.setTimeZone(PrayerTimes.TZ);
+                  SimpleDateFormat a = new SimpleDateFormat("H", Locale.US); a.setTimeZone(PrayerTimes.TZ);
+                  return MainActivity.arNum(f.format(new Date(t))) + (Integer.parseInt(a.format(new Date(t))) < 12 ? " ص" : " م");
+              }
+              static synchronized void log(Context c, String s) {
+                  android.util.Log.i("adhan-keep", s);
+                  try {
+                      String[] old = st(c).getString("log", "").split("\n");
+                      StringBuilder b = new StringBuilder(s);
+                      for (int i = 0; i < old.length && i < 19; i++) if (old[i].length() > 0) b.append("\n").append(old[i]);
+                      st(c).edit().putString("log", b.toString()).commit();
+                  } catch (Throwable t) { }
+              }
+              /** The alarm that is about to be replaced: did it ever ring? */
+              static void planned(Context c, long when, String name) {
+                  try {
+                      SharedPreferences p = st(c);
+                      long was = p.getLong("at", 0), now = System.currentTimeMillis();
+                      if (was > 0 && was < now - Scheduler.GRACE && p.getLong("fired", 0) != was && was != when)
+                          log(c, "✗ " + p.getString("name", "") + " " + hm(was) + ": المنبه ما رنّش (التليفون قفل التطبيق أو كان مطفي)");
+                      p.edit().putLong("at", when).putString("name", name).commit();
+                  } catch (Throwable t) { }
+              }
+              /** true the first time only, so the alarm and the second line of defence never play the same adhan twice. */
+              static synchronized boolean claim(Context c, long at) {
+                  if (at <= 0) return true;
+                  if (st(c).getLong("fired", 0) == at) return false;
+                  st(c).edit().putLong("fired", at).commit();
+                  return true;
+              }
+              static void catchUp(Context c) {
+                  try {
+                      SharedPreferences p = st(c);
+                      long at = p.getLong("at", 0), now = System.currentTimeMillis();
+                      if (at <= 0 || now < at || now - at > Scheduler.GRACE || p.getLong("fired", 0) == at) return;
+                      log(c, "! " + p.getString("name", "") + ": منبه التليفون اتأخر، فالحماية شغّلت الأذان");
+                      c.sendBroadcast(new Intent(c, AlarmReceiver.class).setAction(Scheduler.ACTION).putExtra("name", p.getString("name", "")).putExtra("at", at));
+                  } catch (Throwable t) { }
+              }
+
+              // ---- the service ----
+              /** Called on every (re)schedule. false = not guarding, the caller shows the ordinary countdown notification. */
+              static boolean refresh(Context c) {
+                  KeepService k = inst;
+                  if (!on(c)) { if (k != null) k.end(); return false; }
+                  if (k != null) { k.update(); return true; }
+                  try {
+                      Intent i = new Intent(c, KeepService.class);
+                      if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i); else c.startService(i);
+                      return true;
+                  } catch (Throwable t) { android.util.Log.w("adhan-keep", "not started: " + t); return false; }
+              }
+              void end() { h.removeCallbacksAndMessages(null); try { stopForeground(true); } catch (Throwable t) { } stopSelf(); }
+
+              Notification note() {
+                  long[] n = Scheduler.next(this);
+                  if (Scheduler.countdown(this)) {
+                      Notification x = Scheduler.countdownNote(this, n[0], PrayerTimes.NAMES[(int) n[1]]);
+                      if (x != null) return x;
+                  }
+                  Notification.Builder b;
+                  if (Build.VERSION.SDK_INT >= 26) {
+                      ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).createNotificationChannel(
+                              new NotificationChannel("keep", "حماية الأذان", NotificationManager.IMPORTANCE_MIN));
+                      b = new Notification.Builder(this, "keep");
+                  } else b = new Notification.Builder(this).setPriority(Notification.PRIORITY_MIN);
+                  return b.setSmallIcon(android.R.drawable.ic_lock_idle_alarm).setContentTitle("حماية الأذان شغالة")
+                          .setContentIntent(openApp(this)).setOngoing(true).build();
+              }
+              void update() {
+                  try {
+                      NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+                      nm.cancel(80);
+                      nm.notify(ID, note());
+                      h.removeCallbacks(late);
+                      h.postDelayed(late, Math.max(0, Scheduler.next(this)[0] - System.currentTimeMillis()) + 5000);
+                  } catch (Throwable t) { android.util.Log.w("adhan-keep", "update: " + t); }
+              }
+
+              @Override public IBinder onBind(Intent i) { return null; }
+              @Override public int onStartCommand(Intent in, int flags, int id) {
+                  try { startForeground(ID, note()); }
+                  catch (Throwable t) { android.util.Log.w("adhan-keep", "foreground refused: " + t); stopSelf(); return START_NOT_STICKY; }
+                  if (!on(this)) { end(); return START_NOT_STICKY; }
+                  inst = this;
+                  android.util.Log.i("adhan-keep", in == null ? "guard restarted by the system" : "guard running");
+                  if (in == null) { catchUp(this); Scheduler.scheduleNext(this); }   // brought back after a kill: put the alarm back too
+                  else update();
+                  return START_STICKY;
+              }
+              /** Swiped away from the recent apps. */
+              @Override public void onTaskRemoved(Intent i) {
+                  android.util.Log.i("adhan-keep", "task removed, alarm set again");
+                  try { Scheduler.scheduleNext(this); } catch (Throwable t) { }
+              }
+              @Override public void onDestroy() { inst = null; h.removeCallbacksAndMessages(null); super.onDestroy(); }
+          }
+          '''
+          io.open(base + "KeepService.java", "w", encoding="utf-8").write(KEEPSRC)
+          patch("AndroidManifest.xml", [
+           ("service", '        <receiver android:name=".AlarmReceiver" android:exported="false" />',
+            '        <!-- sajo-adhan-keep -->\n        <service android:name=".KeepService" android:exported="false" android:stopWithTask="false" android:foregroundServiceType="dataSync" />\n'
+            '        <receiver android:name=".AlarmReceiver" android:exported="false" />'),
+          ], "sajo-adhan-keep", path="android/app/src/main/AndroidManifest.xml")
+          patch("Scheduler.java", [
+           ("split",
+            '            if (!Ui.phone(c) || !countdown(c)) { nm.cancel(80); return; }\n            android.app.Notification.Builder b;',
+            '            if (KeepService.refresh(c)) return;   // sajo-adhan-keep: the guard service carries the countdown itself\n'
+            '            if (!Ui.phone(c) || !countdown(c)) { nm.cancel(80); return; }\n'
+            '            android.app.Notification n = countdownNote(c, when, name);\n'
+            '            if (n != null) nm.notify(80, n);\n'
+            '        } catch (Throwable t) { }\n    }\n\n'
+            '    static android.app.Notification countdownNote(Context c, long when, String name) {\n        try {\n'
+            '            android.app.NotificationManager nm = (android.app.NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);\n'
+            '            android.app.Notification.Builder b;'),
+           ("split-end",
+            '            nm.notify(80, b.build());\n        } catch (Throwable t) { }\n',
+            '            return b.build();\n        } catch (Throwable t) { return null; }\n'),
+           ("extra",
+            '.setAction(ACTION).putExtra("name", name);',
+            '.setAction(ACTION).putExtra("name", name).putExtra("at", KeepService.st(c).getLong("at", 0));'),
+           ("plan", '        setAt(c, n[0], name);\n', '        KeepService.planned(c, n[0], name);\n        setAt(c, n[0], name);\n'),
+          ], "sajo-adhan-keep")
+          patch("AlarmReceiver.java", [
+           ("claim",
+            '        Scheduler.scheduleNext(c); // line up the following prayer first\n',
+            '        // sajo-adhan-keep: hold the CPU until the adhan service has taken over\n'
+            '        try { ((android.os.PowerManager) c.getSystemService(Context.POWER_SERVICE)).newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "adhan:alarm").acquire(20000L); } catch (Throwable t) { }\n'
+            '        long at = i.getLongExtra("at", 0);\n'
+            '        if (!KeepService.claim(c, at)) { android.util.Log.i("adhan-keep", "already played"); return; }\n'
+            '        Scheduler.scheduleNext(c); // line up the following prayer first\n'),
+           ("silent",
+            '        if (vol == 0) { // silent',
+            '        String when = name + " " + KeepService.hm(at > 0 ? at : System.currentTimeMillis());\n'
+            '        if (vol == 0) KeepService.log(c, "– " + when + ": مضبوط على صامت");\n'
+            '        if (vol == 0) { // silent'),
+           ("late",
+            '            notify(c, "missed", "أذان فات", 81,',
+            '            KeepService.log(c, "✗ " + when + ": المنبه رنّ متأخر " + MainActivity.arNum(String.valueOf(late / 60000)) + " دقيقة، فالأذان اتلغى");\n'
+            '            notify(c, "missed", "أذان فات", 81,'),
+           ("start",
+            '        if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(s); else c.startService(s);',
+            '        try { if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(s); else c.startService(s); }\n'
+            '        catch (RuntimeException t) { KeepService.log(c, "✗ " + when + ": المنبه رنّ والتليفون منع تشغيل الأذان"); throw t; }'),
+          ], "sajo-adhan-keep")
+          patch("AdhanService.java", [
+           ("ok", '            mp.start();\n        } catch (Throwable t) {\n',
+            '            mp.start();\n'
+            '            // sajo-adhan-keep\n'
+            '            int ms = Ui.phone(this) ? AudioManager.STREAM_ALARM : AudioManager.STREAM_MUSIC;\n'
+            '            KeepService.log(this, "✓ " + name + " " + KeepService.hm(System.currentTimeMillis()) + ": الأذان اشتغل (الصوت " + MainActivity.arNum(am.getStreamVolume(ms) + " من " + am.getStreamMaxVolume(ms)) + ")");\n'
+            '        } catch (Throwable t) {\n'
+            '            KeepService.log(this, "✗ " + name + " " + KeepService.hm(System.currentTimeMillis()) + ": الصوت ما اشتغلش (" + t.getClass().getSimpleName() + ")");\n'),
+          ], "sajo-adhan-keep")
+          patch("MainActivity.java", [
+           ("oem", '        String m = (Build.MANUFACTURER + " " + Build.BRAND).toLowerCase(Locale.ROOT);\n        for (String o : OEMS) if (m.contains(o)) return true;\n        return false;\n    }\n',
+            '''        return KeepService.killer();
+              }
+              /* sajo-adhan-keep: سجل كل أذان، عشان لو ما أذّنش نعرف السبب من صورة واحدة */
+              void adhanLog() {
+                  android.media.AudioManager am = (android.media.AudioManager) getSystemService(AUDIO_SERVICE);
+                  int v = am.getStreamVolume(android.media.AudioManager.STREAM_ALARM), mx = am.getStreamMaxVolume(android.media.AudioManager.STREAM_ALARM);
+                  String l = KeepService.st(this).getString("log", "");
+                  new AlertDialog.Builder(this).setTitle("سجل الأذان")
+                      .setMessage("الحماية في الخلفية: " + (KeepService.on(this) ? (KeepService.inst != null ? "✓ شغالة" : "✗ واقفة") : "مقفولة") + "\\n"
+                          + "البطارية: " + (batteryOk() ? "✓ مش مقيّدة" : "✗ مقيّدة") + "\\n"
+                          + "الظهور فوق التطبيقات: " + chk(overlayOk()) + "\\n"
+                          + "صوت المنبه: " + arNum(v + " من " + mx) + "\\n"
+                          + "الجهاز: " + Build.BRAND + " " + Build.MODEL + " · أندرويد " + arNum(Build.VERSION.RELEASE) + "\\n\\n"
+                          + (l.length() > 0 ? l : "لسه مفيش أذان اتسجّل."))
+                      .setPositiveButton("تمام", null).show();
+              }
+          '''),
+           ("lock", '                + "الأذان بيطلع على صوت المنبه، فاتأكد إنه عالي.")',
+            '                + "٣. من شاشة التطبيقات المفتوحة، اقفل القفل 🔒 على تطبيق الأذان عشان ما يتمسحش.\\n\\n"\n'
+            '                + "الأذان بيطلع على صوت المنبه، فاتأكد إنه عالي.")'),
+           ("gap", ' : "اسمح للتطبيق يشتغل من غير تقييد.") + "\\n\\n"', ' : "اسمح للتطبيق يشتغل من غير تقييد.") + "\\n"'),
+           ("rows", '        if (oemPhone()) row("الأذان مش شغال؟", "›",',
+            '        if (Ui.phone(this)) {\n'
+            '            row("حماية الأذان في الخلفية", chk(KeepService.on(this)), new View.OnClickListener() {\n'
+            '                @Override public void onClick(View v) {\n'
+            '                    Scheduler.prefs(MainActivity.this).edit().putBoolean("keep", !KeepService.on(MainActivity.this)).apply();\n'
+            '                    Scheduler.scheduleNext(MainActivity.this);\n'
+            '                    build();\n'
+            '                }\n'
+            '            });\n'
+            '            row("سجل الأذان", "›", new View.OnClickListener() { @Override public void onClick(View v) { adhanLog(); } });\n'
+            '        }\n'
+            '        if (oemPhone()) row("الأذان مش شغال؟", "›",'),
+          ], "sajo-adhan-keep")
           print("adhan patch: " + (", ".join(done) if done else "nothing"))
           if failed:
               print("::error::these patches found no place in the code and were NOT applied: " + ", ".join(failed))
