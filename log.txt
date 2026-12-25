@@ -1,0 +1,12 @@
+--------- beginning of main
+--------- beginning of system
+12-25 14:59:47.338  4762  4762 I adhan-ui: phonefit rows=1.0 head=2.1886363 tight=false
+12-25 14:59:48.198  4762  4762 I adhan-ui: phonefit rows=1.0 head=2.1886363 tight=false
+12-25 14:59:56.658  5000  5000 I adhan-keep: guard running
+12-25 14:59:56.670  5000  5000 I adhan-keep: guard running
+12-25 14:59:56.783  5000  5000 I adhan-ui: phonefit rows=1.0 head=1.6865149 tight=true
+12-25 15:00:09.812  5000  5000 I adhan-keep: task removed, alarm set again
+12-25 15:03:44.031  5373  5373 I adhan-late: العشاء late=30ms grace=180000
+12-25 15:03:44.049  5373  5373 I adhan-keep: guard running
+12-25 15:03:44.112  5373  5373 I adhan-keep: ✓ العشاء ٢٥/١٢ ٣:٠٣ م: الأذان اشتغل (الصوت ٦ من ٧)
+12-25 15:04:09.303  5373  5373 I adhan-ui: phonefit rows=1.0 head=1.7669724 tight=true

@@ -1,0 +1,16 @@
+restarting adbd as root
+CompletedProcess(args=['adb', 'install', 'new.apk'], returncode=0, stdout='Performing Streamed Install\nSuccess\n', stderr='')
+ordinary phone, guard: False
+off -12076 now 2026-12-25 13:00:04 alarms ['2026-12-25 13:03:44', '2026-12-25 15:12:00', '2026-12-26 03:41:00']
+guard True pid 5000
+after swipe: guard True pid 5000 task left: False
+after kill -9: old 5000 new 5373 guard False
+screen   mWakefulness=Asleep
+
+RESULT adhan heard: True
+['  source:android.os.BinderProxy@4c70878 -- pack: com.gipril.adhan.phone -- client: android.media.AudioManager@56ecd27 -- gain: GAIN_TRANSIENT -- flags:  -- loss: none -- notified: true -- uid: 10086 -- attr: AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_SONIFICATION flags=0x0 tags= bundle=null -- sdk:33', '  ID:39 -- type:android.media.MediaPlayer -- u/pid:10086/5373 -- state:started -- attr:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_MUSIC flags=0x0 tags= bundle=null', '12-25 13:03:44:086 player piid:39 new AudioAttributes:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_MUSIC flags=0x0 tags= bundle=null']
+stopped: True
+tapped الإعدادات
+tapped سجل الأذان
+tapped حماية الأذان في الخلفية
+guard after switching off: False
