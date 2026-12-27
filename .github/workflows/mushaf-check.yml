@@ -5,7 +5,7 @@ jobs:
   ui:
     runs-on: ubuntu-latest
     timeout-minutes: 22
-    strategy: {fail-fast: false, matrix: {part: [b, d]}}
+    strategy: {fail-fast: false, matrix: {part: [b, d, e]}}
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -15,6 +15,7 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 30
+          profile: pixel_6
           ram-size: 4096M
           cores: 4
           disk-size: 4096M

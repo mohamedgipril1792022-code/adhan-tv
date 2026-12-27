@@ -55,16 +55,20 @@ def listen():
     home(); tap('اسمع المصحف',6); shot('b1'); texts('listen')
     tap('المنشاوي',4); shot('b2'); tap('مرتل',5); shot('b3'); texts('pack')
     tap('1. سورة الفاتحة',12); shot('b4-play'); players(); texts('play')
-    net(False); tap('2. سورة البقرة',10); shot('b5-offline'); texts('offline'); net(True); time.sleep(6)
+    sh('input swipe 540 1500 540 900 400'); time.sleep(2); shot('b4s'); net(False); tap('2. سورة البقرة',10); shot('b5-offline'); texts('offline'); net(True); time.sleep(6)
+def text():
+    sh('settings put system font_scale 1.0; wm density 420'); time.sleep(3)
+    act('MushafActivity','--ez text true'); time.sleep(45); shot('a6-text'); texts('text mode'); sh('input keyevent 4'); time.sleep(3)
+    act('MushafActivity','--ei surah 2 --ei ayah 5'); shot('a8'); home(); shot('h')
 def both():
     tap('1. سورة الفاتحة',10); players(); act('LearnActivity','--ei surah 2 --ei ayah 1'); time.sleep(4); players(); shot('c0-both'); sh('input keyevent 4'); time.sleep(1); sh(f'am force-stop {P}')
 def learn():
-    home(); tap('تعلم المصحف',4); shot('c1'); tap('الفاتحة',8); shot('c2'); texts('learn')
+    home(); tap('تعلم المصحف',4); shot('c1'); tap('الفاتحة  ·',8); shot('c2'); texts('learn')
     for _ in range(4): tap('اللي بعدها',2)
     shot('c3'); sh('input keyevent 4'); time.sleep(3); pref('adhan_learn','a1'); pref('adhan_learn','ayah'); shot('c4-list'); texts('list')
     tap('الفاتحة  ·',5); texts('reopened'); sh('input keyevent 4'); time.sleep(3); pref('adhan_learn','a1'); pref('adhan_learn','ayah'); texts('list after look')
     act('LearnActivity','--ei surah 2 --ei ayah 282'); time.sleep(5); shot('c5-longest'); tap('شبكة الآيات',5); shot('c6-panel'); sh('input keyevent 4'); time.sleep(1); sh('input keyevent 4'); time.sleep(1)
-    sh('logcat -c'); act('LearnActivity','--ei surah 2 --ei ayah 1'); tap('رقم الآية',2); sh('input text 300'); sh('input keyevent 66'); time.sleep(1); shot('c7-300')
+    sh('logcat -c'); act('LearnActivity','--ei surah 2 --ei ayah 1'); texts('p'); tap('رقم الآية',2) or sh('input tap 800 180'); sh('input text 300'); sh('input keyevent 66'); time.sleep(1); shot('c7-300')
     for _ in range(4): sh('input keyevent 67')
     sh('input text 99999999999'); sh('input keyevent 66'); time.sleep(3); shot('c8-big'); log('big number')
 def loff():
@@ -77,4 +81,4 @@ def dlplay():
 def bigfont():
     sh('settings put system font_scale 1.3; wm density 480'); time.sleep(3)
     home(); time.sleep(3); tap('تعلم المصحف',4); shot('d1'); act('LearnActivity','--ei surah 2 --ei ayah 255'); shot('d2'); act('QuranActivity'); shot('d3'); act('MushafActivity'); time.sleep(4); shot('d4')
-for f in {'a':(mushaf,mdl,dlplay),'b':(listen,both),'d':(dlplay,loff,bigfont),'c':(learn,loff)}[sys.argv[1]]: step(f)
+for f in {'a':(mushaf,mdl,dlplay),'b':(listen,both),'d':(learn,),'e':(bigfont,text),'c':(learn,loff)}[sys.argv[1]]: step(f)
