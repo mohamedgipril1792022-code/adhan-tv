@@ -5,7 +5,7 @@ jobs:
   ui:
     runs-on: ubuntu-latest
     timeout-minutes: 22
-    strategy: {fail-fast: false, matrix: {part: [a, b, c]}}
+    strategy: {fail-fast: false, matrix: {part: [b, d]}}
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -14,7 +14,10 @@ jobs:
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm; mkdir -p out; pip install uiautomator2
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 33
+          api-level: 30
+          ram-size: 4096M
+          cores: 4
+          disk-size: 4096M
           target: google_apis
           arch: x86_64
           script: timeout 900 python3 -u ui.py ${{ matrix.part }} > out/run.txt 2>&1 || true

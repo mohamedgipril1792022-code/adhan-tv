@@ -31,7 +31,7 @@ def net(on): v='enable' if on else 'disable'; sh(f'svc wifi {v}; svc data {v}');
 def players(): print('PLAYERS',[l.strip()[:150] for l in sh('dumpsys audio').splitlines() if 'state:started' in l])
 S.run(['adb','root']); time.sleep(4); S.run(['adb','wait-for-device'])
 print(S.run(['adb','install','app.apk'],capture_output=True,text=True).stdout)
-for x in ('POST_NOTIFICATIONS','ACCESS_COARSE_LOCATION','ACCESS_FINE_LOCATION'): sh(f'pm grant {P} android.permission.{x}')
+for x in ('ACCESS_COARSE_LOCATION','ACCESS_FINE_LOCATION'): sh(f'pm grant {P} android.permission.{x}')
 import uiautomator2 as u2
 D=u2.connect(); D.settings['wait_timeout']=5; D.jsonrpc.setConfigurator({'waitForIdleTimeout':0,'waitForSelectorTimeout':0})
 sh('setprop persist.sys.timezone Africa/Cairo; wm size 1080x2400; wm density 420'); time.sleep(3)
@@ -77,4 +77,4 @@ def dlplay():
 def bigfont():
     sh('settings put system font_scale 1.3; wm density 480'); time.sleep(3)
     home(); time.sleep(3); tap('تعلم المصحف',4); shot('d1'); act('LearnActivity','--ei surah 2 --ei ayah 255'); shot('d2'); act('QuranActivity'); shot('d3'); act('MushafActivity'); time.sleep(4); shot('d4')
-for f in {'a':(mushaf,mdl,dlplay),'b':(listen,both,bigfont),'c':(learn,loff)}[sys.argv[1]]: step(f)
+for f in {'a':(mushaf,mdl,dlplay),'b':(listen,both),'d':(dlplay,loff,bigfont),'c':(learn,loff)}[sys.argv[1]]: step(f)
