@@ -1,0 +1,286 @@
+    LinearLayout listBox, chips, dock, topBox;
+    android.widget.EditText find;
+    View findBox;
+    ScrollView sv;
+    HomePhone.Fit dT, dS, t1, t2;
+    android.widget.ImageView dPlay;
+    LinearLayout dlChip, delChip;
+    QUi.Line line;
+    float u;
+    final java.util.Map<String, View[]> heads = new java.util.LinkedHashMap<>();
+    LinearLayout[] rowBox = new LinearLayout[115];
+    android.widget.ImageView[] dlIc = new android.widget.ImageView[115];
+    int[] rowState = new int[115];
+    boolean ph;
+
+    @Override protected void onCreate(android.os.Bundle b) {
+        super.onCreate(b);
+        CustomRec.load(this);
+        ph = Ui.phone(this);
+        u = QUi.unit(this);
+        // back into the pack and surah he was listening to (the reading page is a different place)
+        android.content.SharedPreferences lp = Scheduler.prefs(this);
+        String lpid = lp.getString("ls_pid", "");
+        lastSurah = lp.getInt("ls_surah", 0);
+        for (String[] p : QuranService.all()) if (p[0].equals(lpid)) { pid = lpid; openSheikh = sheikhOf(p); break; }
+        if (pid == null) { lastSurah = 0; openSheikh = sheikhs().get(0); pid = packsOf(openSheikh).get(0)[0]; }
+        build();
+        if (lastSurah >= 1) toRow(lastSurah);
+    }
+
+    java.util.List<String> sheikhs() {
+        java.util.List<String> l = new java.util.ArrayList<>();
+        for (String[] p : QuranService.all()) if (!l.contains(sheikhOf(p))) l.add(sheikhOf(p));
+        return l;
+    }
+    java.util.List<String[]> packsOf(String sh) {
+        java.util.List<String[]> mine = new java.util.ArrayList<>();
+        for (String[] p : QuranService.all()) if (sheikhOf(p).equals(sh)) mine.add(p);
+        java.util.Collections.sort(mine, new java.util.Comparator<String[]>() {
+            @Override public int compare(String[] x, String[] y) { return Integer.compare(typeOf(x).startsWith("مرتل") ? 0 : 1, typeOf(y).startsWith("مرتل") ? 0 : 1); }
+        });
+        return mine;
+    }
+    static String shortOf(String sh) {
+        if (sh.equals("تلاوتي") || sh.equals("مصطفى إسماعيل")) return sh;
+        if (sh.startsWith("عبد الباسط")) return "عبد الباسط";
+        return sh.substring(sh.lastIndexOf(' ') + 1);
+    }
+    static String typeShort(String[] p) {
+        String ty = typeOf(p);
+        int k = ty.indexOf(" · ");
+        return k > 0 ? ty.substring(0, k) + " · جودة أقل" : ty;
+    }
+    static String gbAr(long b) { return MainActivity.arNum(gb(b)).replace('.', '٫') + " جيجا"; }
+    static String clock(long ms) { return MainActivity.arNum(fmt(ms)); }
+
+    /** The whole screen. Called again only when the list of reciters changes. */
+    void build() {
+        if (openSheikh == null || pid == null || QuranService.pack(pid) == null) { openSheikh = sheikhs().get(0); pid = packsOf(openSheikh).get(0)[0]; }
+        int[] rs = Ui.realSize(this);
+        final int side = ph ? Math.round(u * 0.032f) : Math.round(rs[0] * 0.05f), g = Math.round(u * 0.02f);
+        heads.clear();
+        LinearLayout root = QUi.v(this);
+        root.setBackgroundColor(QUi.BG);
+        LinearLayout head = QUi.header(this, "اسمع المصحف", u);
+        int s = Math.round(u * 0.13f);
+        head.addView(QUi.btn(this, R.drawable.ic_search, Color.WHITE, s, Math.round(s * 0.26f), "بحث عن سورة", new View.OnClickListener() { @Override public void onClick(View v) {
+            boolean show = findBox.getVisibility() != View.VISIBLE;
+            findBox.setVisibility(show ? View.VISIBLE : View.GONE);
+            android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+            if (show) { find.requestFocus(); im.showSoftInput(find, 0); } else { find.setText(""); im.hideSoftInputFromWindow(find.getWindowToken(), 0); }
+        } }));
+        root.addView(head, QUi.lp(-1, -2));
+
+        // the reciters in one line
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        hs.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        LinearLayout strip = QUi.h(this);
+        strip.setPadding(side - g, g, side - g, g);
+        int av = Math.round(u * (ph ? 0.15f : 0.13f));
+        for (final String sh : sheikhs()) strip.addView(head(sh, shortOf(sh), null, av, new View.OnClickListener() { @Override public void onClick(View v) {
+            if (sh.equals(openSheikh)) return;
+            openSheikh = sh; pid = packsOf(sh).get(0)[0]; pack();
+        } }));
+        strip.addView(head("add", "صوت آخر", "+", av, new View.OnClickListener() { @Override public void onClick(View v) { addMenu(); } }));
+        hs.addView(strip);
+        root.addView(hs, QUi.lp(-1, -2));
+
+        android.widget.HorizontalScrollView cs = new android.widget.HorizontalScrollView(this);
+        cs.setHorizontalScrollBarEnabled(false);
+        cs.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        chips = QUi.h(this);
+        chips.setPadding(side, 0, side, g);
+        cs.addView(chips);
+        root.addView(cs, QUi.lp(-1, -2));
+
+        find = new android.widget.EditText(this);
+        find.setHint("اسم السورة أو رقمها…");
+        find.setSingleLine(true); find.setTextColor(Color.WHITE); find.setHintTextColor(QUi.SOFT);
+        find.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, u * 0.044f);
+        find.setBackground(QUi.bg(this, QUi.DARK, 0, 0, u * 0.1f));
+        find.setPadding(g * 2, g, g * 2, g);
+        find.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE | android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        find.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence c, int a, int d, int e) { }
+            @Override public void onTextChanged(CharSequence c, int a, int d, int e) { }
+            @Override public void afterTextChanged(android.text.Editable e) { filter(); }
+        });
+        LinearLayout fb = QUi.v(this);
+        fb.setPadding(side, 0, side, g);
+        fb.addView(find, QUi.lp(-1, -2));
+        fb.setVisibility(View.GONE);
+        findBox = fb;
+        root.addView(fb, QUi.lp(-1, -2));
+
+        line = new QUi.Line(this);
+        LinearLayout.LayoutParams ll = QUi.lp(-1, Math.max(4, Math.round(u * 0.012f)));
+        ll.setMargins(side, 0, side, g);
+        root.addView(line, ll);
+        status = new TextView(this);
+        status.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, u * 0.038f);
+        status.setTextColor(QUi.GOLD); status.setGravity(Gravity.CENTER);
+        status.setPadding(side, 0, side, g);
+        root.addView(status, QUi.lp(-1, -2));
+
+        sv = new ScrollView(this);
+        listBox = QUi.v(this);
+        listBox.setPadding(side, 0, side, g);
+        for (int i = 1; i <= 114; i++) listBox.addView(surahRow(i, g), QUi.top(-1, Math.round(u * (ph ? 0.155f : 0.135f)), i == 1 ? 0 : Math.round(u * 0.016f)));
+        sv.addView(listBox);
+        root.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
+
+        buildDock(side, g);
+        root.addView(dock, QUi.lp(-1, -2));
+        setContentView(root);
+        pack();
+        kickStats();
+    }
+
+    View head(String key, String name, String sign, int av, View.OnClickListener l) {
+        LinearLayout c = QUi.v(this);
+        c.setGravity(Gravity.CENTER_HORIZONTAL);
+        String x = name.startsWith("ال") ? name.substring(2) : name;
+        HomePhone.Fit a = QUi.text(this, sign != null ? sign : x.substring(0, 1), av * 0.4f, Color.WHITE, true, Gravity.CENTER);
+        a.setDuplicateParentStateEnabled(true);
+        c.addView(a, QUi.lp(av, av));
+        HomePhone.Fit n = QUi.text(this, name, u * 0.036f, Color.WHITE, false, Gravity.CENTER);
+        c.addView(n, QUi.lp(-1, -2));
+        int p = Math.round(u * 0.012f);
+        c.setPadding(p, p, p, p);
+        if (!ph) c.setBackground(QUi.bg(this, Color.TRANSPARENT, 0, 0, u * 0.04f));
+        QUi.press(c, name, l);
+        c.setLayoutParams(QUi.lp(Math.round(av * 1.45f), -2));
+        heads.put(key, new View[]{a, n});
+        paintHead(key);
+        return c;
+    }
+    void paintHead(String k) {
+        View[] v = heads.get(k);
+        boolean on = k.equals(openSheikh);
+        v[0].setBackground(HomePhone.shape(QUi.ROW, on ? QUi.GOLD : 0x33ffffff, Math.max(2, QUi.dp(this, on ? 2.5f : 1)), 9999));
+        ((TextView) v[0]).setTextColor(on || k.equals("add") ? QUi.GOLD : Color.WHITE);
+        ((TextView) v[1]).setTextColor(on ? QUi.GOLD : Color.WHITE);
+    }
+
+    /** Another reciter or recitation was picked: the chips and the rows show it. */
+    void pack() {
+        for (String k : heads.keySet()) paintHead(k);
+        chips.removeAllViews();
+        int g = Math.round(u * 0.022f);
+        for (final String[] p : packsOf(openSheikh)) {
+            final String id = p[0];
+            LinearLayout c = QUi.pill(this, 0, typeShort(p), u, id.equals(pid), new View.OnClickListener() { @Override public void onClick(View v) { if (!id.equals(pid)) { pid = id; pack(); } } });
+            chips.addView(c, QUi.lp(-2, -2, 0, chips.getChildCount() == 0 ? 0 : g));
+            if (id.equals(pid) && !ph) c.requestFocus();
+        }
+        dlChip = QUi.pill(this, QuranService.isCustom(pid) ? R.drawable.ic_pen : R.drawable.ic_dl, "", u, false, new View.OnClickListener() { @Override public void onClick(View v) { askDl(); } });
+        chips.addView(dlChip, QUi.lp(-2, -2, 0, g));
+        delChip = QUi.pill(this, 0, "حذف", u, false, new View.OnClickListener() { @Override public void onClick(View v) { onDel(); } });
+        chips.addView(delChip, QUi.lp(-2, -2, 0, g));
+        java.util.Arrays.fill(rowState, -1);
+        statsAt = 0;
+        refresh();
+        kickStats();
+    }
+
+    void askDl() {
+        if (pid == null) return;
+        if (QuranService.isCustom(pid) || busy() || QuranService.running || doneOf(pid) >= 114) { onDl(); return; }
+        Ui.tvDialog(new AlertDialog.Builder(this).setTitle("تحميل كل السور؟")
+            .setMessage(sheikhOf(QuranService.pack(pid)) + " · " + typeShort(QuranService.pack(pid)) + "\nالحجم حوالي " + gbAr(leftBytes()))
+            .setPositiveButton("حمّل", new DialogInterface.OnClickListener() { @Override public void onClick(DialogInterface d, int w) { onDl(); } })
+            .setNegativeButton("لا", null).show());
+    }
+    long leftBytes() {
+        Long hb = BYTES.get(pid);
+        return Math.max(0, Long.parseLong(QuranService.pack(pid)[3]) * 1048576L - (hb == null ? 0 : hb));
+    }
+
+    View surahRow(final int n, int g) {
+        LinearLayout row = QUi.h(this);
+        int s = Math.round(u * 0.09f), b = Math.round(u * 0.125f), p = Math.round(b * 0.27f);
+        row.setPaddingRelative(g * 3 / 2, 0, g / 2, 0);
+        HomePhone.Fit no = QUi.text(this, MainActivity.arNum("" + n), s * 0.42f, QUi.SOFT, false, Gravity.CENTER);
+        no.setBackground(HomePhone.shape(Color.TRANSPARENT, QUi.SOFT, Math.max(2, QUi.dp(this, 1)), 9999));
+        row.addView(no, QUi.lp(s, s));
+        LinearLayout tx = QUi.v(this);
+        tx.setGravity(Gravity.CENTER_VERTICAL);
+        tx.addView(QUi.text(this, SURAH[n - 1], u * 0.05f, Color.WHITE, false, Gravity.START), QUi.lp(-1, -2));
+        tx.addView(QUi.text(this, QUi.ayat(LearnActivity.COUNT[n - 1]), u * 0.034f, QUi.SOFT, false, Gravity.START), QUi.lp(-1, -2));
+        row.addView(tx, QUi.lp(0, -2, 1f, g * 3 / 2));
+        dlIc[n] = QUi.btn(this, R.drawable.ic_dl, QUi.SOFT, b, p, "تحميل سورة " + SURAH[n - 1], new View.OnClickListener() { @Override public void onClick(View v) { onSurahDl(n); } });
+        row.addView(dlIc[n]);
+        row.addView(QUi.btn(this, R.drawable.ic_read, QUi.SOFT, b, p, "عرض صفحة سورة " + SURAH[n - 1], new View.OnClickListener() { @Override public void onClick(View v) { openMushaf(n); } }));
+        QUi.press(row, "تشغيل سورة " + SURAH[n - 1], new View.OnClickListener() { @Override public void onClick(View v) { play(n); } });
+        rowBox[n] = row;
+        return row;
+    }
+
+    void toRow(final int n) {
+        sv.post(new Runnable() { @Override public void run() { sv.scrollTo(0, Math.max(0, rowBox[n].getTop() - Math.round(u * 0.17f))); if (!ph) rowBox[n].requestFocus(); } });
+    }
+
+    void filter() {
+        String q = CustomRec.norm(find.getText().toString().trim());
+        StringBuilder d = new StringBuilder();
+        for (char c : q.toCharArray()) d.append(c >= '٠' && c <= '٩' ? (char) ('0' + c - '٠') : c);
+        q = d.toString();
+        boolean own = QuranService.isCustom(pid), num = q.matches("[0-9]+");
+        for (int i = 1; i <= 114; i++) {
+            boolean hit = q.isEmpty() || (num ? String.valueOf(i).startsWith(q) : CustomRec.norm(SURAH[i - 1]).contains(q));
+            if (own && !(pid.equals(havePid) && haveS[i])) hit = false;
+            int v = hit ? View.VISIBLE : View.GONE;
+            if (rowBox[i].getVisibility() != v) rowBox[i].setVisibility(v);
+        }
+    }
+
+    /** The player under the list: there only while a surah is loaded. */
+    void buildDock(int side, int g) {
+        dock = QUi.v(this);
+        dock.setBackground(QUi.dock(this, u * 0.05f));
+        int[] rs = Ui.realSize(this);
+        dock.setPadding(side, g, side, ph ? g : Math.round(rs[1] * 0.045f));
+        LinearLayout r = QUi.h(this);
+        LinearLayout tx = QUi.v(this);
+        dT = QUi.text(this, "", u * 0.052f, Color.WHITE, true, Gravity.START);
+        dS = QUi.text(this, "", u * 0.037f, QUi.SOFT, false, Gravity.START);
+        tx.addView(dT, QUi.lp(-1, -2)); tx.addView(dS, QUi.lp(-1, -2));
+        r.addView(tx, QUi.lp(0, -2, 1f, 0));
+        int s = Math.round(u * 0.125f), p = Math.round(s * 0.26f), big = Math.round(u * 0.145f);
+        r.addView(QUi.btn(this, R.drawable.ic_prev, Color.WHITE, s, p, "السورة السابقة", new View.OnClickListener() { @Override public void onClick(View v) { QuranPlayService.send(QuranActivity.this, "prev"); } }));
+        dPlay = QUi.round(this, R.drawable.ic_play, big, "تشغيل", new View.OnClickListener() { @Override public void onClick(View v) { QuranPlayService.send(QuranActivity.this, "toggle"); refresh(); } });
+        r.addView(dPlay, QUi.lp(big, big, 0, g));
+        r.addView(QUi.btn(this, R.drawable.ic_next, Color.WHITE, s, p, "السورة التالية", new View.OnClickListener() { @Override public void onClick(View v) { QuranPlayService.send(QuranActivity.this, "next"); } }), QUi.lp(s, s, 0, g));
+        r.addView(QUi.btn(this, R.drawable.ic_close, QUi.SOFT, s, p, "إغلاق المشغّل", new View.OnClickListener() { @Override public void onClick(View v) { QuranPlayService.send(QuranActivity.this, "stop"); refresh(); } }));
+        dock.addView(r, QUi.lp(-1, -2));
+        seek = new SeekBar(this);
+        seek.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        seek.setMax(1000);
+        seek.setProgressTintList(android.content.res.ColorStateList.valueOf(QUi.GOLD));
+        seek.setThumbTintList(android.content.res.ColorStateList.valueOf(QUi.GOLD));
+        seek.setContentDescription("مكان التلاوة");
+        seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeekBar sb, int v, boolean user) {
+                int d = QuranPlayService.dur();
+                if (!user || d <= 0) return;
+                QUi.set(t1, clock((long) d * v / 1000));
+                if (!dragging) QuranPlayService.seekTo((int) ((long) d * v / 1000));   // the remote's arrows
+            }
+            @Override public void onStartTrackingTouch(SeekBar sb) { dragging = true; }
+            @Override public void onStopTrackingTouch(SeekBar sb) {
+                int d = QuranPlayService.dur();
+                if (d > 0) QuranPlayService.seekTo((int) ((long) d * sb.getProgress() / 1000));
+                dragging = false;
+            }
+        });
+        dock.addView(seek, QUi.top(-1, -2, g / 2));
+        LinearLayout tt = QUi.h(this);
+        t1 = QUi.text(this, "", u * 0.036f, QUi.SOFT, false, Gravity.START);
+        t2 = QUi.text(this, "", u * 0.036f, QUi.SOFT, false, Gravity.END);
+        tt.addView(t1, QUi.lp(0, -2, 1f, g)); tt.addView(t2, QUi.lp(0, -2, 1f, 0));
+        dock.addView(tt, QUi.lp(-1, -2));
+        dock.setVisibility(View.GONE);
+    }
+

@@ -1,0 +1,88 @@
+    void render() {
+        if (texts == null) return;
+        if (ayah > texts.length) ayah = texts.length;
+        QUi.pillText(spot, "آية " + MainActivity.arNum(ayah + " من " + total));
+        prog.set(ayah / (float) total);
+        body.setText(texts[ayah - 1].trim());
+        fitBody();
+        sv.post(this::fitBody);
+        prevB.setEnabled(ayah > 1);
+        prevB.setAlpha(ayah > 1 ? 1f : 0.35f);
+        QUi.set(nextT, ayah >= total ? "خلصت السورة" : "اللي بعدها");
+        nextB.setContentDescription(nextT.getText());
+        prefs(this).edit().putInt("surah", surah).putInt("ayah", ayah).putInt("a" + surah, ayah).apply();
+        play();
+    }
+
+    void go(int d) {
+        if (texts == null || d < 0 && ayah <= 1) return;
+        if (d > 0 && ayah >= total) {
+            Toast.makeText(this, "خلصت السورة", Toast.LENGTH_SHORT).show();
+            prefs(this).edit().putBoolean("done" + surah, true).putInt("a" + surah, 1).putInt("ayah", 1).apply();
+            finish();
+            return;
+        }
+        ayah += d;
+        render();
+    }
+
+    final android.media.AudioManager.OnAudioFocusChangeListener focus = new android.media.AudioManager.OnAudioFocusChangeListener() {
+        @Override public void onAudioFocusChange(int c) {
+            if (c == android.media.AudioManager.AUDIOFOCUS_LOSS || c == android.media.AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) { stopMp(); state.setText("وقف — دوس «سماع تاني»"); }
+        }
+    };
+
+    void play() { played = 0; once(); }
+
+    /** Plays the ayah one time; when it ends it plays again until the chosen count is reached. */
+    void once() {
+        h.removeCallbacks(replay);
+        stopMp();
+        state.setText("بيتشغّل…");
+        try {
+            // the teacher's voice is alone: whatever else is reciting in the app pauses
+            ((android.media.AudioManager) getSystemService(AUDIO_SERVICE)).requestAudioFocus(focus, android.media.AudioManager.STREAM_MUSIC, android.media.AudioManager.AUDIOFOCUS_GAIN);
+            mp = new MediaPlayer();
+            File f = local(this, surah, ayah);
+            if (f.exists() && f.length() > 1000) mp.setDataSource(f.getAbsolutePath());
+            else mp.setDataSource(url(surah, ayah));
+            mp.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
+                @Override public void onPrepared(MediaPlayer p) { if (p != mp) return; p.start(); state.setText(rep > 1 ? "المرة " + MainActivity.arNum((played + 1) + " من " + rep) : "اسمع وكرّر وراه"); }
+            });
+            mp.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+                @Override public void onCompletion(MediaPlayer p) {
+                    if (p != mp) return;
+                    played++;
+                    if (played < rep) h.postDelayed(replay, 700);
+                    else state.setText("خلصت الآية — دوس «سماع تاني» أو اللي بعدها");
+                }
+            });
+            mp.setOnErrorListener(new MediaPlayer.OnErrorListener() {
+                @Override public boolean onError(MediaPlayer p, int what, int extra) {
+                    if (p == mp) state.setText("الصوت محتاج نت. اتأكد من الإنترنت، أو حمّل السورة من القايمة");
+                    return true;
+                }
+            });
+            mp.prepareAsync();
+        } catch (Throwable t) {
+            state.setText("الصوت محتاج نت. اتأكد من الإنترنت، أو حمّل السورة من القايمة");
+            android.util.Log.w("adhan-learn", "play failed: " + t);
+        }
+    }
+    final Runnable replay = new Runnable() { @Override public void run() {
+        try { if (mp != null) { mp.seekTo(0); mp.start(); state.setText("المرة " + MainActivity.arNum((played + 1) + " من " + rep)); return; } } catch (Throwable t) { }
+        once();
+    } };
+
+    void stopMp() {
+        h.removeCallbacks(replay);
+        try { if (mp != null) { mp.reset(); mp.release(); } } catch (Throwable t) { }
+        mp = null;
+    }
+
+    @Override protected void onStop() {
+        stopMp();
+        try { ((android.media.AudioManager) getSystemService(AUDIO_SERVICE)).abandonAudioFocus(focus); } catch (Throwable t) { }
+        super.onStop();
+    }
+

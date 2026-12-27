@@ -1113,6 +1113,8 @@ jobs:
               print("::error::these patches found no place in the code and were NOT applied: " + ", ".join(failed))
               sys.exit(1)
           PYEOF
+      - name: "New Quran screens and TV home (new/apply.py)"
+        run: python3 new/apply.py
 
       - uses: actions/setup-java@v4
         with:
