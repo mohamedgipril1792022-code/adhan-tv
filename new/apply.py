@@ -230,6 +230,7 @@ edit("LearnActivity.java", [
  ("static final Map<Integer, String[]> CACHE = new HashMap<Integer, String[]>();", "static final Map<Integer, String[][]> CACHE = new HashMap<Integer, String[][]>();"),
  ("    String[] texts = null;\n", "    String[] texts = null, plain = null;   // mushaf spelling, and everyday spelling for the search\n"),
  ("        b.setBackground(Ui.boxBg(this, dp(14)));\n", "        b.setBackground(Ui.boxBg(this, dp(14)));\n        b.setMinWidth(0); b.setMinimumWidth(0);\n        b.setPadding(dp(gridTab && label.matches(\"[0-9]+\") ? 2 : 14), dp(4), dp(gridTab && label.matches(\"[0-9]+\") ? 2 : 14), dp(4));\n"),
+ ("        Button x = small(\"✕\");\n", "        Button x = small(\"✕\");\n        closeB = x;\n"),
  ("        panel.setVisibility(View.VISIBLE);\n", "        panel.setVisibility(View.VISIBLE);\n        behind.setDescendantFocusability(android.view.ViewGroup.FOCUS_BLOCK_DESCENDANTS);   // the remote stays inside the panel\n"),
  ("else if (!grid && listBox.getChildCount() > 0) { listBox.getChildAt(0).requestFocus(); }", "else if (!grid && listBox.getChildCount() > 0) { listBox.getChildAt(listBox.getChildCount() >= total ? Math.max(0, Math.min(listBox.getChildCount() - 1, ayah - 1)) : 0).requestFocus(); }"),
  ("        if (panel != null) panel.setVisibility(View.GONE);\n", "        if (panel != null) panel.setVisibility(View.GONE);\n        behind.setDescendantFocusability(android.view.ViewGroup.FOCUS_BEFORE_DESCENDANTS);\n"),

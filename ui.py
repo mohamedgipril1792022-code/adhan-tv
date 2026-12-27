@@ -133,10 +133,22 @@ def c_listen():
     path('رجوع من تحت',*[W]*12); path('زر الرجوع',BK,U,U)
 def c_search():
     path('بحث',L,OK); time.sleep(2); keys(BK); time.sleep(1); print('visible',find('اسم السورة')); path('من البحث',W,U,U,U,W,W,W); shot('l4'); sh(f'am force-stop {P}')
+def rtl():
+    sh('settings put global debug.force_rtl 1; setprop debug.force_rtl 1; setprop debug.force_rtl true'); sh(f'am force-stop {P}')
 def c_read():
-    act('MushafActivity'); time.sleep(25); path('اقرأ',W,R,R,R,R,R,R,L,L,L,L,L,L,U); path('الصفحة',W,R); shot('r1'); keys(OK); time.sleep(2); texts('menu'); shot('r2'); path('القايمة',W,W,W); keys(OK); time.sleep(1); shot('r3'); time.sleep(2)
-    path('تكبير',W,R,R,R,OK,OK,OK,OK,OK,OK,U,W,W,W,W,W); shot('r4'); keys(BK); sh(f'am force-stop {P}')
-    act('MushafActivity','--ei surah 18 --ei ayah 1'); time.sleep(8); path('من اسمع',W,*[R]*11,*[L]*11,U); shot('r5')
+    for q in (0,1):
+        if q: rtl()
+        act('MushafActivity'); time.sleep(20 if not q else 10); keys(W,U); path('اقرأ',W,*[L]*5,*[R]*6,*[L]*5,U)
+        shot(f'r{q}1'); D(description='السورة').exists; path('خط',W); 
+        D(text='A+').click() if D(text='A+').exists else None; keys(U)
+        for _ in range(7): D(text='A+').click(); time.sleep(0.4)
+        keys(U,U,U); shot(f'r{q}2'); path('تمرير مع خط كبير',W); shot(f'r{q}3'); path('كمان',W,W,W,U,U); shot(f'r{q}4'); keys(BK); time.sleep(1); sh(f'am force-stop {P}')
+        act('MushafActivity','--ei surah 18 --ei ayah 1'); time.sleep(8); keys(W,U); path('من اسمع',W,*[L]*10,*[R]*10,U); sh(f'am force-stop {P}')
 def c_learn():
-    act('LearnActivity','--ei surah 2 --ei ayah 5'); time.sleep(6); crawl('تعلم الآية',50); sh(f'am force-stop {P}'); act('LearnActivity','--ei surah 2 --ei ayah 5'); time.sleep(6); path('للقايمة',U,U,OK); time.sleep(2); shot('n2'); crawl('تعلم قايمة الآيات',90); shot('n3'); D(text='أرقام').click(); time.sleep(2); crawl('تعلم شبكة الأرقام',110); shot('n4'); keys(BK); time.sleep(1); print('after close',state()[1]); keys(BK); act('LearnSurahsActivity'); time.sleep(2); crawl('تعلم السور',50); path('تحت',*[W]*12); path('رجوع',BK,W,W,W); shot('n5')
-for f in {'t3':(c_listen,c_search),'t4':(c_read,),'t5':(c_learn,)}[sys.argv[1]]: step(f)
+    for q in (0,1):
+        if q: rtl()
+        act('LearnActivity','--ei surah 2 --ei ayah 25'); time.sleep(6); keys(W); path('للقايمة',U,U,OK); time.sleep(2); path('القايمة',W,U,U); keys(*[U]*30); print('top',state()[1]); path('فوق',W,W,W,U,U); path('التاب',W,L,OK); time.sleep(2); print('grid',state()[1],foc()); path('الشبكة',U,U,U,U,U,U,W,W,W,R,L,L); print(foc()); keys(W); print(foc()); shot(f'n{q}'); keys(BK); time.sleep(1); print('after close',state()[1]); path('السهم',L,R,W,L,R,R,W,L,L); sh(f'am force-stop {P}')
+        act('LearnSurahsActivity'); time.sleep(3); keys(W); path('السور',U,U,U,W,W,W,L,L,R,W); shot(f'm{q}'); sh(f'am force-stop {P}')
+def c_listen2():
+    rtl(); act('QuranActivity'); time.sleep(3); keys(W); path('شمال',U,U,U,U,L,R,W,L,L,R,W,L,W,L,L,R,R); shot('q1')
+for f in {'t3':(c_listen2,),'t4':(c_read,),'t5':(c_learn,)}[sys.argv[1]]: step(f)
