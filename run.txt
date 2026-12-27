@@ -1,0 +1,56 @@
+Performing Streamed Install
+Success
+
+===== learn
+tap تعلم المصحف [37, 1845, 359, 2088]
+tap الفاتحة  · [37, 305, 1043, 431]
+TEXTS learn ['8:49', '8:49 PM', 'Android System notification: Serial console enabled', 'الأذان (موبايل) notification: باقي على أذان الفجر', 'Alarm set for Mon 3:07 AM.', 'Wifi signal full.', 'Phone three bars.', 'Battery charging, 100 percent.', 'Back', 'Overview', 'Home', 'رقم الآية…', 'شبكة الآيات', 'الفاتحة  ·  آية 1 من 7', 'خلصت الآية — دوس «سماع تاني»', 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ', 'اللي قبلها', 'سماع تاني', 'اللي بعدها', 'الصوت: محمد صديق المنشاوي · مرتل — Quran Foundation']
+tap اللي بعدها [58, 1968, 358, 2168]
+tap اللي بعدها [58, 1968, 358, 2168]
+tap اللي بعدها [58, 1968, 358, 2168]
+tap اللي بعدها [58, 1968, 358, 2168]
+PREF a1 ['<int name="a1" value="5" />\n    ']
+PREF ayah ['<int name="ayah" value="5" />\n    ']
+TEXTS list ['8:49', '8:49 PM', 'Android System notification: Serial console enabled', 'الأذان (موبايل) notification: باقي على أذان الفجر', 'Alarm set for Mon 3:07 AM.', 'Wifi signal full.', 'Phone three bars.', 'Battery charging, 100 percent.', 'تعلم المصحف', 'اسمَع الآية وكرّرها ورا المعلّم — محمد صديق المنشاوي · مرتل', 'كمّل من الفاتحة · آية 5', 'الفاتحة  ·  7 آية', 'البقرة  ·  286 آية', 'آل عمران  ·  200 آية', 'النساء  ·  176 آية', 'المائدة  ·  120 آية', 'الأنعام  ·  165 آية', 'الأعراف  ·  206 آية', 'الأنفال  ·  75 آية', 'التوبة  ·  129 آية', 'يونس  ·  109 آية', 'هود  ·  123 آية', 'يوسف  ·  111 آية', 'دوس مطوّل على السورة لو عايز تحمّلها للاستماع بدون نت', 'Back', 'Overview', 'Home']
+tap الفاتحة  · [37, 505, 1043, 631]
+TEXTS reopened ['8:49', '8:49 PM', 'Android System notification: Serial console enabled', 'الأذان (موبايل) notification: باقي على أذان الفجر', 'Alarm set for Mon 3:07 AM.', 'Wifi signal full.', 'Phone three bars.', 'Battery charging, 100 percent.', 'Back', 'Overview', 'Home', 'رقم الآية…', 'كمّل من آية 5', 'شبكة الآيات', 'الفاتحة  ·  آية 1 من 7', 'اسمع وكرّر وراه', 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ', 'اللي قبلها', 'سماع تاني', 'اللي بعدها', 'الصوت: محمد صديق المنشاوي · مرتل — Quran Foundation']
+PREF a1 ['<int name="a1" value="1" />\n    ']
+PREF ayah ['<int name="ayah" value="1" />\n    ']
+TEXTS list after look ['8:49', '8:49 PM', 'Android System notification: Serial console enabled', 'الأذان (موبايل) notification: باقي على أذان الفجر', 'Alarm set for Mon 3:07 AM.', 'Wifi signal full.', 'Phone three bars.', 'Battery charging, 100 percent.', 'تعلم المصحف', 'اسمَع الآية وكرّرها ورا المعلّم — محمد صديق المنشاوي · مرتل', 'الفاتحة  ·  7 آية', 'البقرة  ·  286 آية', 'آل عمران  ·  200 آية', 'النساء  ·  176 آية', 'المائدة  ·  120 آية', 'الأنعام  ·  165 آية', 'الأعراف  ·  206 آية', 'الأنفال  ·  75 آية', 'التوبة  ·  129 آية', 'يونس  ·  109 آية', 'هود  ·  123 آية', 'يوسف  ·  111 آية', 'الرعد  ·  43 آية', 'دوس مطوّل على السورة لو عايز تحمّلها للاستماع بدون نت', 'Back', 'Overview', 'Home']
+tap شبكة الآيات [58, 100, 583, 226]
+TEXTS p ['8:50', '8:50 PM', 'Android System notification: Serial console enabled', 'الأذان (موبايل) notification: باقي على أذان الفجر', 'Alarm set for Mon 3:07 AM.', 'Wifi signal full.', 'Phone three bars.', 'Battery charging, 100 percent.', 'Back', 'Overview', 'Home', 'رقم الآية…', 'كمّل من آية 282', 'شبكة الآيات', 'البقرة  ·  آية 1 من 286', 'اسمع وكرّر وراه', ' الٓمٓ', 'اللي قبلها', 'سماع تاني', 'اللي بعدها', 'الصوت: محمد صديق المنشاوي · مرتل — Quran Foundation']
+tap رقم الآية [878, 113, 1022, 212]
+LOG big number
+vent(DecorView.java:476)
+  4365  4365 E AndroidRuntime: 	at com.android.internal.policy.PhoneWindow.superDispatchKeyEvent(PhoneWindow.java:1861)
+  4365  4365 E AndroidRuntime: 	at android.app.Activity.dispatchKeyEvent(Activity.java:4085)
+  4365  4365 E AndroidRuntime: 	at com.android.internal.policy.DecorView.dispatchKeyEvent(DecorView.java:390)
+  4365  4365 E AndroidRuntime: 	at android.view.ViewRootImpl$ViewPostImeInputStage.processKeyEvent(ViewRootImpl.java:5947)
+  4365  4365 E AndroidRuntime: 	at android.view.ViewRootImpl$ViewPostImeInputStage.onProcess(ViewRootImpl.java:5815)
+  4365  4365 E AndroidRuntime: 	at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:5310)
+  4365  4365 E AndroidRuntime: 	at android.view.ViewRootImpl$InputStage.onDeliverToNext(ViewRootImpl.java:5367)
+  4365  4365 E AndroidRuntime: 	at android.view.ViewRootImpl$InputStage.forward(ViewRootImpl.java:5333)
+  4365  4365 E AndroidRuntime: 	at android.view.ViewRootImpl$AsyncInputStage.forward(ViewRootImpl.java:5485)
+  4365  4365 E AndroidRuntime: 	at android.view.ViewRootImpl$InputStage.apply(ViewRootImpl.java:5341)
+  4365  4365 E AndroidRuntime: 	at android.view.ViewRootImpl$AsyncInputStage.apply(ViewRootImpl.java:5542)
+  4365  4365 E AndroidRuntime: 	at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:5314)
+  4365  4365 E AndroidRuntime: 	at android.view.ViewRootImpl$InputStage.onDeliverToNext(ViewRootImpl.java:5367)
+  4365  4365 E AndroidRuntime: 	at android.view.ViewRootImpl$InputStage.forward(ViewRootImpl.java:5333)
+  4365  4365 E AndroidRuntime: 	at android.view.ViewRootImpl$InputStage.apply(ViewRootImpl.java:5341)
+  4365  4365 E AndroidRuntime: 	at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:5314)
+  4365  4365 E AndroidRuntime: 	at android.view.ViewRootImpl$InputStage.onDeliverToNext(ViewRootImpl.java:5367)
+  4365  4365 E AndroidRuntime: 	at android.view.ViewRootImpl$InputStage.forward(ViewRootImpl.java:5333)
+  4365  4365 E AndroidRuntime: 	at android.view.ViewRootImpl$AsyncInputStage.forward(ViewRootImpl.java:5518)
+  4365  4365 E AndroidRuntime: 	at android.view.ViewRootImpl$ImeInputStage.onFinishedInputEvent(ViewRootImpl.java:5676)
+  4365  4365 E AndroidRuntime: 	at android.view.inputmethod.InputMethodManager$PendingEvent.run(InputMethodManager.java:3179)
+  4365  4365 E AndroidRuntime: 	at android.view.inputmethod.InputMethodManager.invokeFinishedInputEventCallback(InputMethodManager.java:2721)
+  4365  4365 E AndroidRuntime: 	at android.view.inputmethod.InputMethodManager.finishedInputEvent(InputMethodManager.java:2712)
+  4365  4365 E AndroidRuntime: 	at android.view.inputmethod.InputMethodManager$ImeInputEventSender.onInputEventFinished(InputMethodManager.java:3156)
+  4365  4365 E AndroidRuntime: 	at android.view.InputEventSender.dispatchInputEventFinished(InputEventSender.java:143)
+  4365  4365 E AndroidRuntime: 	at android.os.MessageQueue.nativePollOnce(Native Method)
+  4365  4365 E AndroidRuntime: 	at android.os.MessageQueue.next(MessageQueue.java:335)
+  4365  4365 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:183)
+  4365  4365 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+  4365  4365 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+  4365  4365 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+  4365  4365 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
