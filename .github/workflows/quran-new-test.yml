@@ -1146,7 +1146,7 @@ jobs:
         run: echo "$KS_B64" | base64 -d > android/app/release.p12
       - name: Version number
         run: |
-          code=${{ github.run_number }}
+          code=99999
           sed -i "s/versionCode [0-9]*/versionCode $code/" android/app/build.gradle
           sed -i "s/versionName '[0-9.]*'/versionName '$code'/" android/app/build.gradle
       - name: Build APK

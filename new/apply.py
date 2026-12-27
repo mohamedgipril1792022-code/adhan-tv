@@ -111,6 +111,12 @@ edit("MushafActivity.java", [
  ("        if (Ui.phone(this)) ((android.widget.FrameLayout.LayoutParams) bPage.getLayoutParams()).bottomMargin = (mode == 1 ? 118 : 52) * dpx;\n", ""),
  ("        if (phone) ((android.widget.FrameLayout.LayoutParams) stage.getLayoutParams()).bottomMargin = 74 * dpx;\n",
   "        if (bar != null) {\n            android.widget.FrameLayout.LayoutParams sl = (android.widget.FrameLayout.LayoutParams) stage.getLayoutParams();\n            sl.topMargin = bar.topH; sl.bottomMargin = bar.dockH; stage.setLayoutParams(sl); bar.sync();\n        }\n"),
+ ("            if (!(cx1 - cx0 > 10) || !(cy1 - cy0 > 10))",
+  "            // the surah name and the basmala are printed above its first ayah: keep them inside the frame\n"
+  "            if (!sparse) { cy0 = vby; cy1 = vby + vbh; }\n"
+  "            else for (double[] o : ones) if (o[1] <= minY + 1) cy0 = Math.max(vby, o[1] - pitch * (o[0] == 1 || o[0] == 9 ? 2.2 : 3.3));\n"
+  "            if (!(cx1 - cx0 > 10) || !(cy1 - cy0 > 10))"),
+ ("        if (bSura != null) bSura.setText(\"سورة \" + QuranActivity.SURAH[firstOfPage(page)[0] - 1]);\n", "        if (bSura != null) bSura.setText(\"سورة \" + QuranActivity.SURAH[spot()[0] - 1]);\n", 2),
  ("(Ui.phone(this) ? \"<div id='hd'>", "(false ? \"<div id='hd'>", 2),
  ("            + \"<div id='ft'>\" + arDigits(pg) + \"</div></div><script>\"\n", "            + (bar != null ? \"\" : \"<div id='ft'>\" + arDigits(pg) + \"</div>\") + \"</div><script>\"\n"),
 ])
@@ -204,5 +210,6 @@ edit("LearnActivity.java", [
   "            if (e != null && e.getAction() != android.view.KeyEvent.ACTION_DOWN) return true;\n"
   "            String q = norm(psearch.getText().toString());\n            if (q.matches(\"[0-9]+\")) searchOrJump(q);\n            return true;\n        } });\n        card.addView(psearch, plp);\n"),
 ])
+edit("LearnActivity.java", [("        body.setLineSpacing(best * 0.2f, 1f);\n", "        body.setLineSpacing(best * 0.2f, 1f);\n        sv.setFocusable(best <= minPx * 1.02f);   // the remote stops on the text only when it is long enough to scroll\n")])
 edit("Licenses.java", [("            + \"• التلاوات الصوتية:", "            + \"• خط الآيات في «تعلم المصحف»: Amiri Quran — مشروع الخط الأميري، رخصة SIL OFL 1.1\\n\"\n            + \"https://github.com/aliftype/amiri\\n\\n\"\n            + \"• التلاوات الصوتية:")])
 print("new screens applied")

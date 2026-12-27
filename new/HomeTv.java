@@ -24,6 +24,7 @@ class HomeTv {
         final float r = H * 0.028f;
         if (HomePhone.photo == null) HomePhone.load(m);
 
+        m.box.setPadding(70, 4, 70, 4);   // the frame around the page already keeps clear of the TV's cut edges
         LinearLayout page = HomePhone.line(m, LinearLayout.HORIZONTAL);
         m.box.addView(page, new LinearLayout.LayoutParams(-1, 0, 1f));
         LinearLayout side = QUi.v(m), list = QUi.v(m);

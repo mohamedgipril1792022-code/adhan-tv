@@ -25,7 +25,7 @@
         for (String[] p : QuranService.all()) if (p[0].equals(lpid)) { pid = lpid; openSheikh = sheikhOf(p); break; }
         if (pid == null) { lastSurah = 0; openSheikh = sheikhs().get(0); pid = packsOf(openSheikh).get(0)[0]; }
         build();
-        if (lastSurah >= 1) toRow(lastSurah);
+        if (lastSurah >= 1 || !ph) toRow(Math.max(1, lastSurah));
     }
 
     java.util.List<String> sheikhs() {
@@ -173,7 +173,6 @@
             final String id = p[0];
             LinearLayout c = QUi.pill(this, 0, typeShort(p), u, id.equals(pid), new View.OnClickListener() { @Override public void onClick(View v) { if (!id.equals(pid)) { pid = id; pack(); } } });
             chips.addView(c, QUi.lp(-2, -2, 0, chips.getChildCount() == 0 ? 0 : g));
-            if (id.equals(pid) && !ph) c.requestFocus();
         }
         dlChip = QUi.pill(this, QuranService.isCustom(pid) ? R.drawable.ic_pen : R.drawable.ic_dl, "", u, false, new View.OnClickListener() { @Override public void onClick(View v) { askDl(); } });
         chips.addView(dlChip, QUi.lp(-2, -2, 0, g));

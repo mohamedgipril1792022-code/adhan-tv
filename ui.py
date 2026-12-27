@@ -61,19 +61,19 @@ def look():
 def listen():
     sh(f'am force-stop {P}'); home(); tap('اسمع المصحف',7); shot('c1'); texts('listen'); tap('تشغيل سورة الفاتحة',10); shot('c2'); texts('playing'); players()
     tap('مجوّد',4); shot('c3'); tap('عبد الباسط',4); shot('c4'); tap('بحث عن سورة',2); ed('كهف'); shot('c5-search'); sh('input keyevent 4'); time.sleep(1); tap('بحث عن سورة',2)
-    tap('تحميل سورة البقرة',1); shot('c6-dl'); tap('تحميل سورة البقرة',1); tap('تحميل الكل',3); shot('c7-all'); sh('input keyevent 4'); time.sleep(1)
+    tap('تحميل سورة البقرة',1); shot('c6-dl'); tap('تحميل سورة البقرة',1); tap('تحميل الكل',3) or tap('كمّل التحميل',3); shot('c7-all'); sh('input keyevent 4'); time.sleep(1)
     net(False); tap('تشغيل سورة آل عمران',9); shot('c8-offline'); texts('offline'); net(True); tap('تشغيل سورة الفاتحة',8)
 def learn():
     print('quran playing:'); players(); act('LearnSurahsActivity'); shot('d1'); texts('list'); tap('سورة الفاتحة',8); shot('d2'); print('learn playing:'); players()
-    for _ in range(4): tap('اللي بعدها',2)
-    shot('d3'); tap('تكرار 3',1); tap('سماع تاني',4); shot('d4-rep'); texts('rep'); time.sleep(14); texts('after rep'); sh('input keyevent 4'); time.sleep(3); shot('d5-list'); texts('list')
+    for _ in range(4): (D(description='اللي بعدها').click(), time.sleep(3))
+    shot('d3'); tap('تكرار 3',1); D(description='سماع تاني').click(); time.sleep(3); shot('d4-rep'); texts('rep'); time.sleep(14); texts('after rep'); sh('input keyevent 4'); time.sleep(3); shot('d5-list'); texts('list')
     tap('سورة الفاتحة',4); texts('reopened'); sh('input keyevent 4'); time.sleep(2); pref('adhan_learn','a1')
     act('LearnActivity','--ei surah 2 --ei ayah 282'); time.sleep(4); shot('d6-long'); tap('آية ٢٨٢',4); shot('d7-panel')
     ed('الكتاب'); shot('d8-word'); texts('search word')
     ed('99999999999'); sh('input keyevent 66'); time.sleep(2); ed('255'); sh('input keyevent 66'); time.sleep(5); shot('d9-255'); texts('255')
 def loff():
-    act('LearnSurahsActivity'); ed('كوثر'); sh('input keyevent 4'); time.sleep(1); tap('تحميل سورة الكوثر',3); shot('e1'); tap('"حمّل' if False else 'حمّل',9); shot('e2')
-    sh(f'am force-stop {P}'); net(False); act('LearnActivity','--ei surah 108 --ei ayah 1'); time.sleep(5); shot('e3-offline'); texts('offline'); act('LearnActivity','--ei surah 110 --ei ayah 1'); time.sleep(3); texts('offline none'); net(True); time.sleep(8); tap('سماع تاني',5); texts('net back')
+    act('LearnSurahsActivity'); ed('كوثر'); sh('input keyevent 4'); time.sleep(1); tap('تحميل سورة الكوثر',3); shot('e1'); D(text='حمّل').click(); time.sleep(10); shot('e2')
+    sh(f'am force-stop {P}'); net(False); act('LearnActivity','--ei surah 108 --ei ayah 1'); time.sleep(5); shot('e3-offline'); texts('offline'); act('LearnActivity','--ei surah 110 --ei ayah 1'); time.sleep(3); texts('offline none'); net(True); time.sleep(8); D(description='سماع تاني').click(); time.sleep(6); texts('net back')
 def big():
     sh(f'am force-stop {P}'); sh('settings put system font_scale 1.3; wm density 480'); time.sleep(3); act('QuranActivity'); shot('f1'); act('LearnActivity','--ei surah 2 --ei ayah 255'); time.sleep(3); shot('f2'); act('MushafActivity','--ei surah 114 --ei ayah 1'); time.sleep(4); shot('f3')
     sh('settings put system font_scale 1.0; wm size 720x1280; wm density 320'); time.sleep(3); act('QuranActivity'); shot('f4'); act('LearnSurahsActivity'); shot('f5'); act('MushafActivity'); time.sleep(4); shot('f6')
