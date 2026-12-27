@@ -1,0 +1,8 @@
+restarting adbd as root
+Performing Streamed Install
+Success
+
+===== bigfont
+tap تعلم المصحف [42, 1797, 358, 2031]
+===== text
+TEXTS text mode ['A+', 'A−', '1/604', 'سورة الفاتحة · آية ١ · محمد صديق المنشاوي', 'القارئ', '⏮', 'الآية السابقة', '▶', 'تشغيل', '⏭', 'الآية التالية', '↺', 'تكرار الآية: مغلق', 'Back', 'Overview', 'Home', '8:50', '8:50 PM', 'Android System notification: Serial console enabled', 'الأذان (موبايل) notification: باقي على أذان الفجر', 'Alarm set for Mon 3:07 AM.', 'Wifi signal full.', 'Phone three bars.', 'Battery charging, 100 percent.']
