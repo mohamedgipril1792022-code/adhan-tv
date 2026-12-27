@@ -1,0 +1,99 @@
+import subprocess as S0,re,time,sys,html
+class S:
+    @staticmethod
+    def run(c,**k):
+        try: return S0.run(c,timeout=60,**k)
+        except S0.TimeoutExpired:
+            print('TIMEOUT',c[:6]); return S0.CompletedProcess(c,1,'' if k.get('text') else b'','')
+P='com.gipril.adhan.phone'
+def sh(c): return S.run(['adb','shell',c],capture_output=True,text=True,errors='replace').stdout
+def shot(n): open('out/'+n+'.png','wb').write(S.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout)
+def dump():
+    for _ in range(2):
+        try: return html.unescape(D.dump_hierarchy()).replace('\n',' ')
+        except Exception as e: print('DUMPERR',repr(e)[:100]); time.sleep(2)
+    return ''
+def find(d,x=None):
+    m=re.search('(?:text|content-desc)="[^"]*'+d+r'[^"]*"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x or dump()); return list(map(int,m.groups())) if m else None
+def tap(d,wait=3,long=False):
+    a=find(d)
+    if not a: print('NOTFOUND',d); return False
+    x,y=(a[0]+a[2])//2,(a[1]+a[3])//2
+    sh(f'input swipe {x} {y} {x} {y} 900' if long else f'input tap {x} {y}'); print('tap',d,a); time.sleep(wait); return True
+def texts(n):
+    print('TEXTS',n,[t for t in re.findall('(?:text|content-desc)="([^"]+)"',dump()) if not re.search('notification|signal|bars|Battery|Alarm|^Back$|Overview|^Home$',t)][:46])
+def log(n,tags='adhan-ayah:I adhan-bar:I adhan-idx:I adhan-mushaf:I adhan-learn:I adhan-ui:I adhan-fit:I AndroidRuntime:E'):
+    print('LOG',n); print('\n'.join(x[18:240] for x in S.run(['adb','logcat','-d','-s']+tags.split(),capture_output=True,text=True,errors='replace').stdout.splitlines() if 'onerow' not in x and 'juz lines' not in x)[-3500:]); sh('logcat -c')
+def pref(f,k): print('PREF',k,re.findall(rf'<[^>]*name="{k}"[^>]*>[^<]*',sh(f'cat /data/data/{P}/shared_prefs/{f}.xml')))
+def home(): sh(f'am start -n {P}/com.gipril.adhan.MainActivity --activity-clear-top'); time.sleep(4)
+def act(a,ex=''): sh(f'am start -n {P}/com.gipril.adhan.{a} {ex}'); time.sleep(6)
+def net(on): v='enable' if on else 'disable'; sh(f'svc wifi {v}; svc data {v}'); time.sleep(6)
+def players(): print('PLAYERS',[l.strip()[:150] for l in sh('dumpsys audio').splitlines() if 'state:started' in l])
+S.run(['adb','root']); time.sleep(4); S.run(['adb','wait-for-device'])
+TV=sys.argv[1].startswith('t')
+if TV: P='com.gipril.adhan'
+print(S.run(['adb','install','tv.apk' if TV else 'app.apk'],capture_output=True,text=True).stdout)
+for x in ('ACCESS_COARSE_LOCATION','ACCESS_FINE_LOCATION'): sh(f'pm grant {P} android.permission.{x}')
+import uiautomator2 as u2
+D=u2.connect(); D.settings['wait_timeout']=5; D.jsonrpc.setConfigurator({'waitForIdleTimeout':0,'waitForSelectorTimeout':0})
+sh('setprop persist.sys.timezone Africa/Cairo; '+('wm size 1920x1080; wm density 213' if TV else 'wm size 1080x2400; wm density 420')); time.sleep(3)
+
+def step(f):
+    print('=====',f.__name__,flush=True)
+    try: f()
+    except Exception as e: print('EXC',repr(e)[:300])
+    print('CRASH',[l[18:220] for l in S.run(['adb','logcat','-d','-s','AndroidRuntime:E','adhan-ui:E'],capture_output=True,text=True,errors='replace').stdout.splitlines() if not l.startswith('-')][:14])
+def ed(t): D(className='android.widget.EditText').set_text(t); time.sleep(2)
+def read():
+    home(); time.sleep(4); tap('اقرأ المصحف',10); shot('a1-read'); texts('read')
+    for _ in range(4): sh('input swipe 200 1000 950 1000 250'); time.sleep(3)
+    shot('a2-after4'); texts('after 4'); sh('input tap 540 900'); time.sleep(2); shot('a3-tap'); players()
+    sh('input swipe 540 900 540 900 900'); time.sleep(2); tap('الجزء',3); tap('السابع  ',5); shot('a4-juz7'); texts('juz7'); tap('وقفتي',5); shot('a5-mark')
+    tap('القايمة',3); shot('a6-menu'); texts('menu'); sh('input keyevent 4'); time.sleep(1); tap('نص مريح',35); shot('a7-text'); tap('صفحة المصحف',6); shot('a8-back'); texts('back to page')
+def look():
+    act('QuranActivity'); time.sleep(3); tap('عرض صفحة سورة البقرة',9); shot('b1-look'); texts('look baqara')
+    for _ in range(3): sh('input swipe 200 1000 950 1000 250'); time.sleep(3)
+    sh('logcat -c'); tap('تشغيل',9); shot('b2-play'); texts('play after 3 turns'); log('play from page seen')
+    tap('تكرار الآية',1); tap('إيقاف مؤقت',2); tap('تشغيل',2); texts('repeat kept'); log('resume in place'); tap('إيقاف مؤقت',1)
+    tap('المنشاوي',3); shot('b3-who'); texts('reciters'); sh('input keyevent 4'); time.sleep(1)
+    tap('تشغيل',5); sh(f'am start-foreground-service -n {P}/com.gipril.adhan.MushafDlService --ez all false --ei page 300'); time.sleep(1); print('NOTIFS',re.findall(r'pkg='+P+r' .*? id=(\d+)',sh('dumpsys notification')))
+    net(False); time.sleep(3); tap('الآية التالية',2); tap('الآية التالية',9); shot('b4-offline'); log('offline ayah'); net(True)
+def listen():
+    sh(f'am force-stop {P}'); home(); tap('اسمع المصحف',7); shot('c1'); texts('listen'); tap('تشغيل سورة الفاتحة',10); shot('c2'); texts('playing'); players()
+    tap('مجوّد',4); shot('c3'); tap('عبد الباسط',4); shot('c4'); tap('بحث عن سورة',2); ed('كهف'); shot('c5-search'); sh('input keyevent 4'); time.sleep(1); tap('بحث عن سورة',2)
+    tap('تحميل سورة البقرة',1); shot('c6-dl'); tap('تحميل سورة البقرة',1); tap('تحميل الكل',3); shot('c7-all'); sh('input keyevent 4'); time.sleep(1)
+    net(False); tap('تشغيل سورة آل عمران',9); shot('c8-offline'); texts('offline'); net(True); tap('تشغيل سورة الفاتحة',8)
+def learn():
+    print('quran playing:'); players(); act('LearnSurahsActivity'); shot('d1'); texts('list'); tap('سورة الفاتحة',8); shot('d2'); print('learn playing:'); players()
+    for _ in range(4): tap('اللي بعدها',2)
+    shot('d3'); tap('تكرار 3',1); tap('سماع تاني',4); shot('d4-rep'); texts('rep'); time.sleep(14); texts('after rep'); sh('input keyevent 4'); time.sleep(3); shot('d5-list'); texts('list')
+    tap('سورة الفاتحة',4); texts('reopened'); sh('input keyevent 4'); time.sleep(2); pref('adhan_learn','a1')
+    act('LearnActivity','--ei surah 2 --ei ayah 282'); time.sleep(4); shot('d6-long'); tap('آية ٢٨٢',4); shot('d7-panel')
+    ed('الكتاب'); shot('d8-word'); texts('search word')
+    ed('99999999999'); sh('input keyevent 66'); time.sleep(2); ed('255'); sh('input keyevent 66'); time.sleep(5); shot('d9-255'); texts('255')
+def loff():
+    act('LearnSurahsActivity'); ed('كوثر'); sh('input keyevent 4'); time.sleep(1); tap('تحميل سورة الكوثر',3); shot('e1'); tap('"حمّل' if False else 'حمّل',9); shot('e2')
+    sh(f'am force-stop {P}'); net(False); act('LearnActivity','--ei surah 108 --ei ayah 1'); time.sleep(5); shot('e3-offline'); texts('offline'); act('LearnActivity','--ei surah 110 --ei ayah 1'); time.sleep(3); texts('offline none'); net(True); time.sleep(8); tap('سماع تاني',5); texts('net back')
+def big():
+    sh(f'am force-stop {P}'); sh('settings put system font_scale 1.3; wm density 480'); time.sleep(3); act('QuranActivity'); shot('f1'); act('LearnActivity','--ei surah 2 --ei ayah 255'); time.sleep(3); shot('f2'); act('MushafActivity','--ei surah 114 --ei ayah 1'); time.sleep(4); shot('f3')
+    sh('settings put system font_scale 1.0; wm size 720x1280; wm density 320'); time.sleep(3); act('QuranActivity'); shot('f4'); act('LearnSurahsActivity'); shot('f5'); act('MushafActivity'); time.sleep(4); shot('f6')
+def foc():
+    return [(re.search('content-desc="([^"]*)"',n).group(1) or re.search('text="([^"]*)"',n).group(1) or re.search('class="([^"]*)"',n).group(1)) for n in re.findall('<node[^>]*focused="true"[^>]*>',dump())]
+def keys(*k):
+    for i in k: sh(f'input keyevent {i}'); time.sleep(0.5)
+def tvhome():
+    home(); time.sleep(6); shot('t1-home'); print('focus',foc()); keys(19); print('up',foc()); keys(21); print('left',foc()); keys(23); time.sleep(3); shot('t2-edit'); print('edit focus',foc()); keys(19); print('up',foc()); keys(20); print('down',foc()); keys(20); keys(23); time.sleep(2); print('after ok',foc()); shot('t3')
+    for _ in range(5): keys(22); print('right',foc())
+    keys(20,20,20,20,20); print('down',foc()); keys(21); print('left',foc())
+def tvadhan():
+    at=int(time.time()*1000)
+    sh(f'am start -n {P}/com.gipril.adhan.AdhanActivity --es name المغرب --el at {at} --ez preview true'); time.sleep(5); shot('t4-adhan'); keys(4); time.sleep(2)
+def tvread():
+    act('MushafActivity'); time.sleep(25); shot('t5-read'); texts('tv read'); keys(20); print(foc()); keys(4)
+def tvlook():
+    act('MushafActivity','--ei surah 18 --ei ayah 1'); time.sleep(8); shot('t12-look'); keys(4)
+def tvlisten():
+    act('QuranActivity'); time.sleep(3); shot('t6-listen'); print('f',foc()); keys(20); print('d',foc()); keys(20); print('d',foc()); keys(23); time.sleep(9); shot('t7-play'); players(); keys(21); print('l',foc()); keys(21); print('l',foc()); keys(22,22); keys(19); print('u',foc()); keys(19); print('u',foc()); keys(19); print('u',foc()); keys(21); print('l',foc()); keys(23); time.sleep(3); shot('t8'); keys(4)
+def tvlearn():
+    act('LearnSurahsActivity'); shot('t9'); print('f',foc()); keys(20); print('d',foc()); act('LearnActivity','--ei surah 2 --ei ayah 255'); time.sleep(4); shot('t10'); print('f',foc()); keys(21); print('l',foc()); keys(23); time.sleep(2); keys(19); print('u',foc()); keys(19); print('u',foc()); keys(23); time.sleep(2); shot('t11-panel'); keys(4,4)
+for f in {'p1':(read,look),'p2':(listen,learn),'p3':(loff,big),'t1':(tvhome,tvadhan,tvread,tvlook),'t2':(tvlisten,tvlearn)}[sys.argv[1]]: step(f)
