@@ -1,0 +1,8 @@
+restarting adbd as root
+Performing Streamed Install
+Success
+
+===== mushaf
+tap اقرأ المصحف [722, 1535, 1043, 1734]
+TEXTS mushaf []
+LOG open
