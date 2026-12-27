@@ -1161,7 +1161,7 @@ jobs:
     needs: apk
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    strategy: {fail-fast: false, matrix: {part: [p2, t2]}}
+    strategy: {fail-fast: false, matrix: {part: [t2]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

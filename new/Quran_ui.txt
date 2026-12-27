@@ -221,6 +221,18 @@
         return row;
     }
 
+    /** TV: right from any surah goes straight to the player under the list. */
+    @Override public boolean dispatchKeyEvent(android.view.KeyEvent e) {
+        if (!ph && e.getKeyCode() == android.view.KeyEvent.KEYCODE_DPAD_RIGHT && dock != null && dock.getVisibility() == View.VISIBLE) {
+            View f = getCurrentFocus();
+            for (int i = 1; f != null && i <= 114; i++) if (rowBox[i] == f) {
+                if (e.getAction() == android.view.KeyEvent.ACTION_DOWN) dPlay.requestFocus();
+                return true;
+            }
+        }
+        return super.dispatchKeyEvent(e);
+    }
+
     void toRow(final int n) {
         sv.post(new Runnable() { @Override public void run() { sv.scrollTo(0, Math.max(0, rowBox[n].getTop() - Math.round(u * 0.17f))); if (!ph) rowBox[n].requestFocus(); } });
     }
