@@ -2,23 +2,21 @@ name: Mushaf check
 on: {push: {branches: [mushaf-check]}}
 permissions: {contents: write}
 jobs:
-  links:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-      - run: mkdir -p src && base64 -d payload.b64 | tar xz -C src && (python3 links.py > links.txt 2>&1 || true)
-      - run: git init -q -b x o && cp links.txt o/ && cd o && git add -A && git -c user.name=ci -c user.email=ci@x commit -qm links && git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} x:mushaf-check-links
   ui:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 22
+    strategy: {fail-fast: false, matrix: {part: [a, b, c]}}
     steps:
       - uses: actions/checkout@v4
       - run: |
           curl -sfL https://github.com/${{ github.repository }}/releases/download/latest/adhan-phone.apk -o app.apk
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm; mkdir -p out
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm; mkdir -p out; pip install uiautomator2
       - uses: reactivecircus/android-emulator-runner@v2
-        with: {api-level: 33, target: google_apis, arch: x86_64, script: python3 -u ui.py > out/run.txt 2>&1}
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          script: timeout 900 python3 -u ui.py ${{ matrix.part }} > out/run.txt 2>&1 || true
       - if: always()
-        run: cd out && git init -q -b x && git add -A && git -c user.name=ci -c user.email=ci@x commit -qm shots && git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} x:mushaf-check-shots
+        run: cd out && git init -q -b x && git add -A && git -c user.name=ci -c user.email=ci@x commit -qm shots && git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} x:mushaf-check-${{ matrix.part }}

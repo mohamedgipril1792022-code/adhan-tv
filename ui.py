@@ -1,11 +1,17 @@
-import subprocess as S,re,time
+import subprocess as S0,re,time,sys,html
+class S:
+    @staticmethod
+    def run(c,**k):
+        try: return S0.run(c,timeout=60,**k)
+        except S0.TimeoutExpired:
+            print('TIMEOUT',c[:6]); return S0.CompletedProcess(c,1,'' if k.get('text') else b'','')
 P='com.gipril.adhan.phone'
 def sh(c): return S.run(['adb','shell',c],capture_output=True,text=True,errors='replace').stdout
 def shot(n): open('out/'+n+'.png','wb').write(S.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout)
 def dump():
-    for _ in range(3):
-        sh('rm -f /sdcard/u.xml; uiautomator dump --compressed /sdcard/u.xml'); x=sh('cat /sdcard/u.xml')
-        if '<node' in x: return x
+    for _ in range(2):
+        try: return html.unescape(D.dump_hierarchy()).replace('\n',' ')
+        except Exception as e: print('DUMPERR',repr(e)[:100]); time.sleep(2)
     return ''
 def find(d,x=None):
     m=re.search('(?:text|content-desc)="[^"]*'+d+r'[^"]*"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x or dump()); return list(map(int,m.groups())) if m else None
@@ -26,6 +32,8 @@ def players(): print('PLAYERS',[l.strip()[:150] for l in sh('dumpsys audio').spl
 S.run(['adb','root']); time.sleep(4); S.run(['adb','wait-for-device'])
 print(S.run(['adb','install','app.apk'],capture_output=True,text=True).stdout)
 for x in ('POST_NOTIFICATIONS','ACCESS_COARSE_LOCATION','ACCESS_FINE_LOCATION'): sh(f'pm grant {P} android.permission.{x}')
+import uiautomator2 as u2
+D=u2.connect(); D.settings['wait_timeout']=5; D.jsonrpc.setConfigurator({'waitForIdleTimeout':0,'waitForSelectorTimeout':0})
 sh('setprop persist.sys.timezone Africa/Cairo; wm size 1080x2400; wm density 420'); time.sleep(3)
 def step(f):
     print('=====',f.__name__,flush=True)
@@ -69,4 +77,4 @@ def dlplay():
 def bigfont():
     sh('settings put system font_scale 1.3; wm density 480'); time.sleep(3)
     home(); time.sleep(3); tap('تعلم المصحف',4); shot('d1'); act('LearnActivity','--ei surah 2 --ei ayah 255'); shot('d2'); act('QuranActivity'); shot('d3'); act('MushafActivity'); time.sleep(4); shot('d4')
-for f in (mushaf,mdl,listen,both,learn,loff,dlplay,bigfont): step(f)
+for f in {'a':(mushaf,mdl,dlplay),'b':(listen,both,bigfont),'c':(learn,loff)}[sys.argv[1]]: step(f)
