@@ -1,0 +1,50 @@
+PACK minshawi_r1 bad [] small [] MB 1592 app says 1593
+PACK minshawi_r2 bad [] small [] MB 4578 app says 4583
+PACK abdulbasit_r1 bad [] small [] MB 3330 app says 3331
+PACK ismail_r1 bad [] small [] MB 1579 app says 1580
+PACK ismail_r2 bad [] small [] MB 3217 app says 3217
+PACK banna_r1 bad [] small [] MB 1486 app says 1486
+PACK banna_r2 bad [] small [] MB 2796 app says 2796
+PACK husary_r1 bad [] small [] MB 2355 app says 2356
+PACK husary_r2 bad [] small [] MB 2564 app says 2564
+PACK tablawi_r1 bad [] small [] MB 1688 app says 1689
+PACK ajmi_r1 bad [] small [] MB 1760 app says 1761
+PACK afasy_r1 bad [] small [] MB 1638 app says 1638
+PACK qatami_r1 bad [] small [] MB 1125 app says 1126
+PACK ydosari_r1 bad [] small [] MB 1373 app says 1373
+PACK abdulbasit_r3 bad [] small [] MB 428 app says 428
+AYAH Minshawy_Murattal_128kbps 342 bad [] tiny []
+AYAH Minshawy_Mujawwad_192kbps 342 bad [] tiny []
+AYAH Abdul_Basit_Mujawwad_128kbps 342 bad [] tiny []
+AYAH Abdul_Basit_Murattal_64kbps 342 bad [] tiny []
+AYAH Mustafa_Ismail_48kbps 342 bad [('003200', 404), ('003001', 404), ('003100', 404), ('004088', 404), ('004001', 404), ('004176', 404), ('005120', 404), ('005001', 404), ('005060', 404), ('006001', 404), ('006083', 404), ('006165', 404), ('007001', 404), ('007206', 404), ('007103', 404), ('008001', 404), ('008075', 404), ('008038', 404), ('009065', 404), ('009001', 404), ('009129', 404), ('010001', 404), ('010109', 404), ('010055', 404), ('011001', 404), ('011123', 404), ('011062', 404), ('012056', 404), ('012001', 404), ('012111', 404), ('013001', 404), ('013043', 404), ('013022', 404), ('014001', 404), ('014026', 404), ('014052', 404), ('015001', 404), ('015050', 404), ('015099', 404), ('016064', 404)] tiny []
+AYAH mahmoud_ali_al_banna_32kbps 342 bad [] tiny []
+AYAH Husary_128kbps 342 bad [] tiny []
+AYAH Husary_Mujawwad_64kbps 342 bad [] tiny []
+AYAH Mohammad_al_Tablaway_128kbps 342 bad [] tiny []
+AYAH ahmed_ibn_ali_al_ajamy_128kbps 342 bad [] tiny []
+AYAH Alafasy_128kbps 342 bad [] tiny []
+AYAH Nasser_Alqatami_128kbps 342 bad [] tiny []
+AYAH Yasser_Ad-Dussary_128kbps 342 bad [] tiny []
+LEARN 1330 bad [] under10000 []
+API 1 got 7 want 7
+SEARCH 1 العالمين 0
+SEARCH 1 مالك 0
+SEARCH 1 الصراط 0
+SEARCH 1 الكتاب 0
+SEARCH 1 الصلاة 0
+SEARCH 1 الحي القيوم 0
+SEARCH 1 السماوات 0
+SEARCH 1 ملك 1
+API 2 got 286 want 286
+SEARCH 2 العالمين 0
+SEARCH 2 مالك 0
+SEARCH 2 الصراط 0
+SEARCH 2 الكتاب 0
+SEARCH 2 الصلاة 0
+SEARCH 2 الحي القيوم 1
+SEARCH 2 السماوات 0
+SEARCH 2 ملك 8
+API 26 got 227 want 227
+API 112 got 4 want 4
+API hafs 286 الٓمٓ ١
