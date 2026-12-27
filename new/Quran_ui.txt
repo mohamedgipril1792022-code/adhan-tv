@@ -71,13 +71,14 @@
             android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
             if (show) { find.requestFocus(); im.showSoftInput(find, 0); } else { find.setText(""); im.hideSoftInputFromWindow(find.getWindowToken(), 0); }
         } }));
+        headBar = head;
         root.addView(head, QUi.lp(-1, -2));
 
         // the reciters in one line
         android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
         hs.setHorizontalScrollBarEnabled(false);
         hs.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        LinearLayout strip = QUi.h(this);
+        strip = QUi.h(this);
         strip.setPadding(side - g, g, side - g, g);
         int av = Math.round(u * (ph ? 0.15f : 0.13f));
         for (final String sh : sheikhs()) strip.addView(head(sh, shortOf(sh), null, av, new View.OnClickListener() { @Override public void onClick(View v) {
@@ -216,25 +217,91 @@
         android.widget.ImageView see = (QUi.btn(this, R.drawable.ic_read, QUi.SOFT, b, p, "عرض صفحة سورة " + SURAH[n - 1], new View.OnClickListener() { @Override public void onClick(View v) { openMushaf(n); } }));
         QUi.press(row, "تشغيل سورة " + SURAH[n - 1], new View.OnClickListener() { @Override public void onClick(View v) { play(n); } });
         row.addView(see);
-        QUi.inner(row, dlIc[n], see);
+        seeB[n] = see;
         rowBox[n] = row;
         return row;
     }
 
-    /** TV: right from any surah goes straight to the player under the list. */
-    @Override public boolean dispatchKeyEvent(android.view.KeyEvent e) {
-        if (!ph && e.getKeyCode() == android.view.KeyEvent.KEYCODE_DPAD_RIGHT && dock != null && dock.getVisibility() == View.VISIBLE) {
-            View f = getCurrentFocus();
-            for (int i = 1; f != null && i <= 114; i++) if (rowBox[i] == f) {
-                if (e.getAction() == android.view.KeyEvent.ACTION_DOWN) dPlay.requestFocus();
-                return true;
-            }
+    // ---- TV: the remote has one clear path. Lines from top to bottom: header, reciters, chips, search, surahs, player, time.
+    LinearLayout headBar, strip, ctl;
+    View[] seeB = new View[115];
+    int lastRow = 1;
+
+    /** The visible buttons of one line, first = the rightmost. */
+    View[] lineOf(int g) {
+        if (g == 0) return new View[]{headBar.getChildAt(0), headBar.getChildAt(headBar.getChildCount() - 1)};
+        if (g == 1) return kids(strip);
+        if (g == 2) return kids(chips);
+        if (g == 3) return findBox.getVisibility() == View.VISIBLE ? new View[]{find} : new View[0];
+        if (g == 4) { int n = lastRow; if (rowBox[n].getVisibility() != View.VISIBLE) n = step(0, 1); return n == 0 ? new View[0] : new View[]{rowBox[n]}; }
+        if (dock.getVisibility() != View.VISIBLE) return new View[0];
+        return g == 5 ? new View[]{ctl.getChildAt(1), ctl.getChildAt(2), ctl.getChildAt(3), ctl.getChildAt(4)} : new View[]{seek};
+    }
+    static View[] kids(LinearLayout l) {
+        java.util.ArrayList<View> o = new java.util.ArrayList<>();
+        for (int i = 0; i < l.getChildCount(); i++) if (l.getChildAt(i).getVisibility() == View.VISIBLE) o.add(l.getChildAt(i));
+        return o.toArray(new View[0]);
+    }
+    int step(int from, int d) { for (int i = from + d; i >= 1 && i <= 114; i += d) if (rowBox[i].getVisibility() == View.VISIBLE) return i; return 0; }
+    /** Goes to the nearest line above or below that has something in it. */
+    boolean toLine(int g, int d) {
+        for (g += d; g >= 0 && g <= 6; g += d) {
+            View[] v = lineOf(g);
+            if (v.length == 0) continue;
+            View to = v[0];
+            if (g == 1) { int k = 0; for (String s : heads.keySet()) if (s.equals(openSheikh)) break; else k++; if (k < v.length) to = v[k]; }
+            else if (g == 5) to = dPlay;
+            to.requestFocus();
+            return true;
         }
-        return super.dispatchKeyEvent(e);
+        return true;
+    }
+
+    @Override public boolean dispatchKeyEvent(android.view.KeyEvent e) {
+        int k = e.getKeyCode();
+        boolean up = k == android.view.KeyEvent.KEYCODE_DPAD_UP, dn = k == android.view.KeyEvent.KEYCODE_DPAD_DOWN, lf = k == android.view.KeyEvent.KEYCODE_DPAD_LEFT, rt = k == android.view.KeyEvent.KEYCODE_DPAD_RIGHT;
+        View f = getCurrentFocus();
+        if (ph || f == null || dock == null || !(up || dn || lf || rt)) return super.dispatchKeyEvent(e);
+        int g = -1, at = 0, row = 0;
+        for (int i = 1; i <= 114 && row == 0; i++) {
+            if (f == rowBox[i]) { row = i; at = 0; } else if (f == dlIc[i]) { row = i; at = 1; } else if (f == seeB[i]) { row = i; at = 2; }
+        }
+        if (row > 0) g = 4;
+        else for (int l = 0; l <= 6 && g < 0; l++) { if (l == 4) continue; View[] v = lineOf(l); for (int i = 0; i < v.length; i++) if (v[i] == f) { g = l; at = i; } }
+        if (g < 0 || ((g == 3 || g == 6) && (lf || rt))) return super.dispatchKeyEvent(e);   // the text cursor and the time bar move by themselves
+        if (e.getAction() != android.view.KeyEvent.ACTION_DOWN) return true;
+        if (g == 4) {
+            lastRow = row;
+            View[] in = {rowBox[row], dlIc[row], seeB[row]};
+            if (lf) { for (int i = at + 1; i < 3; i++) if (in[i].getVisibility() == View.VISIBLE) { in[i].requestFocus(); break; } }
+            else if (rt) { if (at == 0) { if (dock.getVisibility() == View.VISIBLE) dPlay.requestFocus(); } else { int i = at - 1; while (i > 0 && in[i].getVisibility() != View.VISIBLE) i--; in[i].requestFocus(); } }
+            else {
+                int n = step(row, dn ? 1 : -1);
+                if (n == 0) return toLine(4, dn ? 1 : -1);
+                View to = at == 1 ? dlIc[n] : at == 2 ? seeB[n] : rowBox[n];
+                (to.getVisibility() == View.VISIBLE ? to : rowBox[n]).requestFocus();
+                lastRow = n;
+            }
+            return true;
+        }
+        if (up || dn) return toLine(g, dn ? 1 : -1);
+        View[] v = lineOf(g);
+        int to = at + (lf ? 1 : -1);
+        if (to >= 0 && to < v.length) v[to].requestFocus();
+        return true;
+    }
+
+    /** TV: back from deep in the list goes to its top first, so the buttons above are always near. */
+    @Override public void onBackPressed() {
+        View f = getCurrentFocus();
+        if (!ph && f != null && sv.getScrollY() > 0) for (int i = 1; i <= 114; i++) if (f == rowBox[i] || f == dlIc[i] || f == seeB[i]) {
+            sv.scrollTo(0, 0); lastRow = 1; toLine(4, -1); return;
+        }
+        super.onBackPressed();
     }
 
     void toRow(final int n) {
-        sv.post(new Runnable() { @Override public void run() { sv.scrollTo(0, Math.max(0, rowBox[n].getTop() - Math.round(u * 0.17f))); if (!ph) rowBox[n].requestFocus(); } });
+        sv.post(new Runnable() { @Override public void run() { sv.scrollTo(0, Math.max(0, rowBox[n].getTop() - Math.round(u * 0.17f))); if (!ph) { lastRow = n; rowBox[n].requestFocus(); } } });
     }
 
     void filter() {
@@ -269,6 +336,7 @@
         r.addView(dPlay, QUi.lp(big, big, 0, g));
         r.addView(QUi.btn(this, R.drawable.ic_next, Color.WHITE, s, p, "السورة التالية", new View.OnClickListener() { @Override public void onClick(View v) { QuranPlayService.send(QuranActivity.this, "next"); } }), QUi.lp(s, s, 0, g));
         r.addView(QUi.btn(this, R.drawable.ic_close, QUi.SOFT, s, p, "إغلاق المشغّل", new View.OnClickListener() { @Override public void onClick(View v) { QuranPlayService.send(QuranActivity.this, "stop"); refresh(); } }));
+        ctl = r;
         dock.addView(r, QUi.lp(-1, -2));
         seek = new SeekBar(this);
         seek.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);

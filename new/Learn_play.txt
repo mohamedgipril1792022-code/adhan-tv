@@ -87,3 +87,27 @@
         super.onStop();
     }
 
+    /** TV: inside the ayah panel the remote goes line by line: close, the two tabs, the search, then the ayat. */
+    Button closeB;
+    @Override public boolean dispatchKeyEvent(android.view.KeyEvent e) {
+        int k = e.getKeyCode();
+        boolean up = k == android.view.KeyEvent.KEYCODE_DPAD_UP, dn = k == android.view.KeyEvent.KEYCODE_DPAD_DOWN, lf = k == android.view.KeyEvent.KEYCODE_DPAD_LEFT, rt = k == android.view.KeyEvent.KEYCODE_DPAD_RIGHT;
+        View f = getCurrentFocus();
+        if (Ui.phone(this) || f == null || panel == null || panel.getVisibility() != View.VISIBLE || !(up || dn || lf || rt)) return super.dispatchKeyEvent(e);
+        if (f == psearch && (lf || rt)) return super.dispatchKeyEvent(e);
+        android.view.ViewGroup b = gridTab ? gridBox : listBox;
+        int at = b.indexOfChild(f), n = b.getChildCount(), cols = gridTab ? gridBox.getColumnCount() : 1;
+        View tab = gridTab ? tabGrid : tabList, to = null;
+        if (at >= 0) {
+            boolean rtl = b.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+            if (up) to = at - cols >= 0 ? b.getChildAt(at - cols) : psearch;
+            else if (dn) { if (at + cols < n) to = b.getChildAt(at + cols); else if (at / cols < (n - 1) / cols) to = b.getChildAt(n - 1); }
+            else if (gridTab) { int j = at + (lf == rtl ? 1 : -1); if (j >= 0 && j < n) to = b.getChildAt(j); }
+        } else if (f == psearch) to = up ? tab : n > 0 ? b.getChildAt(n >= total ? Math.min(n - 1, ayah - 1) : 0) : null;
+        else if (f == tabList || f == tabGrid) to = up ? closeB : dn ? psearch : lf ? tabGrid : tabList;
+        else if (f == closeB) to = dn ? tab : null;
+        else return super.dispatchKeyEvent(e);
+        if (to != null && e.getAction() == android.view.KeyEvent.ACTION_DOWN) to.requestFocus();
+        return true;
+    }
+

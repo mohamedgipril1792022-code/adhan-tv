@@ -129,6 +129,24 @@ edit("MushafActivity.java", [
  ("(Ui.phone(this) ? \"<div id='hd'>", "(false ? \"<div id='hd'>", 2),
  ("            + \"<div id='ft'>\" + arDigits(pg) + \"</div></div><script>\"\n", "            + (bar != null ? \"\" : \"<div id='ft'>\" + arDigits(pg) + \"</div>\") + \"</div><script>\"\n"),
 ])
+# the remote on the mushaf page
+edit("MushafActivity.java", [
+ ("    View barFirst() { return tvRead() ? bNow : bPrev; }\n",
+  "    View barFirst() { return barOrder()[0]; }\n\n"
+  "    /** Down on the page: the page scrolls while there is more of it below (enlarged text), then the bar gets the remote. */\n"
+  "    void pageDown() {\n"
+  "        final int st = Math.max(120, Math.round(web.getHeight() * 0.55f));\n"
+  "        web.evaluateJavascript(\"(function(){var w=document.getElementById('w');if(!w||!window.scrollStep)return 0;var b=w.scrollTop;scrollStep(\" + st + \");return w.scrollTop-b>2?1:0;})()\", new android.webkit.ValueCallback<String>() {\n"
+  "            @Override public void onReceiveValue(String v) { if (!\"1\".equals(v)) focusV(barFirst()); }\n        });\n    }\n"),
+ ("    View[] barOrder() {\n        if (tvRead()) return new View[]{bNow, bSura, bPage, bJuz, zin, zout};\n        return new View[]{bPrev, bPlay, bNext, bRep, bNow, bSura, bPage, bJuz, zin, zout};\n",
+  "    View[] barOrder() {\n        java.util.ArrayList<View> o = new java.util.ArrayList<>();\n        for (View v : new View[]{bPrev, bPlay, bNext, bRep, bNow, bSura, bPage, bJuz, zin, zout}) if (v != null && v.getVisibility() == View.VISIBLE) o.add(v);\n        return o.toArray(new View[0]);\n"),
+ ("            if (k == KeyEvent.KEYCODE_DPAD_UP) {\n                return true;\n            }\n", "            if (k == KeyEvent.KEYCODE_DPAD_UP) {\n                if (e.getAction() == KeyEvent.ACTION_DOWN) scrollPage(-1);\n                return true;\n            }\n"),
+ ("                if (e.getAction() == KeyEvent.ACTION_DOWN) focusV(barFirst());\n", "                if (e.getAction() == KeyEvent.ACTION_DOWN) pageDown();\n"),
+ ("        if (onZoom && k == KeyEvent.KEYCODE_DPAD_LEFT && fo == zin) {\n            if (e.getAction() == KeyEvent.ACTION_DOWN) focusV(zout);\n            return true;\n        }\n        if (onZoom && k == KeyEvent.KEYCODE_DPAD_RIGHT && fo == zout) {\n            if (e.getAction() == KeyEvent.ACTION_DOWN) focusV(zin);\n            return true;\n        }\n", ""),
+ ("        it.add(\"رقم الصفحة\"); ac.add(1);\n", "        it.add(\"رقم الصفحة\"); ac.add(1);\n        if (!Ui.phone(this)) { it.add(\"وقفت هنا (الصفحة دي)\"); ac.add(6); }   // no long press on a remote\n"),
+ ("else if (a == 5) dlMenu();\n", "else if (a == 5) dlMenu(); else if (a == 6) markPage();\n"),
+ ("    void gotoMark() {\n", "    void markPage() {\n        int[] f = selS > 0 && QuranPages.pageOf(selS, selA) == page ? new int[]{selS, selA} : firstOfPage(page);\n        sp.edit().putInt(\"mk_s\", f[0]).putInt(\"mk_a\", f[1]).putInt(\"mk_p\", page).apply();\n        web.evaluateJavascript(\"mark(\" + f[0] + \",\" + f[1] + \")\", null);\n        Toast.makeText(this, \"وقفت هنا: سورة \" + QuranActivity.SURAH[f[0] - 1] + \" آية \" + arDigits(f[1]), Toast.LENGTH_SHORT).show();\n    }\n\n    void gotoMark() {\n"),
+])
 span("MushafActivity.java", "    void playPause() {\n", "    /** Only a reading visit moves the reading page;", '''    void playPause() {
         if (AyahAudio.playing) { AyahAudio.send(this, "toggle"); return; }
         if (AyahAudio.loaded() && QuranPages.pageOf(AyahAudio.surah, AyahAudio.ayah) == page && (!manualPick || (shownS == AyahAudio.surah && shownA == AyahAudio.ayah))) {
@@ -212,6 +230,10 @@ edit("LearnActivity.java", [
  ("static final Map<Integer, String[]> CACHE = new HashMap<Integer, String[]>();", "static final Map<Integer, String[][]> CACHE = new HashMap<Integer, String[][]>();"),
  ("    String[] texts = null;\n", "    String[] texts = null, plain = null;   // mushaf spelling, and everyday spelling for the search\n"),
  ("        b.setBackground(Ui.boxBg(this, dp(14)));\n", "        b.setBackground(Ui.boxBg(this, dp(14)));\n        b.setMinWidth(0); b.setMinimumWidth(0);\n        b.setPadding(dp(gridTab && label.matches(\"[0-9]+\") ? 2 : 14), dp(4), dp(gridTab && label.matches(\"[0-9]+\") ? 2 : 14), dp(4));\n"),
+ ("        Button x = small(\"✕\");\n", "        Button x = small(\"✕\");\n        closeB = x;\n"),
+ ("        panel.setVisibility(View.VISIBLE);\n", "        panel.setVisibility(View.VISIBLE);\n        behind.setDescendantFocusability(android.view.ViewGroup.FOCUS_BLOCK_DESCENDANTS);   // the remote stays inside the panel\n"),
+ ("else if (!grid && listBox.getChildCount() > 0) { listBox.getChildAt(0).requestFocus(); }", "else if (!grid && listBox.getChildCount() > 0) { listBox.getChildAt(listBox.getChildCount() >= total ? Math.max(0, Math.min(listBox.getChildCount() - 1, ayah - 1)) : 0).requestFocus(); }"),
+ ("        if (panel != null) panel.setVisibility(View.GONE);\n", "        if (panel != null) panel.setVisibility(View.GONE);\n        behind.setDescendantFocusability(android.view.ViewGroup.FOCUS_BEFORE_DESCENDANTS);\n"),
  ("if (gridBtn != null) gridBtn.requestFocus();", "if (spot != null) spot.requestFocus();"),
  ("else hit = norm(txt).contains(nq);", "else hit = norm(txt).contains(nq) || (plain != null && i <= plain.length && norm(plain[i - 1]).contains(nq));"),
  ("            int n = Integer.parseInt(nq);\n", "            int n = nq.length() > 4 ? 0 : Integer.parseInt(nq);\n"),
