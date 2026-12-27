@@ -1,0 +1,76 @@
+restarting adbd as root
+Performing Streamed Install
+Success
+
+===== mushaf
+tap اقرأ المصحف [722, 1535, 1043, 1734]
+TEXTS mushaf ['8:32', '8:32 PM', 'Android System notification: ', 'الأذان (موبايل) notification: باقي على أذان الفجر', 'Wifi signal full.', 'Phone signal full.', 'Battery charging, 100 percent.', '٢', 'الجزء الأول', 'الفاتحة', '١', 'سورة الفاتحة · آية ١ · محمد صديق المنشاوي', 'القارئ', '⏮', 'الآية السابقة', '▶', 'تشغيل', '⏭', 'الآية التالية', '↺', 'تكرار الآية: مغلق']
+LOG open
+g of main
+  3617  3617 I adhan-mushaf: open page=1 saved=0 mkp=0 readPos=true es=0 sura=الفاتحة playing=false
+  3617  4171 I adhan-mushaf: crop page=1 vb=-53.3109,-198.4777,345.0,550.0 box=5.73032,15.950319999999998,226.39936,201.35935999999998 text=8.09,18.31,229.77,214.95
+  3617  4172 I adhan-mushaf: crop page=2 vb=-53.3109,-198.4777,345.0,550.0 box=9.418560000000001,44.03856,221.14288,174.20288 text=11.46,46.08,228.52,216.2
+  3617  3617 I adhan-bar: hl 1,1
+tap تشغيل [413, 1800, 533, 1905]
+LOG play after 4 page turns
+g of main
+  3617  4902 I adhan-mushaf: crop page=3 vb=0.0,0.0,345.0,550.0 box=0.0,0.0,344.32564,550.0 text=0.0,0.75,337.75,548.72
+  3617  5079 I adhan-mushaf: crop page=4 vb=0.0,0.0,345.0,550.0 box=0.0,0.0,345.0,550.0 text=0.0,0.0,341.75,548.48
+  3617  5206 I adhan-mushaf: crop page=5 vb=0.0,0.0,345.0,550.0 box=0.0,0.0,343.80932,550.0 text=0.0,0.25,337.25,546.86
+  3617  5298 I adhan-mushaf: crop page=6 vb=0.0,0.0,345.0,550.0 box=0.0,0.0,345.0,550.0 text=0.0,1.25,341.5,548.49
+  3617  3617 I adhan-ayah: onair 1:1
+  3617  3617 I adhan-ayah: ended 1:1 pos=4963/4971
+  3617  3617 I adhan-ayah: onair 1:2
+  3617  5528 I adhan-mushaf: crop page=1 vb=-53.3109,-198.4777,345.0,550.0 box=5.73032,15.950319999999998,226.39936,201.35935999999998 text=8.09,18.31,229.77,214.95
+  3617  5529 I adhan-mushaf: crop page=2 vb=-53.3109,-198.4777,345.0,550.0 box=9.418560000000001,44.03856,221.14288,174.20288 text=11.46,46.08,228.52,216.2
+  3617  3617 I adhan-bar: hl 1,2
+  3617  3617 I adhan-bar: hl 1,2
+PLAYERS ['AudioPlaybackConfiguration piid:135 deviceId:2 type:android.media.MediaPlayer u/pid:10174/3617 state:started attr:AudioAttributes: usage=USAGE_MEDIA c', '12-27 20:32:54:488 player piid:127 state:started DeviceId:0', '12-27 20:32:59:919 player piid:135 state:started DeviceId:0']
+TEXTS playing ['8:33', '8:33 PM', 'Android System notification: ', 'Wifi signal full.', 'Phone three bars.', 'Battery charging, 100 percent.', '٢', 'الجزء الأول', 'الفاتحة', '١', 'سورة الفاتحة · آية ٢ · محمد صديق المنشاوي', 'القارئ', '⏮', 'الآية السابقة', '⏸', 'إيقاف مؤقت', '⏭', 'الآية التالية', '↺', 'تكرار الآية: مغلق']
+tap إيقاف مؤقت [412, 1800, 532, 1905]
+tap تشغيل [412, 1800, 532, 1905]
+LOG pause then play
+g of main
+  3617  3617 I adhan-ayah: onair 1:2
+  3617  3617 I adhan-ayah: ended 1:2 pos=5590/5598
+  3617  3617 I adhan-ayah: onair 1:3
+tap تكرار [680, 1800, 800, 1905]
+TEXTS repeat on ['8:33', '8:33 PM', 'Android System notification: ', 'Wifi signal full.', 'Phone signal full.', 'Battery charging, 100 percent.', '٢', 'الجزء الأول', 'الفاتحة', '١', 'سورة الفاتحة · آية ٣ · محمد صديق المنشاوي · تكرار', 'القارئ', '⏮', 'الآية السابقة', '⏸', 'إيقاف مؤقت', '⏭', 'الآية التالية', '↺', 'تكرار الآية: مفعّل']
+tap إيقاف مؤقت [412, 1800, 532, 1905]
+tap تشغيل [412, 1800, 532, 1905]
+TEXTS repeat after pause/play ['8:33', '8:33 PM', 'Android System notification: ', 'Wifi signal full.', 'Phone signal full.', 'Battery charging, 100 percent.', '٢', 'الجزء الأول', 'الفاتحة', '١', 'سورة الفاتحة · آية ٤ · محمد صديق المنشاوي', 'القارئ', '⏮', 'الآية السابقة', '⏸', 'إيقاف مؤقت', '⏭', 'الآية التالية', '↺', 'تكرار الآية: مغلق']
+tap إيقاف مؤقت [412, 1800, 532, 1905]
+TEXTS juz ['فهرس الأجزاء', 'الجزء الأول  (ص ١)', 'الجزء الثاني  (ص ٢٢)', 'الجزء الثالث  (ص ٤٢)', 'الجزء الرابع  (ص ٦٢)', 'الجزء الخامس  (ص ٨٢)', 'الجزء السادس  (ص ١٠٢)', 'الجزء السابع  (ص ١٢٢)', 'الجزء الثامن  (ص ١٤٢)', 'الجزء التاسع  (ص ١٦٢)', 'الجزء العاشر  (ص ١٨٢)', 'الجزء الحادي عشر  (ص ٢٠٢)', 'الجزء الثاني عشر  (ص ٢٢٢)', 'إغلاق', 'السور', '8:33', '8:33 PM', 'Android System notification: ', 'Wifi signal full.', 'Phone signal full.', 'Battery charging, 100 percent.']
+tap السابع   [70, 1002, 1010, 1128]
+LOG juz7
+g of main
+  3617  3617 I adhan-bar: hl 1,3
+  3617  3617 I adhan-ayah: onair 1:3
+  3617  3617 I adhan-ayah: ended 1:3 pos=4336/4344
+  3617  3617 I adhan-ayah: onair 1:4
+  3617  3617 I adhan-bar: hl 1,4
+  3617  3617 I adhan-idx: header tap native tab=1
+  3617  3617 I adhan-idx: index open tab=1 page=1
+  3617  3617 I adhan-idx: listitem pos=6
+  3617  3617 I adhan-idx: pick tab=1 w=6 target=122 sura=المائدة
+  3617  3617 I adhan-idx: after pick page=122 bar=المائدة
+  3617  3617 I adhan-bar: hl 5,83
+  3617  6488 I adhan-mushaf: crop page=121 vb=0.0,0.0,345.0,550.0 box=0.0,0.0,344.05272,550.0 text=0.0,0.0,337.5,546.06
+  3617  6489 I adhan-mushaf: crop page=123 vb=0.0,0.0,345.0,550.0 box=0.0,0.0,344.56688,550.0 text=0.0,0.5,338.0,547.74
+  3617  6487 I adhan-mushaf: crop page=122 vb=0.0,0.0,345.0,550.0 box=0.0,0.0,345.0,550.0 text=0.0,0.5,341.25,546.24
+  3617  3617 I adhan-bar: hl 5,83
+DUMPERR ConnectError('device emulator-5554 not online')
+DUMPERR ConnectError('device emulator-5554 not online')
+TEXTS text mode []
+===== mdl
+===== dlplay
+DUMPERR ConnectError('device emulator-5554 not online')
+DUMPERR ConnectError('device emulator-5554 not online')
+NOTFOUND تشغيل
+NOTIF []
+[]
+PLAYERS []
+NOTIF after []
+LOG dl while playing
+TIMEOUT ['adb', 'logcat', '-d', '-s', 'adhan-ayah:I', 'adhan-bar:I']
+
