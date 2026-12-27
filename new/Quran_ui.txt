@@ -6,6 +6,7 @@
     android.widget.ImageView dPlay;
     LinearLayout dlChip, delChip;
     QUi.Line line;
+    android.widget.HorizontalScrollView cs;
     float u;
     final java.util.Map<String, View[]> heads = new java.util.LinkedHashMap<>();
     LinearLayout[] rowBox = new LinearLayout[115];
@@ -87,7 +88,7 @@
         hs.addView(strip);
         root.addView(hs, QUi.lp(-1, -2));
 
-        android.widget.HorizontalScrollView cs = new android.widget.HorizontalScrollView(this);
+        cs = new android.widget.HorizontalScrollView(this);
         cs.setHorizontalScrollBarEnabled(false);
         cs.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         chips = QUi.h(this);
@@ -178,6 +179,7 @@
         chips.addView(dlChip, QUi.lp(-2, -2, 0, g));
         delChip = QUi.pill(this, 0, "حذف", u, false, new View.OnClickListener() { @Override public void onClick(View v) { onDel(); } });
         chips.addView(delChip, QUi.lp(-2, -2, 0, g));
+        cs.post(new Runnable() { @Override public void run() { cs.scrollTo(chips.getWidth(), 0); } });
         java.util.Arrays.fill(rowState, -1);
         statsAt = 0;
         refresh();

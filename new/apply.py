@@ -75,6 +75,12 @@ edit("AyahAudio.java", [
   "                    else {\n                        errTag = \"\"; releaseCur();\n"
   "                        android.widget.Toast.makeText(AyahAudio.this, \"التلاوة محتاجة نت. اتأكد من الإنترنت ودوس تشغيل\", android.widget.Toast.LENGTH_LONG).show();\n                    }\n"),
 ])
+edit("AyahAudio.java", [("                mp.setDataSource(url(pack, s, a));\n", "                if (!QUi.online(this)) { noNet(); surah = s; ayah = a; return; }\n                mp.setDataSource(url(pack, s, a));\n"),
+ ("    void skipOn() {\n", "    void skipOn() {\n"),
+ ("    void pause() {\n", "    void noNet() {\n        releaseCur(); playing = false; refreshUi();\n        android.widget.Toast.makeText(this, \"التلاوة محتاجة نت. اتأكد من الإنترنت ودوس تشغيل\", android.widget.Toast.LENGTH_LONG).show();\n    }\n\n    void pause() {\n")])
+m = rd(SRC + "AndroidManifest.xml")
+if "ACCESS_NETWORK_STATE" not in m: wr(SRC + "AndroidManifest.xml", m.replace("    <application", '    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n    <application', 1))
+if "ACCESS_NETWORK_STATE" not in rd(SRC + "AndroidManifest.xml"): sys.exit("manifest")
 s = rd(J + "AyahAudio.java")
 if "surah = s; ayah = a;" not in s: sys.exit("AyahAudio startNow")
 # the ayah that is being loaded is the current one, also when it fails to load
@@ -114,8 +120,11 @@ edit("MushafActivity.java", [
  ("            if (!(cx1 - cx0 > 10) || !(cy1 - cy0 > 10))",
   "            // the surah name and the basmala are printed above its first ayah: keep them inside the frame\n"
   "            if (!sparse) { cy0 = vby; cy1 = vby + vbh; }\n"
-  "            else for (double[] o : ones) if (o[1] <= minY + 1) cy0 = Math.max(vby, o[1] - pitch * (o[0] == 1 || o[0] == 9 ? 2.2 : 3.3));\n"
+  "            else for (double[] o : ones) if (o[1] <= minY + 1) cy0 = Math.max(vby, o[1] - pitch * (o[0] == 1 || o[0] == 9 ? 1.3 : 2.2));\n"
   "            if (!(cx1 - cx0 > 10) || !(cy1 - cy0 > 10))"),
+ ("double f = sparse ? (noBesm ? 2.15 : 3.25)", "double f = sparse ? (noBesm ? 1.2 : 2.1)"),
+ ("                double hgt = pitch * 1.15 / ch * 100.0;\n", "                double hgt = pitch * (sparse ? 0.85 : 1.15) / ch * 100.0;\n"),
+ ("    void loadB(final int my) {\n", "    void loadB(final int my) {\n        layerOk.put(web, false);   // the printed page is no longer in this layer\n"),
  ("        if (bSura != null) bSura.setText(\"سورة \" + QuranActivity.SURAH[firstOfPage(page)[0] - 1]);\n", "        if (bSura != null) bSura.setText(\"سورة \" + QuranActivity.SURAH[spot()[0] - 1]);\n", 2),
  ("(Ui.phone(this) ? \"<div id='hd'>", "(false ? \"<div id='hd'>", 2),
  ("            + \"<div id='ft'>\" + arDigits(pg) + \"</div></div><script>\"\n", "            + (bar != null ? \"\" : \"<div id='ft'>\" + arDigits(pg) + \"</div>\") + \"</div><script>\"\n"),
@@ -174,7 +183,8 @@ edit("QuranPlayService.java", [
  ("    public static volatile boolean playing = false;\n", "    public static volatile boolean playing = false;\n    public static volatile String error = null;   // why the last surah stopped, shown on the screen\n"),
  ("        pid = p; cur = Math.max(1, Math.min(114, n));\n", "        pid = p; cur = Math.max(1, Math.min(114, n)); error = null;\n"),
  ("@Override public boolean onError(MediaPlayer m, int w, int e) { shutdown(); return true; } });", "@Override public boolean onError(MediaPlayer m, int w, int e) { fail(); return true; } });"),
- ("            mp.prepareAsync();\n        } catch (Throwable t) { shutdown(); }\n", "            mp.prepareAsync();\n        } catch (Throwable t) { fail(); }\n"),
+ ("            mp.prepareAsync();\n        } catch (Throwable t) { shutdown(); }\n", "            mp.prepareAsync();\n            final MediaPlayer mine = mp;\n            new android.os.Handler(getMainLooper()).postDelayed(new Runnable() { @Override public void run() { if (mp == mine && !prepared) fail(); } }, 25000);\n        } catch (Throwable t) { fail(); }\n"),
+ ("            else mp.setDataSource(QuranService.BASE", "            else if (!QUi.online(this)) { fail(); return; }\n            else mp.setDataSource(QuranService.BASE"),
  ("    boolean next(int d) {\n",
   "    void fail() {\n        boolean here = false;\n        try { here = QuranService.file(this, pid, cur).length() > 1000; } catch (Throwable t) { }\n"
   "        error = title() + (here ? \": الملف مش راضي يشتغل. امسحه وحمّله تاني\" : \" محتاجة نت. اتأكد من الإنترنت، أو حمّلها عشان تشتغل من غيره\");\n"
@@ -201,6 +211,7 @@ span("LearnActivity.java", "    void render() {\n", "    @Override public void o
 edit("LearnActivity.java", [
  ("static final Map<Integer, String[]> CACHE = new HashMap<Integer, String[]>();", "static final Map<Integer, String[][]> CACHE = new HashMap<Integer, String[][]>();"),
  ("    String[] texts = null;\n", "    String[] texts = null, plain = null;   // mushaf spelling, and everyday spelling for the search\n"),
+ ("        b.setBackground(Ui.boxBg(this, dp(14)));\n", "        b.setBackground(Ui.boxBg(this, dp(14)));\n        b.setMinWidth(0); b.setMinimumWidth(0);\n        b.setPadding(dp(gridTab && label.matches(\"[0-9]+\") ? 2 : 14), dp(4), dp(gridTab && label.matches(\"[0-9]+\") ? 2 : 14), dp(4));\n"),
  ("if (gridBtn != null) gridBtn.requestFocus();", "if (spot != null) spot.requestFocus();"),
  ("else hit = norm(txt).contains(nq);", "else hit = norm(txt).contains(nq) || (plain != null && i <= plain.length && norm(plain[i - 1]).contains(nq));"),
  ("            int n = Integer.parseInt(nq);\n", "            int n = nq.length() > 4 ? 0 : Integer.parseInt(nq);\n"),

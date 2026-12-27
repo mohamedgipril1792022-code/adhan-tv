@@ -115,5 +115,12 @@ class QUi {
             if (f > 0) { p.setColor(GOLD); c.drawRoundRect(Math.min(w - h, w - w * Math.min(1f, f)), 0, w, h, r, r, p); }
         }
     }
+    /** False only when the device says there is no connection at all. */
+    static boolean online(Context c) {
+        try {
+            android.net.NetworkInfo n = ((android.net.ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE)).getActiveNetworkInfo();
+            return n != null && n.isConnected();
+        } catch (Throwable t) { return true; }
+    }
     static String ayat(int n) { return MainActivity.arNum("" + n) + (n >= 3 && n <= 10 ? " آيات" : " آية"); }
 }

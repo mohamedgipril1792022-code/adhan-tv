@@ -57,12 +57,12 @@ def look():
     tap('تكرار الآية',1); tap('إيقاف مؤقت',2); tap('تشغيل',2); texts('repeat kept'); log('resume in place'); tap('إيقاف مؤقت',1)
     tap('المنشاوي',3); shot('b3-who'); texts('reciters'); sh('input keyevent 4'); time.sleep(1)
     tap('تشغيل',5); sh(f'am start-foreground-service -n {P}/com.gipril.adhan.MushafDlService --ez all false --ei page 300'); time.sleep(1); print('NOTIFS',re.findall(r'pkg='+P+r' .*? id=(\d+)',sh('dumpsys notification')))
-    net(False); time.sleep(3); tap('الآية التالية',2); tap('الآية التالية',9); shot('b4-offline'); log('offline ayah'); net(True)
+    net(False); time.sleep(3); tap('الآية التالية',2); tap('الآية التالية',1); shot('b4-offline'); time.sleep(4); texts('offline ayah'); log('offline ayah'); net(True)
 def listen():
     sh(f'am force-stop {P}'); home(); tap('اسمع المصحف',7); shot('c1'); texts('listen'); tap('تشغيل سورة الفاتحة',10); shot('c2'); texts('playing'); players()
     tap('مجوّد',4); shot('c3'); tap('عبد الباسط',4); shot('c4'); tap('بحث عن سورة',2); ed('كهف'); shot('c5-search'); sh('input keyevent 4'); time.sleep(1); tap('بحث عن سورة',2)
     tap('تحميل سورة البقرة',1); shot('c6-dl'); tap('تحميل سورة البقرة',1); tap('تحميل الكل',3) or tap('كمّل التحميل',3); shot('c7-all'); sh('input keyevent 4'); time.sleep(1)
-    net(False); tap('تشغيل سورة آل عمران',9); shot('c8-offline'); texts('offline'); net(True); tap('تشغيل سورة الفاتحة',8)
+    net(False); tap('تشغيل سورة آل عمران',2); shot('c8-offline'); texts('offline'); net(True); tap('تشغيل سورة الفاتحة',8)
 def learn():
     print('quran playing:'); players(); act('LearnSurahsActivity'); shot('d1'); texts('list'); tap('سورة الفاتحة',8); shot('d2'); print('learn playing:'); players()
     for _ in range(4): (D(description='اللي بعدها').click(), time.sleep(3))
@@ -82,7 +82,7 @@ def foc():
 def keys(*k):
     for i in k: sh(f'input keyevent {i}'); time.sleep(0.5)
 def tvhome():
-    home(); time.sleep(6); shot('t1-home'); print('focus',foc()); keys(19); print('up',foc()); keys(21); print('left',foc()); keys(23); time.sleep(3); shot('t2-edit'); print('edit focus',foc()); keys(19); print('up',foc()); keys(20); print('down',foc()); keys(20); keys(23); time.sleep(2); print('after ok',foc()); shot('t3')
+    home(); time.sleep(6); shot('t1-home'); print('focus',foc()); keys(19); print('up',foc()); keys(21); print('left',foc()); keys(23); time.sleep(3); shot('t2-edit'); print('edit focus',foc()); keys(19); print('up',foc()); keys(20); print('down',foc()); keys(23); time.sleep(2); print('after ok',foc()); shot('t3')
     for _ in range(5): keys(22); print('right',foc())
     keys(20,20,20,20,20); print('down',foc()); keys(21); print('left',foc())
 def tvadhan():
@@ -93,7 +93,7 @@ def tvread():
 def tvlook():
     act('MushafActivity','--ei surah 18 --ei ayah 1'); time.sleep(8); shot('t12-look'); keys(4)
 def tvlisten():
-    act('QuranActivity'); time.sleep(3); shot('t6-listen'); print('f',foc()); keys(20); print('d',foc()); keys(20); print('d',foc()); keys(23); time.sleep(9); shot('t7-play'); players(); keys(21); print('l',foc()); keys(21); print('l',foc()); keys(22,22); keys(19); print('u',foc()); keys(19); print('u',foc()); keys(19); print('u',foc()); keys(21); print('l',foc()); keys(23); time.sleep(3); shot('t8'); keys(4)
+    act('QuranActivity'); time.sleep(3); shot('t6-listen'); keys(20,20,20); print('d',foc()); keys(20); print('d',foc()); keys(20); print('d',foc()); keys(23); time.sleep(9); shot('t7-play'); keys(21); print('l',foc()); keys(21); print('l',foc()); keys(22,22); keys(19); print('u',foc()); keys(19); print('u',foc()); keys(19); print('u',foc()); keys(21); print('l',foc()); keys(23); time.sleep(3); shot('t8'); keys(4)
 def tvlearn():
     act('LearnSurahsActivity'); shot('t9'); print('f',foc()); keys(20); print('d',foc()); act('LearnActivity','--ei surah 2 --ei ayah 255'); time.sleep(4); shot('t10'); print('f',foc()); keys(21); print('l',foc()); keys(23); time.sleep(2); keys(19); print('u',foc()); keys(19); print('u',foc()); keys(23); time.sleep(2); shot('t11-panel'); keys(4,4)
 for f in {'p1':(read,look),'p2':(listen,learn),'p3':(loff,big),'t1':(tvhome,tvadhan,tvread,tvlook),'t2':(tvlisten,tvlearn)}[sys.argv[1]]: step(f)

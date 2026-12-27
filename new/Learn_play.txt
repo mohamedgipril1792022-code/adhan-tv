@@ -45,6 +45,7 @@
             mp = new MediaPlayer();
             File f = local(this, surah, ayah);
             if (f.exists() && f.length() > 1000) mp.setDataSource(f.getAbsolutePath());
+            else if (!QUi.online(this)) throw new java.io.IOException("offline");
             else mp.setDataSource(url(surah, ayah));
             mp.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
                 @Override public void onPrepared(MediaPlayer p) { if (p != mp) return; p.start(); state.setText(rep > 1 ? "المرة " + MainActivity.arNum((played + 1) + " من " + rep) : "اسمع وكرّر وراه"); }
