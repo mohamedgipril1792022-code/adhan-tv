@@ -1,0 +1,160 @@
+    float u;
+    HomePhone.Fit titleT;
+    LinearLayout spot, reps;
+    QUi.Line prog;
+    android.widget.ImageView againI;
+    LinearLayout prevB, nextB;
+    HomePhone.Fit nextT;
+    int rep = 1, played = 0;
+
+    void buildUi() {
+        final boolean ph = Ui.phone(this);
+        u = QUi.unit(this);
+        rep = prefs(this).getInt("rep", 1);
+        int[] rs = Ui.realSize(this);
+        int side = ph ? Math.round(u * 0.04f) : Math.round(rs[0] * 0.05f), g = Math.round(u * 0.02f);
+        LinearLayout root = QUi.v(this);
+        root.setBackgroundColor(QUi.BG);
+        LinearLayout hd = QUi.header(this, NAME[surah - 1], u);
+        spot = QUi.pill(this, R.drawable.ic_grid, "", u, false, new View.OnClickListener() { @Override public void onClick(View v) { openPanel(false); } });
+        hd.addView(spot, QUi.lp(-2, -2, 0, 0));
+        root.addView(hd, QUi.lp(-1, -2));
+        prog = new QUi.Line(this);
+        LinearLayout.LayoutParams pl = QUi.lp(-1, Math.max(5, Math.round(u * 0.014f)));
+        pl.setMargins(side, g * 2, side, 0);
+        root.addView(prog, pl);
+
+        sv = new ScrollView(this);
+        sv.setFillViewport(true);
+        body = new TextView(this);
+        body.setTextColor(Color.WHITE);
+        body.setTextSize(Ui.phone(this) ? 36 : Ui.sp(this, 70));
+        body.setGravity(Gravity.CENTER);
+        body.setPadding(side, g, side, g);
+        body.setTextDirection(View.TEXT_DIRECTION_RTL);
+        try { body.setTypeface(android.graphics.Typeface.createFromAsset(getAssets(), "amiri_quran.ttf")); } catch (Throwable t) { }
+        sv.addView(body);
+        sv.addOnLayoutChangeListener((sv0, x1, y1, x2, y2, ox1, oy1, ox2, oy2) -> { if (x2 - x1 != ox2 - ox1 || y2 - y1 != oy2 - oy1) fitBody(); });
+        root.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
+
+        state = new TextView(this);
+        state.setTextColor(QUi.SOFT);
+        state.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, u * 0.042f);
+        state.setGravity(Gravity.CENTER);
+        state.setPadding(side, 0, side, g);
+        root.addView(state, QUi.lp(-1, -2));
+        reps = QUi.h(this);
+        reps.setGravity(Gravity.CENTER);
+        reps.setPadding(side, 0, side, g * 2);
+        root.addView(reps, QUi.lp(-1, -2));
+        paintReps();
+
+        LinearLayout dock = QUi.h(this);
+        dock.setGravity(Gravity.CENTER);
+        dock.setBackground(QUi.dock(this, u * 0.05f));
+        dock.setPadding(side, g, side, ph ? g : Math.round(rs[1] * 0.045f));
+        prevB = side(R.drawable.ic_prev, "اللي قبلها", new View.OnClickListener() { @Override public void onClick(View v) { go(-1); } });
+        nextB = side(R.drawable.ic_next, "اللي بعدها", new View.OnClickListener() { @Override public void onClick(View v) { go(1); } });
+        nextT = (HomePhone.Fit) nextB.getTag();
+        int big = Math.round(u * 0.19f);
+        againI = QUi.round(this, R.drawable.ic_rep, big, "سماع تاني", new View.OnClickListener() { @Override public void onClick(View v) {
+            if (texts == null) loadTexts(); else play();
+        } });
+        dock.addView(prevB, QUi.lp(0, -2, 1f, 0));
+        dock.addView(againI, QUi.lp(big, big, 0, g));
+        dock.addView(nextB, QUi.lp(0, -2, 1f, g));
+        root.addView(dock, QUi.lp(-1, -2));
+
+        buildPanel();
+        FrameLayout wrap = new FrameLayout(this);
+        wrap.addView(root, new FrameLayout.LayoutParams(-1, -1));
+        wrap.addView(panel, new FrameLayout.LayoutParams(-1, -1));
+        setContentView(wrap);
+        againI.requestFocus();
+    }
+
+    LinearLayout side(int ic, String s, View.OnClickListener l) {
+        LinearLayout b = QUi.v(this);
+        b.setGravity(Gravity.CENTER);
+        int p = Math.round(u * 0.016f), z = Math.round(u * 0.08f);
+        b.setPadding(p, p, p, p);
+        b.setBackground(QUi.bg(this, Color.TRANSPARENT, 0, 0, u * 0.04f));
+        b.addView(HomePhone.icon(this, ic, Color.WHITE), QUi.lp(z, z));
+        HomePhone.Fit t = QUi.text(this, s, u * 0.04f, Color.WHITE, false, Gravity.CENTER);
+        b.addView(t, QUi.lp(-1, -2));
+        b.setTag(t);
+        QUi.press(b, s, l);
+        return b;
+    }
+
+    /** How many times each ayah plays before it stops. */
+    void paintReps() {
+        reps.removeAllViews();
+        reps.addView(QUi.text(this, "كرّر الآية", u * 0.042f, QUi.SOFT, false, Gravity.CENTER), QUi.lp(-2, -2));
+        for (final int n : new int[]{1, 3, 5, 7}) {
+            LinearLayout c = QUi.pill(this, 0, MainActivity.arNum("" + n), u, n == rep, new View.OnClickListener() { @Override public void onClick(View v) {
+                rep = n; prefs(LearnActivity.this).edit().putInt("rep", n).apply();
+                paintReps();
+                if (!Ui.phone(LearnActivity.this)) for (int i = 1; i < reps.getChildCount(); i++) if (String.valueOf(n).equals(reps.getChildAt(i).getTag(R.id.home_key))) reps.getChildAt(i).requestFocus();
+            } });
+            c.setTag(R.id.home_key, String.valueOf(n));
+            c.setContentDescription("تكرار " + n);
+            reps.addView(c, QUi.lp(-2, -2, 0, Math.round(u * 0.022f)));
+        }
+    }
+
+    int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
+
+    static boolean finished(Context c, int s) { return prefs(c).getBoolean("done" + s, false); }
+    /** The ayah he stopped at in this surah (1 when he has not started it). */
+    static int placeIn(Context c, int s) {
+        int a = prefs(c).getInt("a" + s, 1);
+        return a >= 1 && a <= COUNT[s - 1] ? a : 1;
+    }
+
+    void loadTexts() {
+        final int s = surah;
+        state.setText("بنجيب الآيات…");
+        body.setText("");
+        new Thread(new Runnable() { @Override public void run() {
+            final String[][] got = textsOf(LearnActivity.this, s);
+            h.post(new Runnable() { @Override public void run() {
+                if (isFinishing()) return;
+                if (got == null) { state.setText("نص الآيات محتاج نت أول مرة. اتأكد من الإنترنت ودوس «سماع تاني»"); return; }
+                texts = got[0]; plain = got[1];
+                render();
+            } });
+        } }).start();
+    }
+
+    static File textFile(Context c, int s) {
+        File d = new File(c.getFilesDir(), "learn_text");
+        d.mkdirs();
+        return new File(d, String.format(java.util.Locale.US, "%03d.json", s));
+    }
+
+    /** The ayat of one surah: {mushaf spelling, everyday spelling for the search}. Kept on the device after the first time. Not on the UI thread. */
+    static String[][] textsOf(Context c, int s) {
+        synchronized (CACHE) { String[][] m = CACHE.get(s); if (m != null) return m; }
+        File f = textFile(c, s);
+        String[][] r = null;
+        try { if (f.exists()) r = parse(new String(MushafActivity.readAll(f), "UTF-8"), s); } catch (Throwable t) { }
+        if (r == null) try {
+            byte[] b = MushafActivity.fetch("https://api.quran.com/api/v4/verses/by_chapter/" + s + "?fields=text_uthmani,text_imlaei_simple&per_page=300&language=ar");
+            r = parse(new String(b, "UTF-8"), s);
+            if (r != null) MushafActivity.save(f, b);
+        } catch (Throwable t) { android.util.Log.w("adhan-learn", "texts failed: " + t); }
+        if (r != null) synchronized (CACHE) { CACHE.put(s, r); }
+        return r;
+    }
+    static String[][] parse(String json, int s) throws Exception {
+        JSONArray vs = new JSONObject(json).getJSONArray("verses");
+        if (vs.length() != COUNT[s - 1]) return null;
+        String[][] o = new String[2][vs.length()];
+        for (int i = 0; i < vs.length(); i++) {
+            o[0][i] = vs.getJSONObject(i).getString("text_uthmani");
+            o[1][i] = vs.getJSONObject(i).optString("text_imlaei_simple", "");
+        }
+        return o;
+    }
+

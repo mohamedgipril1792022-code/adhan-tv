@@ -1,0 +1,52 @@
+    int playIcon = -1;
+    void refresh() {
+        if (pid == null || status == null || dlChip == null) return;
+        // the player
+        int cur = QuranPlayService.cur;
+        String pp = QuranPlayService.pid;
+        boolean live = cur > 0 && pp != null && QuranService.pack(pp) != null;
+        if ((dock.getVisibility() == View.VISIBLE) != live) dock.setVisibility(live ? View.VISIBLE : View.GONE);
+        if (live) {
+            int dur = QuranPlayService.dur(), ps = QuranPlayService.pos();
+            String[] p = QuranService.pack(pp);
+            QUi.set(dT, "سورة " + SURAH[cur - 1]);
+            QUi.set(dS, dur <= 0 ? "بيحمّل…" : shortOf(sheikhOf(p)) + " · " + typeShort(p));
+            int ic = QuranPlayService.playing ? 1 : 0;
+            if (ic != playIcon) { playIcon = ic; dPlay.setImageResource(ic == 1 ? R.drawable.ic_pause : R.drawable.ic_play); dPlay.setContentDescription(ic == 1 ? "إيقاف مؤقت" : "تشغيل"); }
+            if (!dragging) {
+                seek.setProgress(dur > 0 ? (int) ((long) ps * 1000 / dur) : 0);
+                QUi.set(t1, dur > 0 ? clock(ps) : ""); QUi.set(t2, dur > 0 ? clock(dur) : "");
+            }
+        }
+        // the pack
+        int d = doneOf(pid);
+        boolean own = QuranService.isCustom(pid);
+        String dt = own ? "تسمية" : QuranService.running && !busy() ? "فيه تحميل تاني شغال" : busy() ? "إيقاف التحميل · " + MainActivity.arNum(d + "/114")
+                : d >= 114 ? "متحمّل كله" : (d > 0 ? "كمّل التحميل · " : "تحميل الكل · ") + gbAr(leftBytes());
+        QUi.pillText(dlChip, dt);
+        int dv = (d > 0 || own) && !busy() ? View.VISIBLE : View.GONE;
+        if (delChip.getVisibility() != dv) delChip.setVisibility(dv);
+        int lv = busy() || (d > 0 && d < 114 && !own) ? View.VISIBLE : View.GONE;
+        if (line.getVisibility() != lv) line.setVisibility(lv);
+        line.set(d / 114f);
+        String st = QuranPlayService.error != null ? QuranPlayService.error : SurahDl.error != null && !busy() ? SurahDl.error : QuranService.error != null && !busy() ? QuranService.error : "";
+        if (!st.contentEquals(status.getText())) status.setText(st);
+        int sv2 = st.isEmpty() ? View.GONE : View.VISIBLE;
+        if (status.getVisibility() != sv2) status.setVisibility(sv2);
+        // the surahs
+        boolean[] hs = haveS; boolean hsOk = pid.equals(havePid), changed = false;
+        for (int i = 1; i <= 114; i++) {
+            boolean have = hsOk && hs[i], on = live && pid.equals(pp) && cur == i;
+            String k = pid + ":" + i;
+            int ds = own ? 3 : have ? 1 : busy() || k.equals(SurahDl.cur) || SurahDl.queued(k) ? 2 : 0;
+            int state = ds + (on ? 10 : 0) + (have ? 100 : 0);
+            if (state == rowState[i]) continue;
+            rowState[i] = state; changed = true;
+            rowBox[i].setBackground(QUi.bg(this, on ? QUi.SEL : QUi.ROW, QUi.GOLD, on ? Math.max(2, QUi.dp(this, 1.5f)) : 0, u * 0.038f));
+            dlIc[i].setVisibility(ds == 3 ? View.GONE : View.VISIBLE);
+            dlIc[i].setImageResource(ds == 1 ? R.drawable.ic_ok : ds == 2 ? R.drawable.ic_wait : R.drawable.ic_dl);
+            dlIc[i].setColorFilter(ds == 0 ? QUi.SOFT : QUi.GOLD);
+        }
+        if (changed) filter();
+    }
+

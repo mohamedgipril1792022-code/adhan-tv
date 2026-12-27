@@ -1,0 +1,132 @@
+    float u;
+    LinearLayout list;
+    final LinearLayout[] rows = new LinearLayout[114];
+    final HomePhone.Fit[] subs = new HomePhone.Fit[114];
+    final QUi.Line[] bars = new QUi.Line[114];
+    final android.widget.ImageView[] ics = new android.widget.ImageView[114];
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        final boolean ph = Ui.phone(this);
+        u = QUi.unit(this);
+        int[] rs = Ui.realSize(this);
+        int side = ph ? Math.round(u * 0.032f) : Math.round(rs[0] * 0.05f), g = Math.round(u * 0.02f);
+        LinearLayout root = QUi.v(this);
+        root.setBackgroundColor(QUi.BG);
+        root.addView(QUi.header(this, MainActivity.TILE_LEARN, u), QUi.lp(-1, -2));
+        LinearLayout in = QUi.v(this);
+        in.setPadding(side, 0, side, 0);
+        root.addView(in, new LinearLayout.LayoutParams(-1, 0, 1f));
+        contSlot = QUi.v(this);
+        in.addView(contSlot, QUi.lp(-1, -2));
+
+        final android.widget.EditText find = new android.widget.EditText(this);
+        find.setHint("دوّر على سورة…");
+        find.setSingleLine(true); find.setTextColor(Color.WHITE); find.setHintTextColor(QUi.SOFT);
+        find.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, u * 0.044f);
+        find.setBackground(QUi.bg(this, QUi.DARK, 0, 0, u * 0.1f));
+        find.setPadding(g * 2, g, g * 2, g);
+        find.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE | android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        find.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence c, int a, int d, int e) { }
+            @Override public void onTextChanged(CharSequence c, int a, int d, int e) { }
+            @Override public void afterTextChanged(android.text.Editable e) {
+                String q = LearnActivity.norm(e.toString());
+                boolean num = q.matches("[0-9]+");
+                for (int i = 0; i < 114; i++) rows[i].setVisibility(q.isEmpty() || (num ? String.valueOf(i + 1).startsWith(q) : LearnActivity.norm(LearnActivity.NAME[i]).contains(q)) ? View.VISIBLE : View.GONE);
+            }
+        });
+        in.addView(find, QUi.top(-1, -2, g));
+
+        ScrollView sv = new ScrollView(this);
+        list = QUi.v(this);
+        list.setPadding(0, 0, 0, ph ? g : Math.round(rs[1] * 0.045f));
+        sv.setClipToPadding(false);
+        sv.addView(list);
+        for (int i = 0; i < 114; i++) {
+            final int n = i + 1;
+            LinearLayout row = QUi.h(this);
+            int s = Math.round(u * 0.09f), bt = Math.round(u * 0.125f);
+            row.setPaddingRelative(g * 3 / 2, 0, g / 2, 0);
+            HomePhone.Fit no = QUi.text(this, MainActivity.arNum("" + n), s * 0.42f, QUi.SOFT, false, Gravity.CENTER);
+            no.setBackground(HomePhone.shape(Color.TRANSPARENT, QUi.SOFT, Math.max(2, QUi.dp(this, 1)), 9999));
+            row.addView(no, QUi.lp(s, s));
+            LinearLayout tx = QUi.v(this);
+            tx.setGravity(Gravity.CENTER_VERTICAL);
+            tx.addView(QUi.text(this, LearnActivity.NAME[i], u * 0.05f, Color.WHITE, false, Gravity.START), QUi.lp(-1, -2));
+            subs[i] = QUi.text(this, "", u * 0.034f, QUi.SOFT, false, Gravity.START);
+            tx.addView(subs[i], QUi.lp(-1, -2));
+            bars[i] = new QUi.Line(this);
+            tx.addView(bars[i], QUi.top(-1, Math.max(4, Math.round(u * 0.012f)), Math.round(u * 0.008f)));
+            row.addView(tx, QUi.lp(0, -2, 1f, g * 3 / 2));
+            ics[i] = QUi.btn(this, R.drawable.ic_dl, QUi.SOFT, bt, Math.round(bt * 0.27f), "تحميل سورة " + LearnActivity.NAME[i], new View.OnClickListener() { @Override public void onClick(View v) { askDownload(n); } });
+            row.addView(ics[i]);
+            QUi.press(row, "سورة " + LearnActivity.NAME[i], new View.OnClickListener() { @Override public void onClick(View v) { open(n, LearnActivity.placeIn(LearnSurahsActivity.this, n)); } });
+            row.setOnLongClickListener(new View.OnLongClickListener() { @Override public boolean onLongClick(View v) { askDownload(n); return true; } });
+            list.addView(row, QUi.top(-1, Math.round(u * (ph ? 0.165f : 0.145f)), i == 0 ? 0 : Math.round(u * 0.016f)));
+            QUi.inner(row, ics[i]);
+            rows[i] = row;
+        }
+        in.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
+        ((LinearLayout.LayoutParams) sv.getLayoutParams()).topMargin = g;
+        setContentView(root);
+        root.setFocusableInTouchMode(true); root.requestFocus();   // the keyboard waits for a tap on the search box
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        refreshContinue();
+        marks();
+    }
+
+    /** Where he stands in every surah, and which ones play without internet. */
+    void marks() {
+        int ls = LearnActivity.lastSurah(this);
+        for (int i = 0; i < 114; i++) {
+            int n = i + 1, tot = LearnActivity.COUNT[i], at = LearnActivity.placeIn(this, n);
+            boolean fin = LearnActivity.finished(this, n), last = n == ls && (at > 1 || fin);
+            QUi.set(subs[i], at > 1 ? "آية " + MainActivity.arNum(at + " من " + tot) : fin ? "خلصت · " + QUi.ayat(tot) : QUi.ayat(tot));
+            subs[i].setTextColor(at > 1 || fin ? QUi.GOLD : QUi.SOFT);
+            bars[i].setVisibility(at > 1 ? View.VISIBLE : View.GONE);
+            bars[i].set(at / (float) tot);
+            rows[i].setBackground(QUi.bg(this, last ? QUi.SEL : QUi.ROW, QUi.GOLD, last ? Math.max(2, QUi.dp(this, 1.5f)) : 0, u * 0.038f));
+        }
+        new Thread(new Runnable() { @Override public void run() {
+            final boolean[] have = new boolean[114];
+            for (int i = 0; i < 114; i++) {
+                String[] l = LearnActivity.dir(LearnSurahsActivity.this, i + 1).list();
+                int k = 0;
+                if (l != null) for (String x : l) if (x.endsWith(".mp3")) k++;
+                have[i] = k >= LearnActivity.COUNT[i] && LearnActivity.textFile(LearnSurahsActivity.this, i + 1).exists();
+            }
+            h.post(new Runnable() { @Override public void run() {
+                for (int i = 0; i < 114; i++) { ics[i].setImageResource(have[i] ? R.drawable.ic_ok : R.drawable.ic_dl); ics[i].setColorFilter(have[i] ? QUi.GOLD : QUi.SOFT); }
+            } });
+        } }).start();
+    }
+
+    /** «كمّل من مكانك»: refreshed every time the list comes back. */
+    void refreshContinue() {
+        if (contSlot == null) return;
+        contSlot.removeAllViews();
+        final int ls = LearnActivity.lastSurah(this), la = LearnActivity.lastAyah(this);
+        boolean tv = !Ui.phone(this);
+        if (ls < 1 || la < 1 || (ls == 1 && la == 1)) { if (tv) rows[0].requestFocus(); return; }
+        int g = Math.round(u * 0.02f);
+        LinearLayout c = QUi.h(this);
+        c.setPadding(g * 2, g, g * 2, g);
+        c.setBackground(QUi.bg(this, QUi.SEL, QUi.GOLD, Math.max(2, QUi.dp(this, 1.5f)), u * 0.05f));
+        LinearLayout tx = QUi.v(this);
+        tx.addView(QUi.text(this, "كمّل من مكانك", u * 0.038f, QUi.SOFT, false, Gravity.START), QUi.lp(-1, -2));
+        tx.addView(QUi.text(this, LearnActivity.NAME[ls - 1] + " · آية " + MainActivity.arNum("" + la), u * 0.065f, QUi.GOLD, true, Gravity.START), QUi.lp(-1, -2));
+        c.addView(tx, QUi.lp(0, -2, 1f, 0));
+        android.widget.ImageView p = HomePhone.icon(this, R.drawable.ic_play, QUi.INK);
+        int s = Math.round(u * 0.13f), pp = Math.round(s * 0.26f);
+        p.setPadding(pp, pp, pp, pp);
+        p.setBackground(HomePhone.shape(QUi.GOLD, 0, 0, 9999));
+        c.addView(p, QUi.lp(s, s));
+        QUi.press(c, "كمّل من مكانك", new View.OnClickListener() { @Override public void onClick(View v) { open(ls, la); } });
+        contSlot.addView(c, QUi.top(-1, -2, g));
+        if (tv) c.requestFocus();
+    }
+
