@@ -2,6 +2,7 @@
     HomePhone.Fit titleT;
     LinearLayout spot, reps;
     QUi.Line prog;
+    LinearLayout behind;   // everything under the ayah panel
     android.widget.ImageView againI;
     LinearLayout prevB, nextB;
     HomePhone.Fit nextT;
@@ -67,6 +68,8 @@
 
         buildPanel();
         FrameLayout wrap = new FrameLayout(this);
+        behind = root;
+        panel.setFocusable(false);
         wrap.addView(root, new FrameLayout.LayoutParams(-1, -1));
         wrap.addView(panel, new FrameLayout.LayoutParams(-1, -1));
         setContentView(wrap);

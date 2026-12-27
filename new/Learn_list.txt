@@ -73,6 +73,18 @@
         root.setFocusableInTouchMode(true); root.requestFocus();   // the keyboard waits for a tap on the search box
     }
 
+    /** TV: back from deep in the list goes to its top first. */
+    @Override public void onBackPressed() {
+        View f = getCurrentFocus();
+        ScrollView s = (ScrollView) list.getParent();
+        if (!Ui.phone(this) && f != null && s.getScrollY() > 0) for (int i = 0; i < 114; i++) if (f == rows[i] || f == ics[i]) {
+            s.scrollTo(0, 0);
+            if (contSlot.getChildCount() > 0) contSlot.getChildAt(0).requestFocus(); else rows[0].requestFocus();
+            return;
+        }
+        super.onBackPressed();
+    }
+
     @Override protected void onResume() {
         super.onResume();
         refreshContinue();
