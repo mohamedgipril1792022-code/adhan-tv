@@ -1,0 +1,20 @@
+restarting adbd as root
+CompletedProcess(args=['adb', 'install', 'new.apk'], returncode=0, stdout='Performing Streamed Install\nSuccess\n', stderr='')
+tap صوت أذان العصر [164, 1291, 418, 1476]
+tap صوت أذان المغرب [164, 1492, 418, 1677]
+tap صوت أذان المغرب [164, 1492, 418, 1677]
+tap تعديل وقت العصر [48, 1291, 164, 1476]
+tap تعديل وقت العصر [48, 916, 164, 1053]
+tap القبلة [671, 738, 1042, 875]
+القبلة -> vity=ActivityRecord{87cf2f0 u0 com.gipril.adhan.phone/com.gipril.adhan.QiblaActivity} t15}
+tap عبد [37, 738, 650, 875]
+عبد -> vity=ActivityRecord{a4762ef u0 com.gipril.adhan.phone/com.gipril.adhan.VoiceActivity} t15}
+tap اقرأ المصحف [722, 1899, 1043, 2151]
+اقرأ المصحف -> ity=ActivityRecord{b41e899 u0 com.gipril.adhan.phone/com.gipril.adhan.MushafActivity} t15}
+tap اسمع المصحف [380, 1899, 701, 2151]
+اسمع المصحف -> ivity=ActivityRecord{a3fc5f u0 com.gipril.adhan.phone/com.gipril.adhan.QuranActivity} t15}
+tap تعلم المصحف [37, 1899, 359, 2151]
+تعلم المصحف -> ctivityRecord{586bd94 u0 com.gipril.adhan.phone/com.gipril.adhan.LearnSurahsActivity} t15}
+tap الأذكار [378, 2188, 702, 2321]
+tap الإعدادات [32, 2188, 356, 2321]
+tap الرئيسية [724, 2188, 1048, 2321]
