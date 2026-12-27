@@ -787,6 +787,327 @@ jobs:
             '        // فوق شمال الشاشة جوه المساحة الآمنة (التلفزيون بيقص الحواف)\n        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.LEFT);\n'
             '        lp.topMargin = Ui.px(this, 28);\n        lp.leftMargin = Ui.px(this, 28);\n        root.addView(stop, lp);\n', ''),
           ], "sajo-adhan-skipbtn")
+          # ---------------- phone home: the Kaaba photo with the next prayer on it ----------------
+          HOMESRC = r'''package com.gipril.adhan;
+
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.res.ColorStateList;
+          import android.graphics.Bitmap;
+          import android.graphics.BitmapFactory;
+          import android.graphics.Canvas;
+          import android.graphics.Color;
+          import android.graphics.ColorFilter;
+          import android.graphics.LinearGradient;
+          import android.graphics.Paint;
+          import android.graphics.PixelFormat;
+          import android.graphics.Rect;
+          import android.graphics.RectF;
+          import android.graphics.Shader;
+          import android.graphics.Typeface;
+          import android.graphics.drawable.Drawable;
+          import android.graphics.drawable.GradientDrawable;
+          import android.graphics.drawable.RippleDrawable;
+          import android.text.TextPaint;
+          import android.text.TextUtils;
+          import android.util.TypedValue;
+          import android.view.Gravity;
+          import android.view.View;
+          import android.widget.ImageView;
+          import android.widget.LinearLayout;
+          import android.widget.ScrollView;
+          import android.widget.TextView;
+          import java.util.Calendar;
+
+          /** sajo-adhan-home: الرئيسية على الموبايل — صورة عليها الصلاة الجاية والباقي عليها، وتحتها القبلة والمؤذن، الصلوات الخمس، والمصحف. */
+          class HomePhone {
+              static final int GOLD = Color.parseColor("#ffd54f"), SOFT = Color.parseColor("#a9cfc0"), ROW = Color.parseColor("#14574a");
+              static Bitmap photo;
+
+              /** One line that is never cut: the size is what we want, or smaller when the place is narrower or shorter. */
+              static class Fit extends TextView {
+                  final float want;
+                  Fit(Context c, String s, float px, int color, boolean bold, int gravity) {
+                      super(c);
+                      want = px;
+                      setTextSize(TypedValue.COMPLEX_UNIT_PX, px);
+                      setSingleLine(true); setEllipsize(TextUtils.TruncateAt.END);
+                      setTextColor(color); setGravity(gravity | Gravity.CENTER_VERTICAL);
+                      setTextDirection(View.TEXT_DIRECTION_RTL);
+                      if (bold) setTypeface(Typeface.DEFAULT_BOLD);
+                      setText(s);
+                  }
+                  @Override protected void onMeasure(int ws, int hs) {
+                      TextPaint p = new TextPaint(getPaint());
+                      p.setTextSize(want);
+                      float s = 1f;
+                      if (MeasureSpec.getMode(ws) != MeasureSpec.UNSPECIFIED) {
+                          float room = MeasureSpec.getSize(ws) - getPaddingLeft() - getPaddingRight() - 2;
+                          s = Math.min(s, room / Math.max(1f, p.measureText(getText().toString())));
+                      }
+                      if (MeasureSpec.getMode(hs) == MeasureSpec.EXACTLY) {
+                          Paint.FontMetrics f = p.getFontMetrics();
+                          s = Math.min(s, (MeasureSpec.getSize(hs) - getPaddingTop() - getPaddingBottom()) / ((f.bottom - f.top) * 1.15f));
+                      }
+                      float px = want * Math.max(0.45f, s);
+                      if (Math.abs(px - getTextSize()) > 0.5f) setTextSize(TypedValue.COMPLEX_UNIT_PX, px);
+                      super.onMeasure(ws, hs);
+                  }
+              }
+
+              /** The Kaaba photo, filling the width, fading into the page colour. */
+              static class Hero extends Drawable {
+                  final Paint p = new Paint(Paint.FILTER_BITMAP_FLAG), g = new Paint();
+                  @Override public void draw(Canvas c) {
+                      Rect b = getBounds();
+                      if (b.isEmpty()) return;
+                      c.drawColor(MainActivity.BG);
+                      if (photo != null) {
+                          float bw = photo.getWidth(), bh = photo.getHeight(), ar = b.width() / (float) b.height();
+                          float w = bw * 0.54f, h = w / ar;
+                          if (h > bh) { h = bh; w = h * ar; }
+                          float x = Math.max(0, Math.min(bw - w, bw * 0.525f - w / 2)), y = Math.max(0, Math.min(bh - h, bw * 0.213f - h * 0.2f));
+                          c.drawBitmap(photo, new Rect(Math.round(x), Math.round(y), Math.round(x + w), Math.round(y + h)), new RectF(b.left, b.top, b.right, b.bottom - Math.max(2, b.height() / 40)), p);   // ends inside the solid colour
+                      }
+                      int bg = MainActivity.BG & 0xffffff;
+                      g.setShader(new LinearGradient(0, b.top, 0, b.bottom, new int[]{0x55000000, 0x66000000 | bg, 0xff000000 | bg}, new float[]{0f, 0.55f, 0.95f}, Shader.TileMode.CLAMP));
+                      c.drawRect(b, g);
+                  }
+                  @Override public void setAlpha(int a) { }
+                  @Override public void setColorFilter(ColorFilter f) { }
+                  @Override public int getOpacity() { return PixelFormat.OPAQUE; }
+              }
+
+              static String time(long ms) {
+                  Calendar c = Calendar.getInstance(PrayerTimes.TZ);
+                  c.setTimeInMillis(ms);
+                  int h = c.get(Calendar.HOUR_OF_DAY), s = c.get(Calendar.SECOND);
+                  String t = (h % 12 == 0 ? 12 : h % 12) + ":" + two(c.get(Calendar.MINUTE)) + (PrayerTimes.hasSeconds() ? ":" + two(s) : "");
+                  return MainActivity.arNum(t) + (h < 12 ? " ص" : " م");
+              }
+              static String two(int n) { return n < 10 ? "0" + n : "" + n; }
+              static String left(long at) {
+                  long m = Math.max(0, (at - System.currentTimeMillis() + 59999) / 60000);
+                  if (m >= 60) return "باقي " + MainActivity.arNum(m / 60 + ":" + two((int) (m % 60)));
+                  return m <= 1 ? "باقي دقيقة" : m == 2 ? "باقي دقيقتين" : "باقي " + MainActivity.arNum("" + m) + (m <= 10 ? " دقايق" : " دقيقة");
+              }
+
+              static Drawable shape(int fill, int stroke, int sw, float r) {
+                  GradientDrawable d = new GradientDrawable();
+                  d.setColor(fill); d.setCornerRadius(r);
+                  if (sw > 0) d.setStroke(sw, stroke);
+                  return d;
+              }
+              static Drawable tap(Drawable d, float r) { return new RippleDrawable(ColorStateList.valueOf(0x44ffd54f), d, shape(Color.WHITE, 0, 0, r)); }
+              static ImageView icon(Context c, int res, int color) {
+                  ImageView v = new ImageView(c);
+                  v.setImageResource(res); v.setColorFilter(color);
+                  v.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                  return v;
+              }
+              static LinearLayout line(Context c, int orientation) {
+                  LinearLayout l = new LinearLayout(c);
+                  l.setOrientation(orientation);
+                  l.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+                  l.setGravity(Gravity.CENTER);
+                  return l;
+              }
+              static int volIcon(int v) { return v == 2 ? R.drawable.ic_vol2 : v == 1 ? R.drawable.ic_vol1 : R.drawable.ic_vol0; }
+              static String volName(int v) { return v == 2 ? "عالي" : v == 1 ? "متوسط" : "صامت"; }
+
+              static void build(final MainActivity m) {
+                  PrayerTimes.loadOffsets(m);
+                  final double[] loc = Scheduler.loc(m);
+                  final long[] t = PrayerTimes.today(loc[0], loc[1]);
+                  final long[] nx = Scheduler.next(m);
+                  final LinearLayout box = m.box;
+                  final float dn = m.getResources().getDisplayMetrics().density;
+                  final int W = m.getResources().getDisplayMetrics().widthPixels;
+                  // sizes follow the screen width; the app's own text size and the phone's text size move them a little
+                  float us = Math.max(0.75f, Math.min(1.3f, Ui.scale(m) / 1.8f)) * Math.max(0.92f, Math.min(1.12f, m.getResources().getConfiguration().fontScale));
+                  final float u = Math.min(W, 520 * dn) * us;
+                  final boolean edit = m.expanded >= 0;   // while a time is being edited the page scrolls, otherwise everything fits one screen
+                  final int side = m.dp(14);
+                  box.setPadding(0, 0, 0, 0);
+
+                  if (photo == null) try {
+                      BitmapFactory.Options o = new BitmapFactory.Options();
+                      o.inSampleSize = W > 1200 ? 1 : 2; o.inPreferredConfig = Bitmap.Config.RGB_565; o.inScaled = false;
+                      photo = BitmapFactory.decodeResource(m.getResources(), R.drawable.slide1, o);
+                  } catch (Throwable e) { android.util.Log.w("adhan-ui", "hero: " + e); }
+
+                  // ---- the next prayer ----
+                  LinearLayout hero = line(m, LinearLayout.VERTICAL);
+                  hero.setBackground(new Hero());
+                  hero.setPadding(side, m.dp(8), side, m.dp(10));
+                  final Fit h1 = new Fit(m, "الصلاة الجاية", u * 0.053f, Color.WHITE, false, Gravity.CENTER);
+                  final Fit h2 = new Fit(m, PrayerTimes.NAMES[(int) nx[1]], u * 0.13f, GOLD, true, Gravity.CENTER);
+                  final Fit h3 = new Fit(m, time(nx[0]) + " · " + left(nx[0]), u * 0.056f, Color.WHITE, false, Gravity.CENTER);
+                  for (Fit f : new Fit[]{h1, h2, h3}) f.setShadowLayer(4 * dn, 0, dn, Color.BLACK);
+                  hero.addView(h1, new LinearLayout.LayoutParams(-1, 0, 1f));
+                  hero.addView(h2, new LinearLayout.LayoutParams(-1, 0, 2.1f));
+                  hero.addView(h3, new LinearLayout.LayoutParams(-1, 0, 1.05f));
+                  add(box, hero, edit, 150, 2.5f, 0, 0, m);
+                  h3.postDelayed(new Runnable() { @Override public void run() {
+                      if (h3.getWindowToken() == null) return;   // another page is on the screen
+                      if (System.currentTimeMillis() >= nx[0]) { if (m.expanded < 0) m.build(); return; }
+                      String s = time(nx[0]) + " · " + left(nx[0]);
+                      if (!s.contentEquals(h3.getText())) h3.setText(s);
+                      h3.postDelayed(this, 5000);
+                  } }, 5000);
+
+                  // ---- qibla and muezzin ----
+                  LinearLayout two = line(m, LinearLayout.HORIZONTAL);
+                  String who = Voices.label(m, Voices.selected(m)).replaceAll("\\s*\\([^)]*\\)\\s*$", "");
+                  two.addView(chip(m, R.drawable.ic_qibla, "القبلة", u, new Intent(m, QiblaActivity.class)), weight(1f, 0, 0));
+                  two.addView(chip(m, R.drawable.ic_mic, who, u, new Intent(m, VoiceActivity.class)), weight(1.65f, m.dp(8), 0));
+                  add(box, two, edit, 46, 0.52f, side, 6, m);
+
+                  // ---- the five prayers ----
+                  for (int i = 0; i < 6; i++) {
+                      if (i == 1) continue;
+                      final int pi = i;
+                      boolean next = i == (int) nx[1];
+                      int col = next ? GOLD : Color.WHITE, ico = next ? GOLD : SOFT;
+                      float r = m.dp(16);
+                      LinearLayout row = line(m, LinearLayout.HORIZONTAL);
+                      row.setPadding(m.dp(14), 0, m.dp(4), 0);
+                      row.setPaddingRelative(m.dp(14), 0, m.dp(4), 0);
+                      row.setBackground(shape(next ? Color.parseColor("#1d6b5a") : ROW, GOLD, next ? Math.max(2, m.dp(1)) : 0, r));
+                      Fit n = new Fit(m, PrayerTimes.NAMES[i] + (Voices.hasOwn(m, i) ? " 🎙" : ""), u * 0.055f, col, next, Gravity.START);
+                      Fit tm = new Fit(m, time(next ? nx[0] : t[i]), u * 0.055f, col, next, Gravity.CENTER);
+                      row.addView(n, weight(1f, 0, 0));
+                      row.addView(tm, weight(1.15f, 0, 0));
+
+                      final LinearLayout vol = line(m, LinearLayout.HORIZONTAL);
+                      int v0 = Scheduler.volume(m, i);
+                      final ImageView vi = icon(m, volIcon(v0), ico);
+                      final Fit vt = new Fit(m, volName(v0), u * 0.043f, ico, false, Gravity.START);
+                      vol.setPadding(m.dp(4), 0, m.dp(4), 0);
+                      vol.addView(vi, new LinearLayout.LayoutParams(Math.round(u * 0.058f), Math.round(u * 0.058f)));
+                      vol.addView(vt, weight(1f, m.dp(5), 0));
+                      vol.setBackground(tap(null, r));
+                      vol.setContentDescription("صوت أذان " + PrayerTimes.NAMES[i] + ": " + volName(v0));
+                      vol.setClickable(true); vol.setFocusable(true);
+                      vol.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) {
+                          int cur = Scheduler.volume(m, pi), nv = cur == 2 ? 1 : cur == 1 ? 0 : 2;
+                          Scheduler.prefs(m).edit().putInt("vol" + pi, nv).apply();
+                          vi.setImageResource(volIcon(nv)); vt.setText(volName(nv));
+                          vol.setContentDescription("صوت أذان " + PrayerTimes.NAMES[pi] + ": " + volName(nv));
+                      } });
+                      row.addView(vol, new LinearLayout.LayoutParams(Math.round(u * 0.235f), -1));
+
+                      ImageView pen = icon(m, R.drawable.ic_pen, ico);
+                      int pp = Math.max(0, Math.round((m.dp(44) - u * 0.055f) / 2));
+                      pen.setPadding(pp, 0, pp, 0);
+                      pen.setBackground(tap(null, r));
+                      pen.setContentDescription("تعديل وقت " + PrayerTimes.NAMES[i]);
+                      pen.setClickable(true); pen.setFocusable(true);
+                      pen.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View x) {
+                          m.expanded = m.expanded == pi ? -2 : pi; m.build();
+                      } });
+                      row.addView(pen, new LinearLayout.LayoutParams(m.dp(44), -1));
+                      add(box, row, edit, 52, 0.7f, side, 6, m);
+
+                      if (m.expanded == i) {
+                          LinearLayout holder = new LinearLayout(m);
+                          holder.setOrientation(LinearLayout.VERTICAL);
+                          holder.setBackground(shape(Color.parseColor("#0f4a3c"), 0, 0, r));
+                          holder.addView(m.editPanel(i, tm));
+                          LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(-1, -2);
+                          hp.setMargins(side, m.dp(4), side, 0);
+                          box.addView(holder, hp);
+                          final View fr = row; final ScrollView sv = m.svRef;
+                          row.post(new Runnable() { @Override public void run() { sv.scrollTo(0, Math.max(0, fr.getTop() - m.dp(8))); } });
+                      }
+                  }
+
+                  // ---- the Quran ----
+                  LinearLayout q = line(m, LinearLayout.HORIZONTAL);
+                  String[] qn = {MainActivity.TILE_READ, MainActivity.TILE_LISTEN, MainActivity.TILE_LEARN};
+                  int[] qi = {R.drawable.ic_read, R.drawable.ic_listen, R.drawable.ic_learn};
+                  final Class<?>[] qc = {MushafActivity.class, QuranActivity.class, LearnSurahsActivity.class};
+                  for (int i = 0; i < 3; i++) {
+                      final int k = i;
+                      LinearLayout tl = line(m, LinearLayout.VERTICAL);
+                      tl.setPadding(m.dp(6), m.dp(7), m.dp(6), m.dp(5));
+                      tl.setBackground(tap(shape(ROW, 0, 0, m.dp(18)), m.dp(18)));
+                      tl.addView(icon(m, qi[i], GOLD), new LinearLayout.LayoutParams(-1, 0, 1.15f));
+                      tl.addView(new Fit(m, qn[i], u * 0.041f, Color.WHITE, false, Gravity.CENTER), new LinearLayout.LayoutParams(-1, 0, 1f));
+                      tl.setContentDescription(qn[i]);
+                      tl.setClickable(true); tl.setFocusable(true);
+                      tl.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { m.startActivity(new Intent(m, qc[k])); } });
+                      q.addView(tl, weight(1f, i == 0 ? 0 : m.dp(8), 0));
+                  }
+                  add(box, q, edit, 76, 0.95f, side, 8, m);
+                  View gap = new View(m);
+                  box.addView(gap, new LinearLayout.LayoutParams(-1, m.dp(8)));
+                  android.util.Log.i("adhan-ui", "home u=" + u + " edit=" + edit);
+              }
+
+              /** One screen: every part takes its share of the height. While editing: fixed heights and the page scrolls. */
+              static void add(LinearLayout box, View v, boolean edit, int dp, float w, int side, int top, MainActivity m) {
+                  LinearLayout.LayoutParams p = edit ? new LinearLayout.LayoutParams(-1, m.dp(dp)) : new LinearLayout.LayoutParams(-1, 0, w);
+                  p.setMargins(side, m.dp(top), side, 0);
+                  if (!edit) v.setMinimumHeight(m.dp(Math.round(dp * 0.75f)));
+                  box.addView(v, p);
+              }
+              static LinearLayout.LayoutParams weight(float w, int start, int end) {
+                  LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -1, w);
+                  p.setMarginStart(start); p.setMarginEnd(end);
+                  return p;
+              }
+              static View chip(final MainActivity m, int ic, String s, float u, final Intent go) {
+                  LinearLayout c = line(m, LinearLayout.HORIZONTAL);
+                  float r = m.dp(40);
+                  c.setBackground(tap(shape(0, 0xaaffd54f, Math.max(2, m.dp(1)), r), r));
+                  c.setPadding(m.dp(10), 0, m.dp(10), 0);
+                  c.addView(icon(m, ic, GOLD), new LinearLayout.LayoutParams(Math.round(u * 0.054f), Math.round(u * 0.054f)));
+                  Fit f = new Fit(m, s, u * 0.044f, Color.WHITE, false, Gravity.CENTER);
+                  LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, -2);
+                  p.setMarginStart(m.dp(7));
+                  c.addView(f, p);
+                  c.setContentDescription(s);
+                  c.setClickable(true); c.setFocusable(true);
+                  c.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { m.startActivity(go); } });
+                  return c;
+              }
+          }
+          '''
+          io.open(base + "HomePhone.java", "w", encoding="utf-8").write(HOMESRC)
+          ICONS = {
+           "qibla": "M3,12a9,9 0 1,0 18,0a9,9 0 1,0 -18,0M15.5,8.5l-2,5 -5,2 2,-5z",
+           "mic": "M9,6a3,3 0 0 1 6,0v5a3,3 0 0 1 -6,0zM5,11a7,7 0 0 0 14,0M12,18v3",
+           "vol2": "M4,10v4h4l5,4V6L8,10zM16.5,9a4,4 0 0 1 0,6M19,6.5a8,8 0 0 1 0,11",
+           "vol1": "M4,10v4h4l5,4V6L8,10zM16.5,9a4,4 0 0 1 0,6",
+           "vol0": "M4,10v4h4l5,4V6L8,10zM17,10l4,4M21,10l-4,4",
+           "pen": "M4,20l1,-4L16,5l3,3L8,19z",
+           "read": "M12,6c-2,-1.5 -5,-2 -8,-2v14c3,0 6,0.5 8,2 2,-1.5 5,-2 8,-2V4c-3,0 -6,0.5 -8,2zM12,6v14",
+           "listen": "M4,15v-3a8,8 0 0 1 16,0v3M3,14h4v6h-4zM17,14h4v6h-4z",
+           "learn": "M2,9l10,-5 10,5 -10,5zM6,11.5V16c3,3 9,3 12,0v-4.5",
+           "home": "M4,11l8,-7 8,7v9h-5v-6H9v6H4z",
+           "tasbih": "M10.4,4a1.6,1.6 0 1,0 3.2,0a1.6,1.6 0 1,0 -3.2,0M15.9,6.5a1.6,1.6 0 1,0 3.2,0a1.6,1.6 0 1,0 -3.2,0M16.9,12a1.6,1.6 0 1,0 3.2,0a1.6,1.6 0 1,0 -3.2,0M4.9,6.5a1.6,1.6 0 1,0 3.2,0a1.6,1.6 0 1,0 -3.2,0M3.9,12a1.6,1.6 0 1,0 3.2,0a1.6,1.6 0 1,0 -3.2,0M7.4,16.2a1.6,1.6 0 1,0 3.2,0a1.6,1.6 0 1,0 -3.2,0M13.4,16.2a1.6,1.6 0 1,0 3.2,0a1.6,1.6 0 1,0 -3.2,0M12,17.5v4",
+           "gear": "M9,12a3,3 0 1,0 6,0a3,3 0 1,0 -6,0M5.5,12a6.5,6.5 0 1,0 13.0,0a6.5,6.5 0 1,0 -13.0,0M12,2.5v3M12,18.5v3M2.5,12h3M18.5,12h3M5.3,5.3l2.1,2.1M16.6,16.6l2.1,2.1M18.7,5.3l-2.1,2.1M7.4,16.6l-2.1,2.1",
+          }
+          import os
+          os.makedirs("android/app/src/main/res/drawable", exist_ok=True)
+          for k, d in ICONS.items():
+              io.open("android/app/src/main/res/drawable/ic_" + k + ".xml", "w").write(
+                  '<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">'
+                  '<path android:pathData="' + d + '" android:strokeColor="#ffffffff" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round" /></vector>')
+          patch("MainActivity.java", [
+           ("home", '        if (Ui.phone(this)) { buildMainPhone(); return; }\n',
+            '        // sajo-adhan-home\n        if (Ui.phone(this)) {\n            try { HomePhone.build(this); return; }\n'
+            '            catch (Throwable t) { Log.e("adhan-ui", "home", t); box.removeAllViews(); box.setPadding(X(70), X(2), X(70), X(4)); }\n'
+            '            buildMainPhone(); return;\n        }\n'),
+           ("time", '    String fmtTime(long ms) {\n        PrayerTimes.loadOffsets(this);\n',
+            '    String fmtTime(long ms) {\n        PrayerTimes.loadOffsets(this);\n        if (Ui.phone(this)) return HomePhone.time(ms);\n'),
+           ("tabs", '        String[] icons = {"🕌", "📿", "⚙️"};\n', '        int[] icons = {R.drawable.ic_home, R.drawable.ic_tasbih, R.drawable.ic_gear};\n'),
+           ("tab-icon", '            TextView ic = new TextView(this);\n            ic.setText(icons[i]);\n            ic.setTextSize(20f);\n            ic.setTextColor(col);\n            ic.setGravity(Gravity.CENTER);\n',
+            '            android.widget.ImageView ic = HomePhone.icon(this, icons[i], col);\n'),
+           ("tab-add", '            it.addView(ic);\n            it.addView(lb);\n            if (on) {\n', '            it.addView(ic, new LinearLayout.LayoutParams(dp(25), dp(25)));\n            it.addView(lb);\n            if (false) {   // the gold colour alone marks the open tab\n'),
+           ("tab-pad", '            it.setPadding(0, dp(8), 0, dp(8));\n', '            it.setPadding(0, dp(5), 0, dp(4));\n'),
+          ], "sajo-adhan-home")
           print("adhan patch: " + (", ".join(done) if done else "nothing"))
           if failed:
               print("::error::these patches found no place in the code and were NOT applied: " + ", ".join(failed))
