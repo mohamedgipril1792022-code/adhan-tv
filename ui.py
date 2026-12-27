@@ -142,12 +142,14 @@ def c_read():
         shot(f'r{q}1'); D(description='السورة').exists; path('خط',W); 
         D(text='A+').click() if D(text='A+').exists else None; keys(U)
         for _ in range(7): D(text='A+').click(); time.sleep(0.4)
-        keys(U,U,U); shot(f'r{q}2'); path('تمرير مع خط كبير',W); shot(f'r{q}3'); path('كمان',W,W,W,U,U); shot(f'r{q}4'); keys(BK); time.sleep(1); sh(f'am force-stop {P}')
+        keys(U,U,U); shot(f'r{q}2'); path('تمرير مع خط كبير',W); shot(f'r{q}3'); path('كمان',W,W,W,U,U); shot(f'r{q}4')
+        for _ in range(7): D(text='A−').click(); time.sleep(0.4)
+        keys(BK); time.sleep(1); sh(f'am force-stop {P}')
         act('MushafActivity','--ei surah 18 --ei ayah 1'); time.sleep(8); keys(W,U); path('من اسمع',W,*[L]*10,*[R]*10,U); sh(f'am force-stop {P}')
 def c_learn():
     for q in (0,1):
         if q: rtl()
-        act('LearnActivity','--ei surah 2 --ei ayah 25'); time.sleep(6); keys(W); path('للقايمة',U,U,OK); time.sleep(2); path('القايمة',W,U,U); keys(*[U]*30); print('top',state()[1]); path('فوق',W,W,W,U,U); path('التاب',W,L,OK); time.sleep(2); print('grid',state()[1],foc()); path('الشبكة',U,U,U,U,U,U,W,W,W,R,L,L); print(foc()); keys(W); print(foc()); shot(f'n{q}'); keys(BK); time.sleep(1); print('after close',state()[1]); path('السهم',L,R,W,L,R,R,W,L,L); sh(f'am force-stop {P}')
+        act('LearnActivity','--ei surah 2 --ei ayah 25'); time.sleep(6); keys(W); path('للقايمة',U,U,L,OK); time.sleep(2); path('القايمة',W,U,U); keys(*[U]*27); print('top',state()[1]); path('التابات',U,W,R,L,OK); time.sleep(2); print('grid',state()[1]); keys(U,U); path('الشبكة',U,U,W,W,W,W,W,R,L,L); print(foc()); keys(W); print(foc()); keys(L); print(foc()); shot(f'n{q}'); keys(BK); time.sleep(1); print('after close',state()[1]); path('السهم',L,R,W,L,R,R,W,L,L); sh(f'am force-stop {P}')
         act('LearnSurahsActivity'); time.sleep(3); keys(W); path('السور',U,U,U,W,W,W,L,L,R,W); shot(f'm{q}'); sh(f'am force-stop {P}')
 def c_listen2():
     rtl(); act('QuranActivity'); time.sleep(3); keys(W); path('شمال',U,U,U,U,L,R,W,L,L,R,W,L,W,L,L,R,R); shot('q1')
