@@ -96,4 +96,37 @@ def tvlisten():
     act('QuranActivity'); time.sleep(3); shot('t6-listen'); keys(20,20,20); print('d',foc()); keys(20); print('d',foc()); keys(20); print('d',foc()); keys(23); time.sleep(9); shot('t7-play'); keys(21); print('l',foc()); keys(21); print('l',foc()); keys(20); print('d',foc()); keys(22); print('r',foc()); keys(22); print('r',foc()); keys(20,20,20,20); print('d',foc()); shot('t7b'); keys(22); print('PLAYER',foc()); keys(19); print('back up',foc()); keys(19); print('u',foc()); keys(19); print('u',foc()); keys(19); print('u',foc()); keys(21); print('l',foc()); keys(23); time.sleep(3); shot('t8'); keys(4)
 def tvlearn():
     act('LearnSurahsActivity'); shot('t9'); print('f',foc()); keys(20); print('d',foc()); keys(21); print('l',foc()); keys(22); print('r',foc()); act('LearnActivity','--ei surah 2 --ei ayah 255'); time.sleep(4); shot('t10'); print('f',foc()); keys(21); print('l',foc()); keys(23); time.sleep(2); keys(19); print('u',foc()); keys(19); print('u',foc()); keys(23); time.sleep(2); shot('t11-panel'); keys(4,4)
-for f in {'p1':(read,look),'p2':(listen,learn),'p3':(loff,big),'t1':(tvhome,tvadhan,tvread,tvlook),'t2':(tvlisten,tvlearn)}[sys.argv[1]]: step(f)
+
+import random, collections
+def nm(n):
+    g=lambda k: re.search(k+'="([^"]*)"',n).group(1)
+    s=(g('content-desc') or g('text') or g('class').split('.')[-1]).strip()
+    s=re.sub('(تشغيل|تحميل|عرض صفحة|^)( ?)سورة .*',lambda m:(m.group(1)+' سورة *').strip(),s)
+    if g('class').endswith('Button') and re.match(r'^\d+( |$)',s): s='آية رقم *'
+    if g('class').endswith('EditText'): s='خانة البحث'
+    return s[:40]
+def state():
+    x=dump(); ns=re.findall('<node[^>]*>',x)
+    web=[n for n in ns if 'com.gipril.adhan' in n]
+    act={nm(n) for n in web if ('clickable="true"' in n or 'class="android.widget.SeekBar"' in n) and 'enabled="true"' in n and 'class="android.view.View"' not in n and 'TextView' not in n.split('class="')[1][:30] and 'android.view.View"' not in n}
+    f=[nm(n) for n in web if 'focused="true"' in n]
+    return act,(f[0] if f else None)
+def crawl(title,steps=130):
+    seen=collections.Counter(); allb=set(); edge=collections.defaultdict(dict); tries=collections.Counter()
+    keys(20); a,cur=state(); allb|=a; pkg=0
+    for _ in range(steps):
+        seen[cur]+=1
+        k=min((19,20,21,22),key=lambda q:(tries[(cur,q)],random.random())); tries[(cur,k)]+=1
+        sh(f'input keyevent {k}'); time.sleep(0.25); a,nx=state(); allb|=a
+        edge[cur].setdefault({19:'فوق',20:'تحت',21:'شمال',22:'يمين'}[k],nx); cur=nx
+    print('CRAWL',title); print('  buttons',len(allb),'reached',len([b for b in allb if seen[b]])); print('  MISSED',sorted(b for b in allb if not seen[b])); print('  other focus',[s for s in seen if s not in allb])
+    for s,e in edge.items(): print('   ',s,'=>',e)
+def c_listen():
+    act('QuranActivity'); time.sleep(3); crawl('اسمع من غير مشغل',90); D(description='تشغيل سورة الفاتحة').click() if D(description='تشغيل سورة الفاتحة').exists else (sh('input keyevent 23')); time.sleep(8); shot('l1'); crawl('اسمع والمشغل شغال',150); shot('l2')
+def c_search():
+    D(description='بحث عن سورة').click(); time.sleep(2); sh('input keyevent 4'); time.sleep(1); shot('l3'); crawl('اسمع والبحث مفتوح',110); shot('l4'); sh(f'am force-stop {P}')
+def c_read():
+    act('MushafActivity'); time.sleep(25); crawl('اقرأ',90); shot('r1'); D(textContains='صفحة').click(); time.sleep(2); texts('menu'); shot('r2'); keys(4); act('MushafActivity','--ei surah 18 --ei ayah 1'); time.sleep(8); crawl('اقرأ من اسمع',110); shot('r3')
+def c_learn():
+    act('LearnActivity','--ei surah 2 --ei ayah 5'); time.sleep(6); crawl('تعلم الآية',90); shot('n1'); D(descriptionContains=' من ').click(); time.sleep(2); keys(4) if False else None; shot('n2'); crawl('تعلم قايمة الآيات',90); shot('n3'); D(text='أرقام').click(); time.sleep(2); crawl('تعلم شبكة الأرقام',90); shot('n4'); keys(4,4); time.sleep(1); act('LearnSurahsActivity'); time.sleep(2); crawl('تعلم السور',90); shot('n5')
+for f in {'t3':(c_listen,c_search),'t4':(c_read,),'t5':(c_learn,)}[sys.argv[1]]: step(f)
