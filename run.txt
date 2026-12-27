@@ -1,0 +1,69 @@
+restarting adbd as root
+Performing Streamed Install
+Success
+
+===== learn
+tap تعلم المصحف [37, 1535, 359, 1734]
+DUMPERR ConnectError('device emulator-5554 not online')
+DUMPERR ConnectError('device emulator-5554 not online')
+NOTFOUND الفاتحة
+DUMPERR ConnectError('device emulator-5554 not online')
+DUMPERR ConnectError('device emulator-5554 not online')
+TEXTS learn []
+DUMPERR ConnectError('device emulator-5554 not online')
+DUMPERR ConnectError('device emulator-5554 not online')
+NOTFOUND اللي بعدها
+DUMPERR ConnectError('device emulator-5554 not online')
+DUMPERR ConnectError('device emulator-5554 not online')
+NOTFOUND اللي بعدها
+DUMPERR ConnectError('device emulator-5554 not online')
+DUMPERR ConnectError('device emulator-5554 not online')
+NOTFOUND اللي بعدها
+DUMPERR ConnectError('device emulator-5554 not online')
+DUMPERR ConnectError('device emulator-5554 not online')
+NOTFOUND اللي بعدها
+PREF a1 []
+PREF ayah []
+DUMPERR ConnectError('device emulator-5554 not online')
+DUMPERR ConnectError('device emulator-5554 not online')
+TEXTS list []
+DUMPERR ConnectError('device emulator-5554 not online')
+DUMPERR ConnectError('device emulator-5554 not online')
+NOTFOUND الفاتحة  ·
+DUMPERR ConnectError('device emulator-5554 not online')
+DUMPERR ConnectError('device emulator-5554 not online')
+TEXTS reopened []
+PREF a1 []
+PREF ayah []
+DUMPERR ConnectError('device emulator-5554 not online')
+DUMPERR ConnectError('device emulator-5554 not online')
+TEXTS list after look []
+DUMPERR ConnectError('device emulator-5554 not online')
+DUMPERR ConnectError('device emulator-5554 not online')
+NOTFOUND شبكة الآيات
+DUMPERR ConnectError('device emulator-5554 not online')
+DUMPERR ConnectError('device emulator-5554 not online')
+NOTFOUND رقم الآية
+LOG big number
+TIMEOUT ['adb', 'logcat', '-d', '-s', 'adhan-ayah:I', 'adhan-bar:I']
+
+===== loff
+DUMPERR ConnectError('device emulator-5554 not online')
+DUMPERR ConnectError('device emulator-5554 not online')
+NOTFOUND تعلم المصحف
+DUMPERR ConnectError('device emulator-5554 not online')
+DUMPERR ConnectError('device emulator-5554 not online')
+NOTFOUND الكوثر
+DUMPERR ConnectError('device emulator-5554 not online')
+DUMPERR ConnectError('device emulator-5554 not online')
+NOTFOUND حمّل
+
+DUMPERR ConnectError('device emulator-5554 not online')
+DUMPERR ConnectError('device emulator-5554 not online')
+TEXTS offline learn []
+DUMPERR ConnectError('device emulator-5554 not online')
+DUMPERR ConnectError('device emulator-5554 not online')
+TEXTS net back []
+LOG learn offline
+TIMEOUT ['adb', 'logcat', '-d', '-s', 'adhan-ayah:I', 'adhan-bar:I']
+
