@@ -58,6 +58,28 @@ class QUi {
         i.setLayoutParams(lp(size, size));
         return i;
     }
+    /** TV: buttons that sit inside a pressable row. Left goes from the row into them, right comes back to it. */
+    static void inner(final View row, final View... in) {
+        if (Ui.phone(row.getContext())) return;
+        row.setOnKeyListener(new View.OnKeyListener() { @Override public boolean onKey(View v, int k, android.view.KeyEvent e) {
+            if (k != android.view.KeyEvent.KEYCODE_DPAD_LEFT || !row.isFocused()) return false;
+            if (e.getAction() == android.view.KeyEvent.ACTION_DOWN) for (View x : in) if (x.getVisibility() == View.VISIBLE) { x.requestFocus(); break; }
+            return true;
+        } });
+        for (int i = 0; i < in.length; i++) {
+            final int at = i;
+            in[i].setOnKeyListener(new View.OnKeyListener() { @Override public boolean onKey(View v, int k, android.view.KeyEvent e) {
+                int d = k == android.view.KeyEvent.KEYCODE_DPAD_LEFT ? 1 : k == android.view.KeyEvent.KEYCODE_DPAD_RIGHT ? -1 : 0;
+                if (d == 0) return false;
+                if (e.getAction() == android.view.KeyEvent.ACTION_DOWN) {
+                    int j = at + d;
+                    while (j >= 0 && j < in.length && in[j].getVisibility() != View.VISIBLE) j += d;
+                    if (j < 0) row.requestFocus(); else if (j < in.length) in[j].requestFocus();
+                }
+                return true;
+            } });
+        }
+    }
     /** The round gold button. */
     static ImageView round(Context c, int res, int size, String name, View.OnClickListener l) {
         ImageView i = HomePhone.icon(c, res, INK);

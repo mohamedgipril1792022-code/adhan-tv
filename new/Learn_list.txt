@@ -64,6 +64,7 @@
             QUi.press(row, "سورة " + LearnActivity.NAME[i], new View.OnClickListener() { @Override public void onClick(View v) { open(n, LearnActivity.placeIn(LearnSurahsActivity.this, n)); } });
             row.setOnLongClickListener(new View.OnLongClickListener() { @Override public boolean onLongClick(View v) { askDownload(n); return true; } });
             list.addView(row, QUi.top(-1, Math.round(u * (ph ? 0.165f : 0.145f)), i == 0 ? 0 : Math.round(u * 0.016f)));
+            QUi.inner(row, ics[i]);
             rows[i] = row;
         }
         in.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));

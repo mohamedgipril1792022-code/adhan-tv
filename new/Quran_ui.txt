@@ -213,8 +213,10 @@
         row.addView(tx, QUi.lp(0, -2, 1f, g * 3 / 2));
         dlIc[n] = QUi.btn(this, R.drawable.ic_dl, QUi.SOFT, b, p, "تحميل سورة " + SURAH[n - 1], new View.OnClickListener() { @Override public void onClick(View v) { onSurahDl(n); } });
         row.addView(dlIc[n]);
-        row.addView(QUi.btn(this, R.drawable.ic_read, QUi.SOFT, b, p, "عرض صفحة سورة " + SURAH[n - 1], new View.OnClickListener() { @Override public void onClick(View v) { openMushaf(n); } }));
+        android.widget.ImageView see = (QUi.btn(this, R.drawable.ic_read, QUi.SOFT, b, p, "عرض صفحة سورة " + SURAH[n - 1], new View.OnClickListener() { @Override public void onClick(View v) { openMushaf(n); } }));
         QUi.press(row, "تشغيل سورة " + SURAH[n - 1], new View.OnClickListener() { @Override public void onClick(View v) { play(n); } });
+        row.addView(see);
+        QUi.inner(row, dlIc[n], see);
         rowBox[n] = row;
         return row;
     }
