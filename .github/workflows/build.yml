@@ -691,6 +691,63 @@ jobs:
             '        }\n'
             '        if (oemPhone()) row("الأذان مش شغال؟", "›",'),
           ], "sajo-adhan-keep")
+          # ---------------- the adhan screen says which prayer it is ----------------
+          patch("AlarmReceiver.java", [
+           ("at", 'new Intent(c, AdhanService.class).putExtra("name", name).putExtra("vol", vol);',
+            'new Intent(c, AdhanService.class).putExtra("name", name).putExtra("vol", vol).putExtra("at", at);   // sajo-adhan-name'),
+          ], "sajo-adhan-name")
+          patch("AdhanService.java", [
+           ("at", 'new Intent(this, AdhanActivity.class).putExtra("name", name)\n',
+            'new Intent(this, AdhanActivity.class).putExtra("name", name)\n                .putExtra("at", in == null ? 0L : in.getLongExtra("at", 0))   // sajo-adhan-name\n'),
+          ], "sajo-adhan-name")
+          patch("AdhanActivity.java", [
+           ("methods", '    @Override protected void onCreate(android.os.Bundle b) {\n',
+            """    /* sajo-adhan-name: اسم الصلاة ووقتها تحت الصورة. المقاسات من مقاس الشاشة نفسها، فخط الموبايل الكبير ما يقصّش الاسم */
+              android.widget.TextView nameV, timeV;
+              android.widget.TextView line(android.widget.LinearLayout box, float px, int color, boolean bold) {
+                  android.widget.TextView t = new android.widget.TextView(this);
+                  t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, px);
+                  t.setTextColor(color);
+                  t.setGravity(Gravity.CENTER);
+                  t.setSingleLine(true);
+                  t.setShadowLayer(px * 0.12f, 0, px * 0.03f, Color.BLACK);
+                  if (bold) t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+                  box.addView(t, new android.widget.LinearLayout.LayoutParams(-1, -2));
+                  return t;
+              }
+              void addName(FrameLayout root) {
+                  android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
+                  boolean tall = dm.heightPixels > dm.widthPixels;
+                  float u = Math.min(dm.widthPixels, dm.heightPixels);
+                  android.widget.LinearLayout box = new android.widget.LinearLayout(this);
+                  box.setOrientation(android.widget.LinearLayout.VERTICAL);
+                  box.setBackground(new android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                          new int[]{0x00000000, 0xb0000000, 0xdd000000, 0xdd000000}));
+                  box.setPadding(0, Math.round(u * (tall ? 0.27f : 0.16f)), 0, Math.round(u * (tall ? 0.09f : 0.05f)));
+                  float small = u * (tall ? 0.066f : 0.053f);
+                  line(box, small, Color.WHITE, false).setText("حان الآن موعد أذان");
+                  nameV = line(box, u * (tall ? 0.19f : 0.165f), Color.parseColor("#ffd54f"), true);
+                  timeV = line(box, small, Color.WHITE, false);
+                  root.addView(box, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
+                  fillName();
+              }
+              void fillName() {
+                  String n = getIntent().getStringExtra("name");
+                  long at = getIntent().getLongExtra("at", 0);
+                  java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("H:mm", java.util.Locale.US);
+                  f.setTimeZone(PrayerTimes.TZ);
+                  String[] p = f.format(new java.util.Date(at > 0 ? at : System.currentTimeMillis())).split(":");
+                  int hh = Integer.parseInt(p[0]);
+                  nameV.setText(n == null ? "الصلاة" : n);
+                  timeV.setText(MainActivity.arNum((hh % 12 == 0 ? 12 : hh % 12) + ":" + p[1]) + (hh < 12 ? " ص" : " م"));
+                  android.util.Log.i("adhan-name", nameV.getText() + " " + timeV.getText());
+              }
+              @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); fillName(); }
+
+              @Override protected void onCreate(android.os.Bundle b) {
+          """),
+           ("add", '        Button stop = new Button(this);\n', '        addName(root);\n        Button stop = new Button(this);\n'),
+          ], "sajo-adhan-name")
           print("adhan patch: " + (", ".join(done) if done else "nothing"))
           if failed:
               print("::error::these patches found no place in the code and were NOT applied: " + ", ".join(failed))
