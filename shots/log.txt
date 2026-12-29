@@ -1,0 +1,19 @@
+tap تشغيل إذاعة القرآن الكريم [39, 1685, 1041, 1847]
+tap تشغيل إذاعة القرآن الكريم [39, 1685, 1041, 1847]
+not found إيقاف إذاعة ['القبلة', 'عبد الناصر حرك', 'صوت أذان الفجر: عالي', 'تعديل وقت الفجر', 'صوت أذان الظهر: عالي', 'تعديل وقت الظهر', 'صوت أذان العصر: عالي', 'تعديل وقت العصر', 'صوت أذان المغرب: عالي', 'تعديل وقت المغرب', 'صوت أذان العشاء: عالي', 'تعديل وقت العشاء', 'تشغيل إذاعة القرآن الكريم', 'اقرأ المصحف', 'اسمع المصحف', 'تعلم المصحف', 'الرئيسية', 'الأذكار', 'الإعدادات']
+No external focus policy
+12-29 22:30:57:912 requestAudioFocus() from uid/pid 10174/3502 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@66b3afacom.gipril.adhan.RadioService$1@efc78ab callingPack=com.gipril.adhan.phone req=1 flags=0x0 sdk=33
+12-29 22:31:27:981 requestAudioFocus() from uid/pid 10157/752 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@de6012d callingPack=com.android.systemui req=3 flags=0x0 sdk=33
+12-29 22:31:29:266 abandonAudioFocus() from uid/pid 10157/752 clientId=android.media.AudioManager@de6012d
+Multi Audio Focus enabled :false
+      active=true
+      state=PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=75635, actions=515, custom actions=[], active item id=-1, error=null}
+12-29 22:30:47.503  3502  3502 I adhan-ui: home u=1080.0 edit=false
+12-29 22:30:49.342  3502  3502 I adhan-ui: home u=1080.0 edit=false
+12-29 22:30:49.537  3502  3502 I adhan-ui: home u=1080.0 edit=false
+12-29 22:31:01.132  3502  3502 I adhan-radio: playing address 0
+12-29 22:32:00.187  3502  3502 I adhan-ui: home u=1080.0 edit=false
+12-29 22:32:00.518  3502  3502 I adhan-ui: home u=1080.0 edit=false
+12-29 22:32:02.420  3502  3502 I adhan-radio: stopped
+12-29 22:32:19.209  3502  3502 I adhan-ui: home u=1080.0 edit=false
+12-29 22:32:20.025  3502  3502 I adhan-ui: home u=1080.0 edit=false
