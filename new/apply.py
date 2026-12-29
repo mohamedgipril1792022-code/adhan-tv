@@ -258,3 +258,9 @@ edit("PrayerTimes.java", [
   "        long b = c.getTimeInMillis() - 12 * 3600000L;   // from noon: the day summer time starts has no midnight, and counting from it put every prayer an hour late\n"),
 ])
 print("prayer times applied")
+
+# ---- the phone widget: the dates beside the countdown ----
+for f, d in (("CountdownWidget.java", J), ("widget_countdown.xml", SRC + "res/layout/")):
+    if not os.path.exists(d + f): sys.exit("widget: %s is not where it was" % f)
+    shutil.copy(os.path.join(HERE, f), d + f)
+print("widget applied")
