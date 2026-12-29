@@ -1,0 +1,1 @@
+package android.content; public class Context { public static final int MODE_PRIVATE=0; public static class P{public int getInt(String k,int d){return d;}} public P getSharedPreferences(String s,int m){return new P();} }
