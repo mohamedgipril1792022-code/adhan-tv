@@ -118,10 +118,12 @@ public class CountdownWidget extends AppWidgetProvider {
     /** The radio button: a rounded frame with the state in words and a play or pause circle. */
     static Bitmap pill(Context c, float w, float h, int state) {
         float k = Math.min(4f, c.getResources().getDisplayMetrics().density);
-        String t = state == RadioService.ON ? "الإذاعة شغّالة" : state == RadioService.WAIT ? "بتتوصّل…" : "إذاعة القرآن";
-        float hh = Math.min(h, 38f), circle = hh - 8f, ic = hh * 0.5f;
-        float size = Math.min(hh * 0.36f, (w - circle - ic - 22f) / wide("الإذاعة شغّالة", true));
-        float ww = Math.min(w, circle + ic + 22f + size * wide("الإذاعة شغّالة", true));
+        String t = state == RadioService.ON ? "شغّالة" : state == RadioService.WAIT ? "بتتوصّل…" : "إذاعة القرآن";
+        float hh = Math.min(h, 36f), circle = hh - 8f, ic = hh * 0.5f, em = wide("إذاعة القرآن", true), most = Math.min(14f, hh * 0.4f);
+        float size = Math.min(most, (w - circle - ic - 24f) / em);
+        boolean icon = size >= 11f;   // in a narrow place the words matter more than the little radio
+        if (!icon) { ic = 0f; size = Math.min(most, (w - circle - 15f) / em); }
+        float ww = Math.min(w, circle + ic + (icon ? 24f : 15f) + size * em);
         Bitmap b = Bitmap.createBitmap(Math.max(1, Math.round(ww * k)), Math.max(1, Math.round(hh * k)), Bitmap.Config.ARGB_8888);
         b.setDensity(Math.round(160f * k));
         Canvas v = new Canvas(b); v.scale(k, k);
@@ -131,10 +133,10 @@ public class CountdownWidget extends AppWidgetProvider {
         p.setStyle(Paint.Style.FILL); p.setColor(0xFFFFD54F);
         v.drawCircle(4f + circle / 2f, hh / 2f, circle / 2f, p);
         draw(c, v, state == RadioService.OFF ? R.drawable.ic_play : R.drawable.ic_pause, 4f + circle * 0.25f, hh / 2f - circle * 0.25f, circle * 0.5f, 0xFF0B3D2E);
-        draw(c, v, R.drawable.ic_radio, ww - ic - 8f, (hh - ic) / 2f, ic, 0xFFFFD54F);
+        if (icon) draw(c, v, R.drawable.ic_radio, ww - ic - 8f, (hh - ic) / 2f, ic, 0xFFFFD54F);
         Paint q = paint(true, size); q.setColor(0xFFFFFFFF);
         Rect r = new Rect(); Paint big = paint(true, size * 20f); big.getTextBounds(t, 0, t.length(), r);
-        v.drawText(t, (4f + circle + ww - ic - 8f) / 2f, hh / 2f - r.exactCenterY() / 20f, q);
+        v.drawText(t, (4f + circle + ww - (icon ? ic + 8f : 6f)) / 2f, hh / 2f - r.exactCenterY() / 20f, q);
         return b;
     }
     static void draw(Context c, Canvas v, int id, float x, float y, float s, int color) {
