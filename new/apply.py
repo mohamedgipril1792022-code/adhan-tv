@@ -264,3 +264,11 @@ for f, d in (("CountdownWidget.java", J), ("widget_countdown.xml", SRC + "res/la
     if not os.path.exists(d + f): sys.exit("widget: %s is not where it was" % f)
     shutil.copy(os.path.join(HERE, f), d + f)
 print("widget applied")
+
+# ---- another place, another table: the saved table is used only for the place it was fetched for (it used to serve 30 km around, so picking a city changed nothing for up to a week) ----
+edit("Timetable.java", [
+ ("        if (Math.abs(lat - LAT) > 0.3 || Math.abs(lng - LNG) > 0.3) return null;\n", "        if (!near(lat, lng)) return null;   // worked out on the device meanwhile, to the same minutes\n"),
+ ("    /** Minutes-of-day for the 6 prayers", "    static boolean near(double lat, double lng) { return Math.abs(lat - LAT) <= 0.01 && Math.abs(lng - LNG) <= 0.01; }\n\n    /** Minutes-of-day for the 6 prayers"),
+ ("        boolean stale = f == 0 || now - f > WEEK;\n", "        double[] at = Scheduler.loc(app);\n        boolean stale = f == 0 || now - f > WEEK || !near(at[0], at[1]);\n"),
+])
+print("timetable applied")
