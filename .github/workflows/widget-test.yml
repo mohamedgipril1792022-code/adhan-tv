@@ -2,6 +2,8 @@ name: Widget test
 on:
   push:
     branches: [widget-test]
+permissions:
+  contents: write
 jobs:
   w:
     runs-on: ubuntu-latest
@@ -27,6 +29,7 @@ jobs:
           cd android && KS_PASS=testtest gradle :app:assemblePhoneDebug --no-daemon -q && cp app/build/outputs/apk/phone/debug/*.apk ../app.apk
       - uses: reactivecircus/android-emulator-runner@v2
         with: {api-level: 33, target: google_apis, arch: x86_64, profile: pixel_5, script: bash wt/run.sh}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: w, path: "w*.png\nlog.txt"}
+      - if: always()
+        run: |
+          mkdir -p shots && cp w*.png log.txt shots/ && git add -f shots
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "Widget shots" && git push origin HEAD:widget-test
