@@ -1,0 +1,10 @@
+name: Times check
+on:
+  push:
+    branches: [times-check]
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: base64 -d payload.b64 | tar xz && cp android/app/src/main/java/com/gipril/adhan/PrayerTimes.java PT.java && python3 tc/t.py
