@@ -81,6 +81,21 @@ public class CountdownWidget extends AppWidgetProvider {
     /** The width of a text, in text sizes. */
     static float wide(String s, boolean bold) { return Math.max(0.1f, paint(bold, 100f).measureText(s) / 100f); }
 
+    /** How far the ink of a one-line text sits below the middle of its line in a TextView, in text sizes. Some phone fonts sit very low. */
+    static float sag(String s) {
+        try {
+            android.text.TextPaint p = new android.text.TextPaint(paint(true, 100f));
+            p.setTextAlign(Paint.Align.LEFT);
+            Rect r = new Rect();
+            p.getTextBounds(s, 0, s.length(), r);
+            if (Build.VERSION.SDK_INT < 23) return 0f;
+            android.text.StaticLayout.Builder b = android.text.StaticLayout.Builder.obtain(s, 0, s.length(), p, 5000).setIncludePad(false);
+            if (Build.VERSION.SDK_INT >= 28) b.setUseLineSpacingFromFallbacks(true);
+            android.text.StaticLayout l = b.build();
+            return (l.getLineBaseline(0) + r.exactCenterY() - l.getHeight() / 2f) / 100f;
+        } catch (Throwable t) { return 0f; }
+    }
+
     /** Lines of text as one picture. Each line is centred on its own ink, so nothing depends on the line height of the phone's font. */
     static Bitmap words(Context c, String[] s, float[] size, int[] color, int boldLine) {
         float k = Math.min(4f, c.getResources().getDisplayMetrics().density), w = 0, h = 0;
@@ -140,9 +155,13 @@ public class CountdownWidget extends AppWidgetProvider {
             rv.setImageViewBitmap(R.id.w_dates, words(c, new String[]{both}, new float[]{dt}, new int[]{SOFT}, -1));
             rv.setContentDescription(R.id.w_dates, both);
         }
-        rv.setTextViewTextSize(R.id.w_chrono, TypedValue.COMPLEX_UNIT_DIP, Math.max(13f, d));
+        d = Math.max(13f, d);
+        rv.setTextViewTextSize(R.id.w_chrono, TypedValue.COMPLEX_UNIT_DIP, d);
         // a tall widget keeps its lines together in the middle
         float k = c.getResources().getDisplayMetrics().density;
+        boolean ar = java.text.DecimalFormatSymbols.getInstance().getZeroDigit() == '٠' || "ar".equals(java.util.Locale.getDefault().getLanguage());
+        int up = Math.round(2f * k * d * sag(ar ? digits.replace('٠', '٣') : latin));
+        rv.setViewPadding(R.id.w_chrono, 0, Math.max(0, -up), 0, Math.max(0, up));
         int px = Math.round(10f * k), py = Math.round((5f + Math.max(0f, (tall - Math.max(used, 60f)) / 2f)) * k);
         rv.setViewPadding(R.id.w_root, px, py, px, py);
         PendingIntent open = PendingIntent.getActivity(c, 12, new Intent(c, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | Scheduler.immutable());
