@@ -110,10 +110,7 @@ public class PrayerTimes {
         h[4] = p.angleTime(0.833, 18.0 / 24, false);
         h[5] = p.angleTime(17.5, 18.0 / 24, false);
         long[] out = new long[6];
-        Calendar base = Calendar.getInstance(TZ);
-        base.clear();
-        base.set(year, month - 1, day, 0, 0, 0);
-        long b = base.getTimeInMillis();
+        long b = c.getTimeInMillis() - 12 * 3600000L;   // from noon: the day summer time starts has no midnight, and counting from it put every prayer an hour late
         for (int i = 0; i < 6; i++) {
             double t = fixHour(h[i] + tz - p.lng / 15.0);
             // to the nearest minute, like the published tables
