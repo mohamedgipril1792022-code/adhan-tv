@@ -1,0 +1,18 @@
+name: Stream check
+on:
+  push:
+    branches: [widget-test]
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+          UA='Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130 Mobile Safari/537.36'
+          curl -sL -m 30 -A "$UA" https://misrquran.gov.eg/home -o h.html; ls -l h.html
+          grep -oE '(src|href)="[^"]+\.js[^"]*"' h.html | sed -E 's/^[a-z]+="//;s/"$//' | sort -u > js; cat js | head -30
+          while read f; do case $f in http*) u=$f;; /*) u=https://misrquran.gov.eg$f;; *) u=https://misrquran.gov.eg/$f;; esac; curl -sL -m 60 -A "$UA" "$u" >> all.js; echo >> all.js; done < js
+          grep -oE 'chunk-[A-Z0-9]+\.js' all.js | sort -u | head -150 | while read f; do curl -sL -m 30 -A "$UA" https://misrquran.gov.eg/$f >> all.js; echo >> all.js; done
+          ls -l all.js; echo URLS; grep -oE 'https?://[^"`'"'"' )]+' all.js | grep -iE 'radio|stream|live|m3u8|mp3|icecast|shout|listen|api|:[0-9]{4}' | sort -u | head -50
+          grep -oE '.{80}(radiojar|m3u8|icecast|livestream|liveStream|streamUrl).{160}' all.js | head -20
+          for u in https://stream.radiojar.com/8s5u5tpdtwzuv http://stream.radiojar.com/8s5u5tpdtwzuv; do echo "== $u"; curl -sIL -m 20 "$u" | grep -iE '^HTTP|location|content-type|icy' ; timeout 40 ffmpeg -hide_banner -t 12 -i "$u" -af volumedetect -f null - 2>&1 | grep -E 'Stream|mean_volume|max_volume|icy|time=|rror' | tail -8; done
