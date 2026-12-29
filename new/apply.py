@@ -246,3 +246,15 @@ edit("LearnActivity.java", [
 edit("LearnActivity.java", [("        body.setLineSpacing(best * 0.2f, 1f);\n", "        body.setLineSpacing(best * 0.2f, 1f);\n        sv.setFocusable(best <= minPx * 1.02f);   // the remote stops on the text only when it is long enough to scroll\n")])
 edit("Licenses.java", [("            + \"• التلاوات الصوتية:", "            + \"• خط الآيات في «تعلم المصحف»: Amiri Quran — مشروع الخط الأميري، رخصة SIL OFL 1.1\\n\"\n            + \"https://github.com/aliftype/amiri\\n\\n\"\n            + \"• التلاوات الصوتية:")])
 print("new screens applied")
+
+# ---- prayer times worked out on the device (before the online table arrives) ----
+# They used to be rounded up, with one more minute on noon, so they ran a minute after the published table. Now they are the same minutes as the online table.
+edit("PrayerTimes.java", [
+ ("        double decl = sun(jd + t)[0];\n        double angle = -Math.toDegrees(Math.atan(1.0 / (factor",
+  "        double decl = sun(jd + t + 1)[0];   // the published tables take the shadow from the next day's sun\n        double angle = -Math.toDegrees(Math.atan(1.0 / (factor"),
+ ("            if (i == 2) t += 1.0 / 60; // Dhuhr + 1 minute\n            // round up to the next minute, like printed timetables\n            long ms = b + (long) (Math.ceil(t * 60.0 - 1e-6) * 60000.0);\n",
+  "            // to the nearest minute, like the published tables\n            long ms = b + (long) (Math.floor(t * 60.0 + 0.5) * 60000.0);\n"),
+ ("        Calendar base = Calendar.getInstance(TZ);\n        base.clear();\n        base.set(year, month - 1, day, 0, 0, 0);\n        long b = base.getTimeInMillis();\n",
+  "        long b = c.getTimeInMillis() - 12 * 3600000L;   // from noon: the day summer time starts has no midnight, and counting from it put every prayer an hour late\n"),
+])
+print("prayer times applied")
