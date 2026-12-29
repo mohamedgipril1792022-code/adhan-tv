@@ -272,3 +272,13 @@ edit("Timetable.java", [
  ("        boolean stale = f == 0 || now - f > WEEK;\n", "        double[] at = Scheduler.loc(app);\n        boolean stale = f == 0 || now - f > WEEK || !near(at[0], at[1]);\n"),
 ])
 print("timetable applied")
+
+# ---- the Quran radio, live: a strip on the phone's home page and a button in the taller widget ----
+shutil.copy(os.path.join(HERE, "RadioService.java"), J + "RadioService.java")
+wr(SRC + "res/drawable/ic_radio.xml", '<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:pathData="M4,9h16v11H4zM7,9L17,4M7.5,14.5a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0M15.5,12.5h2M15.5,16.5h2" %s /></vector>' % S)
+m = rd(SRC + "AndroidManifest.xml"); k = '        <service android:name=".QuranPlayService"'
+if m.count(k) != 1: sys.exit("radio: manifest")
+wr(SRC + "AndroidManifest.xml", m.replace(k, '        <service android:name=".RadioService" android:exported="false" android:foregroundServiceType="mediaPlayback" />\n' + k))
+edit("AdhanService.java", [("        QuranPlayService.interrupt();", "        RadioService.interrupt();\n        QuranPlayService.interrupt();")])
+edit("HomePhone.java", [("        // ---- the Quran ----\n", "        add(box, RadioService.bar(m, u), edit, 54, 0.74f, side, 8, m);\n\n        // ---- the Quran ----\n")])
+print("radio applied")

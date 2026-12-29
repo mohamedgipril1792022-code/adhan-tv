@@ -115,6 +115,35 @@ public class CountdownWidget extends AppWidgetProvider {
         return b;
     }
 
+    /** The radio button: a rounded frame with the state in words and a play or pause circle. */
+    static Bitmap pill(Context c, float w, float h, int state) {
+        float k = Math.min(4f, c.getResources().getDisplayMetrics().density);
+        String t = state == RadioService.ON ? "الإذاعة شغّالة" : state == RadioService.WAIT ? "بتتوصّل…" : "إذاعة القرآن";
+        float hh = Math.min(h, 38f), circle = hh - 8f, ic = hh * 0.5f;
+        float size = Math.min(hh * 0.36f, (w - circle - ic - 22f) / wide("الإذاعة شغّالة", true));
+        float ww = Math.min(w, circle + ic + 22f + size * wide("الإذاعة شغّالة", true));
+        Bitmap b = Bitmap.createBitmap(Math.max(1, Math.round(ww * k)), Math.max(1, Math.round(hh * k)), Bitmap.Config.ARGB_8888);
+        b.setDensity(Math.round(160f * k));
+        Canvas v = new Canvas(b); v.scale(k, k);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1f); p.setColor(0xAAFFD54F);
+        v.drawRoundRect(new android.graphics.RectF(1f, 1f, ww - 1f, hh - 1f), hh / 2f, hh / 2f, p);
+        p.setStyle(Paint.Style.FILL); p.setColor(0xFFFFD54F);
+        v.drawCircle(4f + circle / 2f, hh / 2f, circle / 2f, p);
+        draw(c, v, state == RadioService.OFF ? R.drawable.ic_play : R.drawable.ic_pause, 4f + circle * 0.25f, hh / 2f - circle * 0.25f, circle * 0.5f, 0xFF0B3D2E);
+        draw(c, v, R.drawable.ic_radio, ww - ic - 8f, (hh - ic) / 2f, ic, 0xFFFFD54F);
+        Paint q = paint(true, size); q.setColor(0xFFFFFFFF);
+        Rect r = new Rect(); Paint big = paint(true, size * 20f); big.getTextBounds(t, 0, t.length(), r);
+        v.drawText(t, (4f + circle + ww - ic - 8f) / 2f, hh / 2f - r.exactCenterY() / 20f, q);
+        return b;
+    }
+    static void draw(Context c, Canvas v, int id, float x, float y, float s, int color) {
+        android.graphics.drawable.Drawable d = c.getDrawable(id).mutate();
+        d.setTint(color);
+        v.save(); v.translate(x, y); v.scale(s / 100f, s / 100f);
+        d.setBounds(0, 0, 100, 100); d.draw(v); v.restore();
+    }
+
     /** The whole widget for a size in dp. */
     static RemoteViews view(Context c, float w, float h, long now, long when, String name) {
         RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.widget_countdown);
@@ -131,7 +160,19 @@ public class CountdownWidget extends AppWidgetProvider {
         boolean side = w >= 230f, dates = !side && h >= 50f;   // lower than that there is no room for a third line
         rv.setViewVisibility(R.id.w_side, side ? View.VISIBLE : View.GONE);
         rv.setViewVisibility(R.id.w_dates, dates ? View.VISIBLE : View.GONE);
-        float in = Math.max(80f, w - 20f), tall = Math.max(28f, h - 10f), mid = side ? in * 0.63f : in;
+        float in = Math.max(80f, w - 20f), full = Math.max(28f, h - 10f), tall = full, mid = side ? in * 0.63f : in;
+
+        boolean radio = h >= 100f && w >= 140f;   // the radio button needs a taller widget
+        rv.setViewVisibility(R.id.w_radio, radio && side ? View.VISIBLE : View.GONE);
+        rv.setViewVisibility(R.id.w_radio2, radio && !side ? View.VISIBLE : View.GONE);
+        float dateTall = tall, spread = Math.min(full, 135f);
+        if (radio) {
+            int id = side ? R.id.w_radio : R.id.w_radio2;
+            rv.setImageViewBitmap(id, pill(c, side ? in * 0.37f - 13f : in, spread * (side ? 0.35f : 0.242f) - 2f, RadioService.state));
+            rv.setContentDescription(id, (RadioService.state == RadioService.OFF ? "تشغيل " : "إيقاف ") + RadioService.NAME);
+            rv.setOnClickPendingIntent(id, RadioService.pressLater(c));
+            if (side) dateTall = spread * 0.65f; else tall = spread * 0.758f;
+        }
 
         // the longest the countdown gets before the next prayer, in either kind of digits
         String digits = left >= 36000000L ? "\u2212٠٠:٠٠:٠٠" : "\u2212٠:٠٠:٠٠", latin = digits.replace('٠', '0');
@@ -141,7 +182,7 @@ public class CountdownWidget extends AppWidgetProvider {
         float used = d * 1.05f * (dates ? 2f : 1.5f);
         if (side) {
             float room = in * 0.37f - 15f;
-            float b = Math.min(room / wide(hl, true), Math.min(22f, tall / (LINE * 2.84f)));
+            float b = Math.min(room / wide(hl, true), Math.min(22f, dateTall / (LINE * 2.84f)));
             float s = Math.min(room / wide(gl, false), b * 0.92f);
             rv.setImageViewBitmap(R.id.w_day, words(c, new String[]{day, hl, gl}, new float[]{s, b, s}, new int[]{SOFT, GOLD, SOFT}, 1));
             rv.setContentDescription(R.id.w_day, day + " " + hl + " " + gl);
@@ -162,7 +203,7 @@ public class CountdownWidget extends AppWidgetProvider {
         boolean ar = java.text.DecimalFormatSymbols.getInstance().getZeroDigit() == '٠' || "ar".equals(java.util.Locale.getDefault().getLanguage());
         int up = Math.round(2f * k * d * sag(ar ? digits.replace('٠', '٣') : latin));
         rv.setViewPadding(R.id.w_chrono, 0, Math.max(0, -up), 0, Math.max(0, up));
-        int px = Math.round(10f * k), py = Math.round((5f + Math.max(0f, (tall - Math.max(used, 60f)) / 2f)) * k);
+        int px = Math.round(10f * k), py = Math.round((5f + Math.max(0f, (full - (radio ? spread : Math.max(used, 60f))) / 2f)) * k);
         rv.setViewPadding(R.id.w_root, px, py, px, py);
         PendingIntent open = PendingIntent.getActivity(c, 12, new Intent(c, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | Scheduler.immutable());
         rv.setOnClickPendingIntent(R.id.w_root, open);
