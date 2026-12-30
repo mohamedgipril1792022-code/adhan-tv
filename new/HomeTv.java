@@ -55,6 +55,9 @@ class HomeTv {
         LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(-1, 0, 1f);
         side.addView(hero, hp);
 
+        // the Quran radio; the editor needs its room
+        if (ed < 0) side.addView(key(RadioService.barTv(m, u, r), "radio"), QUi.top(-1, Math.round(H * 0.118f), gap));
+
         LinearLayout two = HomePhone.line(m, LinearLayout.HORIZONTAL);
         boolean warn = !m.overlayOk() || !m.batteryOk() || Updater.available(m);
         String who = Voices.label(m, Voices.selected(m)).replaceAll("\\s*\\([^)]*\\)\\s*$", "");

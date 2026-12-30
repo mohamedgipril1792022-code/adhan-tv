@@ -206,22 +206,31 @@ public class RadioService extends Service {
     }
 
     /** The strip on the phone's home page. */
-    static View bar(final MainActivity m, float u) {
+    static View bar(MainActivity m, float u) {
+        return bar(m, u * 0.046f, u * 0.036f, Math.round(u * 0.07f), Math.round(Math.min(m.dp(38), u * 0.1f)), m.dp(14), m.dp(4),
+                HomePhone.tap(HomePhone.shape(HomePhone.ROW, 0, 0, m.dp(18)), m.dp(18)));
+    }
+    /** The same on the TV's home page: the remote's OK plays and stops. */
+    static View barTv(MainActivity m, float u, float r) {
+        return bar(m, u * 0.04f, u * 0.031f, Math.round(u * 0.06f), Math.round(u * 0.078f), Math.round(u * 0.03f), Math.round(u * 0.007f),
+                QUi.bg(m, HomePhone.ROW, 0, 0, r));
+    }
+
+    static View bar(final MainActivity m, float big, float small, int k, int d, int pad, int padV, android.graphics.drawable.Drawable back) {
         final LinearLayout c = HomePhone.line(m, LinearLayout.HORIZONTAL);
         c.setGravity(Gravity.CENTER_VERTICAL);
-        c.setPadding(m.dp(14), 0, m.dp(10), 0);
-        c.setPaddingRelative(m.dp(14), 0, m.dp(10), 0);
-        c.setBackground(HomePhone.tap(HomePhone.shape(HomePhone.ROW, 0, 0, m.dp(18)), m.dp(18)));
-        int k = Math.round(u * 0.07f);
+        c.setPadding(pad, 0, pad * 5 / 7, 0);
+        c.setPaddingRelative(pad, 0, pad * 5 / 7, 0);
+        c.setBackground(back);
         c.addView(HomePhone.icon(m, R.drawable.ic_radio, HomePhone.GOLD), new LinearLayout.LayoutParams(k, k));
         LinearLayout two = HomePhone.line(m, LinearLayout.VERTICAL);
-        two.setPadding(0, m.dp(4), 0, m.dp(4));
-        two.addView(new HomePhone.Fit(m, NAME, u * 0.046f, Color.WHITE, true, Gravity.START), new LinearLayout.LayoutParams(-1, 0, 1.2f));
-        final HomePhone.Fit sub = new HomePhone.Fit(m, words(state), u * 0.036f, HomePhone.SOFT, false, Gravity.START);
+        two.setPadding(0, padV, 0, padV);
+        two.addView(new HomePhone.Fit(m, NAME, big, Color.WHITE, true, Gravity.START), new LinearLayout.LayoutParams(-1, 0, 1.2f));
+        final HomePhone.Fit sub = new HomePhone.Fit(m, words(state), small, HomePhone.SOFT, false, Gravity.START);
         two.addView(sub, new LinearLayout.LayoutParams(-1, 0, 1f));
-        c.addView(two, HomePhone.weight(1f, m.dp(11), m.dp(8)));
+        c.addView(two, HomePhone.weight(1f, pad * 11 / 14, pad * 4 / 7));
         final ImageView b = HomePhone.icon(m, R.drawable.ic_play, MainActivity.BG);
-        int d = Math.round(Math.min(m.dp(38), u * 0.1f)), in = Math.round(d * 0.27f);
+        int in = Math.round(d * 0.27f);
         b.setPadding(in, in, in, in);
         b.setBackground(HomePhone.shape(HomePhone.GOLD, 0, 0, d));
         c.addView(b, new LinearLayout.LayoutParams(d, d));
