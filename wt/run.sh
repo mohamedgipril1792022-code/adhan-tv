@@ -1,6 +1,6 @@
 P=com.gipril.adhan
 adb root; sleep 3; adb install -r -g app.apk; adb shell appops set $P SYSTEM_ALERT_WINDOW allow; rm -f w*.png
-adb shell settings put system accelerometer_rotation 0; adb shell wm size 1920x1080; adb shell wm density 320; sleep 3
+adb shell settings put system accelerometer_rotation 0; adb shell wm size 1920x1080; adb shell wm density 260; sleep 3
 k(){ for x in "$@"; do adb shell input keyevent $x; sleep 1; done; }
 s(){ adb exec-out screencap -p > w$1.png; }
 say(){ adb shell "log -t adhan-radio '--- $1'"; }
