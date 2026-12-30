@@ -23,12 +23,10 @@ jobs:
               r=s.get('run','')
               if 'python3' in r or 'Slideshow' in s.get('name','') : subprocess.run(['bash','-e','-c',r],check=True)
           PY
-          cp wt/WT.java android/app/src/main/java/com/gipril/adhan/
-          sed -i 's#</application>#<activity android:name="com.gipril.adhan.WT" android:exported="true" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"/></application>#' android/app/src/phone/AndroidManifest.xml
           keytool -genkeypair -keystore android/app/release.p12 -storetype PKCS12 -storepass testtest -alias app -keyalg RSA -dname CN=t -validity 99
-          cd android && KS_PASS=testtest gradle :app:assemblePhoneDebug --no-daemon -q && cp app/build/outputs/apk/phone/debug/*.apk ../app.apk
+          cd android && KS_PASS=testtest gradle :app:assembleTvDebug --no-daemon -q && cp app/build/outputs/apk/tv/debug/*.apk ../app.apk
       - uses: reactivecircus/android-emulator-runner@v2
-        with: {api-level: 33, target: google_apis, arch: x86_64, profile: pixel_5, script: bash wt/run.sh}
+        with: {api-level: 33, target: google_apis, arch: x86_64, script: bash wt/run.sh}
       - if: always()
         run: |
           mkdir -p shots && cp w*.png log.txt shots/ && git add -f shots

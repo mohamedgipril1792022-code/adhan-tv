@@ -1,4 +1,0 @@
-12-29 22:38:08.330  3317  3317 W adhan-radio: address 0: error 1/-1004
-12-29 22:38:23.838  3317  3317 W adhan-radio: address 1: no sound for too long
-12-29 22:38:25.355  3317  3317 W adhan-radio: address 0: error 1/-1004
-12-29 22:38:27.289  3317  3317 I adhan-radio: stopped
