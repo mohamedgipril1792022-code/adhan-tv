@@ -1,0 +1,10 @@
+12-30 00:17:03.932  3635  3635 I adhan-ui: hometv H=894.24 edit=-2 focus=null
+12-30 00:17:06.565  3635  3635 I adhan-ui: hometv H=894.24 edit=-2 focus=اقرأ المصحف
+12-30 00:17:06.709  3635  3635 I adhan-ui: hometv H=894.24 edit=-2 focus=اقرأ المصحف
+12-30 00:17:07.142  3635  3635 I adhan-ui: hometv H=894.24 edit=-2 focus=اقرأ المصحف
+12-30 00:17:19.978  3635  3635 I adhan-ui: hometv H=894.24 edit=0 focus=pen0
+12-30 00:17:58.077  3635  3635 I adhan-ui: hometv H=894.24 edit=0 focus=pen0
+12-30 00:17:58.521  3635  3635 I adhan-ui: hometv H=894.24 edit=0 focus=pen0
+12-30 00:18:03.134  3635  3635 I adhan-ui: hometv H=894.24 edit=-2 focus=pen0
+12-30 00:18:13.427  3635  3635 I adhan-radio: playing address 0
+12-30 00:18:23.784  3635  3635 I adhan-radio: stopped
