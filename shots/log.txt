@@ -1,0 +1,25 @@
+bottom row -> تعلم المصحف
+right -> اسمع المصحف
+right -> اقرأ المصحف
+right -> الإعدادات ●
+up -> تشغيل إذاعة القرآن الكريم
+after OK -> إيقاف إذاعة القرآن الكريم
+      state=PlaybackState {state=3, position=-1, buffered position=0, speed=1.0, updated=84410, actions=515, custom actions=[], active item id=-1, error=null}
+back in the app -> إيقاف إذاعة القرآن الكريم
+down from radio -> عبد الناصر حرك
+up -> إيقاف إذاعة القرآن الكريم
+left from radio -> اقرأ المصحف
+right back -> الإعدادات ●
+up -> إيقاف إذاعة القرآن الكريم
+down -> عبد الناصر حرك
+up -> إيقاف إذاعة القرآن الكريم
+12-30 00:29:07.867  3695  3695 I adhan-ui: hometv H=894.24 edit=-2 focus=null
+12-30 00:29:09.529  3695  3695 I adhan-ui: hometv H=894.24 edit=-2 focus=اقرأ المصحف
+12-30 00:29:09.604  3695  3695 I adhan-ui: hometv H=894.24 edit=-2 focus=اقرأ المصحف
+12-30 00:29:09.812  3695  3695 I adhan-ui: hometv H=894.24 edit=-2 focus=اقرأ المصحف
+12-30 00:29:46.804  3695  3695 I adhan-radio: playing address 0
+12-30 00:30:22.390  3695  3695 I adhan-ui: hometv H=894.24 edit=-2 focus=radio
+12-30 00:30:22.704  3695  3695 I adhan-ui: hometv H=894.24 edit=-2 focus=radio
+12-30 00:30:50.585  3695  3695 I adhan-radio: stopped
+12-30 00:30:56.119  3695  3695 I adhan-radio: playing address 0
+12-30 00:31:05.871  3695  3695 I adhan-radio: stopped
