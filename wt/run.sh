@@ -5,7 +5,7 @@ k(){ for x in "$@"; do adb shell input keyevent $x; sleep 1; done; }
 s(){ adb exec-out screencap -p > w$1.png; }
 say(){ adb shell "log -t adhan-radio '--- $1'"; }
 adb logcat -c
-adb shell am start -W -n $P/com.gipril.adhan.MainActivity; sleep 8; adb shell input keyevent 4; sleep 2; adb shell am start -W -n $P/com.gipril.adhan.MainActivity; sleep 4
+adb shell am start -W -n $P/com.gipril.adhan.MainActivity; sleep 10
 k 22; k 19; k 19; s 1
 say "OK on the strip"; k 23; s 2; sleep 14; s 3
 say "home key"; k 3; sleep 20; say "20s in the background"; adb shell dumpsys media_session | grep -A12 radio | grep -E 'state=P' > audio.txt
